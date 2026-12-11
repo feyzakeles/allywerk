@@ -247,7 +247,7 @@ Fehler.
 - Der Gestaltungs-Check ist am 22.11.2026 von der Seite genommen
   worden, Karte und Preis. Im Prüfwerkzeug gibt es ihn weiter als
   eigene Prüfart – dort steht er unverändert.
-- Der kostenlose Kurz-Check war am 30.09.2026 bewusst abgeschafft
+- Der kostenlose Kurzcheck war am 30.09.2026 bewusst abgeschafft
   worden (siehe CLAUDE.md im Hauptprojekt). Mit Merves Preisen ist er
   wieder da – bewusst so lassen oder streichen.
 - „Komplett mit SEO“ ist ein Monatsmodell (449 € × 6). Feyza wollte
