@@ -324,20 +324,43 @@ img,svg{max-width:100%}
    Gemessen: Fortschritt blieb bei 25,685 %, egal wo man war. `.band`
    hat keinen solchen Vorfahren, dort passt view(). */
 
-@keyframes schein-tiefe{ to{translate:0 56px} }
-@keyframes fenster-tiefe{ to{translate:0 -40px} }
+/* Die Wege stehen in vh, damit der Geschwindigkeitsfaktor von der Fensterhöhe
+   unabhängig bleibt. Über den Bereich 0 bis 70vh gilt Faktor = (70 ∓ Weg)/70:
+     Grund    0,50   (70 − 35)/70   übergroße Hintergrundebene
+     Schein   0,91   (70 −  6)/70
+     Fenster  1,11   (70 +  8)/70   Inhalt, deshalb im Band 0,85 bis 1,15
+   Faktor 0,5 für Inhalt ginge nicht: das wären 35vh Versatz, bei 860 px Höhe
+   also 301 px – ein Textblock wäre damit aus der 745 px hohen Tafel heraus. */
+@keyframes grund-tiefe{ to{translate:0 35vh} }
+@keyframes schein-tiefe{ to{translate:0 6vh} }
+@keyframes fenster-tiefe{ to{translate:0 -8vh} }
 @keyframes band-tiefe{ from{translate:0 -26px} to{translate:0 26px} }
+
+/* Die Hintergrundebene. Absichtlich weit größer als die Tafel: bei Faktor 0,5
+   zieht sie über den Scrollweg um 35vh nach, und ohne Überstand käme oben die
+   nackte Tafel zum Vorschein. overflow:hidden der Tafel beschneidet sie.
+   Sehr geringe Deckkraft, damit der Kontrast der Überschrift darüber
+   messbar gleich bleibt – nachgemessen, siehe Commit. */
+.hero__tafel::before{
+  content:"";position:absolute;inset:-60% -10%;pointer-events:none;
+  background:
+    radial-gradient(42% 30% at 24% 38%,rgba(255,255,255,.07),transparent 70%),
+    radial-gradient(38% 26% at 76% 64%,rgba(255,255,255,.05),transparent 70%);
+  animation:grund-tiefe linear both;
+  animation-timeline:scroll(root);
+  animation-range:0 70vh;
+}
 
 .hero__tafel::after{
   animation:schein-setzt-sich .9s ease-out both, schein-tiefe linear both;
   animation-timeline:auto, scroll(root);
-  animation-range:normal, 0 80vh;
+  animation-range:normal, 0 70vh;
 }
 
 .fenster{
   animation:fenster-tiefe linear both;
   animation-timeline:scroll(root);
-  animation-range:0 80vh;
+  animation-range:0 70vh;
 }
 
 /* Der dunkle Abschnitt bekommt eine Lichtebene, die langsamer zieht als
