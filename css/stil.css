@@ -267,6 +267,26 @@ img,svg{max-width:100%}
 }
 .fokusprobe small{font-family:var(--mono);font-weight:400;color:var(--ink-soft);font-size:.7rem}
 
+/* Die Figur im Kopfbereich (js/figur.js). Sie steht an der Stelle des
+   Prüffensters und löst es erst ab, wenn sie montiert ist.
+
+   data-hairline-theme="light" im HTML: Die Engine würde sonst der Themenwahl
+   der Seite folgen. Die Hero-Tafel ist aber in beiden Themen dunkelviolett,
+   und die dunkle Palette der Engine rechnet mit fast schwarzem Grund – gemessen
+   kam die Figur dann auf 1,2:1 gegen die Tafel und 1,4:1 für ihre Innenlinien.
+   Die helle Palette macht Papierkarten daraus, die sich abheben.
+
+   Palette, Seitenverhältnis und das Abschalten bei prefers-reduced-motion
+   bringt die Engine selbst mit – hier steht nur die Einpassung. */
+.figurfeld{display:grid;gap:.6rem}
+.figur{width:100%;max-width:440px;margin-inline:auto}
+.figur__lese{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;
+  color:var(--auf-violett-soft);text-align:center;margin:0;
+}
+/* Ohne Zeiger antwortet die Figur nie, dann stünde dort dauerhaft "ruht". */
+@media (hover:none){ .figur__lese{display:none} }
+
 /* Auftritt im Kopfbereich: der Lichtfleck setzt sich, dann läuft die
    Prüfung im Fenster einmal durch. Nach 1,4 s ist alles vorbei.
 
@@ -334,7 +354,8 @@ img,svg{max-width:100%}
   animation-range:normal, 0 80vh;
 }
 
-.fenster{
+.fenster,
+.figurfeld{
   animation:fenster-tiefe linear both;
   animation-timeline:scroll(root);
   animation-range:0 80vh;
