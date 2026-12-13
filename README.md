@@ -237,13 +237,19 @@ Fehler.
 
 - LinkedIn-Profil verlinken
 - Steuerliche Behandlung der Preise mit der Steuerberatung klären
-- Die Punktzahlen (47 Website-Check, 19 Gestaltung) weichen von denen im
-  Prüfwerkzeug ab (45 und 21). Eine der beiden Zahlen stimmt nicht.
+- Die Gestaltungs-Punktzahl in dieser Liste stand auf 19, im Prüfwerkzeug
+  sind es 21 (am 13.12.2026 in den Listen `WEB`, `DESIGN` und `GESTALTUNG`
+  ausgezählt: 45, 15 und 21). Der Gestaltungs-Check steht nicht mehr auf
+  der Seite, die Zahl also nirgends sichtbar.
 - Die Überschrift im Hero („Ein Werkzeug findet einen Teil. Den Rest
   finde ich.“) spricht nur vom Prüfen. Seit es zwei Angebote gibt,
   passt sie nur noch halb.
-- Die Leistungs-Karte nennt „47 Punkte“, die Preis-Karte „rund 100
-  Einzelprüfungen“. Beides beschreibt denselben Detail-Check.
+- Die Leistungs-Karte nennt „45 Punkte“ (die `WEB`-Liste des Prüfwerkzeugs),
+  die Preis-Karte „rund 100 Einzelprüfungen“. Beides beschreibt denselben
+  Detail-Check, zählt aber Verschiedenes: Listenpunkte gegen Prüfvorgänge
+  über sechs Seiten. Alle drei Prüflisten zusammen ergeben 81 Punkte, die
+  100 ist also durch keine Liste gedeckt. Steht an vier Stellen:
+  `index.html`, `check/index.html`, `js/kurzcheck.js` und in der Preisliste.
 - Der Gestaltungs-Check ist am 22.11.2026 von der Seite genommen
   worden, Karte und Preis. Im Prüfwerkzeug gibt es ihn weiter als
   eigene Prüfart – dort steht er unverändert.
