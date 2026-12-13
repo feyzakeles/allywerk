@@ -267,6 +267,93 @@ img,svg{max-width:100%}
 }
 .fokusprobe small{font-family:var(--mono);font-weight:400;color:var(--ink-soft);font-size:.7rem}
 
+/* Auftritt im Kopfbereich: der Lichtfleck setzt sich, dann läuft die
+   Prüfung im Fenster einmal durch. Nach 1,4 s ist alles vorbei.
+
+   Warum einmal und nicht endlos: WCAG 2.2.2 verlangt einen Schalter zum
+   Anhalten erst für Bewegung, die länger als fünf Sekunden neben anderem
+   Inhalt läuft. Was einmal läuft und steht, fällt nicht darunter.
+
+   Warum kein opacity:0 in den Grundregeln: Die Regel bei
+   prefers-reduced-motion schaltet oben alle Animationen per !important
+   ab. Stünde die Null in der Grundregel, bliebe das Element dann für
+   immer unsichtbar. Der Versatz steht deshalb nur im from{}.
+
+   Bewegt werden ausschließlich transform und opacity – beides ohne
+   Neuzeichnen der Fläche. Die Überschrift bleibt absichtlich
+   unangetastet: Der wichtigste Satz der Seite soll sofort dastehen. */
+
+@keyframes schein-setzt-sich{
+  from{opacity:0;scale:.8}
+}
+@keyframes zeile-auf{
+  from{opacity:0;transform:translateY(7px)}
+}
+
+.hero__tafel::after{animation:schein-setzt-sich .9s ease-out both}
+
+.fenster__inhalt > *{animation:zeile-auf .45s ease-out both}
+.fenster__inhalt > :nth-child(1){animation-delay:.25s}
+.fenster__inhalt > :nth-child(2){animation-delay:.42s}
+.fenster__inhalt > :nth-child(3){animation-delay:.59s}
+.fenster__inhalt > :nth-child(4){animation-delay:.76s}
+.fenster__inhalt > :nth-child(5){animation-delay:.95s}
+
+/* Tiefe beim Scrollen: drei Ebenen laufen verschieden schnell.
+
+   Scrollgesteuerte Animationen statt des üblichen perspective-Wrappers.
+   Der Wrapper bräuchte einen eigenen Scroll-Container, und `perspective`
+   macht ein Element zum Bezugsrahmen für alles Positionierte darin –
+   die Menü-Schublade, der Überzug und die untere Leiste hängen an
+   position:fixed und würden am Wrapper kleben statt am Fenster.
+
+   Die Regel bei prefers-reduced-motion weiter oben greift auch hier:
+   Parallax ist eine animation, also schaltet `animation:none!important`
+   sie mit ab. Kein zweiter Schalter, nichts zu vergessen.
+
+   Bewegt wird die Einzel-Eigenschaft `translate`, nicht `transform` –
+   so kommt sie dem Auftritt oben nicht ins Gehege, der `scale` benutzt.
+   Ruhelage ist überall 0: ohne Animation und in Browsern ohne
+   animation-timeline steht alles da, wo es hingehört. Im Kopfbereich ist
+   sie zusätzlich die Lage bei Scrollstand 0 – geladene Seite und
+   abgeschaltete Bewegung sehen dort also gleich aus.
+
+   `scroll(root)` statt `scroll()` oder `view()`: beide hängen sich sonst
+   an den NÄCHSTEN Scroll-Container, und `.hero__tafel` ist wegen
+   overflow:hidden einer. Der scrollt nie, die Animation stünde still.
+   Gemessen: Fortschritt blieb bei 25,685 %, egal wo man war. `.band`
+   hat keinen solchen Vorfahren, dort passt view(). */
+
+@keyframes schein-tiefe{ to{translate:0 56px} }
+@keyframes fenster-tiefe{ to{translate:0 -40px} }
+@keyframes band-tiefe{ from{translate:0 -26px} to{translate:0 26px} }
+
+.hero__tafel::after{
+  animation:schein-setzt-sich .9s ease-out both, schein-tiefe linear both;
+  animation-timeline:auto, scroll(root);
+  animation-range:normal, 0 80vh;
+}
+
+.fenster{
+  animation:fenster-tiefe linear both;
+  animation-timeline:scroll(root);
+  animation-range:0 80vh;
+}
+
+/* Der dunkle Abschnitt bekommt eine Lichtebene, die langsamer zieht als
+   der Inhalt. Der Grundverlauf bleibt stehen. Kein overflow:hidden auf
+   dem Abschnitt – die Ebene sitzt 8 % eingerückt und wandert höchstens
+   26 px, bleibt also von selbst drin und beschneidet keinen Fokusrahmen. */
+.band{position:relative}
+.band > .bahn{position:relative;z-index:1}
+.band::before{
+  content:"";position:absolute;inset:8% 0;pointer-events:none;
+  background:radial-gradient(60% 50% at 72% 28%,rgba(255,255,255,.13),transparent 70%);
+  animation:band-tiefe linear both;
+  animation-timeline:view();
+  animation-range:cover 0% cover 100%;
+}
+
 /* ------------------------------------------------------------------ Normstreifen */
 .normen{border-block:1px solid var(--rahmen)}
 .normen .bahn{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;padding-block:1.1rem}
