@@ -388,6 +388,35 @@ img,svg{max-width:100%}
 /* ------------------------------------------------------------------ Abschnitte */
 .abschnitt{padding-block:var(--luft)}
 .abschnitt--tint{background:var(--lila)}
+
+/* Tiefe über die ganze Seite. Jeder Abschnitt bekommt eine Lichtebene, die
+   beim Scrollen langsamer zieht als sein Inhalt – etwa Faktor 0,88.
+
+   Warum nicht weniger Weg: Ein Versatz von 20 oder 30 px über den gesamten
+   Durchlauf eines Abschnitts sind drei Prozent Geschwindigkeitsunterschied.
+   Das sieht niemand. Genau daran ist die erste Fassung gescheitert: sie
+   bewegte nur 4 % der Seitenhöhe, und zwar ganz oben.
+
+   overflow:clip statt hidden – clip macht keinen Scroll-Container, an dem
+   sich eine scrollgesteuerte Animation festhängen würde (dieselbe Falle wie
+   bei .hero__tafel). Der Clip-Rand lässt Schatten und Fokusrahmen Luft;
+   der Inhalt steht ohnehin weit innen, die Abschnitte haben viel Polsterung.
+
+   Eine Farbe für alle Hintergründe: violett-hell deckt sowohl auf dem hellen
+   Grund als auch auf der getönten Fläche und im dunklen Thema. */
+.abschnitt{position:relative;overflow:clip;overflow-clip-margin:24px}
+.abschnitt > .bahn{position:relative;z-index:1}
+.abschnitt::before{
+  content:"";position:absolute;inset:-16vh 0;pointer-events:none;
+  background:radial-gradient(46% 34% at 28% 42%,rgba(126,91,166,.085),transparent 70%);
+  animation:abschnitt-tiefe linear both;
+  animation-timeline:view();
+  animation-range:cover 0% cover 100%;
+}
+.abschnitt:nth-of-type(even)::before{
+  background:radial-gradient(46% 34% at 72% 56%,rgba(126,91,166,.085),transparent 70%);
+}
+@keyframes abschnitt-tiefe{ from{translate:0 -14vh} to{translate:0 14vh} }
 .kopfzeile{max-width:44ch;margin-bottom:clamp(2rem,4vw,3rem)}
 .kopfzeile--mitte{margin-inline:auto;text-align:center}
 .augenbraue{
