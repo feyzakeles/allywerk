@@ -668,6 +668,19 @@ img,svg{max-width:100%}
 
 footer{border-top:1px solid var(--rahmen);padding-block:2.5rem 3.5rem}
 footer .bahn{display:grid;gap:1rem}
+
+/* Dreispaltiger Fußzeilenkopf nach pinienmedia.de. Die Spalten sind echte
+   nav-Elemente mit eigener Überschrift, damit Screenreader sie unterscheiden
+   können – bei Pinien sind es namenlose Listen. */
+.fuss-raster{display:grid;gap:2rem;padding-bottom:2rem;margin-bottom:1rem;
+  border-bottom:1px solid var(--rahmen)}
+@media (min-width:44rem){.fuss-raster{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
+.fuss-spalte h2{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 .9rem;font-weight:500}
+.fuss-spalte ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.fuss-spalte li{font-size:.95rem;color:var(--ink-soft)}
+.fuss-spalte a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.fuss-spalte a:hover{border-bottom-color:currentColor}
 footer p{font-size:.86rem;color:var(--ink-soft);max-width:72ch}
 footer strong{color:var(--ink)}
 
