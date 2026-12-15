@@ -630,11 +630,17 @@ img,svg{max-width:100%}
 .beleg__wert span{color:var(--ink-soft);font-weight:400;font-size:.76rem}
 
 /* ------------------------------------------------------------------ Schluss */
-.schluss{padding-block:var(--luft)}
-.schluss__tafel{background:var(--verlauf);color:#fff;border-radius:28px;
-  padding:clamp(2rem,5vw,3.5rem);text-align:center;box-shadow:var(--schatten-hoch)}
-.schluss__tafel h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:1rem}
-.schluss__tafel p{color:var(--auf-violett-soft);max-width:52ch;margin:0 auto 2rem}
+/* Randlos wie der Hero. Seit der Kopfbereich die volle Breite nimmt, wäre
+   die Kontakttafel sonst die einzige abgerundete Karte im Raster – oben und
+   unten dieselbe Fläche schließt die Seite. Begrenzt wird nur der Inhalt. */
+.schluss{padding-block:0}
+.schluss > .bahn{max-width:none;padding-inline:0}
+.schluss__tafel{background:var(--verlauf);color:#fff;
+  padding-block:clamp(3rem,7vw,5.5rem);text-align:center;position:relative;overflow:hidden}
+.schluss__tafel > *{max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.schluss__tafel h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;letter-spacing:-.025em;
+  margin-bottom:1.1rem}
+.schluss__tafel p{color:var(--auf-violett-soft);max-width:calc(52ch + 2 * clamp(1rem,4vw,2rem));margin:0 auto 2.2rem}
 .kontaktliste{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2rem;
   list-style:none;margin:2rem 0 0;padding:1.75rem 0 0;border-top:1px solid rgba(255,255,255,.26)}
 .kontaktliste li{display:grid;gap:.15rem;text-align:left}
