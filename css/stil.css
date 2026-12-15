@@ -471,6 +471,12 @@ img,svg{max-width:100%}
   margin-bottom:1.1rem}
 .kopfzeile p{color:var(--ink-soft);font-size:1.12rem;line-height:1.6}
 
+/* Knopfzeile und Preishinweis im Kurzcheck-Einstieg. Der Hinweis steht da,
+   weil die Seite keine Preisliste mehr hat: Besucher sollen wissen, dass es
+   feste Preise gibt und wo sie sie erfahren, statt sie zu vermissen. */
+.knopfzeile{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.4rem}
+.preishinweis{color:var(--ink-soft);font-size:.98rem;margin:0;max-width:60ch}
+
 /* ------------------------------------------------------------------ Personen */
 .personen{display:grid;gap:1.25rem}
 @media (min-width:44rem){.personen{grid-template-columns:1fr 1fr}}
