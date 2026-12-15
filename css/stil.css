@@ -212,26 +212,33 @@ img,svg{max-width:100%}
 .kopf nav a[aria-current]{color:var(--ink);border-bottom-color:var(--teal)}
 
 /* ------------------------------------------------------------------ Hero */
-.hero{padding-block:.5rem clamp(2rem,5vw,3.5rem)}
+/* Randlos von Kante zu Kante, wie in allen vier Referenzen. Die Tafel ist
+   nicht mehr eine Karte im Raster, sondern die Fläche selbst; begrenzt wird
+   nur noch der Inhalt darin. Die beiden Parallax-Ebenen hängen weiter an
+   .hero__tafel und decken dadurch jetzt die volle Breite. */
+.hero{padding-block:0}
+.hero > .bahn{max-width:none;padding-inline:0}
 .hero__tafel{
   background:var(--verlauf);color:var(--auf-violett);
-  border-radius:28px;padding:clamp(2.2rem,5vw,4rem);
-  position:relative;overflow:hidden;box-shadow:var(--schatten-hoch);
+  padding-block:clamp(3rem,7vw,5.5rem);
+  position:relative;overflow:hidden;
 }
+.hero__raster{max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
 .hero__tafel::after{
   content:"";position:absolute;inset:auto -12% -45% auto;width:60%;aspect-ratio:1;
   background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);
   border-radius:50%;pointer-events:none;
 }
 .hero__raster{display:grid;gap:clamp(2rem,4vw,3.5rem);position:relative;z-index:1}
-@media (min-width:62rem){.hero__raster{grid-template-columns:1.05fr .95fr;align-items:center}}
+@media (min-width:62rem){.hero__raster{grid-template-columns:1.15fr .85fr;align-items:center}}
 .hero__augen{
   display:inline-flex;align-items:center;gap:.5rem;
   font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
   padding:.4rem .85rem;border-radius:999px;margin-bottom:1.4rem;
 }
-.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);margin-bottom:1.25rem;max-width:16ch}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.025em;
+  margin-bottom:1.35rem;max-width:17ch}
 .hero h1 span{color:var(--auf-violett-soft)}
 .hero__lead{font-size:clamp(1.05rem,1.8vw,1.22rem);color:var(--auf-violett-soft);max-width:46ch;margin-bottom:2rem}
 .hero__lead strong{color:#fff}
@@ -378,12 +385,20 @@ img,svg{max-width:100%}
 }
 
 /* ------------------------------------------------------------------ Normstreifen */
-.normen{border-block:1px solid var(--rahmen)}
-.normen .bahn{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;padding-block:1.1rem}
-.normen p{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
-.normen ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
-.normen li{font-family:var(--mono);font-size:.76rem;font-weight:500;
-  border:1px solid var(--rahmen-stark);border-radius:999px;padding:.3rem .8rem;color:var(--ink)}
+/* Die Zahlenreihe sitzt auf demselben dunklen Grund wie der Hero und
+   schließt ihn ab – so machen es Luchupu und NexaAI. Die Trennstriche
+   stehen nur dort, wo wirklich nebeneinander gesetzt wird. */
+.normen{background:var(--violett);color:var(--auf-violett)}
+.normen .bahn{padding-block:clamp(1.6rem,3.5vw,2.4rem);display:grid;gap:1.4rem}
+.zahlen{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem}
+@media (min-width:46rem){
+  .zahlen{grid-template-columns:repeat(3,1fr);gap:0}
+  .zahlen li + li{border-inline-start:1px solid rgba(255,255,255,.18);padding-inline-start:clamp(1.2rem,3vw,2.4rem)}
+  .zahlen li{padding-inline-end:clamp(1.2rem,3vw,2.4rem)}
+}
+.zahlen b{display:block;font-size:clamp(2.1rem,4.4vw,3rem);line-height:1;letter-spacing:-.03em;color:#fff}
+.zahlen span{display:block;margin-top:.45rem;font-size:.95rem;color:var(--auf-violett-soft)}
+.normen__gegen{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--auf-violett-soft);margin:0}
 
 /* ------------------------------------------------------------------ Abschnitte */
 .abschnitt{padding-block:var(--luft)}
