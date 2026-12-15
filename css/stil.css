@@ -417,6 +417,36 @@ img,svg{max-width:100%}
   background:radial-gradient(46% 34% at 72% 56%,rgba(126,91,166,.085),transparent 70%);
 }
 @keyframes abschnitt-tiefe{ from{translate:0 -14vh} to{translate:0 14vh} }
+
+/* Eintritt: Karten erscheinen, wenn ihr Abschnitt ins Bild kommt – wie der
+   Check im Kopfbereich, nur abschnittsweise und am Scrollstand statt an der Uhr.
+
+   Dieselbe Regel wie überall sonst: kein opacity:0 in den Grundregeln. Die
+   Null steht nur im from{}. Fällt die Animation weg – bei
+   prefers-reduced-motion, oder in Browsern ohne animation-timeline, wo die
+   Dauer auf 0s fällt und der Endzustand sofort gilt – steht jede Karte da,
+   wo sie hingehört. Eine Karte, die unsichtbar hängenbleibt, wäre der
+   schlimmste denkbare Fehler auf dieser Seite.
+
+   Bewegt wird translate, nicht transform: .leistung:hover hebt per transform
+   an, beide setzen sich dadurch zusammen statt sich zu überschreiben.
+
+   Die Staffelung läuft über versetzte animation-range, nicht über
+   animation-delay – eine Verzögerung in Millisekunden hat an einer
+   Scroll-Zeitleiste keine Bedeutung. Nur die waagerechten Reihen werden
+   gestaffelt; die Schritte stehen untereinander und staffeln sich von selbst,
+   weil jeder seine eigene Zeitleiste hat. */
+@keyframes karte-auf{ from{opacity:0;translate:0 20px} }
+
+.leistung,.paket,.halbe,.person,.schritt{
+  animation:karte-auf linear both;
+  animation-timeline:view();
+  animation-range:cover 6% cover 26%;
+}
+:is(.leistung,.paket,.halbe):nth-child(2){ animation-range:cover 10% cover 30% }
+:is(.leistung,.paket,.halbe):nth-child(3){ animation-range:cover 14% cover 34% }
+:is(.leistung,.paket,.halbe):nth-child(4){ animation-range:cover 18% cover 38% }
+:is(.leistung,.paket,.halbe):nth-child(5){ animation-range:cover 22% cover 42% }
 .kopfzeile{max-width:44ch;margin-bottom:clamp(2rem,4vw,3rem)}
 .kopfzeile--mitte{margin-inline:auto;text-align:center}
 .augenbraue{
