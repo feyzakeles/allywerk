@@ -463,7 +463,6 @@ img,svg{max-width:100%}
 :is(.leistung,.paket,.halbe):nth-child(4){ animation-range:cover 18% cover 38% }
 :is(.leistung,.paket,.halbe):nth-child(5){ animation-range:cover 22% cover 42% }
 .kopfzeile{max-width:52ch;margin-bottom:clamp(2.6rem,5vw,4rem)}
-.kopfzeile--mitte{margin-inline:auto;text-align:center}
 .augenbraue{
   display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;
   text-transform:uppercase;color:var(--teal);margin-bottom:.8rem;font-weight:500;
