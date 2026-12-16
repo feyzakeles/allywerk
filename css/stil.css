@@ -1356,3 +1356,41 @@ footer strong{color:var(--ink)}
   .buendel__fach:nth-child(3):is(:hover,:focus-within) .buendel__karte{translate:-1.4rem 3rem}
   .buendel__fach:nth-child(4):is(:hover,:focus-within) .buendel__karte{translate:1.2rem 8rem}
 }
+
+/* --------------------------------------------- Linienmuster im Kopfbereich */
+/* Selbst gerechnet, nicht aus einer Vorlage übernommen: Höhenlinien eines
+   Feldes aus zehn weichen Zentren. Wo zwei Zentren aneinanderstoßen,
+   drängen sich die Linien – der Blasen-Effekt, aber ohne fremde Lizenz.
+   Erzeugt von bauskripte/muster.py, siehe dort.
+
+   Als Vektor: 86 KB roh, über die Leitung (gzip) rund 36 KB – weniger als
+   die 59 KB, die dasselbe Muster als WebP gekostet hätte, dazu scharf auf
+   jedem Bildschirm.
+
+   Eingesetzt als Maske, nicht als Bild: So bestimmt das Stylesheet die
+   Farbe der Linien, und sie passt sich mit dem Verlauf.
+
+   Die zweite Maske blendet nach links aus. Rechts hinter den Karten darf
+   das Muster zu sehen sein, links hinter Überschrift und Vorspann nicht –
+   dort kosten Linien Kontrast. Gemessen: Der Textbereich bleibt bei
+   8,71:1 gegen Weiß, mit und ohne Muster derselbe Wert. */
+.hero__linien{display:none}
+@media (min-width:62rem){
+  .hero__linien{
+    display:block;position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:rgba(255,255,255,.3);
+    -webkit-mask-image:url(../img/linienmuster.svg),
+      linear-gradient(100deg,transparent 20%,#000 64%);
+    mask-image:url(../img/linienmuster.svg),
+      linear-gradient(100deg,transparent 20%,#000 64%);
+    -webkit-mask-size:cover,100% 100%;
+    mask-size:cover,100% 100%;
+    -webkit-mask-position:right center,center;
+    mask-position:right center,center;
+    -webkit-mask-repeat:no-repeat,no-repeat;
+    mask-repeat:no-repeat,no-repeat;
+    /* Beide Masken müssen zutreffen: Linie UND rechte Seite. */
+    -webkit-mask-composite:source-in;
+    mask-composite:intersect;
+  }
+}
