@@ -1402,3 +1402,122 @@ footer strong{color:var(--ink)}
   from{translate:-2.6% 1.6%;scale:1}
   to{translate:2.6% -1.6%;scale:1.07}
 }
+
+/* ------------------------------------------------------------------ Kachelwand
+   Acht Leistungen als geschlossenes Raster, links eine Markenkachel.
+   Auf breiten Schirmen fünf Spalten: eine für die Marke (über zwei
+   Reihen), vier für die Kacheln.
+
+   Das Bild in jeder Kachel ist gerechnet, nicht fotografiert. Zwei
+   Ebenen: ein Farbverlauf aus den Markenfarben, darüber dasselbe
+   Linienmuster wie im Kopfbereich, je Kachel anders ausgeschnitten
+   (--kx/--ky verschieben Verlaufsmitte und Musterausschnitt zugleich).
+   Das Muster hängt erst ab 68rem drin – auf dem Handy würden sonst
+   88 KB SVG für etwas geladen, das man kaum sieht.
+
+   Stapelung: .kachel macht mit isolation einen eigenen Kontext auf.
+   Das Bild liegt mit z-index:-1 darin – über dem Hintergrund der
+   Kachel, unter dem Text, der ganz normal im Fluss steht. Dadurch
+   bleibt .kachel der einzige positionierte Vorfahr, und die
+   unsichtbare Klickfläche des Links (inset:0) deckt wirklich die
+   ganze Kachel ab statt nur die Überschrift. */
+/* minmax(0,1fr) statt der Vorgabe none: sonst bestimmt die
+   Mindestbreite des längsten Wortes die Spalte. */
+.kachelwand{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:38rem){.kachelwand{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:68rem){.kachelwand{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.kachelwand__marke{
+  border-radius:var(--radius-klein);background:var(--violett);
+  color:var(--auf-violett);padding:1.3rem;
+  display:flex;flex-direction:column;justify-content:space-between;gap:1.8rem;
+}
+@media (min-width:38rem){.kachelwand__marke{grid-column:span 2}}
+@media (min-width:68rem){.kachelwand__marke{grid-column:auto;grid-row:span 2}}
+/* Das Logo ist einfarbig dunkel; der Filter macht daraus sauberes Weiß. */
+.kachelwand__logo{width:8.5rem;height:auto;filter:brightness(0) invert(1)}
+.kachelwand__marke p{font-size:.88rem;line-height:1.55;color:var(--auf-violett-soft)}
+
+.kachel{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:var(--radius-klein);border:1px solid rgba(255,255,255,.16);
+  background:var(--violett);color:#fff;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;
+  min-height:11.5rem;padding:1.1rem;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+@media (min-width:38rem){.kachel{aspect-ratio:4/3;min-height:0}}
+@media (min-width:68rem){.kachel{aspect-ratio:4/5}}
+
+.kachel__bild{
+  position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(130% 100% at var(--kx) var(--ky),var(--k2) 0%,var(--k1) 70%);
+}
+/* Der Schleier unten: darauf steht der Text, und nur darauf wird
+   gemessen. Weiß auf dieser Fläche liegt bei jeder Kachel über 10:1. */
+.kachel__bild::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:78%;
+  background:linear-gradient(to top,rgba(16,11,24,.93) 26%,rgba(16,11,24,0));
+}
+/* Das Linienmuster. Eigene Ebene, damit es unter dem Schleier liegt. */
+.kachel__bild::before{content:"";position:absolute;inset:0;display:none}
+@media (min-width:68rem){
+  .kachel__bild::before{
+    display:block;background:rgba(255,255,255,.13);
+    -webkit-mask:url(../img/linienmuster.svg) var(--kx) var(--ky)/210% no-repeat;
+    mask:url(../img/linienmuster.svg) var(--kx) var(--ky)/210% no-repeat;
+    transition:background-color .2s ease;
+  }
+}
+
+.kachel__marke{
+  font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:#e7dcf6;
+}
+.kachel__titel{font-size:1.12rem;letter-spacing:-.015em}
+.kachel__titel a{color:inherit;text-decoration:none}
+/* Die ganze Kachel ist der Klickbereich – ein Ziel, weit über den
+   24 px aus WCAG 2.5.8, und trotzdem nur ein Link in der Vorlesung. */
+.kachel__titel a::after{content:"";position:absolute;inset:0;z-index:1}
+.kachel__zeile{font-size:.85rem;line-height:1.45;color:#ded2f0}
+
+.kachel:hover{transform:translateY(-4px);box-shadow:var(--schatten-hoch)}
+.kachel:hover .kachel__bild::before{background-color:rgba(255,255,255,.22)}
+.kachel:focus-within .kachel__bild::before{background-color:rgba(255,255,255,.22)}
+
+/* Tastatur: Der Rahmen gehört um die ganze Kachel, nicht um die zwei
+   Wörter der Überschrift. Wo :has fehlt, bleibt der normale Ring am
+   Link – sichtbar ist er in beiden Fällen. */
+@supports selector(:has(*)){
+  .kachel:has(a:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+  .kachel a:focus-visible{outline:none}
+}
+
+/* Eintritt wie bei den übrigen Karten: der Endzustand steht in der
+   Grundregel, die Null nur im from{}. Gestaffelt über die Spalten. */
+.kachelwand__marke,.kachel{
+  animation:karte-auf linear both;
+  animation-timeline:view();
+  animation-range:cover 6% cover 26%;
+}
+.kachel:nth-child(3n){animation-range:cover 10% cover 30%}
+.kachel:nth-child(3n+1){animation-range:cover 14% cover 34%}
+
+/* Je Kachel zwei Farben und ein Ausschnitt. Alle Paare liegen im
+   Markenbereich Violett–Teal; die hellste Stelle ist #7e5ba6, auf der
+   Weiß schon ohne Schleier 5,3:1 erreicht. Kurzcheck und KI bekommen
+   das Teal, weil sie auch im alten Raster die abgesetzten waren. */
+.kachel--check    {--k1:#0b463b;--k2:#12806a;--kx:30%;--ky:22%}
+.kachel--pruefen  {--k1:#271f36;--k2:#55407a;--kx:72%;--ky:18%}
+.kachel--umsetzung{--k1:#2f2541;--k2:#6a4f91;--kx:24%;--ky:70%}
+.kachel--webdesign{--k1:#221a30;--k2:#4a3769;--kx:78%;--ky:62%}
+.kachel--cms      {--k1:#2b2142;--k2:#7e5ba6;--kx:18%;--ky:38%}
+.kachel--seo      {--k1:#133f3a;--k2:#1d6959;--kx:66%;--ky:76%}
+.kachel--social   {--k1:#342a46;--k2:#6b4f95;--kx:46%;--ky:16%}
+.kachel--ki       {--k1:#0d3a34;--k2:#15745f;--kx:60%;--ky:44%}
+
+.kachelwand > *{min-width:0}
+.kachel__titel{overflow-wrap:break-word;hyphens:auto}
+/* Auf dem Handy sind acht hohe Kacheln ein langer Weg. */
+@media (max-width:37.99rem){.kachel{min-height:8.5rem}}
+.kachelwand + .knopfzeile{margin-top:2.2rem}
