@@ -216,9 +216,28 @@ Die Klasse `offen` (orange gepunktet) markierte unfertige Stellen. Sie
 wird zurzeit nirgends benutzt, die Regel steht aber weiter in
 `css/stil.css` für den nächsten Entwurf.
 
-Seit dem 22.11.2026 spricht die Seite durchgehend in der **Ich-Form**,
-auch Impressum und Datenschutzerklärung. Wer Text ergänzt, bleibt dabei –
-ein einzelnes „wir“ fällt sofort auf.
+Vom 22.11.2026 bis zum 16.12.2026 sprach die Seite durchgehend in der
+Ich-Form. Seit dem 16.12.2026 spricht sie **Wir-Form** – Feyzas
+Entscheidung, weil Allywerk als Agentur auftreten soll.
+
+**Zwei Ausnahmen, mit Absicht:**
+
+- **Impressum und Datenschutzerklärung bleiben in der Ich-Form.** Dort
+  geht es darum, wer rechtlich verantwortlich ist und wer die Daten
+  verarbeitet – das ist eine namentlich genannte natürliche Person.
+  Das Impressum sagt außerdem weiter klar „Einzelunternehmen, nicht im
+  Handelsregister eingetragen“.
+- **Nichts, was nach Belegschaft klingt.** Kein „unser Team“, keine
+  „Mitarbeiter“, keine Mengenangaben. Bei einem Einzelunternehmen kann
+  so etwas als irreführend gelten (§ 5 UWG); reines „wir“ ist üblich
+  und unkritisch, eine behauptete Größe nicht.
+
+Die Personenkarte auf `/ueber/` steht deshalb in der dritten Person
+(„Entwickelt selbst – das Prüfwerkzeug ist von ihr gebaut“), nicht in
+der Ich-Form: Sie beschreibt eine Person innerhalb des „wir“.
+
+Wer Text ergänzt, bleibt bei der Wir-Form – ein einzelnes „ich“ fällt
+sofort auf.
 
 ## Zwei Angebote, nicht eins
 

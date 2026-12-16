@@ -5,32 +5,32 @@
 DIENSTE = [
 
  ('cms', 'Web &amp; App', 'Content-Management-System',
-  'Der Bereich, in dem Sie Ihre Inhalte selbst pflegen &ndash; mit WordPress oder einem, den ich f&uuml;r Sie programmiere.',
+  'Der Bereich, in dem Sie Ihre Inhalte selbst pflegen &ndash; mit WordPress oder einem, das wir f&uuml;r Sie programmieren.',
   'zwei Wege',
   'Ein Content-Management-System, kurz CMS, ist der Bereich hinter Ihrer Website, in dem Texte und Bilder gepflegt werden. Welches das richtige ist, h&auml;ngt davon ab, wie Sie arbeiten &ndash; nicht davon, was gerade in Mode ist.',
-  [('WordPress', 'Das verbreitetste System der Welt, sauber aufgesetzt. Sie finden daf&uuml;r &uuml;berall Hilfe und sind nicht an mich gebunden. Ohne Plugin-Stapel: Jedes Plugin ist Code von jemand anderem, der mitgepflegt werden muss. Ich nehme so wenige wie m&ouml;glich und begr&uuml;nde jedes einzelne.'),
-   ('Ein eigenes, programmiert', 'Wenn Sie etwas Besonderes brauchen oder bewusst schlank bleiben wollen, schreibe ich den Redaktionsbereich selbst &ndash; genau auf Ihre Abl&auml;ufe zugeschnitten. Keine hundert Einstellungen, die niemand anfasst, daf&uuml;r die f&uuml;nf, die Sie jede Woche brauchen, an erster Stelle.'),
-   ('Barrieren von vornherein ausgeschlossen', 'In einem System, das ich selbst baue, l&auml;sst sich ein Bild ohne Alternativtext gar nicht erst speichern. Sie k&ouml;nnen also nichts kaputt machen, auch wenn Sie es eilig haben.'),
+  [('WordPress', 'Das verbreitetste System der Welt, sauber aufgesetzt. Sie finden daf&uuml;r &uuml;berall Hilfe und sind nicht an uns gebunden. Ohne Plugin-Stapel: Jedes Plugin ist Code von jemand anderem, der mitgepflegt werden muss. Wir nehmen so wenige wie m&ouml;glich und begr&uuml;nden jedes einzelne.'),
+   ('Ein eigenes, programmiert', 'Wenn Sie etwas Besonderes brauchen oder bewusst schlank bleiben wollen, schreiben wir den Redaktionsbereich selbst &ndash; genau auf Ihre Abl&auml;ufe zugeschnitten. Keine hundert Einstellungen, die niemand anfasst, daf&uuml;r die f&uuml;nf, die Sie jede Woche brauchen, an erster Stelle.'),
+   ('Barrieren von vornherein ausgeschlossen', 'In einem System, das wir selbst bauen, l&auml;sst sich ein Bild ohne Alternativtext gar nicht erst speichern. Sie k&ouml;nnen also nichts kaputt machen, auch wenn Sie es eilig haben.'),
    ('Was f&uuml;r beide gilt', 'Sie bekommen eine Einweisung und eine kurze Anleitung in Ihrer Sprache &ndash; nicht in der von Entwicklern.')],
   'Projekt anfragen'),
 
  ('ux-ui', 'Web &amp; App', 'UX / UI',
   'Erst der Weg, dann die Seite: wie jemand findet, wof&uuml;r er gekommen ist.',
   'vor dem Bauen',
-  'Die meisten Websites scheitern nicht an der Technik, sondern daran, dass niemand findet, wof&uuml;r er gekommen ist. Bevor eine Zeile Code entsteht, lege ich deshalb fest, welche Fragen Ihre Besucher mitbringen und in welcher Reihenfolge die Seite sie beantwortet.',
+  'Die meisten Websites scheitern nicht an der Technik, sondern daran, dass niemand findet, wof&uuml;r er gekommen ist. Bevor eine Zeile Code entsteht, legen wir deshalb fest, welche Fragen Ihre Besucher mitbringen und in welcher Reihenfolge die Seite sie beantwortet.',
   [('Erst der Weg, dann die Seite', 'Welche Fragen bringt jemand mit, was muss er zuerst lesen, und wo steht der n&auml;chste Schritt? Daraus ergibt sich, welche Seiten es gibt &ndash; nicht umgekehrt.'),
    ('Entw&uuml;rfe, bevor gebaut wird', 'Sie sehen den Aufbau als Skizze, solange &Auml;ndern noch billig ist. Sp&auml;ter kostet dieselbe &Auml;nderung ein Vielfaches.'),
    ('Bedienung, die sich selbst erkl&auml;rt', 'Kn&ouml;pfe, die wie Kn&ouml;pfe aussehen. Formulare, die sagen, was fehlt, statt nur rot zu leuchten. Ein sichtbarer Rahmen, der zeigt, wo man gerade ist.'),
-   ('Mit Maus, Finger und Tastatur gepr&uuml;ft', 'Ein Entwurf, der sich nur mit der Maus bedienen l&auml;sst, ist kein fertiger Entwurf. Das pr&uuml;fe ich, bevor etwas gebaut wird &ndash; nicht hinterher.')],
+   ('Mit Maus, Finger und Tastatur gepr&uuml;ft', 'Ein Entwurf, der sich nur mit der Maus bedienen l&auml;sst, ist kein fertiger Entwurf. Das pr&uuml;fen wir, bevor etwas gebaut wird &ndash; nicht hinterher.')],
   'Entwurf besprechen'),
 
  ('hosting', 'Web &amp; App', 'Hosting und Domain',
   'Beides l&auml;uft auf Ihren Namen. Die Adresse geh&ouml;rt Ihnen, auch wenn wir nicht mehr zusammenarbeiten.',
   'auf Ihren Namen',
-  'Wo Ihre Website liegt und wem die Adresse geh&ouml;rt, entscheidet dar&uuml;ber, wie frei Sie sp&auml;ter sind. Deshalb laufen beide auf Ihren Namen, nicht auf meinen.',
-  [('Ihre Vertr&auml;ge', 'Ich richte ein und &uuml;bergebe die Zug&auml;nge. Wenn Sie morgen jemand anderen beauftragen, nehmen Sie alles mit.'),
+  'Wo Ihre Website liegt und wem die Adresse geh&ouml;rt, entscheidet dar&uuml;ber, wie frei Sie sp&auml;ter sind. Deshalb laufen beide auf Ihren Namen, nicht auf unseren.',
+  [('Ihre Vertr&auml;ge', 'Wir richten ein und &uuml;bergeben die Zug&auml;nge. Wenn Sie morgen jemand anderen beauftragen, nehmen Sie alles mit.'),
    ('Verschl&uuml;sselung und Sicherungen', 'HTTPS, regelm&auml;&szlig;ige Sicherungen und Aktualisierungen geh&ouml;ren dazu, nicht in ein Zusatzpaket.'),
-   ('Umzug inbegriffen', 'Liegt Ihre Seite heute woanders, hole ich sie um &ndash; mit Weiterleitungen, damit bestehende Verweise und Google-Treffer nicht ins Leere laufen.')],
+   ('Umzug inbegriffen', 'Liegt Ihre Seite heute woanders, holen wir sie um &ndash; mit Weiterleitungen, damit bestehende Verweise und Google-Treffer nicht ins Leere laufen.')],
   None),
 
  ('seo', 'Marketing', 'SEO',
@@ -40,14 +40,14 @@ DIENSTE = [
   [('Technik', 'Ladezeit, Seitenstruktur, Verlinkung, Indexierung, Darstellung auf dem Handy, Search Console.'),
    ('Inhalt', 'Titel und Beschreibungen, die zur Seite passen, aussagekr&auml;ftige &Uuml;berschriften, eine Gliederung, die Menschen wie Maschinen verstehen.'),
    ('Vor Ort gefunden werden', 'Wer in K&ouml;ln sucht, soll Sie in K&ouml;ln finden: Eintr&auml;ge, Adressangaben und Seitentexte, die den Ort nennen, an dem Sie arbeiten.'),
-   ('Keine Tricks', 'Ich verspreche keinen Platz eins und kaufe keine Verlinkungen. Was ich mache, h&auml;lt auch nach dem n&auml;chsten Google-Update.')],
+   ('Keine Tricks', 'Wir versprechen keinen Platz eins und kaufen keine Verlinkungen. Was wir machen, h&auml;lt auch nach dem n&auml;chsten Google-Update.')],
   'Sichtbarkeit pr&uuml;fen lassen'),
 
  ('social-media', 'Marketing', 'Social Media',
   'Beitr&auml;ge nach Redaktionsplan, mit Alternativtext und Untertiteln.',
   'fester Rhythmus',
-  'Die meisten Beitr&auml;ge schlie&szlig;en Menschen aus, ohne dass es jemandem auff&auml;llt: Bilder ohne Alternativtext, Videos ohne Untertitel, Text als Grafik. Ich mache es andersherum.',
-  [('Beitr&auml;ge, die ankommen', 'Ich schreibe, was Sie sagen wollen, so dass es jemand liest &ndash; abgestimmt auf den Kanal, ohne Phrasen und ohne erfundene Zahlen.'),
+  'Die meisten Beitr&auml;ge schlie&szlig;en Menschen aus, ohne dass es jemandem auff&auml;llt: Bilder ohne Alternativtext, Videos ohne Untertitel, Text als Grafik. Wir machen es andersherum.',
+  [('Beitr&auml;ge, die ankommen', 'Wir schreiben, was Sie sagen wollen, so dass es jemand liest &ndash; abgestimmt auf den Kanal, ohne Phrasen und ohne erfundene Zahlen.'),
    ('Barrierefrei auch im Feed', 'Alternativtext zu jedem Bild, Untertitel zu jedem Video, Kontraste, die sitzen, kein Text als Grafik.'),
    ('Redaktionsplan', 'Wir legen fest, wie oft etwas erscheint und wor&uuml;ber. Sie wissen vier Wochen im Voraus, was kommt &ndash; und m&uuml;ssen nicht jede Woche neu entscheiden.'),
    ('Verzahnt mit Ihrer Website', 'Beitr&auml;ge f&uuml;hren dorthin, wo die ausf&uuml;hrliche Antwort steht &ndash; auf Ihre eigene Seite, die Ihnen geh&ouml;rt.')],
@@ -56,21 +56,21 @@ DIENSTE = [
  ('texte-und-bilder', 'Marketing', 'Texte und Bilder',
   'Klare S&auml;tze, ohne Werbesprache &ndash; und Bilder, die schnell laden und beschrieben sind.',
   'Text und Bild',
-  'Gute Technik tr&auml;gt nur, wenn auch etwas darauf steht. Texte und Bilder mache ich nach denselben Ma&szlig;st&auml;ben wie alles andere.',
+  'Gute Technik tr&auml;gt nur, wenn auch etwas darauf steht. Texte und Bilder machen wir nach denselben Ma&szlig;st&auml;ben wie alles andere.',
   [('Texte', 'F&uuml;r die Website und f&uuml;r Beitr&auml;ge: in klaren S&auml;tzen, ohne Werbesprache, mit &Uuml;berschriften, an denen man sich entlanghangeln kann.'),
    ('Bilder', 'Zugeschnitten, komprimiert und mit Alternativtext &ndash; damit sie schnell laden und niemand vor einem leeren Rahmen sitzt.'),
-   ('Leichte Sprache, wo sie n&ouml;tig ist', 'Nicht jeder Text muss das. Wo Ihr Publikum es braucht, schreibe ich eine zweite, einfachere Fassung.')],
+   ('Leichte Sprache, wo sie n&ouml;tig ist', 'Nicht jeder Text muss das. Wo Ihr Publikum es braucht, schreiben wir eine zweite, einfachere Fassung.')],
   None),
 
  ('ki-automatisierung', 'KI', 'KI &amp; Automatisierung',
   'Wiederkehrende Arbeit an kleine Programme abgeben &ndash; und die Maschine entwerfen lassen, was ein Mensch freigibt.',
   'neu',
-  'Der Kurzcheck auf dieser Website pr&uuml;ft eine Startseite in 1,7 Sekunden und legt das Ergebnis als PDF hin. Dahinter sitzt niemand: Ich habe ihn einmal gebaut, seitdem l&auml;uft er. Genau diese Art von Arbeit nehme ich auch Ihnen ab.',
+  'Der Kurzcheck auf dieser Website pr&uuml;ft eine Startseite in 1,7 Sekunden und legt das Ergebnis als PDF hin. Dahinter sitzt niemand: Einmal gebaut, seitdem l&auml;uft er. Genau diese Art von Arbeit nehmen wir auch Ihnen ab.',
   [('Pr&uuml;fen, ohne daran zu denken', 'Bei jeder &Auml;nderung an Ihrer Website l&auml;uft die Pr&uuml;fung automatisch mit: Kontraste, Alternativtexte, &Uuml;berschriften, Ladezeit. Sie erfahren von einem Fehler, bevor Ihre Besucher ihn finden.'),
-   ('Alternativtexte, die schon im Feld stehen', 'In einem Redaktionsbereich, den ich baue, l&auml;sst sich ein Bild ohne Alternativtext nicht speichern. Ein Sprachmodell kann dort einen Vorschlag hineinschreiben &ndash; Sie lesen ihn, &auml;ndern ihn, geben ihn frei. Das ist der Unterschied zwischen Hilfe und Behauptung.'),
+   ('Alternativtexte, die schon im Feld stehen', 'In einem Redaktionsbereich, den wir bauen, l&auml;sst sich ein Bild ohne Alternativtext nicht speichern. Ein Sprachmodell kann dort einen Vorschlag hineinschreiben &ndash; Sie lesen ihn, &auml;ndern ihn, geben ihn frei. Das ist der Unterschied zwischen Hilfe und Behauptung.'),
    ('Wiederkehrende Handgriffe', 'Monatsberichte zusammenstellen, Daten aus einem System ins n&auml;chste tragen, Beitr&auml;ge vorbereiten, Dateien ablegen. Wenn Sie den Ablauf in f&uuml;nf S&auml;tzen beschreiben k&ouml;nnen, kann ein kleines Programm ihn &uuml;bernehmen.'),
    ('Ein Werkzeug, kein Abonnement', 'Sie bekommen etwas, das genau Ihren Ablauf abbildet, statt einer Standardl&ouml;sung mit Monatsgeb&uuml;hr. Der Code geh&ouml;rt Ihnen &ndash; auch dann, wenn Sie morgen jemand anderen damit weiterarbeiten lassen.'),
-   ('Was ich nicht mache', 'Keine Chatbots, die Kundenfragen raten: Eine falsch beantwortete Frage kostet mehr als eine unbeantwortete. Keine Texte, die ungelesen online gehen. Und nichts, was personenbezogene Daten an einen fremden Dienst schickt, ohne dass es in Ihrer Datenschutzerkl&auml;rung steht.')],
+   ('Was wir nicht machen', 'Keine Chatbots, die Kundenfragen raten: Eine falsch beantwortete Frage kostet mehr als eine unbeantwortete. Keine Texte, die ungelesen online gehen. Und nichts, was personenbezogene Daten an einen fremden Dienst schickt, ohne dass es in Ihrer Datenschutzerkl&auml;rung steht.')],
   'Dar&uuml;ber sprechen'),
 ]
 
@@ -81,14 +81,14 @@ DIENSTE = [
 WEBDESIGN_EINLEITUNG = (
   'Eine Website muss zwei Dinge k&ouml;nnen: Ihre Kunden &uuml;berzeugen und Ihnen im '
   'Alltag Arbeit abnehmen. Ob neu gebaut, gepr&uuml;ft oder in Ordnung gebracht &ndash; '
-  'hier steht alles, was ich an einer Website selbst mache.')
+  'hier steht alles, was wir an einer Website selbst machen.')
 
 WEBDESIGN = [
  ('webdesign', 'Neu bauen',
   'Entwurf und Aufbau als ein St&uuml;ck &ndash; nicht Gestaltung hier, Technik dort. Was im Entwurf steht, l&auml;sst sich auch bauen.',
   [('Zug&auml;nglich von Anfang an', 'Kontraste, Fokus, &Uuml;berschriften und Formulare stehen schon im Entwurf fest. Nachr&uuml;sten kostet das Dreifache.'),
    ('Auf allen Ger&auml;ten', 'Handy, Tablet, Rechner &ndash; und mit kurzen Ladezeiten, weil die Seite nicht mehr mitschleppt, als sie braucht.'),
-   ('Ihre Marke, nicht meine Vorlage', 'Ich arbeite mit Ihren Farben, Ihren Bildern und Ihrer Sprache. Wenn es noch nichts davon gibt, legen wir es gemeinsam fest.'),
+   ('Ihre Marke, nicht unsere Vorlage', 'Wir arbeiten mit Ihren Farben, Ihren Bildern und Ihrer Sprache. Wenn es noch nichts davon gibt, legen wir es gemeinsam fest.'),
    ('Sauberer Code', 'Handgeschrieben, ohne Baukasten. Was darin steht, kann jemand anderes sp&auml;ter lesen und weiterpflegen.')],
   ('../kontakt/', 'Projekt anfragen')),
 
@@ -109,11 +109,11 @@ WEBDESIGN = [
   ('../kontakt/', 'Pr&uuml;fung anfragen')),
 
  ('umsetzung', 'Umsetzung',
-  'Sie m&uuml;ssen es nicht selbst machen. Ich behebe die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fe am Ende nach.',
-  [('Im Code oder im Redaktionssystem', 'Je nachdem, wo das Problem sitzt. Ich arbeite an der bestehenden Seite weiter, statt sie zu ersetzen.'),
-   ('Gleich mitgemacht', 'Titel, &Uuml;berschriften, Ladezeit, Google Analytics und die Search Console &ndash; was ohnehin offen liegt, richte ich dabei ein.'),
+  'Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach.',
+  [('Im Code oder im Redaktionssystem', 'Je nachdem, wo das Problem sitzt. Wir arbeiten an der bestehenden Seite weiter, statt sie zu ersetzen.'),
+   ('Gleich mitgemacht', 'Titel, &Uuml;berschriften, Ladezeit, Google Analytics und die Search Console &ndash; was ohnehin offen liegt, richten wir dabei ein.'),
    ('Nachpr&uuml;fung inklusive', 'Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht.'),
-   ('Wo ich abrate', 'Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht ausgeben kann &ndash;, sage ich das und baue lieber neu, statt teuer um etwas herumzuarbeiten, das nicht tragen kann.')],
+   ('Wo wir abraten', 'Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht ausgeben kann &ndash;, sagen wir das und bauen lieber neu, statt teuer um etwas herumzuarbeiten, das nicht tragen kann.')],
   ('../kontakt/', 'Umsetzung anfragen')),
 ]
 
@@ -123,7 +123,7 @@ EXTRA_KARTEN = [
  ('check/',                      'Webdesign', 'Kurzcheck', 'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden, ohne Anmeldung.', 'kostenlos'),
  ('webdesign/',                  'Webdesign', 'Webdesign', 'Entwurf und Aufbau als ein St&uuml;ck, zug&auml;nglich von der ersten Zeile an.', 'neu gebaut'),
  ('webdesign/#barrierefreiheit', 'Webdesign', 'Barrierefreiheit', '45 Pr&uuml;fpunkte nach WCAG 2.2 AA, von Hand gepr&uuml;ft, Bericht als PDF.', '45 + 6'),
- ('webdesign/#umsetzung',        'Webdesign', 'Umsetzung', 'Ich behebe die Befunde selbst, direkt in Ihrem System, und pr&uuml;fe nach.', 'bis 15 Seiten'),
+ ('webdesign/#umsetzung',        'Webdesign', 'Umsetzung', 'Wir beheben die Befunde selbst, direkt in Ihrem System, und pr&uuml;fen nach.', 'bis 15 Seiten'),
 ]
 
 # Der Kurzcheck liegt schon unter /check/ – er bekommt keine zweite Seite,
@@ -136,9 +136,9 @@ KURZCHECK = ('check', 'Web &amp; App', 'Kurzcheck',
 # Einleitungen mitten im Satz abbrachen. Höchstens 160 Zeichen.
 BESCHREIBUNG = {
  'webdesign': 'Websites neu bauen, nach WCAG 2.2 AA von Hand prüfen und in Ordnung bringen – plus kostenloser Kurzcheck. Köln.',
- 'cms': 'Content-Management-System für Ihre Website: WordPress sauber aufgesetzt oder ein eigenes, das ich für Ihre Abläufe programmiere. Köln.',
+ 'cms': 'Content-Management-System für Ihre Website: WordPress sauber aufgesetzt oder ein eigenes, das wir für Ihre Abläufe programmieren. Köln.',
  'ux-ui': 'Erst der Weg, dann die Seite: Aufbau und Bedienung entwerfen, bevor gebaut wird – geprüft mit Maus, Finger und Tastatur. Köln.',
- 'hosting': 'Hosting und Domain laufen auf Ihren Namen, nicht auf meinen. HTTPS, regelmäßige Sicherungen und der Umzug Ihrer alten Seite inbegriffen. Köln.',
+ 'hosting': 'Hosting und Domain laufen auf Ihren Namen, nicht auf unseren. HTTPS, regelmäßige Sicherungen und der Umzug Ihrer alten Seite inbegriffen. Köln.',
  'seo': 'Technisches und inhaltliches SEO: Ladezeit, Seitenstruktur, Titel und Überschriften – ohne Tricks und ohne gekaufte Verlinkungen. Köln.',
  'social-media': 'Beiträge nach Redaktionsplan, mit Alternativtext und Untertiteln. Dieselbe Sorgfalt wie auf Ihrer Website. Köln.',
  'texte-und-bilder': 'Texte in klaren Sätzen ohne Werbesprache, Bilder zugeschnitten, komprimiert und mit Alternativtext. Auf Wunsch in leichter Sprache. Köln.',
@@ -158,16 +158,16 @@ BAUSTEINE = {
       <div class="kopfzeile">
         <span class="augenbraue">Zwei Wege</span>
         <h2 id="t-wege">Dasselbe Ziel: Sie pflegen Ihre Inhalte selbst</h2>
-        <p>Welches System das richtige ist, h&auml;ngt davon ab, wie Sie arbeiten &ndash; nicht davon, was gerade in Mode ist. Ich sage Ihnen im Gespr&auml;ch, welches ich f&uuml;r Sie nehmen w&uuml;rde und warum.</p>
+        <p>Welches System das richtige ist, h&auml;ngt davon ab, wie Sie arbeiten &ndash; nicht davon, was gerade in Mode ist. Wir sagen Ihnen im Gespr&auml;ch, welches wir f&uuml;r Sie nehmen w&uuml;rden und warum.</p>
       </div>
       <div class="gegenueber">
         <article class="halbe">
           <h3>WordPress</h3>
           <p>Das verbreitetste System der Welt, sauber aufgesetzt.</p>
           <ul>
-            <li>Hilfe finden Sie &uuml;berall, nicht nur bei mir</li>
+            <li>Hilfe finden Sie &uuml;berall, nicht nur bei uns</li>
             <li>So wenige Plugins wie m&ouml;glich, jedes einzelne begr&uuml;ndet</li>
-            <li>Sie sind nicht an mich gebunden</li>
+            <li>Sie sind nicht an uns gebunden</li>
           </ul>
         </article>
         <article class="halbe">

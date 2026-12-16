@@ -11,7 +11,7 @@ ALLE = list(EXTRA_KARTEN) + [(o + '/', g, t, k, p) for o, g, t, k, p, _, _, _ in
 
 GRUPPEN = ['Webdesign', 'Web &amp; App', 'Marketing', 'KI']
 BESCHREIBUNG = {
- 'Webdesign': 'Alles, was ich an einer Website selbst mache: neu bauen, pr&uuml;fen, in Ordnung bringen &ndash; und der kostenlose Kurzcheck als erster Blick.',
+ 'Webdesign': 'Alles, was wir an einer Website selbst machen: neu bauen, pr&uuml;fen, in Ordnung bringen &ndash; und der kostenlose Kurzcheck als erster Blick.',
  'Web &amp; App': 'Der Bereich, in dem Sie danach selbst arbeiten &ndash; und das, worauf Ihre Website l&auml;uft.',
  'Marketing': 'Damit die fertige Seite auch gefunden wird und etwas darauf steht, das jemand liest.',
  'KI': 'Wiederkehrende Arbeit an kleine Programme abgeben, mit einem Menschen, der freigibt.',
@@ -49,9 +49,9 @@ INHALT = '''  <section class="abschnitt" aria-labelledby="t-oben">
       <div class="kopfzeile kopfzeile--breit">
         <div>
           <span class="augenbraue">Leistungen</span>
-          <h1 id="t-oben">Elf Leistungen, eine Person</h1>
+          <h1 id="t-oben">Elf Leistungen, alles aus einer Hand</h1>
         </div>
-        <p>Pr&uuml;fen, bauen, sichtbar werden &ndash; und alles davon selbst gemacht. Was eine Pr&uuml;fung oder eine Website kostet, sage ich im Angebot: fester Preis, fester Umfang, feste Seitenzahl.</p>
+        <p>Pr&uuml;fen, bauen, sichtbar werden &ndash; und alles davon selbst gemacht, nicht weitergereicht. Was eine Pr&uuml;fung oder eine Website kostet, sagen wir im Angebot: fester Preis, fester Umfang, feste Seitenzahl.</p>
       </div>
     </div>
   </section>
@@ -59,7 +59,7 @@ INHALT = '''  <section class="abschnitt" aria-labelledby="t-oben">
 ''' + '\n\n'.join(teile)
 
 seite('leistungen', 'Leistungen – Allywerk, Köln',
-      'Barrierefreiheit, Umsetzung, Webdesign, Content-Management-System, UX/UI, Hosting, SEO, Social Media, Texte und KI. Elf Leistungen von einer Person. Köln.',
+      'Barrierefreiheit, Umsetzung, Webdesign, Content-Management-System, UX/UI, Hosting, SEO, Social Media, Texte und KI. Elf Leistungen aus einer Hand. Köln.',
       INHALT)
 print('gebaut: /leistungen/ mit %d Karten' % len(ALLE))
 

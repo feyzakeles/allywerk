@@ -13,13 +13,13 @@ KACHELN = [
   'Kontraste, Tastatur, Screenreader, Formulare, Handy. Jeder Befund mit Priorit&auml;t, Screenshot und Vorschlag.'),
  ('webdesign/#umsetzung', 'Umsetzung', 'bis 15 Seiten', '',
   '<path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
-  'Ich behebe die Befunde selbst, direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fe am Ende nach.'),
+  'Wir beheben die Befunde selbst, direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach.'),
  ('webdesign/', 'Webdesign', 'neu gebaut', '',
   '<path d="M3 5h18v14H3z"/><path d="M3 9h18M8 9v10"/>',
-  'Entwurf und Aufbau als ein St&uuml;ck, zug&auml;nglich von der ersten Zeile an. Mit Ihren Farben, nicht mit meiner Vorlage.'),
+  'Entwurf und Aufbau als ein St&uuml;ck, zug&auml;nglich von der ersten Zeile an. Mit Ihren Farben, nicht mit unserer Vorlage.'),
  ('cms/', 'Content-Management-System', 'zwei Wege', '',
   '<path d="m12 4 8 4-8 4-8-4z"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4"/>',
-  'Der Bereich, in dem Sie selbst pflegen &ndash; WordPress oder einer, den ich f&uuml;r Sie programmiere.'),
+  'Der Bereich, in dem Sie selbst pflegen &ndash; WordPress oder einer, den wir f&uuml;r Sie programmieren.'),
  ('seo/', 'SEO', 'Technik + Inhalt', '',
   '<path d="M4 19h16"/><path d="m6 15 4-4 3 3 5-6"/><path d="M18 8h-3M18 8v3"/>',
   'Titel, &Uuml;berschriften, Seitenstruktur, Ladezeit, Search Console. Damit Google versteht, worum es geht.'),
@@ -49,10 +49,10 @@ alt_raster = re.search(r'      <div class="expertise">.*?\n      </div>', s, re.
 s = s.replace(alt_raster, neu_raster)
 
 # Einleitung über dem Raster
-alt_ein = re.search(r'<p>Ich pr&uuml;fe, baue und betreue.*?</p>', s, re.S).group(0)
-neu_ein = ('<p>Ich pr&uuml;fe, baue und betreue &ndash; vom kostenlosen Kurzcheck &uuml;ber Barrierefreiheit '
-           'und Webdesign bis zu SEO, Social Media und Automatisierung. Alles von einer Person, die den Code '
-           'selbst schreibt. Was Sie bei mir nicht bekommen: Branding-Workshops, Google-Anzeigen und '
+alt_ein = re.search(r'<p>(Ich|Wir) pr&uuml;f[et].{0,400}?</p>', s, re.S).group(0)
+neu_ein = ('<p>Wir pr&uuml;fen, bauen und betreuen &ndash; vom kostenlosen Kurzcheck &uuml;ber Barrierefreiheit '
+           'und Webdesign bis zu SEO, Social Media und Automatisierung. Alles aus einer Hand, von Leuten, die den Code '
+           'selbst schreiben. Was Sie bei uns nicht bekommen: Branding-Workshops, Google-Anzeigen und '
            'Overlay-Kn&ouml;pfe, die Barrierefreiheit nur behaupten.</p>')
 s = s.replace(alt_ein, neu_ein)
 

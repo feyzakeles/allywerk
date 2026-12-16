@@ -18,7 +18,7 @@ def schluss(pre):
     <div class="bahn">
       <div class="schluss__tafel">
         <h2 id="t-schluss">Reden wir &uuml;ber Ihre Website</h2>
-        <p>Schicken Sie mir die Adresse und was Sie besch&auml;ftigt. Ich sehe kurz nach und melde mich mit einer ehrlichen Einsch&auml;tzung &ndash; auch dann, wenn eine Pr&uuml;fung bei Ihnen gerade nichts bringt.</p>
+        <p>Schicken Sie uns die Adresse und was Sie besch&auml;ftigt. Wir sehen kurz nach und melden uns mit einer ehrlichen Einsch&auml;tzung &ndash; auch dann, wenn eine Pr&uuml;fung bei Ihnen gerade nichts bringt.</p>
         <p class="knopfzeile knopfzeile--mitte">
           <a class="knopf knopf--voll" href="%(pre)skontakt/">Kontakt aufnehmen</a>
           <a class="knopf knopf--hell" href="%(pre)scheck/">Kurzcheck starten</a>
@@ -34,7 +34,7 @@ def fuss(pre):
       <nav class="fuss-spalte" aria-labelledby="f-seite">
         <h2 id="f-seite">Seite</h2>
         <ul>
-          <li><a href="%(p)sueber/">&Uuml;ber mich</a></li>
+          <li><a href="%(p)sueber/">&Uuml;ber uns</a></li>
           <li><a href="%(p)sleistungen/">Leistungen</a></li>
           <li><a href="%(p)scheck/">Kurzcheck</a></li>
           <li><a href="%(p)skontakt/">Kontakt</a></li>

@@ -49,7 +49,7 @@ def block(pre):
 
     return '''      <div class="schublade__rollen">
         <ul class="nav-haupt">
-          <li><a href="%(pre)sueber/">%(ic_u)s&Uuml;ber mich</a></li>
+          <li><a href="%(pre)sueber/">%(ic_u)s&Uuml;ber uns</a></li>
           <li class="nav-aus">
             <span class="nav-aus__zeile">
               <a href="%(pre)sleistungen/">%(ic_l)sLeistungen</a>
