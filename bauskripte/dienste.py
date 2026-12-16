@@ -195,3 +195,32 @@ BAUSTEINE = {
         <li><strong>Hosting und Domain auf Ihren Namen</strong> Auch dann noch, wenn wir nicht mehr zusammenarbeiten.</li>
       </ul>''',
 }
+
+# Bausteine für die Abschnitte von /webdesign/, nach Sprungmarke. Was hier
+# steht, ersetzt die <ul class="grenzen"> des jeweiligen Abschnitts.
+WD_BAUSTEINE = {
+ 'barrierefreiheit': '''      <div class="nebeneinander">
+        <div class="fenster" role="img" aria-label="Auszug aus einem Pr&uuml;fbericht, Seite 3 von 6: Fokus auf allen Links sichtbar, erf&uuml;llt nach Kriterium 2.4.7. Eine &Uuml;berschriftenstufe &uuml;bersprungen, nicht erf&uuml;llt nach 1.3.1. Formular meldet Fehler im Klartext, erf&uuml;llt nach 3.3.1. Kontrast des Nebentexts 3,8 zu 1, nicht erf&uuml;llt, n&ouml;tig sind 4,5 zu 1. Bedienung mit der Tastatur von Hand gepr&uuml;ft und erf&uuml;llt.">
+          <div class="fenster__leiste" aria-hidden="true">
+            <span class="fenster__punkt"></span>
+            <span class="fenster__punkt"></span>
+            <span class="fenster__punkt"></span>
+            <span class="fenster__adresse">bericht &middot; seite 3 von 6</span>
+          </div>
+          <div class="fenster__inhalt" aria-hidden="true">
+            <p class="zeile zeile--ok"><span class="zeile__symbol">&#10003;</span> Fokus sichtbar <span class="zeile__wert">2.4.7</span></p>
+            <p class="zeile zeile--fehler"><span class="zeile__symbol">!</span> Stufe &uuml;bersprungen <span class="zeile__wert">1.3.1</span></p>
+            <p class="zeile zeile--ok"><span class="zeile__symbol">&#10003;</span> Fehler im Klartext <span class="zeile__wert">3.3.1</span></p>
+            <p class="zeile zeile--fehler"><span class="zeile__symbol">!</span> Kontrast Nebentext <span class="zeile__wert">3,8:1</span></p>
+            <p class="zeile zeile--ok"><span class="zeile__symbol">&#10003;</span> Mit Tastatur bedienbar <span class="zeile__wert">von Hand</span></p>
+          </div>
+        </div>
+        <ul class="grenzen">
+          <li><strong>Von Hand</strong> Bedienung nur mit der Tastatur, Reihenfolge des Fokus, Screenreader, Formulare und Fehlermeldungen, Bedienung auf dem Handy und mit dem Finger.</li>
+          <li><strong>Gemessen</strong> Kontraste, &Uuml;berschriftenstruktur, Alternativtexte, Beschriftungen, Sprachauszeichnung, Ladezeit.</li>
+          <li><strong>Dazu: gefunden werden</strong> Titel und Beschreibungen, Seitenstruktur, Verlinkung, Indexierung, Pflichtangaben.</li>
+          <li><strong>Jeder Befund so</strong> Kriterium, Ampel, Messwert &ndash; dazu Screenshot und ein konkreter Vorschlag. Keine kryptische Technikliste, sondern etwas, das ein Team abarbeiten kann.</li>
+          <li><strong>Automatik allein reicht nicht</strong> Ein Programm kann messen, ob ein Kontrast 4,5:1 erreicht. Es kann nicht beurteilen, ob ein Alternativtext das Bild beschreibt. Wer eine Zeile Code verkauft und Barrierefreiheit verspricht, verkauft eine Behauptung.</li>
+        </ul>
+      </div>''',
+}

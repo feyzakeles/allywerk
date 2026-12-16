@@ -3,7 +3,7 @@ import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block, SPALTEN
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
-                     WEBDESIGN_EINLEITUNG, BAUSTEINE)
+                     WEBDESIGN_EINLEITUNG, BAUSTEINE, WD_BAUSTEINE)
 
 check = io.open('check/index.html', encoding='utf-8').read()
 kopf_vorlage = re.search(r'<header class="kopf">.*?</header>', check, re.S).group(0)
@@ -190,16 +190,16 @@ def wd_abschnitt(i, anker, titel, einleitung, punkte, knopf):
             '        </div>\n'
             '        <p>%s</p>\n'
             '      </div>' % (anker, titel, einleitung))
+    rumpf = WD_BAUSTEINE.get(
+        anker, '      <ul class="grenzen">\n%s\n      </ul>' % lis)
     return (
         '  <section class="abschnitt%s" id="%s" aria-labelledby="t2-%s">\n'
         '    <div class="bahn">\n'
         '%s\n'
-        '      <ul class="grenzen">\n'
-        '%s\n'
-        '      </ul>%s\n'
+        '%s%s\n'
         '    </div>\n'
         '  </section>' % (' abschnitt--tint' if i % 2 else '', anker, anker,
-                          kopfzeile, lis, cta))
+                          kopfzeile, rumpf, cta))
 
 inhalt_wd = "\n\n".join(wd_abschnitt(i, *a) for i, a in enumerate(WEBDESIGN))
 seite('webdesign', 'Webdesign – Allywerk, Köln', BESCHREIBUNG['webdesign'], inhalt_wd)

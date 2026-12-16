@@ -248,7 +248,7 @@ img,svg{max-width:100%}
 .hero__raster{justify-items:center;text-align:center}
 .hero h1,.hero__lead{margin-inline:auto}
 .hero__knoepfe{justify-content:center}
-.fenster{width:100%;max-width:38rem;margin-inline:auto;text-align:left}
+.hero .fenster{width:100%;max-width:38rem;margin-inline:auto;text-align:left}
 .hero__augen{
   display:inline-flex;align-items:center;gap:.5rem;
   font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
@@ -382,7 +382,7 @@ img,svg{max-width:100%}
   animation-range:normal, 0 70vh;
 }
 
-.fenster{
+.hero .fenster{
   animation:fenster-tiefe linear both;
   animation-timeline:scroll(root);
   animation-range:0 70vh;
@@ -1133,3 +1133,10 @@ footer strong{color:var(--ink)}
 .brotkrumen span{padding-inline:.4rem;opacity:.6}
 /* Karte ohne Symbol: die Pille steht dann allein und links. */
 .leistung__zahl--allein{margin-left:0;align-self:flex-start}
+
+/* Zwei Spalten: links ein Baustein zum Ansehen, rechts die Liste dazu.
+   Oben ausgerichtet, damit das kürzere Element nicht mittig schwebt. */
+.nebeneinander{display:grid;gap:1.6rem;align-items:start}
+@media (min-width:56rem){
+  .nebeneinander{grid-template-columns:minmax(0,23rem) 1fr;gap:2.5rem}
+}
