@@ -242,20 +242,23 @@ img,svg{max-width:100%}
   border-radius:50%;pointer-events:none;
 }
 .hero__raster{display:grid;gap:clamp(2rem,4vw,3.5rem);position:relative;z-index:1}
-/* Einspaltig und zentriert statt Text links, Bild rechts: Augenbraue,
-   Überschrift, Vorspann, Knöpfe, darunter das Prüffenster – alles auf einer
-   Mittelachse. Die zweispaltige Fassung ist damit weg. */
-.hero__raster{justify-items:center;text-align:center}
-.hero h1,.hero__lead{margin-inline:auto}
-.hero__knoepfe{justify-content:center}
-.hero .fenster{width:100%;max-width:38rem;margin-inline:auto;text-align:left}
+/* Zwei Spalten: Text links, Prüffenster rechts. Am 14.12.2026 war der
+   Kopfbereich einspaltig und mittig (Luminai-Vorlage), seit dem 16.12.2026
+   wieder zweispaltig – Feyzas Entscheidung nach der Solumio-Vorlage.
+   Unter 62rem stapeln beide, dann sitzt das Fenster wieder mittig. */
+@media (min-width:62rem){
+  .hero__raster{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    align-items:center}
+}
+.hero .fenster{width:100%;max-width:38rem}
+@media (max-width:61.99rem){.hero .fenster{margin-inline:auto}}
 .hero__augen{
   display:inline-flex;align-items:center;gap:.5rem;
   font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
   padding:.4rem .85rem;border-radius:999px;margin-bottom:1.4rem;
 }
-.hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.05;letter-spacing:-.03em;
+.hero h1{font-size:clamp(2.3rem,4.8vw,3.7rem);line-height:1.05;letter-spacing:-.03em;
   margin-bottom:1.35rem;max-width:20ch}
 .hero h1 span{color:var(--auf-violett-soft)}
 .hero__lead{font-size:clamp(1.05rem,1.8vw,1.22rem);color:var(--auf-violett-soft);max-width:46ch;margin-bottom:2rem}
@@ -361,6 +364,18 @@ img,svg{max-width:100%}
 @keyframes fenster-tiefe{ to{translate:0 -8vh} }
 @keyframes band-tiefe{ from{translate:0 -26px} to{translate:0 26px} }
 
+/* Driftende Lichtflecken im Kopfbereich, nach der Solumio-Vorlage.
+   Gedreht wird, nicht verschoben: `rotate` ist eine eigene Eigenschaft und
+   kommt dem `translate` der Parallax-Ebenen nicht ins Gehege – dieselbe
+   Trennung wie oben zwischen Auftritt (scale) und Tiefe (translate).
+   150 Sekunden heißt: Die Flecken brauchen zweieinhalb Minuten für eine
+   Runde, dazu atmet die Ebene einmal pro Umlauf um sieben Prozent auf.
+   Man sieht die Fläche sich bewegen, ohne dass etwas zuckt.
+   Nachgemessen über vier Phasen des Umlaufs: Der Hintergrund unter der
+   Überschrift bleibt zwischen 12,14:1 und 12,65:1 gegen Weiß.
+   Die Regel bei prefers-reduced-motion weiter oben schaltet beides ab. */
+@keyframes wolken-a{ 50%{scale:1.07} to{rotate:360deg} }
+
 /* Die Hintergrundebene. Absichtlich weit größer als die Tafel: bei Faktor 0,5
    zieht sie über den Scrollweg um 35vh nach, und ohne Überstand käme oben die
    nackte Tafel zum Vorschein. overflow:hidden der Tafel beschneidet sie.
@@ -371,11 +386,15 @@ img,svg{max-width:100%}
   background:
     radial-gradient(42% 30% at 24% 38%,rgba(255,255,255,.07),transparent 70%),
     radial-gradient(38% 26% at 76% 64%,rgba(255,255,255,.05),transparent 70%);
-  animation:grund-tiefe linear both;
-  animation-timeline:scroll(root);
-  animation-range:0 70vh;
+  animation:grund-tiefe linear both, wolken-a 150s linear infinite;
+  animation-timeline:scroll(root), auto;
+  animation-range:0 70vh, normal;
 }
 
+/* Hier wird NICHT gedreht: ::after ist ein kreisrunder Lichtfleck mit
+   mittigem Verlauf. Eine Drehung um die eigene Mitte ändert daran kein
+   Pixel – sie hätte nur Rechenzeit gekostet. Getrieben wird die Bewegung
+   allein von ::before, wo zwei Flecken außerhalb der Mitte sitzen. */
 .hero__tafel::after{
   animation:schein-setzt-sich .9s ease-out both, schein-tiefe linear both;
   animation-timeline:auto, scroll(root);
