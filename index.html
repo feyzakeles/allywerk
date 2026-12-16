@@ -270,18 +270,37 @@
 
   <section class="abschnitt" id="ablauf" aria-labelledby="t-ablauf">
     <div class="bahn">
-      <div class="kopfzeile">
-        <span class="augenbraue">Ablauf</span>
-        <h2 id="t-ablauf">Fünf Schritte</h2>
-        <p>Von der Anfrage bis zur Nachprüfung dauert es in der Regel zwei bis drei Wochen.</p>
+      <div class="leiste">
+
+        <div class="leiste__fest">
+          <div class="kopfzeile">
+            <span class="augenbraue">Ablauf</span>
+            <h2 id="t-ablauf">F&uuml;nf Schritte</h2>
+            <p>Von der Anfrage bis zur Nachpr&uuml;fung dauert es in der Regel zwei bis drei Wochen.</p>
+          </div>
+          <!-- Der Z&auml;hler z&auml;hlt beim Scrollen mit. Er steht mit `hidden` im
+               HTML und wird erst im Skript freigeschaltet: Ohne JavaScript
+               bliebe er auf 01 stehen und w&uuml;rde etwas Falsches behaupten.
+               aria-hidden, weil die Liste daneben dieselbe Auskunft schon
+               gibt &ndash; eine Ziffer, die sich beim Scrollen st&auml;ndig &auml;ndert,
+               w&auml;re im Screenreader nur L&auml;rm. -->
+          <p class="zaehler" id="zaehler" aria-hidden="true" hidden>
+            <b class="zaehler__ist">01</b><span class="zaehler__strich">&frasl;</span>05
+          </p>
+          <p class="knopfzeile">
+            <a class="knopf knopf--voll" href="kontakt/">Projekt anfragen</a>
+          </p>
+        </div>
+
+        <ol class="ablauf ablauf--leiste">
+          <li class="schritt"><h3>Gespr&auml;ch</h3><p>Ich sehe mir die Seite kurz an und sage offen, was zu erwarten ist. Kostet nichts.</p></li>
+          <li class="schritt"><h3>Angebot</h3><p>Fester Preis, fester Umfang, feste Seitenzahl. Keine &Uuml;berraschungen auf der Rechnung.</p></li>
+          <li class="schritt"><h3>Pr&uuml;fung</h3><p>Erst automatisch &uuml;ber alle Seiten, dann von Hand an den wichtigsten.</p></li>
+          <li class="schritt"><h3>Bericht</h3><p>PDF mit jedem Befund: was ist los, warum st&ouml;rt es, was tun, wie dringend.</p></li>
+          <li class="schritt"><h3>Nachpr&uuml;fung</h3><p>Wenn Ihr Team die Punkte abgearbeitet hat, pr&uuml;fe ich nach und halte fest, was jetzt steht.</p></li>
+        </ol>
+
       </div>
-      <ol class="ablauf">
-        <li class="schritt"><h3>Gespräch</h3><p>Ich sehe mir die Seite kurz an und sage offen, was zu erwarten ist. Kostet nichts.</p></li>
-        <li class="schritt"><h3>Angebot</h3><p>Fester Preis, fester Umfang, feste Seitenzahl. Keine Überraschungen auf der Rechnung.</p></li>
-        <li class="schritt"><h3>Prüfung</h3><p>Erst automatisch über alle Seiten, dann von Hand an den wichtigsten.</p></li>
-        <li class="schritt"><h3>Bericht</h3><p>PDF mit jedem Befund: was ist los, warum stört es, was tun, wie dringend.</p></li>
-        <li class="schritt"><h3>Nachprüfung</h3><p>Wenn Ihr Team die Punkte abgearbeitet hat, prüfe ich nach und halte fest, was jetzt steht.</p></li>
-      </ol>
     </div>
   </section>
 
@@ -417,6 +436,7 @@
 </footer>
 
 <script src="js/navigation.js" defer></script>
+<script src="js/leiste.js" defer></script>
 <script src="js/statistik.js" defer></script>
 </body>
 </html>

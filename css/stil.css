@@ -1140,3 +1140,64 @@ footer strong{color:var(--ink)}
 @media (min-width:56rem){
   .nebeneinander{grid-template-columns:minmax(0,23rem) 1fr;gap:2.5rem}
 }
+
+/* ------------------------------------------------- Klebende Leiste (Ablauf) */
+/* Links bleibt die Überschrift stehen, rechts laufen die Schritte durch.
+   Aufbau nach agentur-pacemaker.de, aber ohne deren Abblenden der
+   inaktiven Punkte – siehe js/leiste.js. */
+.leiste{display:grid;gap:2.2rem}
+@media (min-width:60rem){
+  .leiste{grid-template-columns:minmax(0,21rem) 1fr;
+    gap:clamp(2.5rem,6vw,5rem);align-items:start}
+  /* 6,5rem: knapp unter dem festen Kopf, gleiche Linie wie
+     scroll-padding-top weiter oben. */
+  .leiste__fest{position:sticky;top:6.5rem}
+}
+.leiste .kopfzeile{margin-bottom:1.5rem;max-width:none}
+.zaehler{
+  display:flex;align-items:baseline;margin:0 0 1.4rem;
+  font-family:var(--mono);font-size:1rem;color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+}
+.zaehler__ist{font-size:2.6rem;line-height:1;color:var(--ink);font-weight:700}
+.zaehler__strich{padding-inline:.5rem;opacity:.55}
+
+/* Die Schritte stehen hier untereinander, nicht zu fünft nebeneinander.
+   Beide Regeln kommen nach den Grundregeln von .ablauf und gewinnen
+   deshalb bei gleicher Spezifität. */
+@media (min-width:38rem) and (max-width:55.99rem){
+  .ablauf--leiste{grid-template-columns:1fr}
+  .ablauf--leiste li:last-child{grid-column:auto}
+}
+@media (min-width:56rem){.ablauf--leiste{grid-template-columns:1fr;gap:1.2rem}}
+
+/* Großzügiger als die fünf Kacheln vorher: Die rechte Spalte muss
+   deutlich höher sein als die linke, sonst klebt die Leiste nur ein paar
+   hundert Pixel und der Effekt ist vorbei, bevor man ihn bemerkt. */
+.ablauf--leiste .schritt{
+  grid-template-columns:auto 1fr;column-gap:1.4rem;row-gap:.6rem;
+  padding:clamp(1.6rem,3.4vw,2.4rem);
+}
+.ablauf--leiste .schritt::before{grid-column:1;grid-row:1 / span 2;
+  width:2.6rem;height:2.6rem;font-size:.95rem}
+.ablauf--leiste .schritt h3,
+.ablauf--leiste .schritt p{grid-column:2}
+.ablauf--leiste .schritt h3{font-size:1.25rem}
+.ablauf--leiste .schritt p{font-size:1rem;max-width:52ch}
+
+/* Der gerade erreichte Schritt. Nicht über Farbe allein (WCAG 1.4.1):
+   Balken links, kräftigerer Rahmen, Schatten – und die Ziffer wechselt
+   die Fläche. Abgeblendet wird nichts, jeder Schritt bleibt lesbar. */
+.js-leiste .ablauf--leiste .schritt{
+  transition:box-shadow .3s ease,border-color .3s ease;
+}
+.ablauf--leiste .schritt--an{
+  border-color:var(--rahmen-stark);
+  box-shadow:inset 4px 0 0 var(--teal),var(--schatten-hoch);
+}
+.ablauf--leiste .schritt--an::before{background:var(--teal);color:var(--teal-ink)}
+:root[data-theme="dark"] .ablauf--leiste .schritt--an::before{background:var(--teal);color:var(--teal-ink)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ablauf--leiste .schritt--an::before{
+    background:var(--teal);color:var(--teal-ink)}
+}
