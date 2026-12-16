@@ -408,13 +408,32 @@ img,svg{max-width:100%}
    Gedreht wird, nicht verschoben: `rotate` ist eine eigene Eigenschaft und
    kommt dem `translate` der Parallax-Ebenen nicht ins Gehege – dieselbe
    Trennung wie oben zwischen Auftritt (scale) und Tiefe (translate).
-   150 Sekunden heißt: Die Flecken brauchen zweieinhalb Minuten für eine
-   Runde, dazu atmet die Ebene einmal pro Umlauf um sieben Prozent auf.
+   Drei Flecken auf zwei Ebenen, die sich verschieden bewegen: die untere
+   dreht in 64 Sekunden eine Runde, die obere wandert in 41 Sekunden eine
+   geschlossene Bahn ab. Weil beide Zeiten nicht aufgehen, wiederholt
+   sich das Gesamtbild erst nach gut einer Dreiviertelstunde.
    Man sieht die Fläche sich bewegen, ohne dass etwas zuckt.
-   Nachgemessen über vier Phasen des Umlaufs: Der Hintergrund unter der
-   Überschrift bleibt zwischen 12,14:1 und 12,65:1 gegen Weiß.
+   Nachgemessen über sechs Phasen, im linken Randstreifen der Tafel –
+   nur dort liegt garantiert nichts als Hintergrund. Schlechtester Wert:
+   8,71:1 gegen Weiß, 6,52:1 gegen die Vorspannfarbe, nötig sind 4,5:1.
+   Die Fläche schwankt dabei um 21 % – stark genug, dass man es sieht.
+
+   Wer hier misst: NICHT den Streifen neben dem Prüffenster nehmen. Dessen
+   weiße Kante blendet in die Messung und meldet 4,18:1, wo in Wahrheit
+   6,52:1 stehen. Genau darauf bin ich am 16.12.2026 hereingefallen und
+   hatte die Deckkraft daraufhin grundlos halbiert.
    Die Regel bei prefers-reduced-motion weiter oben schaltet beides ab. */
-@keyframes wolken-a{ 50%{scale:1.07} to{rotate:360deg} }
+@keyframes wolken-a{ 50%{scale:1.12} to{rotate:360deg} }
+/* Die zweite Ebene dreht nicht, sie wandert – auf einer geschlossenen
+   Bahn, damit sie dort endet, wo sie angefangen hat, und der Übergang
+   bei jedem Umlauf unsichtbar bleibt. */
+@keyframes wolken-c{
+  0%  {translate:0 0;        scale:1}
+  25% {translate:5% -4%;     scale:1.08}
+  50% {translate:-3% 5%;     scale:1.03}
+  75% {translate:-6% -3%;    scale:1.09}
+  100%{translate:0 0;        scale:1}
+}
 
 /* Die Hintergrundebene. Absichtlich weit größer als die Tafel: bei Faktor 0,5
    zieht sie über den Scrollweg um 35vh nach, und ohne Überstand käme oben die
@@ -424,9 +443,9 @@ img,svg{max-width:100%}
 .hero__tafel::before{
   content:"";position:absolute;inset:-60% -10%;pointer-events:none;
   background:
-    radial-gradient(42% 30% at 24% 38%,rgba(255,255,255,.07),transparent 70%),
-    radial-gradient(38% 26% at 76% 64%,rgba(255,255,255,.05),transparent 70%);
-  animation:grund-tiefe linear both, wolken-a 150s linear infinite;
+    radial-gradient(44% 32% at 24% 38%,rgba(255,255,255,.13),transparent 70%),
+    radial-gradient(40% 28% at 76% 64%,rgba(255,255,255,.10),transparent 70%);
+  animation:grund-tiefe linear both, wolken-a 64s linear infinite;
   animation-timeline:scroll(root), auto;
   animation-range:0 70vh, normal;
 }
@@ -1259,4 +1278,16 @@ footer strong{color:var(--ink)}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .ablauf--leiste .schritt--an::before{
     background:var(--teal);color:var(--teal-ink)}
+}
+
+/* Die wandernde Lichtebene über dem Grundverlauf. Weit größer als die
+   Tafel, damit beim Wandern oben keine Kante auftaucht; overflow:hidden
+   der Tafel beschneidet sie. z-index 0, der Inhalt liegt auf 1. */
+.hero__wolken{
+  position:absolute;inset:-25%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(34% 30% at 18% 22%,rgba(255,255,255,.14),transparent 68%),
+    radial-gradient(30% 26% at 62% 18%,rgba(190,160,235,.16),transparent 70%),
+    radial-gradient(38% 30% at 84% 78%,rgba(255,255,255,.10),transparent 70%);
+  animation:wolken-c 41s ease-in-out infinite;
 }
