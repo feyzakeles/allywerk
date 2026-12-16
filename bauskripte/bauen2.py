@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+import io, re, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bauen import seite, kopf, schluss, fuss, muster_nav, entity_frei
+from nav import block
+from dienste import DIENSTE, KURZCHECK
+
+ALLE = [KURZCHECK + (None,)] + [(o,g,t,k,p) for o,g,t,k,p,_,_,_ in DIENSTE]
+
+GRUPPEN = ['Web &amp; App', 'Marketing', 'KI']
+BESCHREIBUNG = {
+ 'Web &amp; App': 'Pr&uuml;fen, in Ordnung bringen, neu bauen &ndash; und der Bereich, in dem Sie danach selbst arbeiten.',
+ 'Marketing': 'Damit die fertige Seite auch gefunden wird und etwas darauf steht, das jemand liest.',
+ 'KI': 'Wiederkehrende Arbeit an kleine Programme abgeben, mit einem Menschen, der freigibt.',
+}
+
+def karte(ordner, titel, kurz, pille):
+    return '''        <article class="leistung">
+          <span class="leistung__zahl leistung__zahl--allein">%s</span>
+          <h3><a href="../%s/">%s</a></h3>
+          <p>%s</p>
+        </article>''' % (pille, ordner, titel, kurz)
+
+teile = []
+for i, g in enumerate(GRUPPEN):
+    karten = '\n'.join(karte(o, t, k, p) for o, gr, t, k, p in
+                       [(a[0],a[1],a[2],a[3],a[4]) for a in ALLE] if gr == g)
+    teile.append('''  <section class="abschnitt%(tint)s" id="%(id)s" aria-labelledby="t-%(id)s">
+    <div class="bahn">
+      <div class="kopfzeile kopfzeile--breit">
+        <div>
+          <span class="augenbraue">Gruppe</span>
+          <h2 id="t-%(id)s">%(g)s</h2>
+        </div>
+        <p>%(b)s</p>
+      </div>
+      <div class="expertise">
+%(k)s
+      </div>
+    </div>
+  </section>''' % dict(tint=' abschnitt--tint' if i % 2 else '',
+                       id=['web','marketing','ki'][i], g=g, b=BESCHREIBUNG[g], k=karten))
+
+INHALT = '''  <section class="abschnitt" aria-labelledby="t-oben">
+    <div class="bahn">
+      <div class="kopfzeile kopfzeile--breit">
+        <div>
+          <span class="augenbraue">Leistungen</span>
+          <h1 id="t-oben">Elf Leistungen, eine Person</h1>
+        </div>
+        <p>Pr&uuml;fen, bauen, sichtbar werden &ndash; und alles davon selbst gemacht. Was eine Pr&uuml;fung oder eine Website kostet, sage ich im Angebot: fester Preis, fester Umfang, feste Seitenzahl.</p>
+      </div>
+    </div>
+  </section>
+
+''' + '\n\n'.join(teile)
+
+seite('leistungen', 'Leistungen – Allywerk, Köln',
+      'Barrierefreiheit, Umsetzung, Webdesign, Content-Management-System, UX/UI, Hosting, SEO, Social Media, Texte und KI. Elf Leistungen von einer Person. Köln.',
+      INHALT)
+print('gebaut: /leistungen/ mit %d Karten' % len(ALLE))
+
+# ---------------- /ueber/ und /kontakt/: Kopf neu, Schlussblock anhängen ----
+for ordner in ['ueber', 'kontakt']:
+    p = ordner + '/index.html'
+    s = io.open(p, encoding='utf-8').read()
+    s = muster_nav.sub(lambda m: block('../'), s, count=1)
+    s = re.sub(r'<footer>.*?</footer>', lambda m: fuss('../'), s, count=1, flags=re.S)
+    if ordner != 'kontakt' and 't-schluss' not in s:
+        s = s.replace('\n</main>', '\n\n' + schluss('../') + '\n\n</main>')
+    io.open(p, 'w', encoding='utf-8').write(s)
+    print('aktualisiert: /%s/' % ordner)
+
+# ---------------- übrige Seiten: Kopf neu, Schlussblock anhängen -----------
+UEBRIGE = {'index.html': '', 'check/index.html': '../',
+           'impressum.html': './', 'datenschutz.html': './'}
+for datei, pre in UEBRIGE.items():
+    s = io.open(datei, encoding='utf-8').read()
+    s = muster_nav.sub(lambda m: block(pre), s, count=1)
+    # Die Startseite hat ihre eigene Kontakttafel und braucht keine zweite.
+    if datei != 'index.html' and 't-schluss' not in s:
+        s = s.replace('\n</main>', '\n\n' + schluss(pre) + '\n\n</main>')
+    io.open(datei, 'w', encoding='utf-8').write(s)
+    print('aktualisiert: %s' % datei)

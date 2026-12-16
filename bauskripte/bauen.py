@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+import io, re, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nav import block, SPALTEN
+from dienste import DIENSTE, KURZCHECK, BESCHREIBUNG
+
+check = io.open('check/index.html', encoding='utf-8').read()
+kopf_vorlage = re.search(r'<header class="kopf">.*?</header>', check, re.S).group(0)
+banner = re.search(r'<div class="statistik" id="statistik-banner".*?\n</div>', check, re.S).group(0)
+muster_nav = re.compile(r'      <div class="schublade__rollen">.*?\n      </div>', re.S)
+
+def kopf(pre):
+    return muster_nav.sub(lambda m: block(pre), kopf_vorlage, count=1)
+
+def schluss(pre):
+    return '''  <section class="schluss" aria-labelledby="t-schluss">
+    <div class="bahn">
+      <div class="schluss__tafel">
+        <h2 id="t-schluss">Reden wir &uuml;ber Ihre Website</h2>
+        <p>Schicken Sie mir die Adresse und was Sie besch&auml;ftigt. Ich sehe kurz nach und melde mich mit einer ehrlichen Einsch&auml;tzung &ndash; auch dann, wenn eine Pr&uuml;fung bei Ihnen gerade nichts bringt.</p>
+        <p class="knopfzeile knopfzeile--mitte">
+          <a class="knopf knopf--voll" href="%(pre)skontakt/">Kontakt aufnehmen</a>
+          <a class="knopf knopf--hell" href="%(pre)scheck/">Kurzcheck starten</a>
+        </p>
+      </div>
+    </div>
+  </section>''' % dict(pre=pre)
+
+def fuss(pre):
+    return '''<footer>
+  <div class="bahn">
+    <div class="fuss-raster">
+      <nav class="fuss-spalte" aria-labelledby="f-seite">
+        <h2 id="f-seite">Seite</h2>
+        <ul>
+          <li><a href="%(p)sueber/">&Uuml;ber mich</a></li>
+          <li><a href="%(p)sleistungen/">Leistungen</a></li>
+          <li><a href="%(p)scheck/">Kurzcheck</a></li>
+          <li><a href="%(p)skontakt/">Kontakt</a></li>
+        </ul>
+      </nav>
+      <nav class="fuss-spalte" aria-labelledby="f-leistungen">
+        <h2 id="f-leistungen">Leistungen</h2>
+        <ul>
+          <li><a href="%(p)sbarrierefreiheit/">Barrierefreiheit</a></li>
+          <li><a href="%(p)swebdesign/">Webdesign</a></li>
+          <li><a href="%(p)sseo/">SEO</a></li>
+          <li><a href="%(p)ssocial-media/">Social Media</a></li>
+          <li><a href="%(p)ski-automatisierung/">KI &amp; Automatisierung</a></li>
+        </ul>
+      </nav>
+      <nav class="fuss-spalte" aria-labelledby="f-kontakt">
+        <h2 id="f-kontakt">Kontakt</h2>
+        <ul>
+          <li><a href="mailto:info@allywerk.de">info@allywerk.de</a></li>
+          <li><a href="https://feyzakeles.github.io/portfolioseite/">Portfolio</a></li>
+          <li><a href="https://www.linkedin.com/company/allywerk">LinkedIn</a></li>
+          <li>K&ouml;ln</li>
+        </ul>
+      </nav>
+    </div>
+
+    <p>Diese Seite ist weder Rechts- noch Steuerberatung. Für verbindliche Auskünfte wenden Sie sich an eine Anwaltskanzlei oder eine Steuerberatung.</p>
+    <nav class="fussnav" aria-label="Rechtliches">
+      <a href="%(p)s">Startseite</a>
+      <a href="%(p)simpressum.html">Impressum</a>
+      <a href="%(p)sdatenschutz.html">Datenschutzerklärung</a>
+      <button type="button" id="statistik-aendern" hidden>Statistik-Einstellung ändern</button>
+    </nav>
+  </div>
+</footer>''' % dict(p=pre)
+
+def entity_frei(t):
+    for a,b in [('&amp;','&'),('&uuml;','ü'),('&Uuml;','Ü'),('&auml;','ä'),('&Auml;','Ä'),
+                ('&ouml;','ö'),('&Ouml;','Ö'),('&szlig;','ß'),('&ndash;','–')]:
+        t = t.replace(a,b)
+    return t
+
+def seite(ordner, titel, besch, inhalt, pre='../'):
+    s = '''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(titel)s</title>
+<meta name="description" content="%(besch)s">
+<link rel="icon" href="%(p)simg/favicon.svg">
+<link rel="canonical" href="https://allywerk.de/%(ordner)s/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Allywerk">
+<meta property="og:url" content="https://allywerk.de/%(ordner)s/">
+<meta property="og:title" content="%(titel)s">
+<meta property="og:description" content="%(besch)s">
+<meta property="og:image" content="https://allywerk.de/img/vorschaubild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Allywerk. Erreichbar für alle, und auffindbar. Zugänglichkeit und Auffindbarkeit, Köln. Geprüft nach BFSG, EN 301 549 und WCAG 2.2 AA.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="%(p)scss/stil.css">
+<!-- Kein Tracking-Schnipsel hier einfügen. Der Tag Manager läuft über
+     js/statistik.js und wird erst nach Einwilligung geladen (§ 25 TDDDG). -->
+</head>
+<body>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+
+%(banner)s
+
+%(kopf)s
+
+<main id="inhalt">
+
+%(inhalt)s
+
+%(schluss)s
+
+</main>
+
+%(fuss)s
+
+<script src="%(p)sjs/navigation.js" defer></script>
+<script src="%(p)sjs/statistik.js" defer></script>
+</body>
+</html>
+''' % dict(titel=titel, besch=besch, ordner=ordner, p=pre, banner=banner,
+           kopf=kopf(pre), inhalt=inhalt, schluss=schluss(pre), fuss=fuss(pre))
+    if not os.path.isdir(ordner):
+        os.makedirs(ordner)
+    io.open(ordner + '/index.html', 'w', encoding='utf-8').write(s)
+    return s
+
+# ------------------------------------------------- die zehn Leistungsseiten
+for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
+    lis = '\n'.join('        <li><strong>%s</strong> %s</li>' % (k, v) for k, v in punkte)
+    cta = ''
+    if knopf:
+        cta = ('\n      <p class="knopfzeile">\n        '
+               '<a class="knopf knopf--voll" href="../kontakt/">%s</a>\n      </p>' % knopf)
+    inhalt = '''  <section class="abschnitt" aria-labelledby="t-d">
+    <div class="bahn">
+      <p class="brotkrumen"><a href="../leistungen/">Leistungen</a> <span aria-hidden="true">/</span> %(gruppe)s</p>
+      <div class="kopfzeile kopfzeile--breit">
+        <div>
+          <span class="augenbraue">%(gruppe)s</span>
+          <h1 id="t-d">%(titel)s</h1>
+        </div>
+        <p>%(ein)s</p>
+      </div>
+      <ul class="grenzen">
+%(lis)s
+      </ul>%(cta)s
+    </div>
+  </section>''' % dict(gruppe=gruppe, titel=titel, ein=einleitung, lis=lis, cta=cta)
+    seite(ordner, '%s – Allywerk, Köln' % entity_frei(titel),
+          BESCHREIBUNG[ordner], inhalt)
+    print('gebaut: /%s/' % ordner)

@@ -1051,8 +1051,8 @@ footer strong{color:var(--ink)}
 /* Zwei Gruppen, links ausgerichtet unter der Inhaltskante – nicht über
    die ganze Breite gezogen, sonst stehen drei Wörter verloren da. */
 @media (min-width:44rem){
-  .nav-panel__bahn{grid-template-columns:repeat(2,minmax(12rem,19rem));
-    justify-content:start;gap:1.6rem 4rem}
+  .nav-panel__bahn{grid-template-columns:repeat(3,minmax(11rem,17rem));
+    justify-content:start;gap:1.6rem 3.5rem}
 }
 .nav-panel__titel{
   font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.12em;
@@ -1125,3 +1125,11 @@ footer strong{color:var(--ink)}
 .grenzen + .knopfzeile{margin-top:1.6rem;margin-bottom:0}
 /* Knopfzeile mittig – in der Kontakttafel, die selbst zentriert ist. */
 .knopfzeile--mitte{justify-content:center;margin-bottom:0}
+
+/* Brotkrume auf den Leistungsseiten: eine Zeile, die sagt, wo man ist. */
+.brotkrumen{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);
+  margin:0 0 1.2rem}
+.brotkrumen a{color:var(--ink-soft)}
+.brotkrumen span{padding-inline:.4rem;opacity:.6}
+/* Karte ohne Symbol: die Pille steht dann allein und links. */
+.leistung__zahl--allein{margin-left:0;align-self:flex-start}

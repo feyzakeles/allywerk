@@ -6,9 +6,19 @@ https://allywerk.de
 ## Aufbau
 
     index.html          die Startseite
-    ueber/index.html       Über mich, mit Personenkarte und Prüfweise
-    leistungen/index.html  alle neun Leistungen, mit Sprungmarken
-    kontakt/index.html     alle Wege zu Feyza
+    ueber/              Über mich, mit Personenkarte und Prüfweise
+    leistungen/         Übersicht: elf Karten in drei Gruppen
+    kontakt/            alle Wege zu Feyza
+    barrierefreiheit/   je eine Seite pro Leistung – Inhalte stehen
+    umsetzung/          in scratchpad/dienste.py, gebaut mit bauen.py
+    webdesign/
+    cms/                Content-Management-System
+    ux-ui/
+    hosting/
+    seo/
+    social-media/
+    texte-und-bilder/
+    ki-automatisierung/
     impressum.html      Impressum nach § 5 DDG
     datenschutz.html    Datenschutzerklärung
     css/stil.css        Schriften, Farben, Abstände
@@ -19,9 +29,9 @@ https://allywerk.de
     check/index.html    kostenloser Kurzcheck für Interessenten
     worker/kurzcheck.js Prüfdienst für Cloudflare – gehört NICHT auf die Website
     js/fremd/           jsPDF, mitgeliefert statt von einem CDN geladen
-    sitemap.xml         fünf URLs: Startseite, /ueber/, /leistungen/,
-                        /kontakt/ und /check/ – Impressum und Datenschutz
-                        stehen auf noindex
+    sitemap.xml         15 URLs: Startseite, /ueber/, /leistungen/,
+                        /kontakt/, /check/ und die zehn Leistungsseiten –
+                        Impressum und Datenschutz stehen auf noindex
     robots.txt          verweist auf die Sitemap
     .htaccess           nur für den Fall eines Umzugs auf Apache-Webspace
 
@@ -47,7 +57,7 @@ In der Adressleiste soll `allywerk.de/` stehen, nicht
   nimmt `#seitenanfang` wieder heraus, sobald das Logo oder
   „Nach oben“ geklickt wurde. Die Sprungmarke steht weiter im href,
   damit es ohne JavaScript funktioniert – geteilt wird so ein Link nie.
-- **`<link rel="canonical">` in allen sieben Seiten.** `/` und
+- **`<link rel="canonical">` in allen Seiten.** `/` und
   `/index.html` liefern dasselbe; ohne canonical sind das für Google
   zwei Seiten mit gleichem Inhalt.
 
@@ -102,13 +112,40 @@ sind genau zwei davon eingetreten:
 
 Nichts davon ist unlösbar, aber es ist mehr als Dateien verschieben.
 
+## Je Leistung eine Seite
+
+Seit dem 16.12.2026 hat jede Leistung eine eigene Adresse – so wie bei
+pinienmedia.de und so, wie es das Konzept-PDF vorschlug. `/leistungen/`
+ist nur noch die Übersicht: elf Karten in drei Gruppen, jede verlinkt
+auf ihre Seite.
+
+Die zehn Leistungsseiten sind **erzeugt, nicht von Hand geschrieben**.
+Inhalt und Gerüst stehen getrennt:
+
+- `bauskripte/dienste.py` – die Texte, ein Eintrag je Leistung
+- `bauskripte/nav.py` – der Navigationsblock, aus einem Präfix gebaut
+- `bauskripte/bauen.py` / `bauen2.py` – setzt beides zu Seiten zusammen
+
+Wer eine Leistung ändern will, ändert die Tabelle und lässt neu bauen –
+Änderungen direkt in den HTML-Dateien sind beim nächsten Lauf weg. Das
+ist mir beim Bauen prompt passiert: Die Beschreibungen im `<head>`
+standen zuerst von Hand in den Dateien und waren nach dem nächsten
+Durchlauf wieder überschrieben. Sie stehen jetzt als eigene Tabelle
+`BESCHREIBUNG` in `dienste.py`.
+
+**Jede Seite endet mit derselben Kontakttafel** („Reden wir über Ihre
+Website“). Nur `/kontakt/` hat keine – dort wäre sie ein Verweis auf
+sich selbst. Die Startseite behält ihre eigene Tafel mit der
+Mailto-Adresse.
+
 ## Das Leistungen-Feld im Kopf
 
 Die Navigation hat drei Punkte: Über mich (`/ueber/`), Leistungen und
 Kontakt (`/kontakt/`) – alle drei führen auf eigene Seiten, keiner
 springt mehr in einen Abschnitt der Startseite. Hinter
-„Leistungen“ klappt ein Feld mit zwei Spalten auf (Web & App ·
-Marketing) und einem Balken „Alle Leistungen“ darunter. Vorbild ist
+„Leistungen“ klappt ein Feld mit drei Spalten auf (Web & App ·
+Marketing · KI) und einem Balken „Alle Leistungen“ darunter. Die
+Punkte darin führen auf eigene Seiten, nicht mehr auf Sprungmarken. Vorbild ist
 pinienmedia.de.
 
 **Überschriftenstufen:** Auf `/ueber/` ist die Bereichsüberschrift die
