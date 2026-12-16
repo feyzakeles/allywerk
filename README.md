@@ -6,7 +6,9 @@ https://allywerk.de
 ## Aufbau
 
     index.html          die Startseite
+    ueber/index.html       Über mich, mit Personenkarte und Prüfweise
     leistungen/index.html  alle neun Leistungen, mit Sprungmarken
+    kontakt/index.html     alle Wege zu Feyza
     impressum.html      Impressum nach § 5 DDG
     datenschutz.html    Datenschutzerklärung
     css/stil.css        Schriften, Farben, Abstände
@@ -17,8 +19,9 @@ https://allywerk.de
     check/index.html    kostenloser Kurzcheck für Interessenten
     worker/kurzcheck.js Prüfdienst für Cloudflare – gehört NICHT auf die Website
     js/fremd/           jsPDF, mitgeliefert statt von einem CDN geladen
-    sitemap.xml         drei URLs: Startseite, /leistungen/ und /check/ –
-                        Impressum und Datenschutz stehen auf noindex
+    sitemap.xml         fünf URLs: Startseite, /ueber/, /leistungen/,
+                        /kontakt/ und /check/ – Impressum und Datenschutz
+                        stehen auf noindex
     robots.txt          verweist auf die Sitemap
     .htaccess           nur für den Fall eines Umzugs auf Apache-Webspace
 
@@ -44,7 +47,7 @@ In der Adressleiste soll `allywerk.de/` stehen, nicht
   nimmt `#seitenanfang` wieder heraus, sobald das Logo oder
   „Nach oben“ geklickt wurde. Die Sprungmarke steht weiter im href,
   damit es ohne JavaScript funktioniert – geteilt wird so ein Link nie.
-- **`<link rel="canonical">` in allen fünf Seiten.** `/` und
+- **`<link rel="canonical">` in allen sieben Seiten.** `/` und
   `/index.html` liefern dasselbe; ohne canonical sind das für Google
   zwei Seiten mit gleichem Inhalt.
 
@@ -61,12 +64,18 @@ Zum Anschauen also den kleinen Webserver nehmen, siehe unten.
 ## Nicht mehr nur ein Einseiter
 
 Seit dem 16.12.2026 gibt es eine zweite Inhaltsseite: `/leistungen/`
-mit neun Sprungmarken (`#kurzcheck`, `#check`, `#umsetzung`,
-`#wordpress`, `#cms`, `#hosting`, `#seo`, `#social`, `#content`).
-Die Startseite trägt nur noch „Über mich“ und das Expertise-Raster
-(`#expertise`, acht Kacheln); die übrigen Abschnitte – Band, Ablauf,
-Kurzcheck-Einstieg, Grenzen, „Diese Seite“ – stehen vorerst
-unverändert darunter und warten auf Feyzas Entscheidung.
+mit neun Sprungmarken (`#kurzcheck`, `#check`, `#umsetzung`, `#cms`,
+`#uxui`, `#hosting`, `#seo`, `#social`, `#content`).
+Am selben Tag kamen `/ueber/` und `/kontakt/` dazu: Feyza wollte, dass
+kein Menüpunkt mehr auf die Startseite zurückspringt, so wie bei
+pinienmedia.de. Auf der Startseite steht von „Über mich“ seither nur
+noch ein Anreißer mit Link; die Personenkarte und das dunkle Band
+(„Automatisch finde ich nicht alles“) sind nach `/ueber/` gewandert.
+Die Kontakttafel bleibt als Abschluss der Startseite stehen – sie ist
+der kürzeste Weg zur Anfrage –, hat aber zusätzlich einen Link auf
+`/kontakt/`. Ablauf, Kurzcheck-Einstieg, Grenzen und „Diese Seite“
+stehen vorerst unverändert darunter und warten auf Feyzas
+Entscheidung.
 
 Eigene Ordner pro Bereich gab es schon einmal, am 23.11.2026 einen Tag
 lang (`/pruefen/`, `/bauen/`, `/ablauf/`, `/preise/`, `/kontakt/`) –
@@ -95,14 +104,27 @@ Nichts davon ist unlösbar, aber es ist mehr als Dateien verschieben.
 
 ## Das Leistungen-Feld im Kopf
 
-Die Navigation hat drei Punkte: Über mich, Leistungen, Kontakt. Hinter
-„Leistungen“ klappt ein Feld mit drei Spalten auf (Prüfen · Bauen ·
-Sichtbar werden) und einem Balken „Alle Leistungen“ darunter. Vorbild
-ist pinienmedia.de, mit zwei Abweichungen:
+Die Navigation hat drei Punkte: Über mich (`/ueber/`), Leistungen und
+Kontakt (`/kontakt/`) – alle drei führen auf eigene Seiten, keiner
+springt mehr in einen Abschnitt der Startseite. Hinter
+„Leistungen“ klappt ein Feld mit zwei Spalten auf (Web & App ·
+Marketing) und einem Balken „Alle Leistungen“ darunter. Vorbild ist
+pinienmedia.de.
 
-- **„Leistungen“ bleibt selbst ein Link** auf `/leistungen/`. Daneben
-  steht ein eigener Knopf fürs Aufklappen. So gibt es ohne JavaScript
-  keinen Knopf, der nichts tut, und das Ziel ist trotzdem erreichbar.
+**Überschriftenstufen:** Auf `/ueber/` ist die Bereichsüberschrift die
+`h1`, die Personenkarte darunter deshalb eine `h2` – auf der
+Startseite war sie eine `h3` unter der Bereichs-`h2`. Genau der
+Stufensprung, vor dem der Abschnitt oben warnt; `.person h2,.person h3`
+hält beide gleich aussehend.
+
+- **Im HTML steht ein Link** auf `/leistungen/`, daneben ein
+  versteckter Pfeilknopf. **Das Skript verschmilzt beide zu einem
+  echten `<button>`** – ein Klick klappt dann auf, statt zu springen
+  (so wollte Feyza es am 16.12.2026). Ohne JavaScript bleibt der Link
+  stehen und führt wie bisher auf die Seite; auf die Übersicht kommt
+  man sonst über den Balken im Feld.
+- **Ein `<button>`, kein Link mit `role="button"`.** Nur so stimmen
+  Leertaste und Screenreader-Ausgabe von allein.
 - **Aufgeklappt wird per Klick, nicht beim Überfahren mit der Maus.**
   Ein Menü, das nur auf Hover reagiert, ist für Touch und Tastatur
   kaputt. Esc schließt und gibt den Fokus an den Knopf zurück, ein
@@ -114,9 +136,15 @@ eingerückte Unterliste in der Schublade. Das Skript fragt dafür
 den Haltepunkt in `css/stil.css` verschiebt, muss nichts im Skript
 nachziehen.
 
-**Wichtig:** Das Feld richtet sich an `.kopf` aus, nicht am Menüpunkt.
-Ein `position:relative` auf `.nav-aus` macht es sofort schmal und
-schief – genau das war der erste Versuch.
+**Zwei Fallen, beide schon hineingetappt:**
+
+- Das Feld richtet sich an `.kopf` aus, nicht am Menüpunkt. Ein
+  `position:relative` auf `.nav-aus` macht es sofort schmal und schief.
+- Die Kopfzeilen-Regeln heißen seit dem Umbau `.kopf .nav-haupt > li > a`
+  statt `.kopf nav a` – das ist eine Klasse mehr. Damit gewannen sie
+  plötzlich gegen `.js-nav .schublade a`, und die Zeilen der Schublade
+  wurden fett. Deshalb steht in den Schubladen-Regeln jetzt `.kopf` mit
+  drin. Wer dort etwas ändert, muss die Spezifität nachrechnen.
 
 ## Eine Person, nicht zwei
 

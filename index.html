@@ -68,7 +68,7 @@
       </div>
       <div class="schublade__rollen">
         <ul class="nav-haupt">
-          <li><a href="#ueber"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>&Uuml;ber mich</a></li>
+          <li><a href="ueber/"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>&Uuml;ber mich</a></li>
           <li class="nav-aus">
             <span class="nav-aus__zeile">
               <a href="leistungen/"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z"/></svg></span>Leistungen</a>
@@ -80,25 +80,20 @@
             <div class="nav-panel" id="nav-leistungen" hidden>
               <div class="nav-panel__bahn">
             <div>
-              <p class="nav-panel__titel" id="np-pruefen">Prüfen</p>
-              <ul aria-labelledby="np-pruefen">
+              <p class="nav-panel__titel" id="np-web">Web &amp; App</p>
+              <ul aria-labelledby="np-web">
                 <li><a href="leistungen/#kurzcheck">Kurzcheck <span>kostenlos</span></a></li>
                 <li><a href="leistungen/#check">Zugänglichkeits-Check</a></li>
                 <li><a href="leistungen/#umsetzung">Umsetzung</a></li>
-              </ul>
-            </div>
-            <div>
-              <p class="nav-panel__titel" id="np-bauen">Bauen</p>
-              <ul aria-labelledby="np-bauen">
-                <li><a href="leistungen/#wordpress">WordPress</a></li>
-                <li><a href="leistungen/#cms">Eigenes CMS</a></li>
+                <li><a href="leistungen/#cms">CMS</a></li>
+                <li><a href="leistungen/#uxui">UX / UI</a></li>
                 <li><a href="leistungen/#hosting">Hosting &amp; Domain</a></li>
               </ul>
             </div>
             <div>
-              <p class="nav-panel__titel" id="np-sichtbar">Sichtbar werden</p>
-              <ul aria-labelledby="np-sichtbar">
-                <li><a href="leistungen/#seo">Suchmaschinen</a></li>
+              <p class="nav-panel__titel" id="np-marketing">Marketing</p>
+              <ul aria-labelledby="np-marketing">
+                <li><a href="leistungen/#seo">SEO</a></li>
                 <li><a href="leistungen/#social">Social Media</a></li>
                 <li><a href="leistungen/#content">Texte und Bilder</a></li>
               </ul>
@@ -109,7 +104,7 @@
               </div>
             </div>
           </li>
-          <li><a href="#kontakt"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17z"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>Kontakt</a></li>
+          <li><a href="kontakt/"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17z"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>Kontakt</a></li>
         </ul>
       </div>
     </nav>
@@ -171,26 +166,16 @@
 
   <section class="abschnitt" id="ueber" aria-labelledby="t-wir">
     <div class="bahn">
-      <div class="kopfzeile">
-        <span class="augenbraue">Wer prüft</span>
-        <h2 id="t-wir">Ein Mensch, der die Seite wirklich bedient</h2>
-        <p>Barrierefreiheit scheitert selten an bösem Willen. Sie scheitert daran, dass niemand im Team die Seite je mit der Tastatur bedient hat.</p>
+      <div class="kopfzeile kopfzeile--breit">
+        <div>
+          <span class="augenbraue">&Uuml;ber mich</span>
+          <h2 id="t-wir">Ein Mensch, der die Seite wirklich bedient</h2>
+        </div>
+        <p>Barrierefreiheit scheitert selten an b&ouml;sem Willen. Sie scheitert daran, dass niemand im Team die Seite je mit der Tastatur bedient hat. Ich bin Feyza Keles, Master Medieninformatik, und entwickle selbst &ndash; das Pr&uuml;fwerkzeug hinter jedem Bericht ist von mir gebaut.</p>
       </div>
-      <div class="personen personen--eine">
-        <article class="person">
-          <span class="person__kreis" aria-hidden="true">FK</span>
-          <p class="person__rolle">Prüfung, Technik &amp; Werkzeugbau</p>
-          <h3>Feyza Keles</h3>
-          <p>Master Medieninformatik. Entwickelt selbst – das Prüfwerkzeug hinter jedem Bericht ist von ihr gebaut.</p>
-          <ul>
-            <li>WCAG 2.2 AA von Hand: Tastatur, Screenreader, Fokus</li>
-            <li>Berichte, die Entwicklerinnen abarbeiten können</li>
-            <li>Sichtbarkeit bei Suchmaschinen, Seitenstruktur</li>
-            <li>Tempo und Technik: was davon Besucher wirklich kostet</li>
-            <li>Inhalt und Verständlichkeit</li>
-          </ul>
-        </article>
-      </div>
+      <p class="knopfzeile">
+        <a class="knopf knopf--rand" href="ueber/">Mehr &uuml;ber mich</a>
+      </p>
     </div>
   </section>
 
@@ -201,7 +186,7 @@
           <span class="augenbraue">Expertise</span>
           <h2 id="t-expertise">Was ich f&uuml;r Sie mache</h2>
         </div>
-        <p>Ich pr&uuml;fe, baue und betreue &ndash; vom kostenlosen Kurzcheck &uuml;ber die Umsetzung bis zu WordPress, Suchmaschinen und Social Media. Alles von einer Person, die den Code selbst schreibt. Was Sie bei mir nicht bekommen: Branding-Workshops, Google-Anzeigen und Overlay-Kn&ouml;pfe, die Barrierefreiheit nur behaupten.</p>
+        <p>Ich pr&uuml;fe, baue und betreue &ndash; vom kostenlosen Kurzcheck &uuml;ber die Umsetzung bis zu WordPress, SEO und Social Media. Alles von einer Person, die den Code selbst schreibt. Was Sie bei mir nicht bekommen: Branding-Workshops, Google-Anzeigen und Overlay-Kn&ouml;pfe, die Barrierefreiheit nur behaupten.</p>
       </div>
       <div class="expertise">
         <article class="leistung leistung--mint">
@@ -231,25 +216,25 @@
         <article class="leistung">
           <div class="leistung__kopf">
             <span class="leistung__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9h18M8 9v10"/></svg></span>
-            <span class="leistung__zahl">neu gebaut</span>
+            <span class="leistung__zahl">zwei Wege</span>
           </div>
-          <h3><a href="leistungen/#wordpress">WordPress</a></h3>
-          <p>Sauber aufgesetzt, ohne einen Stapel Plugins, den sp&auml;ter niemand mehr &uuml;berblickt &ndash; und zug&auml;nglich von der ersten Zeile an.</p>
+          <h3><a href="leistungen/#cms">CMS</a></h3>
+          <p>Neue Websites mit WordPress oder mit einem Redaktionsbereich, den ich selbst programmiere &ndash; zug&auml;nglich von der ersten Zeile an.</p>
         </article>
         <article class="leistung">
           <div class="leistung__kopf">
-            <span class="leistung__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4z"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4"/></svg></span>
-            <span class="leistung__zahl">selbst gebaut</span>
+            <span class="leistung__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4"/><path d="m9 8 2.5 2.5L9 13"/><path d="M13.5 13H16"/></svg></span>
+            <span class="leistung__zahl">vor dem Bauen</span>
           </div>
-          <h3><a href="leistungen/#cms">Eigenes CMS</a></h3>
-          <p>Ein Redaktionsbereich nach Ma&szlig;, in dem sich ein Bild ohne Alternativtext gar nicht erst speichern l&auml;sst.</p>
+          <h3><a href="leistungen/#uxui">UX / UI</a></h3>
+          <p>Aufbau und Bedienung erst entwerfen, dann bauen &ndash; so, dass der Weg kurz ist, mit Maus, Finger und Tastatur.</p>
         </article>
         <article class="leistung">
           <div class="leistung__kopf">
             <span class="leistung__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="m6 15 4-4 3 3 5-6"/><path d="M18 8h-3M18 8v3"/></svg></span>
             <span class="leistung__zahl">Technik + Inhalt</span>
           </div>
-          <h3><a href="leistungen/#seo">Suchmaschinen</a></h3>
+          <h3><a href="leistungen/#seo">SEO</a></h3>
           <p>Titel, &Uuml;berschriften, Seitenstruktur, Ladezeit, Search Console. Damit Google versteht, worum es auf Ihrer Seite geht.</p>
         </article>
         <article class="leistung">
@@ -275,36 +260,6 @@
     </div>
   </section>
 
-  <section class="band" aria-labelledby="t-wie">
-    <div class="bahn">
-      <div class="kopfzeile">
-        <span class="augenbraue">Wie ich prüfe</span>
-        <h2 id="t-wie">Automatisch finde ich nicht alles – und sage das auch</h2>
-        <p>Es gibt Anbieter, die eine Zeile Code verkaufen und versprechen, eine Website sei damit barrierefrei. Das funktioniert nicht. Ein Programm kann messen, ob ein Kontrast 4,5:1 erreicht. Es kann nicht beurteilen, ob ein Alternativtext das Bild beschreibt.</p>
-      </div>
-      <div class="gegenueber">
-        <article class="halbe">
-          <h3>Das Werkzeug</h3>
-          <p>Schnell, gleichmäßig, über alle Seiten.</p>
-          <ul>
-            <li>Kontrastwerte und fehlende Beschriftungen</li>
-            <li>Überschriftenstruktur und Linkziele</li>
-            <li>Ladezeit und technische Fehler</li>
-          </ul>
-        </article>
-        <article class="halbe">
-          <h3>Die Handarbeit</h3>
-          <p>Langsam, gründlich, an den wichtigsten Seiten.</p>
-          <ul>
-            <li>Mit der Tastatur durch die ganze Seite</li>
-            <li>Mit VoiceOver vorlesen lassen</li>
-            <li>Formular absichtlich falsch ausfüllen</li>
-            <li>Am Handy drehen und vergrößern</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <section class="abschnitt" id="ablauf" aria-labelledby="t-ablauf">
     <div class="bahn">
@@ -386,7 +341,10 @@
       <div class="schluss__tafel">
         <h2 id="t-kontakt">Schicken Sie mir Ihre Adresse</h2>
         <p>Eine Zeile reicht: die Adresse Ihrer Website und was Sie beschäftigt. Ich sehe kurz nach und melde mich mit einer ehrlichen Einschätzung – auch dann, wenn eine Prüfung bei Ihnen gerade nichts bringt.</p>
-        <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Anfrage%20%C3%BCber%20allywerk.de">Jetzt anfragen</a>
+        <p class="knopfzeile knopfzeile--mitte">
+          <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Anfrage%20%C3%BCber%20allywerk.de">Jetzt anfragen</a>
+          <a class="knopf knopf--hell" href="kontakt/">Alle Wege zu mir</a>
+        </p>
         <ul class="kontaktliste">
           <li><span>E-Mail</span><b><a href="mailto:info@allywerk.de">info@allywerk.de</a></b></li>
           <li><span>Portfolio</span><b><a href="https://feyzakeles.github.io/portfolioseite/">feyzakeles.github.io/portfolioseite</a></b></li>
@@ -417,11 +375,11 @@
       <nav class="fuss-spalte" aria-labelledby="f-seite">
         <h2 id="f-seite">Seite</h2>
         <ul>
-          <li><a href="#ueber">&Uuml;ber mich</a></li>
+          <li><a href="ueber/">&Uuml;ber mich</a></li>
           <li><a href="leistungen/">Leistungen</a></li>
           <li><a href="#ablauf">Ablauf</a></li>
           <li><a href="#kurzcheck">Kurzcheck</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="kontakt/">Kontakt</a></li>
         </ul>
       </nav>
       <nav class="fuss-spalte" aria-labelledby="f-leistungen">
@@ -429,7 +387,7 @@
         <ul>
           <li><a href="leistungen/#check">Check</a></li>
           <li><a href="leistungen/#umsetzung">Umsetzung</a></li>
-          <li><a href="leistungen/#wordpress">Bauen</a></li>
+          <li><a href="leistungen/#cms">CMS</a></li>
           <li><a href="leistungen/#social">Social Media</a></li>
         </ul>
       </nav>

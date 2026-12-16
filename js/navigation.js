@@ -153,10 +153,15 @@
 })();
 
 /* Das Leistungen-Feld im Kopf.
-   Ein Disclosure, kein Menü: „Leistungen“ bleibt ein ganz normaler Link auf
-   die Übersichtsseite, daneben steht ein Knopf, der die Punkte aufklappt.
-   Deshalb funktioniert die Navigation auch ohne dieses Skript – der Knopf
-   steht mit `hidden` im HTML und wird erst hier freigeschaltet.
+   Im HTML steht „Leistungen“ als ganz normaler Link auf /leistungen/,
+   daneben ein versteckter Pfeilknopf. Ohne dieses Skript bleibt es dabei:
+   ein Link, der funktioniert, und kein Knopf, der nichts tut.
+
+   Mit Skript werden beide zu einem einzigen Knopf verschmolzen. Ein Klick
+   klappt dann das Feld auf, statt auf die Seite zu springen – auf die
+   Übersicht führt der Balken „Alle Leistungen“ unten im Feld. Ein echtes
+   <button> statt eines Links mit role="button": nur so stimmen
+   Tastatur (Leertaste!) und Screenreader-Ausgabe von allein.
 
    Aufgeklappt wird per Klick. Beim Überfahren mit der Maus aufzuklappen
    sieht hübsch aus und ist für Touch und Tastatur unbrauchbar.
@@ -167,11 +172,21 @@
    der beiden Gestalten gerade gilt, statt die Breite zu raten. */
 (function () {
   var aus = document.querySelector('.nav-aus');
-  var knopf = document.querySelector('.nav-aus__knopf');
+  var zeile = aus && aus.querySelector('.nav-aus__zeile');
+  var link = zeile && zeile.querySelector('a');
+  var pfeil = aus && aus.querySelector('.nav-aus__knopf');
   var feld = document.getElementById('nav-leistungen');
-  if (!aus || !knopf || !feld) return;
+  if (!aus || !zeile || !link || !pfeil || !feld) return;
 
-  knopf.hidden = false;
+  var knopf = document.createElement('button');
+  knopf.type = 'button';
+  knopf.className = 'nav-aus__auf';
+  knopf.setAttribute('aria-expanded', 'false');
+  knopf.setAttribute('aria-controls', 'nav-leistungen');
+  while (link.firstChild) knopf.appendChild(link.firstChild);  // Symbol und Wort
+  knopf.appendChild(pfeil.querySelector('svg'));               // der Pfeil
+  zeile.replaceChild(knopf, link);
+  pfeil.parentNode.removeChild(pfeil);
 
   function offen() { return knopf.getAttribute('aria-expanded') === 'true'; }
   function schwebt() { return getComputedStyle(feld).position === 'absolute'; }
