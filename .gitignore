@@ -3,5 +3,5 @@
 # Agenten-Werkzeuge, lokal installiert (npx skills add).
 # Gehören nicht ins Repo, aus dem GitHub Pages die Seite ausliefert.
 .agents/
-.claude/skills/
+.claude/
 skills-lock.json

@@ -65,9 +65,48 @@
         </button>
       </div>
       <div class="schublade__rollen">
-        <ul>
-          <li><a href="../#ueber"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>Über mich</a></li>
-          <li><a href="../#leistungen"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z"/></svg></span>Leistungen</a></li>
+        <ul class="nav-haupt">
+          <li><a href="../#ueber"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>&Uuml;ber mich</a></li>
+          <li class="nav-aus">
+            <span class="nav-aus__zeile">
+              <a href="../leistungen/"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z"/></svg></span>Leistungen</a>
+              <button class="nav-aus__knopf" type="button" aria-expanded="false" aria-controls="nav-leistungen" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                <span class="nur-sr">Leistungen aufklappen</span>
+              </button>
+            </span>
+            <div class="nav-panel" id="nav-leistungen" hidden>
+              <div class="nav-panel__bahn">
+            <div>
+              <p class="nav-panel__titel" id="np-pruefen">Prüfen</p>
+              <ul aria-labelledby="np-pruefen">
+                <li><a href="../leistungen/#kurzcheck">Kurzcheck <span>kostenlos</span></a></li>
+                <li><a href="../leistungen/#check">Zugänglichkeits-Check</a></li>
+                <li><a href="../leistungen/#umsetzung">Umsetzung</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="nav-panel__titel" id="np-bauen">Bauen</p>
+              <ul aria-labelledby="np-bauen">
+                <li><a href="../leistungen/#wordpress">WordPress</a></li>
+                <li><a href="../leistungen/#cms">Eigenes CMS</a></li>
+                <li><a href="../leistungen/#hosting">Hosting &amp; Domain</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="nav-panel__titel" id="np-sichtbar">Sichtbar werden</p>
+              <ul aria-labelledby="np-sichtbar">
+                <li><a href="../leistungen/#seo">Suchmaschinen</a></li>
+                <li><a href="../leistungen/#social">Social Media</a></li>
+                <li><a href="../leistungen/#content">Texte und Bilder</a></li>
+              </ul>
+            </div>
+              </div>
+              <div class="nav-panel__fuss">
+                <a class="nav-panel__alle" href="../leistungen/">Alle Leistungen <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </li>
           <li><a href="../#kontakt"><span class="schublade__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17z"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>Kontakt</a></li>
         </ul>
       </div>

@@ -6,24 +6,27 @@ https://allywerk.de
 ## Aufbau
 
     index.html          die Startseite
+    leistungen/index.html  alle neun Leistungen, mit Sprungmarken
     impressum.html      Impressum nach § 5 DDG
     datenschutz.html    Datenschutzerklärung
     css/stil.css        Schriften, Farben, Abstände
-    js/navigation.js    markiert den Bereich, in dem man gerade ist
+    js/navigation.js    Bereichsmarkierung, Schublade und Leistungen-Feld
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
     check/index.html    kostenloser Kurzcheck für Interessenten
     worker/kurzcheck.js Prüfdienst für Cloudflare – gehört NICHT auf die Website
     js/fremd/           jsPDF, mitgeliefert statt von einem CDN geladen
-    sitemap.xml         zwei URLs: Startseite und /check/ – Impressum und
-                        Datenschutz stehen auf noindex
+    sitemap.xml         drei URLs: Startseite, /leistungen/ und /check/ –
+                        Impressum und Datenschutz stehen auf noindex
     robots.txt          verweist auf die Sitemap
     .htaccess           nur für den Fall eines Umzugs auf Apache-Webspace
 
 Kein Baukasten, keine Abhängigkeiten. JavaScript steckt nur in
-`js/navigation.js` und nur für die Markierung in der Navigation –
-ohne die Datei funktioniert alles andere weiter. `index.html`
+`js/navigation.js`: Bereichsmarkierung, Menü-Schublade und das
+Leistungen-Feld im Kopf. Ohne die Datei funktioniert alles andere
+weiter – „Leistungen“ ist selbst ein Link, Knopf und Feld stehen mit
+`hidden` im HTML und werden erst im Skript freigeschaltet. `index.html`
 doppelklicken reicht zum Anschauen. Zum Veröffentlichen den ganzen
 Ordner auf den Webspace laden – oder einfach pushen, GitHub Pages
 veröffentlicht `main` von selbst.
@@ -35,13 +38,13 @@ In der Adressleiste soll `allywerk.de/` stehen, nicht
 
 - **Kein Verweis nennt `index.html`.** Vom Impressum, vom Datenschutz
   und von `/check` geht es mit `./` beziehungsweise `../` zurück auf
-  die Startseite, mit Sprungmarke als `./#preise`. Vorher stand dort
-  `index.html#preise`, und genau das landete in der Adresse.
+  die Startseite, mit Sprungmarke als `./#ueber`. Vorher stand dort
+  `index.html#…`, und genau das landete in der Adresse.
 - **`js/navigation.js` kürzt `/index.html` auf `/`** (replaceState) und
   nimmt `#seitenanfang` wieder heraus, sobald das Logo oder
   „Nach oben“ geklickt wurde. Die Sprungmarke steht weiter im href,
   damit es ohne JavaScript funktioniert – geteilt wird so ein Link nie.
-- **`<link rel="canonical">` in allen vier Seiten.** `/` und
+- **`<link rel="canonical">` in allen fünf Seiten.** `/` und
   `/index.html` liefern dasselbe; ohne canonical sind das für Google
   zwei Seiten mit gleichem Inhalt.
 
@@ -55,16 +58,23 @@ LinkedIn nicht auf den Preis-Abschnitt zeigen.
 (`file://`) zeigt der Browser dann eine Ordnerliste statt der Seite.
 Zum Anschauen also den kleinen Webserver nehmen, siehe unten.
 
-## Einseiter, bewusst
+## Nicht mehr nur ein Einseiter
 
-Alle Inhalte stehen auf `index.html`, die Navigation springt mit
-`#leistungen`, `#bauen`, `#ablauf`, `#preise`, `#kontakt` innerhalb
-der Seite. Eigene Ordner pro Bereich gab es am 23.11.2026 einen Tag
+Seit dem 16.12.2026 gibt es eine zweite Inhaltsseite: `/leistungen/`
+mit neun Sprungmarken (`#kurzcheck`, `#check`, `#umsetzung`,
+`#wordpress`, `#cms`, `#hosting`, `#seo`, `#social`, `#content`).
+Die Startseite trägt nur noch „Über mich“ und das Expertise-Raster
+(`#expertise`, acht Kacheln); die übrigen Abschnitte – Band, Ablauf,
+Kurzcheck-Einstieg, Grenzen, „Diese Seite“ – stehen vorerst
+unverändert darunter und warten auf Feyzas Entscheidung.
+
+Eigene Ordner pro Bereich gab es schon einmal, am 23.11.2026 einen Tag
 lang (`/pruefen/`, `/bauen/`, `/ablauf/`, `/preise/`, `/kontakt/`) –
-Feyza wollte den Einseiter zurück, der Umbau ging komplett raus
+damals wollte Feyza den Einseiter zurück, der Umbau ging komplett raus
 (Commit af93dc5 und seine Rücknahme).
 
-Wer das wieder aufmachen will, sollte wissen, was daran hängt:
+Die Warnungen von damals gelten weiter. Beim Bau von `/leistungen/`
+sind genau zwei davon eingetreten:
 
 - **Alle Verweise sind relativ.** Auf der Startseite `check/`,
   `impressum.html`; auf `/check/` dann `../impressum.html`. In einem
@@ -78,9 +88,35 @@ Wer das wieder aufmachen will, sollte wissen, was daran hängt:
   aufrücken – sonst fängt die Seite bei `h2` an. Das ist WCAG 1.3.1.
 - **Die CSS-Auswahl nennt Stufen beim Namen** (`.kopfzeile h2`,
   `.leistung h3`). Nach einer Verschiebung greift sie nicht mehr;
-  im Umbau stand dort `:is(h1,h2)` und so weiter.
+  im Umbau stand dort `:is(h1,h2)` und so weiter. Für `/leistungen/`
+  heißt die Regel deshalb jetzt `.kopfzeile h1, .kopfzeile h2`.
 
 Nichts davon ist unlösbar, aber es ist mehr als Dateien verschieben.
+
+## Das Leistungen-Feld im Kopf
+
+Die Navigation hat drei Punkte: Über mich, Leistungen, Kontakt. Hinter
+„Leistungen“ klappt ein Feld mit drei Spalten auf (Prüfen · Bauen ·
+Sichtbar werden) und einem Balken „Alle Leistungen“ darunter. Vorbild
+ist pinienmedia.de, mit zwei Abweichungen:
+
+- **„Leistungen“ bleibt selbst ein Link** auf `/leistungen/`. Daneben
+  steht ein eigener Knopf fürs Aufklappen. So gibt es ohne JavaScript
+  keinen Knopf, der nichts tut, und das Ziel ist trotzdem erreichbar.
+- **Aufgeklappt wird per Klick, nicht beim Überfahren mit der Maus.**
+  Ein Menü, das nur auf Hover reagiert, ist für Touch und Tastatur
+  kaputt. Esc schließt und gibt den Fokus an den Knopf zurück, ein
+  Klick daneben schließt ebenfalls (WCAG 1.4.13).
+
+Auf dem Handy ist dasselbe Feld keine schwebende Fläche, sondern eine
+eingerückte Unterliste in der Schublade. Das Skript fragt dafür
+`getComputedStyle(feld).position` ab, statt die Breite zu raten – wer
+den Haltepunkt in `css/stil.css` verschiebt, muss nichts im Skript
+nachziehen.
+
+**Wichtig:** Das Feld richtet sich an `.kopf` aus, nicht am Menüpunkt.
+Ein `position:relative` auf `.nav-aus` macht es sofort schmal und
+schief – genau das war der erste Versuch.
 
 ## Eine Person, nicht zwei
 

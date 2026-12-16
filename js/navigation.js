@@ -151,3 +151,65 @@
     history.replaceState(null, '', location.pathname + location.search);
   });
 })();
+
+/* Das Leistungen-Feld im Kopf.
+   Ein Disclosure, kein Menü: „Leistungen“ bleibt ein ganz normaler Link auf
+   die Übersichtsseite, daneben steht ein Knopf, der die Punkte aufklappt.
+   Deshalb funktioniert die Navigation auch ohne dieses Skript – der Knopf
+   steht mit `hidden` im HTML und wird erst hier freigeschaltet.
+
+   Aufgeklappt wird per Klick. Beim Überfahren mit der Maus aufzuklappen
+   sieht hübsch aus und ist für Touch und Tastatur unbrauchbar.
+
+   Auf dem Handy ist dasselbe Feld keine schwebende Fläche, sondern eine
+   eingerückte Unterliste in der Schublade. Dort darf es nicht beim ersten
+   Klick daneben wieder zuklappen – deshalb fragt `schwebt()` nach, welche
+   der beiden Gestalten gerade gilt, statt die Breite zu raten. */
+(function () {
+  var aus = document.querySelector('.nav-aus');
+  var knopf = document.querySelector('.nav-aus__knopf');
+  var feld = document.getElementById('nav-leistungen');
+  if (!aus || !knopf || !feld) return;
+
+  knopf.hidden = false;
+
+  function offen() { return knopf.getAttribute('aria-expanded') === 'true'; }
+  function schwebt() { return getComputedStyle(feld).position === 'absolute'; }
+
+  function auf() {
+    knopf.setAttribute('aria-expanded', 'true');
+    feld.hidden = false;
+  }
+
+  function zu(fokusZurueck) {
+    knopf.setAttribute('aria-expanded', 'false');
+    feld.hidden = true;
+    if (fokusZurueck) knopf.focus({ preventScroll: true });
+  }
+
+  knopf.addEventListener('click', function () { offen() ? zu(false) : auf(); });
+
+  // Ein Sprung im Feld schließt es, sonst verdeckt es sein eigenes Ziel.
+  feld.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) zu(false);
+  });
+
+  // Daneben klicken schließt (WCAG 1.4.13: Eingeblendetes muss wegzubekommen
+  // sein, ohne den Zeiger zu bewegen oder die Seite zu verlassen).
+  document.addEventListener('click', function (e) {
+    if (offen() && schwebt() && !aus.contains(e.target)) zu(false);
+  });
+
+  // Esc schließt. Im Capture-Lauf, damit die Schublade dahinter offen
+  // bleibt – sonst nimmt ein einziges Esc auf dem Handy beides mit.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !offen()) return;
+    e.stopPropagation();
+    zu(true);
+  }, true);
+
+  // Wandert der Fokus ganz aus dem Menüpunkt heraus, ist das Feld erledigt.
+  aus.addEventListener('focusout', function (e) {
+    if (offen() && schwebt() && !aus.contains(e.relatedTarget)) zu(false);
+  });
+})();

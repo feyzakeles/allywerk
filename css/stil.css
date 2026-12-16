@@ -192,7 +192,7 @@ img,svg{max-width:100%}
 @media (max-width:34rem){
   .kopf .bahn{gap:.6rem;padding-block:.65rem}
   .kopf nav{margin-left:0;width:100%}
-  .kopf nav ul{gap:1rem;justify-content:space-between}
+  .kopf .nav-haupt{gap:1rem;justify-content:space-between}
 }
 .logo-link{display:inline-flex;align-items:center;border-radius:6px;text-decoration:none;
   padding-block:.35rem}  /* sonst nur 23 px hoch – WCAG 2.5.8 verlangt 24 */
@@ -211,12 +211,17 @@ img,svg{max-width:100%}
   .logo-link{grid-column:1;justify-self:start}
   .kopf nav{grid-column:2}
 }
-.kopf nav ul{display:flex;gap:clamp(.9rem,2.2vw,1.9rem);list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.kopf nav a{text-decoration:none;font-size:.95rem;font-weight:700;color:var(--ink-soft);
+/* Nur die oberste Ebene. Die Listen im Leistungen-Feld sehen anders aus
+   und dürfen diese Regeln nicht erben. */
+.kopf .nav-haupt{display:flex;gap:clamp(.9rem,2.2vw,1.9rem);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.kopf .nav-haupt > li > a,
+.kopf .nav-aus__zeile > a{text-decoration:none;font-size:.95rem;font-weight:700;color:var(--ink-soft);
   padding:.35rem 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
-.kopf nav a:hover{color:var(--ink);border-bottom-color:var(--violett-hell)}
+.kopf .nav-haupt > li > a:hover,
+.kopf .nav-aus__zeile > a:hover{color:var(--ink);border-bottom-color:var(--violett-hell)}
 /* Bereich, in dem man gerade ist – Farbe UND Strich, nie nur Farbe (WCAG 1.4.1) */
-.kopf nav a[aria-current]{color:var(--ink);border-bottom-color:var(--teal)}
+.kopf .nav-haupt > li > a[aria-current],
+.kopf .nav-aus__zeile > a[aria-current]{color:var(--ink);border-bottom-color:var(--teal)}
 
 /* ------------------------------------------------------------------ Hero */
 /* Randlos von Kante zu Kante, wie in allen vier Referenzen. Die Tafel ist
@@ -480,6 +485,7 @@ img,svg{max-width:100%}
   display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;
   text-transform:uppercase;color:var(--teal);margin-bottom:.8rem;font-weight:500;
 }
+.kopfzeile h1,
 .kopfzeile h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;letter-spacing:-.025em;
   margin-bottom:1.1rem}
 .kopfzeile p{color:var(--ink-soft);font-size:1.12rem;line-height:1.6}
@@ -987,3 +993,103 @@ footer strong{color:var(--ink)}
   margin:1.2rem 0 1rem!important}
 .weiter__preis span{display:block;font-size:.72rem;font-weight:400;color:var(--ink-soft);
   letter-spacing:.06em;text-transform:uppercase;margin-top:.3rem}
+
+/* ------------------------------------------------- Leistungen-Dropdown */
+/* Aufbau wie in der Vorlage: ein breites Feld unter dem Kopf, drei Spalten,
+   darunter ein Balken zur Übersichtsseite.
+   Zwei Unterschiede, mit Absicht:
+   1. „Leistungen“ ist selbst ein Link. Ohne JavaScript – und für alle, die
+      gar nicht erst aufklappen wollen – führt er direkt auf die Seite.
+   2. Aufgeklappt wird per Klick, nicht beim Überfahren mit der Maus. Ein
+      Menü, das nur auf Hover reagiert, ist für Touch und Tastatur kaputt.
+   Der Knopf steht mit `hidden` im HTML; freigeschaltet wird er erst im
+   Skript. Ohne JavaScript gibt es also keinen Knopf, der nichts tut.
+   Das Feld liegt absolut zu .kopf (sticky, also positioniert) – .bahn ist
+   static und steht dem nicht im Weg. */
+/* Kein position:relative hier – das Feld soll sich an .kopf ausrichten und
+   die volle Breite einnehmen, nicht an der Breite des Menüpunktes kleben. */
+.nav-aus__zeile{display:flex;align-items:center;gap:.25rem}
+.nav-aus__knopf{
+  display:inline-grid;place-items:center;width:2rem;height:2rem;flex:none;
+  cursor:pointer;background:transparent;border:1px solid transparent;
+  border-radius:6px;color:var(--ink-soft);
+}
+.nav-aus__knopf:hover{background:var(--lila);color:var(--ink)}
+.nav-aus__knopf svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;
+  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .18s ease}
+.nav-aus__knopf[aria-expanded="true"] svg{rotate:180deg}
+
+.nav-panel{
+  position:absolute;left:0;right:0;top:100%;
+  background:var(--karte);border-bottom:1px solid var(--rahmen);
+  box-shadow:var(--schatten-hoch);
+  padding-block:clamp(1.6rem,3vw,2.4rem);
+}
+.nav-panel__bahn{
+  width:100%;max-width:var(--breite);margin-inline:auto;
+  padding-inline:clamp(1rem,4vw,2rem);
+  display:grid;gap:1.6rem 2.5rem;
+}
+@media (min-width:44rem){.nav-panel__bahn{grid-template-columns:repeat(3,1fr)}}
+.nav-panel__titel{
+  font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:.9rem;
+}
+.nav-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.nav-panel__bahn a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.98rem;
+  padding:.5rem .6rem;margin-inline:-.6rem;border-radius:var(--radius-klein);
+  min-height:1.5rem;
+}
+.nav-panel__bahn a:hover{background:var(--lila)}
+.nav-panel__bahn a[aria-current]{background:var(--lila);box-shadow:inset 3px 0 0 var(--teal)}
+.nav-panel__bahn a span{color:var(--ink-soft);font-size:.86rem}
+.nav-panel__fuss{
+  width:100%;max-width:var(--breite);margin-inline:auto;
+  padding-inline:clamp(1rem,4vw,2rem);margin-top:clamp(1.3rem,3vw,1.9rem);
+}
+.nav-panel__alle{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:3rem;padding:.8rem 1.2rem;border-radius:var(--radius-klein);
+  background:var(--teal);color:var(--teal-ink);font-weight:700;text-decoration:none;
+}
+.nav-panel__alle:hover{background:var(--teal-hover)}
+
+/* In der Schublade ist das Feld kein schwebendes Fenster, sondern eine
+   eingerückte Unterliste. */
+@media (max-width:34rem){
+  .js-nav .nav-aus__zeile{justify-content:space-between;gap:0;padding-right:.8rem}
+  .js-nav .nav-aus__zeile > a{flex:1}
+  .js-nav .nav-aus__knopf{width:2.75rem;height:2.75rem}
+  .js-nav .nav-panel{
+    position:static;background:var(--lila);border:0;box-shadow:none;
+    padding-block:.4rem;
+  }
+  .js-nav .nav-panel__bahn{display:block;padding-inline:0;gap:0}
+  .js-nav .nav-panel__titel{padding:.8rem 1.4rem .2rem;margin-bottom:0}
+  .js-nav .nav-panel__bahn a{
+    margin-inline:0;border-radius:0;padding:.7rem 1.4rem .7rem 3.2rem;min-height:2.75rem;
+  }
+  .js-nav .nav-panel__fuss{padding:.6rem 1.4rem 1rem;margin-top:0}
+}
+
+/* -------------------------------------------------------- Expertise */
+/* Acht Kacheln in vier Spalten, Layout nach der Vorlage. Darüber eine
+   zweispaltige Überschriftzeile: Titel links, Einordnung rechts. */
+.kopfzeile--breit{max-width:none}
+@media (min-width:56rem){
+  .kopfzeile--breit{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:clamp(2rem,5vw,4rem);align-items:start;
+  }
+}
+.expertise{display:grid;gap:1.2rem}
+@media (min-width:38rem){.expertise{grid-template-columns:1fr 1fr}}
+@media (min-width:68rem){.expertise{grid-template-columns:repeat(4,1fr)}}
+.expertise .leistung{padding:clamp(1.4rem,2.6vw,1.9rem);gap:.8rem}
+.expertise .leistung h3{font-size:1.08rem}
+.expertise .leistung p{font-size:.92rem}
+.expertise h3 a{color:inherit;text-decoration:none}
+.expertise h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+/* Auf der Leistungsseite folgt auf jede Liste ein Knopf. */
+.grenzen + .knopfzeile{margin-top:1.6rem;margin-bottom:0}
