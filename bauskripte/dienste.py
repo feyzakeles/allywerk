@@ -144,3 +144,54 @@ BESCHREIBUNG = {
  'texte-und-bilder': 'Texte in klaren Sätzen ohne Werbesprache, Bilder zugeschnitten, komprimiert und mit Alternativtext. Auf Wunsch in leichter Sprache. Köln.',
  'ki-automatisierung': 'Prüfungen, die bei jeder Änderung mitlaufen, und Alternativtexte, die das Feld vorschlägt. KI entwirft, freigegeben wird von Hand. Köln.',
 }
+
+# Einzelne Seiten bekommen statt der Liste einen eigenen Baustein. Das CSS
+# hat davon mehr, als die Leistungsseiten bisher benutzt haben: das dunkle
+# Band mit zwei Karten, die Schrittfolge, das Zahlenband, die Belege.
+# Was hier steht, ersetzt die <ul class="grenzen"> der jeweiligen Seite.
+BAUSTEINE = {
+ 'cms': '''    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-wege">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Zwei Wege</span>
+        <h2 id="t-wege">Dasselbe Ziel: Sie pflegen Ihre Inhalte selbst</h2>
+        <p>Welches System das richtige ist, h&auml;ngt davon ab, wie Sie arbeiten &ndash; nicht davon, was gerade in Mode ist. Ich sage Ihnen im Gespr&auml;ch, welches ich f&uuml;r Sie nehmen w&uuml;rde und warum.</p>
+      </div>
+      <div class="gegenueber">
+        <article class="halbe">
+          <h3>WordPress</h3>
+          <p>Das verbreitetste System der Welt, sauber aufgesetzt.</p>
+          <ul>
+            <li>Hilfe finden Sie &uuml;berall, nicht nur bei mir</li>
+            <li>So wenige Plugins wie m&ouml;glich, jedes einzelne begr&uuml;ndet</li>
+            <li>Sie sind nicht an mich gebunden</li>
+          </ul>
+        </article>
+        <article class="halbe">
+          <h3>Ein eigenes, programmiert</h3>
+          <p>Genau auf Ihre Abl&auml;ufe zugeschnitten.</p>
+          <ul>
+            <li>Nur die f&uuml;nf Einstellungen, die Sie jede Woche brauchen</li>
+            <li>Ein Bild ohne Alternativtext l&auml;sst sich gar nicht speichern</li>
+            <li>Kein Plugin-Update kann etwas umwerfen</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" aria-labelledby="t-beide">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Gilt f&uuml;r beide</span>
+        <h2 id="t-beide">Was Sie in jedem Fall bekommen</h2>
+      </div>
+      <ul class="grenzen">
+        <li><strong>Eine Einweisung</strong> Wir gehen gemeinsam durch, wo Sie was &auml;ndern. Danach k&ouml;nnen Sie es.</li>
+        <li><strong>Eine Anleitung in Ihrer Sprache</strong> Zwei Seiten, keine Entwicklerdokumentation.</li>
+        <li><strong>Hosting und Domain auf Ihren Namen</strong> Auch dann noch, wenn wir nicht mehr zusammenarbeiten.</li>
+      </ul>''',
+}

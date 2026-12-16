@@ -2,7 +2,8 @@
 import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block, SPALTEN
-from dienste import DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN, WEBDESIGN_EINLEITUNG
+from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
+                     WEBDESIGN_EINLEITUNG, BAUSTEINE)
 
 check = io.open('check/index.html', encoding='utf-8').read()
 kopf_vorlage = re.search(r'<header class="kopf">.*?</header>', check, re.S).group(0)
@@ -146,11 +147,11 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
         </div>
         <p>%(ein)s</p>
       </div>
-      <ul class="grenzen">
-%(lis)s
-      </ul>%(cta)s
+%(rumpf)s%(cta)s
     </div>
-  </section>''' % dict(gruppe=gruppe, titel=titel, ein=einleitung, lis=lis, cta=cta)
+  </section>''' % dict(gruppe=gruppe, titel=titel, ein=einleitung, cta=cta,
+                       rumpf=BAUSTEINE.get(ordner,
+                             '      <ul class="grenzen">\n%s\n      </ul>' % lis))
     seite(ordner, '%s – Allywerk, Köln' % entity_frei(titel),
           BESCHREIBUNG[ordner], inhalt)
     print('gebaut: /%s/' % ordner)
