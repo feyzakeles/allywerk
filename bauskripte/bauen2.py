@@ -3,28 +3,30 @@ import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bauen import seite, kopf, schluss, fuss, muster_nav, entity_frei
 from nav import block
-from dienste import DIENSTE, KURZCHECK
+from dienste import DIENSTE, KURZCHECK, EXTRA_KARTEN
 
-ALLE = [KURZCHECK + (None,)] + [(o,g,t,k,p) for o,g,t,k,p,_,_,_ in DIENSTE]
+# Karten der Übersicht: die vier zu /webdesign/ gehörenden zuerst, dann
+# die Leistungen mit eigener Seite.
+ALLE = list(EXTRA_KARTEN) + [(o + '/', g, t, k, p) for o, g, t, k, p, _, _, _ in DIENSTE]
 
-GRUPPEN = ['Web &amp; App', 'Marketing', 'KI']
+GRUPPEN = ['Webdesign', 'Web &amp; App', 'Marketing', 'KI']
 BESCHREIBUNG = {
- 'Web &amp; App': 'Pr&uuml;fen, in Ordnung bringen, neu bauen &ndash; und der Bereich, in dem Sie danach selbst arbeiten.',
+ 'Webdesign': 'Alles, was ich an einer Website selbst mache: neu bauen, pr&uuml;fen, in Ordnung bringen &ndash; und der kostenlose Kurzcheck als erster Blick.',
+ 'Web &amp; App': 'Der Bereich, in dem Sie danach selbst arbeiten &ndash; und das, worauf Ihre Website l&auml;uft.',
  'Marketing': 'Damit die fertige Seite auch gefunden wird und etwas darauf steht, das jemand liest.',
  'KI': 'Wiederkehrende Arbeit an kleine Programme abgeben, mit einem Menschen, der freigibt.',
 }
 
-def karte(ordner, titel, kurz, pille):
+def karte(ziel, titel, kurz, pille):
     return '''        <article class="leistung">
           <span class="leistung__zahl leistung__zahl--allein">%s</span>
-          <h3><a href="../%s/">%s</a></h3>
+          <h3><a href="../%s">%s</a></h3>
           <p>%s</p>
-        </article>''' % (pille, ordner, titel, kurz)
+        </article>''' % (pille, ziel, titel, kurz)
 
 teile = []
 for i, g in enumerate(GRUPPEN):
-    karten = '\n'.join(karte(o, t, k, p) for o, gr, t, k, p in
-                       [(a[0],a[1],a[2],a[3],a[4]) for a in ALLE] if gr == g)
+    karten = '\n'.join(karte(z, t, k, p) for z, gr, t, k, p in ALLE if gr == g)
     teile.append('''  <section class="abschnitt%(tint)s" id="%(id)s" aria-labelledby="t-%(id)s">
     <div class="bahn">
       <div class="kopfzeile kopfzeile--breit">
@@ -39,7 +41,8 @@ for i, g in enumerate(GRUPPEN):
       </div>
     </div>
   </section>''' % dict(tint=' abschnitt--tint' if i % 2 else '',
-                       id=['web','marketing','ki'][i], g=g, b=BESCHREIBUNG[g], k=karten))
+                       id=['webdesign','web','marketing','ki'][i], g=g,
+                       b=BESCHREIBUNG[g], k=karten))
 
 INHALT = '''  <section class="abschnitt" aria-labelledby="t-oben">
     <div class="bahn">

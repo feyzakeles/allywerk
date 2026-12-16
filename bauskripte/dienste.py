@@ -3,36 +3,6 @@
    (Ordner, Gruppe, Titel, Zeile fürs Raster, Pille, Einleitung, Punkte, Knopf)"""
 
 DIENSTE = [
- ('barrierefreiheit', 'Web &amp; App', 'Barrierefreiheit',
-  'Kontraste, Tastatur, Screenreader, Formulare, Handy &ndash; jeder Befund mit Priorit&auml;t, Screenshot und Vorschlag.',
-  '45 + 6',
-  '45 Pr&uuml;fpunkte nach WCAG 2.2 AA an bis zu sechs Seiten. Automatisch da, wo Maschinen zuverl&auml;ssig messen &ndash; von Hand da, wo nur ein Mensch merkt, dass etwas nicht funktioniert.',
-  [('Von Hand', 'Bedienung nur mit der Tastatur, Reihenfolge des Fokus, Screenreader, Formulare und Fehlermeldungen, Bedienung auf dem Handy und mit dem Finger.'),
-   ('Gemessen', 'Kontraste, &Uuml;berschriftenstruktur, Alternativtexte, Beschriftungen, Sprachauszeichnung, Ladezeit.'),
-   ('Dazu: gefunden werden', 'Titel und Beschreibungen, Seitenstruktur, Verlinkung, Indexierung, Pflichtangaben.'),
-   ('Was Sie bekommen', 'Einen Bericht als PDF. Jeder Befund mit Priorit&auml;t, Screenshot und einem konkreten Vorschlag &ndash; keine kryptische Technikliste, sondern etwas, das ein Team abarbeiten kann.'),
-   ('Automatik allein reicht nicht', 'Es gibt Anbieter, die eine Zeile Code verkaufen und versprechen, eine Website sei damit barrierefrei. Ein Programm kann messen, ob ein Kontrast 4,5:1 erreicht. Es kann nicht beurteilen, ob ein Alternativtext das Bild beschreibt.')],
-  'Pr&uuml;fung anfragen'),
-
- ('umsetzung', 'Web &amp; App', 'Umsetzung',
-  'Ich behebe die Befunde selbst, direkt in Ihrem System &ndash; und pr&uuml;fe am Ende nach.',
-  'bis 15 Seiten',
-  'Sie m&uuml;ssen es nicht selbst machen. Ich behebe die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fe am Ende nach.',
-  [('Im Code oder im Redaktionssystem', 'Je nachdem, wo das Problem sitzt. Ich arbeite an der bestehenden Seite weiter, statt sie zu ersetzen.'),
-   ('Gleich mitgemacht', 'Titel, &Uuml;berschriften, Ladezeit, Google Analytics und die Search Console &ndash; was ohnehin offen liegt, richte ich dabei ein.'),
-   ('Nachpr&uuml;fung inklusive', 'Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht.'),
-   ('Wo ich abrate', 'Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht ausgeben kann &ndash;, sage ich das und baue lieber neu, statt teuer um etwas herumzuarbeiten, das nicht tragen kann.')],
-  'Umsetzung anfragen'),
-
- ('webdesign', 'Web &amp; App', 'Webdesign',
-  'Entwurf und Aufbau Ihrer Website &ndash; zug&auml;nglich von der ersten Zeile an statt nachtr&auml;glich repariert.',
-  'neu gebaut',
-  'Eine Website muss zwei Dinge k&ouml;nnen: Ihre Kunden &uuml;berzeugen und Ihnen im Alltag Arbeit abnehmen. Deshalb entwerfe und baue ich sie als ein St&uuml;ck &ndash; nicht Gestaltung hier, Technik dort.',
-  [('Zug&auml;nglich von Anfang an', 'Kontraste, Fokus, &Uuml;berschriften und Formulare stehen schon im Entwurf fest. Nachr&uuml;sten kostet das Dreifache.'),
-   ('Auf allen Ger&auml;ten', 'Handy, Tablet, Rechner &ndash; und mit kurzen Ladezeiten, weil die Seite nicht mehr mitschleppt, als sie braucht.'),
-   ('Ihre Marke, nicht meine Vorlage', 'Ich arbeite mit Ihren Farben, Ihren Bildern und Ihrer Sprache. Wenn es noch nichts davon gibt, legen wir es gemeinsam fest.'),
-   ('Sauberer Code', 'Handgeschrieben, ohne Baukasten. Was darin steht, kann jemand anderes sp&auml;ter lesen und weiterpflegen.')],
-  'Projekt anfragen'),
 
  ('cms', 'Web &amp; App', 'Content-Management-System',
   'Der Bereich, in dem Sie Ihre Inhalte selbst pflegen &ndash; mit WordPress oder einem, den ich f&uuml;r Sie programmiere.',
@@ -104,6 +74,58 @@ DIENSTE = [
   'Dar&uuml;ber sprechen'),
 ]
 
+# /webdesign/ ist die einzige Seite mit mehreren Abschnitten. Feyza wollte am
+# 16.12.2026, dass Webdesign, Kurzcheck, Barrierefreiheit und Umsetzung
+# zusammen unter einer Adresse stehen. Der erste Eintrag liefert die h1,
+# die übrigen werden h2 mit Sprungmarke.
+WEBDESIGN_EINLEITUNG = (
+  'Eine Website muss zwei Dinge k&ouml;nnen: Ihre Kunden &uuml;berzeugen und Ihnen im '
+  'Alltag Arbeit abnehmen. Ob neu gebaut, gepr&uuml;ft oder in Ordnung gebracht &ndash; '
+  'hier steht alles, was ich an einer Website selbst mache.')
+
+WEBDESIGN = [
+ ('webdesign', 'Neu bauen',
+  'Entwurf und Aufbau als ein St&uuml;ck &ndash; nicht Gestaltung hier, Technik dort. Was im Entwurf steht, l&auml;sst sich auch bauen.',
+  [('Zug&auml;nglich von Anfang an', 'Kontraste, Fokus, &Uuml;berschriften und Formulare stehen schon im Entwurf fest. Nachr&uuml;sten kostet das Dreifache.'),
+   ('Auf allen Ger&auml;ten', 'Handy, Tablet, Rechner &ndash; und mit kurzen Ladezeiten, weil die Seite nicht mehr mitschleppt, als sie braucht.'),
+   ('Ihre Marke, nicht meine Vorlage', 'Ich arbeite mit Ihren Farben, Ihren Bildern und Ihrer Sprache. Wenn es noch nichts davon gibt, legen wir es gemeinsam fest.'),
+   ('Sauberer Code', 'Handgeschrieben, ohne Baukasten. Was darin steht, kann jemand anderes sp&auml;ter lesen und weiterpflegen.')],
+  ('../kontakt/', 'Projekt anfragen')),
+
+ ('kurzcheck', 'Kurzcheck',
+  'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden, kostenlos und ohne Anmeldung. Der schnellste Weg herauszufinden, ob sich mehr lohnt.',
+  [('Was gepr&uuml;ft wird', 'Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.'),
+   ('Was Sie bekommen', 'Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.'),
+   ('Was er nicht ist', 'Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.')],
+  ('../check/', 'Kurzcheck starten')),
+
+ ('barrierefreiheit', 'Barrierefreiheit',
+  '45 Pr&uuml;fpunkte nach WCAG 2.2 AA an bis zu sechs Seiten. Automatisch da, wo Maschinen zuverl&auml;ssig messen &ndash; von Hand da, wo nur ein Mensch merkt, dass etwas nicht funktioniert.',
+  [('Von Hand', 'Bedienung nur mit der Tastatur, Reihenfolge des Fokus, Screenreader, Formulare und Fehlermeldungen, Bedienung auf dem Handy und mit dem Finger.'),
+   ('Gemessen', 'Kontraste, &Uuml;berschriftenstruktur, Alternativtexte, Beschriftungen, Sprachauszeichnung, Ladezeit.'),
+   ('Dazu: gefunden werden', 'Titel und Beschreibungen, Seitenstruktur, Verlinkung, Indexierung, Pflichtangaben.'),
+   ('Was Sie bekommen', 'Einen Bericht als PDF. Jeder Befund mit Priorit&auml;t, Screenshot und einem konkreten Vorschlag &ndash; keine kryptische Technikliste, sondern etwas, das ein Team abarbeiten kann.'),
+   ('Automatik allein reicht nicht', 'Es gibt Anbieter, die eine Zeile Code verkaufen und versprechen, eine Website sei damit barrierefrei. Ein Programm kann messen, ob ein Kontrast 4,5:1 erreicht. Es kann nicht beurteilen, ob ein Alternativtext das Bild beschreibt.')],
+  ('../kontakt/', 'Pr&uuml;fung anfragen')),
+
+ ('umsetzung', 'Umsetzung',
+  'Sie m&uuml;ssen es nicht selbst machen. Ich behebe die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fe am Ende nach.',
+  [('Im Code oder im Redaktionssystem', 'Je nachdem, wo das Problem sitzt. Ich arbeite an der bestehenden Seite weiter, statt sie zu ersetzen.'),
+   ('Gleich mitgemacht', 'Titel, &Uuml;berschriften, Ladezeit, Google Analytics und die Search Console &ndash; was ohnehin offen liegt, richte ich dabei ein.'),
+   ('Nachpr&uuml;fung inklusive', 'Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht.'),
+   ('Wo ich abrate', 'Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht ausgeben kann &ndash;, sage ich das und baue lieber neu, statt teuer um etwas herumzuarbeiten, das nicht tragen kann.')],
+  ('../kontakt/', 'Umsetzung anfragen')),
+]
+
+# Karten der Übersicht /leistungen/, die zu keiner eigenen Seite gehören:
+# (Ziel relativ zur Wurzel, Gruppe, Titel, Zeile, Pille)
+EXTRA_KARTEN = [
+ ('check/',                      'Webdesign', 'Kurzcheck', 'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden, ohne Anmeldung.', 'kostenlos'),
+ ('webdesign/',                  'Webdesign', 'Webdesign', 'Entwurf und Aufbau als ein St&uuml;ck, zug&auml;nglich von der ersten Zeile an.', 'neu gebaut'),
+ ('webdesign/#barrierefreiheit', 'Webdesign', 'Barrierefreiheit', '45 Pr&uuml;fpunkte nach WCAG 2.2 AA, von Hand gepr&uuml;ft, Bericht als PDF.', '45 + 6'),
+ ('webdesign/#umsetzung',        'Webdesign', 'Umsetzung', 'Ich behebe die Befunde selbst, direkt in Ihrem System, und pr&uuml;fe nach.', 'bis 15 Seiten'),
+]
+
 # Der Kurzcheck liegt schon unter /check/ – er bekommt keine zweite Seite,
 # steht im Raster aber mit.
 KURZCHECK = ('check', 'Web &amp; App', 'Kurzcheck',
@@ -113,9 +135,7 @@ KURZCHECK = ('check', 'Web &amp; App', 'Kurzcheck',
 # Beschreibungen für den <head>. Von Hand, weil automatisch gekürzte
 # Einleitungen mitten im Satz abbrachen. Höchstens 160 Zeichen.
 BESCHREIBUNG = {
- 'barrierefreiheit': '45 Prüfpunkte nach WCAG 2.2 AA, von Hand geprüft an bis zu sechs Seiten. Bericht als PDF mit Priorität, Screenshot und konkretem Vorschlag. Köln.',
- 'umsetzung': 'Ich behebe die Befunde selbst – im Code oder im Redaktionssystem, WordPress eingeschlossen – und prüfe am Ende nach. Bis 15 Seiten. Köln.',
- 'webdesign': 'Entwurf und Aufbau Ihrer Website als ein Stück: zugänglich von der ersten Zeile an, schnell auf allen Geräten, mit Ihren Farben. Köln.',
+ 'webdesign': 'Websites neu bauen, nach WCAG 2.2 AA von Hand prüfen und in Ordnung bringen – plus kostenloser Kurzcheck. Köln.',
  'cms': 'Content-Management-System für Ihre Website: WordPress sauber aufgesetzt oder ein eigenes, das ich für Ihre Abläufe programmiere. Köln.',
  'ux-ui': 'Erst der Weg, dann die Seite: Aufbau und Bedienung entwerfen, bevor gebaut wird – geprüft mit Maus, Finger und Tastatur. Köln.',
  'hosting': 'Hosting und Domain laufen auf Ihren Namen, nicht auf meinen. HTTPS, regelmäßige Sicherungen und der Umzug Ihrer alten Seite inbegriffen. Köln.',

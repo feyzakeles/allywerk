@@ -7,13 +7,14 @@ https://allywerk.de
 
     index.html          die Startseite
     ueber/              Über mich, mit Personenkarte und Prüfweise
-    leistungen/         Übersicht: elf Karten in drei Gruppen
+    leistungen/         Übersicht: elf Karten in vier Gruppen
     kontakt/            alle Wege zu Feyza
-    barrierefreiheit/   je eine Seite pro Leistung – Inhalte stehen
-    umsetzung/          in scratchpad/dienste.py, gebaut mit bauen.py
-    webdesign/
-    cms/                Content-Management-System
-    ux-ui/
+    webdesign/          vier Abschnitte: Webdesign, Kurzcheck,
+                        Barrierefreiheit, Umsetzung
+    barrierefreiheit/   nur noch Weiterleitung auf /webdesign/#…
+    umsetzung/          nur noch Weiterleitung auf /webdesign/#…
+    cms/                ab hier je eine Seite pro Leistung, Inhalte in
+    ux-ui/              bauskripte/dienste.py, gebaut mit bauen.py
     hosting/
     seo/
     social-media/
@@ -29,9 +30,8 @@ https://allywerk.de
     check/index.html    kostenloser Kurzcheck für Interessenten
     worker/kurzcheck.js Prüfdienst für Cloudflare – gehört NICHT auf die Website
     js/fremd/           jsPDF, mitgeliefert statt von einem CDN geladen
-    sitemap.xml         15 URLs: Startseite, /ueber/, /leistungen/,
-                        /kontakt/, /check/ und die zehn Leistungsseiten –
-                        Impressum und Datenschutz stehen auf noindex
+    sitemap.xml         13 URLs – ohne die beiden Weiterleitungen,
+                        ohne Impressum und Datenschutz (noindex)
     robots.txt          verweist auf die Sitemap
     .htaccess           nur für den Fall eines Umzugs auf Apache-Webspace
 
@@ -132,6 +132,23 @@ ist mir beim Bauen prompt passiert: Die Beschreibungen im `<head>`
 standen zuerst von Hand in den Dateien und waren nach dem nächsten
 Durchlauf wieder überschrieben. Sie stehen jetzt als eigene Tabelle
 `BESCHREIBUNG` in `dienste.py`.
+
+### /webdesign/ ist die Ausnahme
+
+Feyza wollte am 16.12.2026, dass Webdesign, Kurzcheck, Barrierefreiheit
+und Umsetzung **unter einer Adresse** stehen. `/webdesign/` hat deshalb
+als einzige Leistungsseite vier Abschnitte: Der erste trägt die `h1`,
+die drei übrigen sind `h2` mit Sprungmarke (`#kurzcheck`,
+`#barrierefreiheit`, `#umsetzung`). Gebaut wird das aus `WEBDESIGN` in
+`dienste.py`, nicht aus `DIENSTE`.
+
+`/barrierefreiheit/` und `/umsetzung/` waren ein paar Stunden lang
+eigene Seiten. Sie sind jetzt **Weiterleitungen** – canonical auf die
+Sprungmarke, `noindex, follow`, `meta refresh` mit Zeit 0 und ein
+sichtbarer Link darunter. Die Zeit 0 ist nach WCAG 2.2.1 ausdrücklich
+erlaubt; verboten wären nur Verzögerungen zwischen 1 und 20 Sekunden.
+Löschen wäre einfacher gewesen, hätte aber vorhandene Verweise und
+Google-Treffer ins Leere laufen lassen.
 
 **Jede Inhaltsseite endet mit derselben Kontakttafel** („Reden wir über
 Ihre Website“). Drei Ausnahmen: `/kontakt/` (wäre ein Verweis auf sich

@@ -2,7 +2,7 @@
 import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block, SPALTEN
-from dienste import DIENSTE, KURZCHECK, BESCHREIBUNG
+from dienste import DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN, WEBDESIGN_EINLEITUNG
 
 check = io.open('check/index.html', encoding='utf-8').read()
 kopf_vorlage = re.search(r'<header class="kopf">.*?</header>', check, re.S).group(0)
@@ -42,7 +42,7 @@ def fuss(pre):
       <nav class="fuss-spalte" aria-labelledby="f-leistungen">
         <h2 id="f-leistungen">Leistungen</h2>
         <ul>
-          <li><a href="%(p)sbarrierefreiheit/">Barrierefreiheit</a></li>
+          <li><a href="%(p)swebdesign/#barrierefreiheit">Barrierefreiheit</a></li>
           <li><a href="%(p)swebdesign/">Webdesign</a></li>
           <li><a href="%(p)sseo/">SEO</a></li>
           <li><a href="%(p)ssocial-media/">Social Media</a></li>
@@ -154,3 +154,52 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
     seite(ordner, '%s – Allywerk, Köln' % entity_frei(titel),
           BESCHREIBUNG[ordner], inhalt)
     print('gebaut: /%s/' % ordner)
+
+# ------------------------------------------------- /webdesign/, vierteilig
+# Die einzige Seite mit mehreren Abschnitten. Der erste trägt die h1
+# „Webdesign", die drei übrigen sind h2 mit Sprungmarke.
+def wd_abschnitt(i, anker, titel, einleitung, punkte, knopf):
+    lis = "\n".join('        <li><strong>%s</strong> %s</li>' % (k, v) for k, v in punkte)
+    cta = ""
+    if knopf:
+        cta = ('\n      <p class="knopfzeile">\n        '
+               '<a class="knopf knopf--voll" href="%s">%s</a>\n      </p>' % knopf)
+    if i == 0:
+        kopfzeile = (
+            '      <p class="brotkrumen"><a href="../leistungen/">'
+            '<span aria-hidden="true">&larr;</span> Alle Leistungen</a></p>\n'
+            '      <div class="kopfzeile kopfzeile--breit">\n'
+            '        <div>\n'
+            '          <span class="augenbraue">Web &amp; App</span>\n'
+            '          <h1>Webdesign</h1>\n'
+            '        </div>\n'
+            '        <p>%s</p>\n'
+            '      </div>\n'
+            '      <div class="kopfzeile">\n'
+            '        <h2 id="t2-%s">%s</h2>\n'
+            '        <p>%s</p>\n'
+            '      </div>' % (WEBDESIGN_EINLEITUNG, anker, titel, einleitung))
+    else:
+        # Keine Augenbraue: Die h1 der Seite heißt schon Webdesign,
+        # ein „Webdesign" über jedem Abschnitt wäre dreimal dasselbe Wort.
+        kopfzeile = (
+            '      <div class="kopfzeile kopfzeile--breit">\n'
+            '        <div>\n'
+            '          <h2 id="t2-%s">%s</h2>\n'
+            '        </div>\n'
+            '        <p>%s</p>\n'
+            '      </div>' % (anker, titel, einleitung))
+    return (
+        '  <section class="abschnitt%s" id="%s" aria-labelledby="t2-%s">\n'
+        '    <div class="bahn">\n'
+        '%s\n'
+        '      <ul class="grenzen">\n'
+        '%s\n'
+        '      </ul>%s\n'
+        '    </div>\n'
+        '  </section>' % (' abschnitt--tint' if i % 2 else '', anker, anker,
+                          kopfzeile, lis, cta))
+
+inhalt_wd = "\n\n".join(wd_abschnitt(i, *a) for i, a in enumerate(WEBDESIGN))
+seite('webdesign', 'Webdesign – Allywerk, Köln', BESCHREIBUNG['webdesign'], inhalt_wd)
+print('gebaut: /webdesign/ mit %d Abschnitten' % len(WEBDESIGN))

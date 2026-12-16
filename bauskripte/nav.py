@@ -8,24 +8,25 @@ IC_UEBER = '<circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"
 IC_LEIST = '<path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z"/>'
 IC_KONT  = '<path d="M3.5 6h17v12h-17z"/><path d="m3.5 7 8.5 6 8.5-6"/>'
 
-# (Ordner, Name im Menü, Zusatz)
+# (Ziel relativ zur Wurzel, Name im Menü, Zusatz). Barrierefreiheit und
+# Umsetzung sind Abschnitte von /webdesign/, keine eigenen Seiten.
 SPALTEN = [
     ('web', 'Web &amp; App', [
-        ('check',          'Kurzcheck',                 'kostenlos'),
-        ('barrierefreiheit','Barrierefreiheit',          ''),
-        ('umsetzung',      'Umsetzung',                  ''),
-        ('webdesign',      'Webdesign',                  ''),
-        ('cms',            'Content-Management-System',  ''),
-        ('ux-ui',          'UX / UI',                    ''),
-        ('hosting',        'Hosting &amp; Domain',       ''),
+        ('webdesign/',                  'Webdesign',                 ''),
+        ('check/',                      'Kurzcheck',                 'kostenlos'),
+        ('webdesign/#barrierefreiheit', 'Barrierefreiheit',          ''),
+        ('webdesign/#umsetzung',        'Umsetzung',                 ''),
+        ('cms/',                        'Content-Management-System', ''),
+        ('ux-ui/',                      'UX / UI',                   ''),
+        ('hosting/',                    'Hosting &amp; Domain',      ''),
     ]),
     ('marketing', 'Marketing', [
-        ('seo',             'SEO',               ''),
-        ('social-media',    'Social Media',      ''),
-        ('texte-und-bilder','Texte und Bilder',  ''),
+        ('seo/',              'SEO',              ''),
+        ('social-media/',     'Social Media',     ''),
+        ('texte-und-bilder/', 'Texte und Bilder', ''),
     ]),
     ('ki', 'KI', [
-        ('ki-automatisierung', 'KI &amp; Automatisierung', 'neu'),
+        ('ki-automatisierung/', 'KI &amp; Automatisierung', 'neu'),
     ]),
 ]
 
@@ -39,9 +40,9 @@ def block(pre):
         z.append('            <div>')
         z.append('              <p class="nav-panel__titel" id="np-%s">%s</p>' % (schluessel, titel))
         z.append('              <ul aria-labelledby="np-%s">' % schluessel)
-        for ordner, name, zusatz in punkte:
+        for ziel, name, zusatz in punkte:
             extra = ' <span>%s</span>' % zusatz if zusatz else ''
-            z.append('                <li><a href="%s%s/">%s%s</a></li>' % (pre, ordner, name, extra))
+            z.append('                <li><a href="%s%s">%s%s</a></li>' % (pre, ziel, name, extra))
         z.append('              </ul>')
         z.append('            </div>')
     spalten = '\n'.join(z)
