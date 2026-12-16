@@ -26,4 +26,6 @@ Die Beschreibungen im `<head>` stehen als eigene Tabelle `BESCHREIBUNG`
 in `dienste.py` – automatisch gekürzte Einleitungen brachen mitten im
 Satz ab. **Nicht erzeugt** und also von Hand zu pflegen sind
 `/ueber/`, `/kontakt/`, `/check/`, Impressum und Datenschutz; von
-diesen Seiten werden nur Kopf, Fuß und Kontakttafel nachgezogen.
+diesen Seiten werden nur Kopf und Fuß nachgezogen. Die Kontakttafel
+am Seitenende bekommen sie nur, wenn sie nicht in `OHNE_TAFEL`
+stehen – Startseite, Impressum und Datenschutz stehen dort drin.

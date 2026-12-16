@@ -133,10 +133,12 @@ standen zuerst von Hand in den Dateien und waren nach dem nächsten
 Durchlauf wieder überschrieben. Sie stehen jetzt als eigene Tabelle
 `BESCHREIBUNG` in `dienste.py`.
 
-**Jede Seite endet mit derselben Kontakttafel** („Reden wir über Ihre
-Website“). Nur `/kontakt/` hat keine – dort wäre sie ein Verweis auf
-sich selbst. Die Startseite behält ihre eigene Tafel mit der
-Mailto-Adresse.
+**Jede Inhaltsseite endet mit derselben Kontakttafel** („Reden wir über
+Ihre Website“). Drei Ausnahmen: `/kontakt/` (wäre ein Verweis auf sich
+selbst), die Startseite (hat ihre eigene Tafel mit der Mailto-Adresse)
+und die beiden Rechtsseiten – ein Verkaufsaufruf unter Impressum und
+Datenschutzerklärung ist fehl am Platz. Gesteuert über `OHNE_TAFEL` in
+`bauskripte/bauen2.py`.
 
 ## Das Leistungen-Feld im Kopf
 

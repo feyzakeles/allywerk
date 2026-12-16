@@ -74,11 +74,14 @@ for ordner in ['ueber', 'kontakt']:
 # ---------------- übrige Seiten: Kopf neu, Schlussblock anhängen -----------
 UEBRIGE = {'index.html': '', 'check/index.html': '../',
            'impressum.html': './', 'datenschutz.html': './'}
+# Keine Kontakttafel bekommen: die Startseite (hat ihre eigene, mit der
+# Mailto-Adresse), /kontakt/ (wäre ein Verweis auf sich selbst) und die
+# beiden Rechtsseiten – dort ist ein Verkaufsaufruf fehl am Platz.
+OHNE_TAFEL = {'index.html', 'impressum.html', 'datenschutz.html'}
 for datei, pre in UEBRIGE.items():
     s = io.open(datei, encoding='utf-8').read()
     s = muster_nav.sub(lambda m: block(pre), s, count=1)
-    # Die Startseite hat ihre eigene Kontakttafel und braucht keine zweite.
-    if datei != 'index.html' and 't-schluss' not in s:
+    if datei not in OHNE_TAFEL and 't-schluss' not in s:
         s = s.replace('\n</main>', '\n\n' + schluss(pre) + '\n\n</main>')
     io.open(datei, 'w', encoding='utf-8').write(s)
     print('aktualisiert: %s' % datei)
