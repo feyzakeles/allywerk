@@ -28,7 +28,7 @@ KACHELN = [
   'Beitr&auml;ge nach Redaktionsplan, mit Alternativtext und Untertiteln. Dieselbe Sorgfalt wie auf Ihrer Website.'),
  ('ki-automatisierung', 'KI &amp; Automatisierung', 'neu', ' leistung--mint',
   '<rect x="5" y="7" width="14" height="11" rx="2.5"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/>',
-  'Wiederkehrende Arbeit an kleine Programme abgeben. Entw&uuml;rfe darf die Maschine liefern, freigegeben wird von Hand.'),
+  'Pr&uuml;fungen, die bei jeder &Auml;nderung mitlaufen. Alternativtexte, die das Feld vorschl&auml;gt. Entworfen von der Maschine, freigegeben von Hand.'),
 ]
 
 def kachel(ordner, titel, pille, extra, pfad, text):

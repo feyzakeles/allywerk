@@ -93,13 +93,14 @@ DIENSTE = [
   None),
 
  ('ki-automatisierung', 'KI', 'KI &amp; Automatisierung',
-  'Wiederkehrende Arbeit an kleine Programme abgeben &ndash; mit einem Menschen, der freigibt.',
+  'Wiederkehrende Arbeit an kleine Programme abgeben &ndash; und die Maschine entwerfen lassen, was ein Mensch freigibt.',
   'neu',
-  'Vieles, was jede Woche gleich abl&auml;uft, muss kein Mensch tun. Der Kurzcheck auf dieser Seite ist so ein Fall: ein Pr&uuml;fdienst, der in Sekunden antwortet, von mir gebaut. Vergleichbares l&auml;sst sich f&uuml;r Ihre Abl&auml;ufe einrichten.',
-  [('Wiederkehrende Arbeit', 'Auswertungen, Pr&uuml;fl&auml;ufe, Berichte, Exporte &ndash; was jede Woche in derselben Reihenfolge passiert, kann ein kleines Programm &uuml;bernehmen.'),
-   ('Werkzeuge nach Ma&szlig;', 'Keine Standardl&ouml;sung mit Monatsgeb&uuml;hr, sondern etwas, das genau Ihren Ablauf abbildet und Ihnen geh&ouml;rt.'),
-   ('KI mit Mensch dahinter', 'Entw&uuml;rfe f&uuml;r Texte, Beschreibungen oder Alternativtexte kann ein Sprachmodell liefern. Ver&ouml;ffentlicht wird nichts, was nicht jemand gelesen hat &ndash; erfundene Zahlen und falsche Bildbeschreibungen kosten mehr, als sie sparen.'),
-   ('Was ich nicht mache', 'Keine Chatbots, die Kundenfragen raten. Und nichts, was personenbezogene Daten an einen Dienst schickt, ohne dass das in Ihrer Datenschutzerkl&auml;rung steht.')],
+  'Der Kurzcheck auf dieser Website pr&uuml;ft eine Startseite in 1,7 Sekunden und legt das Ergebnis als PDF hin. Dahinter sitzt niemand: Ich habe ihn einmal gebaut, seitdem l&auml;uft er. Genau diese Art von Arbeit nehme ich auch Ihnen ab.',
+  [('Pr&uuml;fen, ohne daran zu denken', 'Bei jeder &Auml;nderung an Ihrer Website l&auml;uft die Pr&uuml;fung automatisch mit: Kontraste, Alternativtexte, &Uuml;berschriften, Ladezeit. Sie erfahren von einem Fehler, bevor Ihre Besucher ihn finden.'),
+   ('Alternativtexte, die schon im Feld stehen', 'In einem Redaktionsbereich, den ich baue, l&auml;sst sich ein Bild ohne Alternativtext nicht speichern. Ein Sprachmodell kann dort einen Vorschlag hineinschreiben &ndash; Sie lesen ihn, &auml;ndern ihn, geben ihn frei. Das ist der Unterschied zwischen Hilfe und Behauptung.'),
+   ('Wiederkehrende Handgriffe', 'Monatsberichte zusammenstellen, Daten aus einem System ins n&auml;chste tragen, Beitr&auml;ge vorbereiten, Dateien ablegen. Wenn Sie den Ablauf in f&uuml;nf S&auml;tzen beschreiben k&ouml;nnen, kann ein kleines Programm ihn &uuml;bernehmen.'),
+   ('Ein Werkzeug, kein Abonnement', 'Sie bekommen etwas, das genau Ihren Ablauf abbildet, statt einer Standardl&ouml;sung mit Monatsgeb&uuml;hr. Der Code geh&ouml;rt Ihnen &ndash; auch dann, wenn Sie morgen jemand anderen damit weiterarbeiten lassen.'),
+   ('Was ich nicht mache', 'Keine Chatbots, die Kundenfragen raten: Eine falsch beantwortete Frage kostet mehr als eine unbeantwortete. Keine Texte, die ungelesen online gehen. Und nichts, was personenbezogene Daten an einen fremden Dienst schickt, ohne dass es in Ihrer Datenschutzerkl&auml;rung steht.')],
   'Dar&uuml;ber sprechen'),
 ]
 
@@ -121,5 +122,5 @@ BESCHREIBUNG = {
  'seo': 'Technisches und inhaltliches SEO: Ladezeit, Seitenstruktur, Titel und Überschriften – ohne Tricks und ohne gekaufte Verlinkungen. Köln.',
  'social-media': 'Beiträge nach Redaktionsplan, mit Alternativtext und Untertiteln. Dieselbe Sorgfalt wie auf Ihrer Website. Köln.',
  'texte-und-bilder': 'Texte in klaren Sätzen ohne Werbesprache, Bilder zugeschnitten, komprimiert und mit Alternativtext. Auf Wunsch in leichter Sprache. Köln.',
- 'ki-automatisierung': 'Wiederkehrende Arbeit an kleine Programme abgeben: Auswertungen, Prüfläufe, Berichte. KI liefert Entwürfe, freigegeben wird von Hand. Köln.',
+ 'ki-automatisierung': 'Prüfungen, die bei jeder Änderung mitlaufen, und Alternativtexte, die das Feld vorschlägt. KI entwirft, freigegeben wird von Hand. Köln.',
 }
