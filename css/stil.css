@@ -320,12 +320,52 @@ img,svg{max-width:100%}
 
 .hero__tafel::after{animation:schein-setzt-sich .9s ease-out both}
 
+/* Die Prüfung läuft einmal durch, statt nur aufzublenden: Zeile für
+   Zeile, dazu ein Fortschrittsbalken in der Leiste, und am Ende springt
+   die Adresszeile auf das Ergebnis um. Zusammen 4,0 Sekunden.
+
+   Warum genau einmal und warum unter fünf Sekunden: WCAG 2.2.2 verlangt
+   einen Schalter zum Anhalten erst für Bewegung, die länger als fünf
+   Sekunden von allein läuft und neben anderem Inhalt steht. Was einmal
+   läuft und steht, fällt nicht darunter. Eine Schleife wäre der zweite
+   Graubereich auf dieser Seite gewesen – einer reicht. */
 .fenster__inhalt > *{animation:zeile-auf .45s ease-out both}
-.fenster__inhalt > :nth-child(1){animation-delay:.25s}
-.fenster__inhalt > :nth-child(2){animation-delay:.42s}
-.fenster__inhalt > :nth-child(3){animation-delay:.59s}
-.fenster__inhalt > :nth-child(4){animation-delay:.76s}
-.fenster__inhalt > :nth-child(5){animation-delay:.95s}
+.fenster__inhalt > :nth-child(1){animation-delay:.5s}
+.fenster__inhalt > :nth-child(2){animation-delay:1.1s}
+.fenster__inhalt > :nth-child(3){animation-delay:1.7s}
+.fenster__inhalt > :nth-child(4){animation-delay:2.3s}
+.fenster__inhalt > :nth-child(5){animation-delay:3s}
+
+/* Der gefundene Fehler bekommt einen einzigen Herzschlag, sobald seine
+   Zeile steht. Nicht blinken – einmal aufleuchten und gut. */
+@keyframes befund-blitz{
+  0%,100%{box-shadow:0 0 0 0 rgba(154,43,22,0)}
+  35%{box-shadow:0 0 0 7px rgba(154,43,22,.2)}
+}
+.fenster__inhalt > :nth-child(3) .zeile__symbol{
+  animation:befund-blitz 1.1s 2.1s ease-out both;
+}
+
+/* Fortschrittsbalken auf der Unterkante der Leiste. Grundzustand ist der
+   volle Balken: Ohne Bewegung steht er gefüllt da, statt zu fehlen. */
+.fenster__leiste{position:relative}
+.fenster__balken{
+  position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:var(--teal);transform-origin:left;
+  animation:balken-laeuft 3.2s .3s ease-out both;
+}
+@keyframes balken-laeuft{ from{scale:0 1} }
+
+/* Adresszeile: „prüft …“ weicht dem Ergebnis. Beide liegen übereinander,
+   damit die Leiste ihre Breite nicht ändert. Grundzustand ist auch hier
+   das Ende – ohne Bewegung steht gleich das Ergebnis da. */
+.fenster__adresse{display:inline-grid}
+.fenster__adresse > span{grid-area:1/1}
+.fenster__lauf{opacity:0;animation:lauf-weg .45s 3.4s ease-out both}
+.fenster__fertig{color:var(--teal);font-weight:600;
+  animation:fertig-her .45s 3.55s ease-out both}
+@keyframes lauf-weg{ from{opacity:1} 55%{opacity:1} to{opacity:0} }
+@keyframes fertig-her{ from{opacity:0} }
 
 /* Tiefe beim Scrollen: drei Ebenen laufen verschieden schnell.
 

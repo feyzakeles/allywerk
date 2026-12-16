@@ -135,12 +135,19 @@
             </div>
           </div>
 
-          <div class="fenster" role="img" aria-label="Beispiel aus einem Prüfbericht: Kontrast 7,2 zu 1 erfüllt, Alternativtexte vollständig, Formularfeld ohne Beschriftung nicht erfüllt, Fokusrahmen sichtbar.">
+          <div class="fenster" role="img" aria-label="Beispiel aus einem Prüfbericht, drei von vier Punkten erfüllt: Kontrast Fließtext 7,2 zu 1 erfüllt, Alternativtexte vollständig, Formularfeld ohne Beschriftung nicht erfüllt nach Kriterium 1.3.1, Bedienung mit der Tastatur von Hand geprüft und erfüllt.">
             <div class="fenster__leiste" aria-hidden="true">
               <span class="fenster__punkt"></span>
               <span class="fenster__punkt"></span>
               <span class="fenster__punkt"></span>
-              <span class="fenster__adresse">prüfung · startseite</span>
+              <!-- Zwei Zustände übereinander: Während die Zeilen auflaufen,
+                   steht „prüft“ da, am Ende das Ergebnis. Ohne Bewegung
+                   (prefers-reduced-motion) steht gleich das Ergebnis. -->
+              <span class="fenster__adresse">
+                <span class="fenster__lauf">pr&uuml;ft &middot; startseite</span>
+                <span class="fenster__fertig">3 von 4 erf&uuml;llt</span>
+              </span>
+              <span class="fenster__balken"></span>
             </div>
             <div class="fenster__inhalt" aria-hidden="true">
               <p class="zeile zeile--ok"><span class="zeile__symbol">✓</span> Kontrast Fließtext <span class="zeile__wert">7,2:1</span></p>
