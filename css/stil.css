@@ -1291,3 +1291,68 @@ footer strong{color:var(--ink)}
     radial-gradient(38% 30% at 84% 78%,rgba(255,255,255,.10),transparent 70%);
   animation:wolken-c 41s ease-in-out infinite;
 }
+
+/* ------------------------------------------- Licht, das dem Zeiger folgt */
+/* Die Stelle setzt js/leuchten.js über zwei Variablen, gezeichnet wird
+   hier. Grundzustand ist unsichtbar: ohne Skript, ohne Maus und bei
+   prefers-reduced-motion bleibt die Ebene aus.
+   Deckkraft bewusst niedriger als bei den wandernden Wolken – dieses
+   Licht kann direkt unter der Überschrift stehen, die Wolken nicht. */
+.hero__tafel{--maus-x:50%;--maus-y:38%}
+.hero__leuchten{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:radial-gradient(26rem 26rem at var(--maus-x) var(--maus-y),
+    rgba(198,170,240,.15),rgba(255,255,255,.05) 40%,transparent 68%);
+  transition:opacity .45s ease;
+}
+.hero__tafel--leuchtet .hero__leuchten{opacity:1}
+
+/* ------------------------------------------ Leistungsbündel im Kopfbereich */
+/* Vier Karten, leicht gegeneinander versetzt und gedreht – ein Stapel,
+   den man aufgefächert sieht. Unter 62rem stehen sie gerade untereinander:
+   Auf einem schmalen Schirm ist Überlappung nur im Weg. */
+.buendel{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.buendel__karte{
+  display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;row-gap:.2rem;
+  align-items:center;text-decoration:none;
+  background:var(--karte);color:var(--ink);
+  border:1px solid var(--rahmen);border-radius:var(--radius);
+  padding:1rem 1.15rem;box-shadow:0 18px 40px -22px rgba(0,0,0,.55);
+  transition:translate .2s ease,rotate .2s ease,box-shadow .2s ease;
+}
+.buendel__icon{
+  grid-row:1 / span 2;flex:none;width:2.4rem;height:2.4rem;border-radius:var(--radius-klein);
+  display:grid;place-items:center;background:var(--lila);color:var(--violett-hell);
+}
+.buendel__icon svg{width:1.3rem;height:1.3rem;stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.buendel__karte strong{font-size:1.02rem;align-self:end}
+.buendel__zeile{font-size:.86rem;color:var(--ink-soft);align-self:start}
+
+@media (min-width:62rem){
+  /* Alle Karten in dieselbe Rasterzelle, dann einzeln versetzt. */
+  .buendel{display:grid;gap:0;padding-block:1.5rem}
+  .buendel__fach{grid-area:1/1}
+  .buendel__fach:nth-child(1) .buendel__karte{translate:0 -7.5rem;rotate:-2.2deg}
+  .buendel__fach:nth-child(2) .buendel__karte{translate:2.2rem -2.5rem;rotate:1.4deg}
+  .buendel__fach:nth-child(3) .buendel__karte{translate:-1.4rem 2.5rem;rotate:-1.1deg}
+  .buendel__fach:nth-child(4) .buendel__karte{translate:1.2rem 7.5rem;rotate:2deg}
+  .buendel__fach:nth-child(1){z-index:4}
+  .buendel__fach:nth-child(2){z-index:3}
+  .buendel__fach:nth-child(3){z-index:2}
+  .buendel__fach:nth-child(4){z-index:1}
+
+  /* Angefasst oder mit der Tastatur erreicht: nach vorn, gerade gestellt,
+     angehoben. Das Geraderücken ist nicht Zierde – eine Karte, die halb
+     hinter einer anderen liegt, verstößt gegen WCAG 2.4.11. */
+  .buendel__fach:hover,
+  .buendel__fach:focus-within{z-index:9}
+  .buendel__fach:hover .buendel__karte,
+  .buendel__fach:focus-within .buendel__karte{
+    rotate:0deg;box-shadow:0 26px 54px -20px rgba(0,0,0,.6);
+  }
+  .buendel__fach:nth-child(1):is(:hover,:focus-within) .buendel__karte{translate:0 -8rem}
+  .buendel__fach:nth-child(2):is(:hover,:focus-within) .buendel__karte{translate:2.2rem -3rem}
+  .buendel__fach:nth-child(3):is(:hover,:focus-within) .buendel__karte{translate:-1.4rem 3rem}
+  .buendel__fach:nth-child(4):is(:hover,:focus-within) .buendel__karte{translate:1.2rem 8rem}
+}

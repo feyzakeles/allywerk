@@ -128,6 +128,10 @@
              die Bewegung nicht mit der drehenden Ebene darunter deckt.
              Rein schmückend, deshalb aria-hidden und ohne Inhalt. -->
         <div class="hero__wolken" aria-hidden="true"></div>
+        <!-- Licht, das dem Zeiger folgt. Steht auf unsichtbar, bis das
+             Skript es freischaltet – ohne Maus und ohne JavaScript bleibt
+             es aus, statt irgendwo stehenzubleiben. -->
+        <div class="hero__leuchten" aria-hidden="true"></div>
         <div class="hero__raster">
           <div>
             <p class="hero__augen">Zugänglichkeit · Auffindbarkeit · Köln</p>
@@ -139,28 +143,42 @@
             </div>
           </div>
 
-          <div class="fenster" role="img" aria-label="Beispiel aus einem Prüfbericht, drei von vier Punkten erfüllt: Kontrast Fließtext 7,2 zu 1 erfüllt, Alternativtexte vollständig, Formularfeld ohne Beschriftung nicht erfüllt nach Kriterium 1.3.1, Bedienung mit der Tastatur von Hand geprüft und erfüllt.">
-            <div class="fenster__leiste" aria-hidden="true">
-              <span class="fenster__punkt"></span>
-              <span class="fenster__punkt"></span>
-              <span class="fenster__punkt"></span>
-              <!-- Zwei Zustände übereinander: Während die Zeilen auflaufen,
-                   steht „prüft“ da, am Ende das Ergebnis. Ohne Bewegung
-                   (prefers-reduced-motion) steht gleich das Ergebnis. -->
-              <span class="fenster__adresse">
-                <span class="fenster__lauf">pr&uuml;ft &middot; startseite</span>
-                <span class="fenster__fertig">3 von 4 erf&uuml;llt</span>
-              </span>
-              <span class="fenster__balken"></span>
-            </div>
-            <div class="fenster__inhalt" aria-hidden="true">
-              <p class="zeile zeile--ok"><span class="zeile__symbol">✓</span> Kontrast Fließtext <span class="zeile__wert">7,2:1</span></p>
-              <p class="zeile zeile--ok"><span class="zeile__symbol">✓</span> Alternativtexte <span class="zeile__wert">18/18</span></p>
-              <p class="zeile zeile--fehler"><span class="zeile__symbol">!</span> Feld ohne Beschriftung <span class="zeile__wert">1.3.1</span></p>
-              <p class="zeile zeile--ok"><span class="zeile__symbol">✓</span> Mit Tastatur bedienbar <span class="zeile__wert">von Hand</span></p>
-              <span class="fokusprobe">Weiter <small>Fokus sichtbar</small></span>
-            </div>
-          </div>
+          <!-- Vier Leistungen statt eines Prüfberichts: Der Kopfbereich
+               soll zeigen, dass es hier nicht nur um Barrierefreiheit geht.
+               Die Karten liegen übereinander wie ein aufgefächerter Stapel.
+               Wichtig dabei: Wer mit der Tastatur hineingeht, bekommt die
+               Karte nach vorn und gerade gestellt – eine Karte, die halb
+               hinter einer anderen liegt, verletzt WCAG 2.4.11. -->
+          <ul class="buendel">
+            <li class="buendel__fach">
+              <a class="buendel__karte" href="webdesign/">
+                <span class="buendel__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9h18M8 9v10"/></svg></span>
+                <strong>Webdesign</strong>
+                <span class="buendel__zeile">Neu gebaut, zug&auml;nglich von der ersten Zeile an.</span>
+              </a>
+            </li>
+            <li class="buendel__fach">
+              <a class="buendel__karte" href="webdesign/#barrierefreiheit">
+                <span class="buendel__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+                <strong>Barrierefreiheit</strong>
+                <span class="buendel__zeile">45 Pr&uuml;fpunkte nach WCAG 2.2 AA, von Hand.</span>
+              </a>
+            </li>
+            <li class="buendel__fach">
+              <a class="buendel__karte" href="seo/">
+                <span class="buendel__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="m6 15 4-4 3 3 5-6"/><path d="M18 8h-3M18 8v3"/></svg></span>
+                <strong>SEO</strong>
+                <span class="buendel__zeile">Damit Google versteht, worum es geht.</span>
+              </a>
+            </li>
+            <li class="buendel__fach">
+              <a class="buendel__karte" href="social-media/">
+                <span class="buendel__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+                <strong>Social Media</strong>
+                <span class="buendel__zeile">Beitr&auml;ge mit Alternativtext und Untertiteln.</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
@@ -448,6 +466,7 @@
 
 <script src="js/navigation.js" defer></script>
 <script src="js/leiste.js" defer></script>
+<script src="js/leuchten.js" defer></script>
 <script src="js/statistik.js" defer></script>
 </body>
 </html>
