@@ -385,18 +385,22 @@ img,svg{max-width:100%}
 
    46 Sekunden fuer eine Bahn, dann zurueck. Nachgemessen ueber vier
    Phasen: der schlechteste Kontrast schwankt dabei kaum. */
-/* Die Farbe wandert einmal durch den Farbkreis: zwei Minuten fuer eine
-   Runde, also fuenfzehn Sekunden je Station. hue-rotate laesst die
-   Helligkeit weitgehend stehen - ueber acht Stationen gemessen faellt
-   der schlechteste Textkontrast nie unter 5,39:1.
+/* Die Farbe atmet, sie dreht sich nicht durch. Der volle Farbkreis war
+   einmal gebaut und wieder verworfen: Er fuehrt zwangslaeufig durch
+   Gelb, Braun und Gruen, waehrend Knopf und Symbole violett und teal
+   bleiben - die Schrift blieb lesbar, die Marke nicht.
 
-   Was es nicht stehen laesst, ist die Marke: Zwischen 135 und 225 Grad
-   ist der Kopfbereich braun und gruen, waehrend Knopf und Symbole
-   violett und teal bleiben. Wer das enger haben will, dreht die 360
-   herunter - 40deg bleibt im violetten Bereich, 70deg geht bis ins
-   Blaue. Mit 'alternate' hinter der Dauer pendelt es dann hin und her,
-   statt zu springen. */
-@keyframes farbe-wandert{ to{filter:hue-rotate(360deg)} }
+   Der Bogen geht stattdessen 26 Grad ins Blaue und 8 Grad ins Warme.
+   Beide Enden liegen in derselben Farbgruppe wie der Grundton; Magenta
+   faengt erst bei etwa 40 Grad an, Gelb bei 150.
+
+   from und to stehen beide da, und 'alternate' pendelt zwischen ihnen.
+   Ohne Animation - bei prefers-reduced-motion - gilt filter:none, also
+   genau der Grundton, auf dem die Kontraste gemessen sind. */
+@keyframes farbe-wandert{
+  from{filter:hue-rotate(-26deg)}
+  to  {filter:hue-rotate(8deg)}
+}
 @keyframes baender-ziehen{
   from{translate:0 -5%;scale:1.02}
   to  {translate:0 5%;scale:1.16}
@@ -419,7 +423,7 @@ img,svg{max-width:100%}
       #453769  90%,
       #241c53 100%);
   animation:baender-ziehen 46s ease-in-out infinite alternate,
-            farbe-wandert 120s linear infinite;
+            farbe-wandert 40s ease-in-out infinite alternate;
 }
 .hero__raster{max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
 .hero__tafel::after{
