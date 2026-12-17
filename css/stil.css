@@ -357,8 +357,33 @@ img,svg{max-width:100%}
    .hero__tafel und decken dadurch jetzt die volle Breite. */
 .hero{padding-block:0}
 .hero > .bahn{max-width:none;padding-inline:0}
+/* Der Hintergrund: waagerechte Bänder mit einem warmen Fleck oben, nach
+   einer Vorlage gebaut und nicht abfotografiert. Die Vorlage war ein
+   Stockfoto; ihre Bandstruktur und ihr Verlauf sind hier als CSS
+   nachgezogen - keine Datei, keine Lizenzfrage, und auf jeder Breite
+   gestochen statt hochskaliert.
+
+   Zwei Dinge sind mit Absicht anders als in der Vorlage: Die Bänder
+   sind dunkler (die hellsten Stellen der Vorlage tragen die
+   Vorspannfarbe nur mit 3,9:1 - nötig sind 4,5), und der Blauanteil
+   bleibt oben, damit die Fläche violett bleibt und nicht grau wird. */
 .hero__tafel{
-  background:var(--verlauf);color:var(--auf-violett);
+  background:
+    radial-gradient(54% 44% at 62% 22%,rgba(228,182,172,.13),transparent 64%),
+    linear-gradient(100deg,rgba(18,11,42,.46) 0%,rgba(18,11,42,.12) 42%,transparent 62%),
+    linear-gradient(to bottom,
+      #221a52   0%,
+      #2e2359  10%,
+      #45366a  20%,
+      #352a60  31%,
+      #272055  46%,
+      #262053  52%,
+      #332a5f  61%,
+      #1a1348  73%,
+      #302561  82%,
+      #453769  90%,
+      #241c53 100%);
+  color:var(--auf-violett);
   padding-block:clamp(3rem,7vw,5.5rem);
   position:relative;overflow:hidden;
 }
@@ -550,18 +575,6 @@ img,svg{max-width:100%}
    6,52:1 stehen. Genau darauf bin ich am 16.12.2026 hereingefallen und
    hatte die Deckkraft daraufhin grundlos halbiert.
    Die Regel bei prefers-reduced-motion weiter oben schaltet beides ab. */
-@keyframes wolken-a{ 50%{scale:1.12} to{rotate:360deg} }
-/* Die zweite Ebene dreht nicht, sie wandert – auf einer geschlossenen
-   Bahn, damit sie dort endet, wo sie angefangen hat, und der Übergang
-   bei jedem Umlauf unsichtbar bleibt. */
-@keyframes wolken-c{
-  0%  {translate:0 0;        scale:1}
-  25% {translate:5% -4%;     scale:1.08}
-  50% {translate:-3% 5%;     scale:1.03}
-  75% {translate:-6% -3%;    scale:1.09}
-  100%{translate:0 0;        scale:1}
-}
-
 /* Die Hintergrundebene. Absichtlich weit größer als die Tafel: bei Faktor 0,5
    zieht sie über den Scrollweg um 35vh nach, und ohne Überstand käme oben die
    nackte Tafel zum Vorschein. overflow:hidden der Tafel beschneidet sie.
@@ -572,9 +585,9 @@ img,svg{max-width:100%}
   background:
     radial-gradient(44% 32% at 24% 38%,rgba(255,255,255,.13),transparent 70%),
     radial-gradient(40% 28% at 76% 64%,rgba(255,255,255,.10),transparent 70%);
-  animation:grund-tiefe linear both, wolken-a 64s linear infinite;
-  animation-timeline:scroll(root), auto;
-  animation-range:0 70vh, normal;
+  animation:grund-tiefe linear both;
+  animation-timeline:scroll(root);
+  animation-range:0 70vh;
 }
 
 /* Hier wird NICHT gedreht: ::after ist ein kreisrunder Lichtfleck mit
@@ -1200,18 +1213,6 @@ footer strong{color:var(--ink)}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .ablauf--leiste .schritt--an::before{
     background:var(--teal);color:var(--teal-ink)}
-}
-
-/* Die wandernde Lichtebene über dem Grundverlauf. Weit größer als die
-   Tafel, damit beim Wandern oben keine Kante auftaucht; overflow:hidden
-   der Tafel beschneidet sie. z-index 0, der Inhalt liegt auf 1. */
-.hero__wolken{
-  position:absolute;inset:-25%;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(34% 30% at 18% 22%,rgba(255,255,255,.14),transparent 68%),
-    radial-gradient(30% 26% at 62% 18%,rgba(190,160,235,.16),transparent 70%),
-    radial-gradient(38% 30% at 84% 78%,rgba(255,255,255,.10),transparent 70%);
-  animation:wolken-c 41s ease-in-out infinite;
 }
 
 /* ------------------------------------------- Licht, das dem Zeiger folgt */
