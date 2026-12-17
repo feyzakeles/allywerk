@@ -246,18 +246,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
           </ul>
         </div>
 
-        <!-- Anhalten. Im Kopfbereich laufen zwei Bewegungen von allein –
-             der Bandverlauf – und zwar länger als fünf Sekunden.
-             WCAG 2.2.2 verlangt dafür eine Möglichkeit, ihn zu stoppen.
-             Der Knopf hält ihn an und schaltet das Licht an der Maus
-             ab; die Wahl bleibt gespeichert.
-             Er steht mit `hidden` im HTML: ohne JavaScript gäbe es
-             nichts anzuhalten und also auch nichts zu drücken. -->
-        <button class="ruhe-knopf" type="button" hidden>
-          <svg class="ruhe-knopf__halt" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-          <svg class="ruhe-knopf__lauf" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          <span id="ruhe-wort">Bewegung anhalten</span>
-        </button>
       </div>
     </div>
   </section>

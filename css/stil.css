@@ -419,37 +419,30 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   position:relative;overflow:hidden;
 }
 
-/* Der Bandverlauf liegt auf einer eigenen Ebene und zieht langsam durch.
-   Bewegt werden translate und scale - beides erledigt der Compositor.
-   Wuerde stattdessen background-position wandern, muesste der Browser bei
-   jedem Bild die ganze Tafel neu zeichnen.
+/* Der Bandverlauf liegt auf einer eigenen Ebene. Er setzt sich beim
+   Laden einmal: Die Baender fahren ein Stueck herunter, die Farbe kippt
+   aus dem Blauen in den Grundton. Nach gut vier Sekunden steht alles.
 
-   Die Ebene ist oben und unten groesser als die Tafel, sonst kaeme beim
-   Ziehen eine Kante zum Vorschein; overflow:hidden der Tafel beschneidet
-   sie.
+   Warum einmalig und nicht endlos: Bewegung, die von allein laeuft und
+   laenger als fuenf Sekunden dauert, braucht nach WCAG 2.2.2 einen
+   Schalter zum Anhalten. Der Schalter sollte weg - also hoert die
+   Bewegung vorher von selbst auf. Unter fuenf Sekunden greift die Regel
+   nicht.
 
-   46 Sekunden fuer eine Bahn, dann zurueck. Nachgemessen ueber vier
-   Phasen: der schlechteste Kontrast schwankt dabei kaum. */
-/* Die Farbe atmet, sie dreht sich nicht durch. Der volle Farbkreis war
-   einmal gebaut und wieder verworfen: Er fuehrt zwangslaeufig durch
-   Gelb, Braun und Gruen, waehrend Knopf und Symbole violett und teal
-   bleiben - die Schrift blieb lesbar, die Marke nicht.
+   Bewegt werden translate, scale und filter - das erledigt der
+   Compositor. Wuerde stattdessen background-position wandern, muesste
+   der Browser bei jedem Bild die ganze Tafel neu zeichnen.
 
-   Der Bogen geht stattdessen 26 Grad ins Blaue und 8 Grad ins Warme.
-   Beide Enden liegen in derselben Farbgruppe wie der Grundton; Magenta
-   faengt erst bei etwa 40 Grad an, Gelb bei 150.
+   Die Ebene ist oben und unten groesser als die Tafel, sonst kaeme
+   beim Einfahren eine Kante zum Vorschein; overflow:hidden der Tafel
+   beschneidet sie.
 
-   from und to stehen beide da, und 'alternate' pendelt zwischen ihnen.
-   Ohne Animation - bei prefers-reduced-motion - gilt filter:none, also
-   genau der Grundton, auf dem die Kontraste gemessen sind. */
-@keyframes farbe-wandert{
-  from{filter:hue-rotate(-26deg)}
-  to  {filter:hue-rotate(8deg)}
-}
-@keyframes baender-ziehen{
-  from{translate:0 -5%;scale:1.02}
-  to  {translate:0 5%;scale:1.16}
-}
+   Der Endzustand steht in der Grundregel, der Versatz nur im from{}:
+   ohne Animation - bei prefers-reduced-motion - gilt filter:none und
+   kein Versatz, also genau der Grundton, auf dem die Kontraste
+   gemessen sind. */
+@keyframes farbe-setzt-sich{ from{filter:hue-rotate(-26deg)} }
+@keyframes baender-setzen{ from{translate:0 -4.5%;scale:1.02} }
 .hero__grund{
   position:absolute;inset:-18% 0;z-index:0;pointer-events:none;
   background:
@@ -467,8 +460,8 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
       #302561  82%,
       #453769  90%,
       #241c53 100%);
-  animation:baender-ziehen 46s ease-in-out infinite alternate,
-            farbe-wandert 40s ease-in-out infinite alternate;
+  animation:baender-setzen 3.8s cubic-bezier(.22,1,.36,1) both,
+            farbe-setzt-sich 4.4s ease-out both;
 }
 .hero__raster{max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
 .hero__tafel::after{
@@ -1404,47 +1397,6 @@ footer strong{color:var(--ink)}
   .buendel__fach:nth-child(2):is(:hover,:focus-within) .buendel__karte{translate:2.2rem -3rem}
   .buendel__fach:nth-child(3):is(:hover,:focus-within) .buendel__karte{translate:-1.4rem 3rem}
   .buendel__fach:nth-child(4):is(:hover,:focus-within) .buendel__karte{translate:1.2rem 8rem}
-}
-
-/* ---------- Bewegung anhalten ----------
-   Im Kopfbereich läuft der Bandverlauf von allein, und zwar länger als
-   fünf Sekunden. WCAG 2.2.2 verlangt dafür eine Möglichkeit, ihn zu
-   stoppen.
-
-   Angehalten wird mit animation-play-state, nicht mit animation:none –
-   pausiert steht jede Ebene da, wo sie gerade war, statt in den
-   Anfangszustand zurückzuspringen. Die Scroll-Animationen (Parallaxe)
-   bleiben unberührt: Die laufen nicht von allein, sondern folgen dem
-   Finger, und eingefroren wären sie kaputt.
-
-   Das Licht an der Maus geht mit aus. Es läuft zwar nicht von allein,
-   ist aber dieselbe Art von Unruhe. */
-.ruhe-knopf{
-  position:absolute;right:clamp(1rem,4vw,2rem);bottom:1rem;z-index:5;
-  display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
-  min-height:2.25rem;padding:0 .85rem;border-radius:999px;
-  /* Fuellung dunkel, Rand hell: Der Umriss muss sich mit 3:1 von der
-     Flaeche daneben abheben (WCAG 1.4.11). Mit .4 waren es 1,6:1. */
-  background:rgba(12,8,30,.78);color:#fff;
-  border:1px solid rgba(255,255,255,.72);
-  font:inherit;font-size:.78rem;font-weight:600;
-}
-.ruhe-knopf:hover{background:rgba(14,9,34,.82)}
-.ruhe-knopf:focus-visible{outline-color:#6ee0c0}
-.ruhe-knopf svg{width:.95rem;height:.95rem;flex:none;
-  stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ruhe-knopf__lauf{fill:currentColor;stroke-width:1}
-.ruhe-knopf__lauf{display:none}
-:root.ruhe .ruhe-knopf__halt{display:none}
-:root.ruhe .ruhe-knopf__lauf{display:block}
-
-:root.ruhe .hero__grund{animation-play-state:paused}
-:root.ruhe .hero__leuchten{display:none}
-
-/* Auf schmalen Schirmen steht der Knopf unter dem Inhalt statt in der
-   Ecke - in der Ecke läge er sonst über der letzten Karte. */
-@media (max-width:61.99rem){
-  .ruhe-knopf{position:static;margin:1.6rem 0 0 clamp(1rem,4vw,2rem)}
 }
 
 /* ------------------------------------------------------------------ Kachelwand

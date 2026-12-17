@@ -47,39 +47,3 @@
   setzen();
 })();
 
-/* Bewegung anhalten.
-   Im Kopfbereich läuft der Bandverlauf von allein, und zwar länger als
-   fünf Sekunden. WCAG 2.2.2 verlangt dafür eine Möglichkeit, ihn zu
-   stoppen.
-
-   Der Knopf steht mit `hidden` im HTML. Ohne JavaScript gäbe es nichts
-   anzuhalten: Dann liefen die Animationen zwar trotzdem, aber ein Knopf,
-   der nichts tut, wäre schlimmer als keiner – und wer Bewegung
-   grundsätzlich abbestellt hat, ist über prefers-reduced-motion schon
-   bedient, ganz ohne Skript.
-
-   Die Wahl bleibt gespeichert, wie beim Thema. Wer die Seite anhält,
-   will sie beim nächsten Besuch nicht wieder tanzen sehen. */
-(function () {
-  var knopf = document.querySelector('.ruhe-knopf');
-  var wort  = document.getElementById('ruhe-wort');
-  if (!knopf || !wort) return;
-
-  var wurzel = document.documentElement;
-  var still = false;
-  try { still = localStorage.getItem('allywerk-ruhe') === 'ja'; } catch (e) {}
-
-  function zeigen() {
-    wurzel.classList.toggle('ruhe', still);
-    wort.textContent = still ? 'Bewegung abspielen' : 'Bewegung anhalten';
-  }
-
-  zeigen();
-  knopf.hidden = false;
-
-  knopf.addEventListener('click', function () {
-    still = !still;
-    try { localStorage.setItem('allywerk-ruhe', still ? 'ja' : 'nein'); } catch (e) {}
-    zeigen();
-  });
-})();
