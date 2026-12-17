@@ -208,6 +208,9 @@
 (function () {
   var kopf  = document.querySelector('.kopf');
   var tafel = document.querySelector('.hero__tafel');
+  // Den Knopf gibt es nur auf der Startseite - dort, wo auch die Tafel
+  // steht. Auf den Unterseiten ist er gar nicht im Markup.
+  var oben  = document.querySelector('.nach-oben');
   if (!kopf || !tafel) return;
 
   var wartet = false;
@@ -216,6 +219,7 @@
     wartet = false;
     var unten = tafel.getBoundingClientRect().bottom;
     kopf.classList.toggle('kopf--fest', unten <= kopf.offsetHeight + 8);
+    if (oben) oben.classList.toggle('nach-oben--da', unten <= 0);
   }
 
   function anstossen() {
@@ -228,3 +232,4 @@
   addEventListener('resize', anstossen);
   pruefen();
 })();
+

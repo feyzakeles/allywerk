@@ -1093,14 +1093,24 @@ footer strong{color:var(--ink)}
 
 /* ------------------------------------------------------------- Nach oben */
 .spaet{position:relative}
+/* Fest in der Ecke, nicht mehr im Fluss mitgeschoben. Vorher klebte er
+   am Ende von .spaet und rutschte dabei ueber den Text darunter.
+
+   Er zeigt sich erst, wenn man am Kopfbereich vorbei ist - ganz oben
+   waere ein Knopf nach oben sinnlos. visibility statt nur opacity:
+   unsichtbar gehoert er auch nicht in den Tabulatorlauf.
+   js/navigation.js setzt dafuer `nach-oben--da`. */
 .nach-oben{
-  position:sticky;bottom:1.5rem;height:0;z-index:30;
-  display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none;
-  width:100%;max-width:var(--breite);margin-inline:auto;
-  padding-inline:clamp(1rem,4vw,2rem);
+  position:fixed;right:clamp(1rem,4vw,2rem);bottom:1.5rem;z-index:30;
+  opacity:0;visibility:hidden;
+  /* visibility ohne Dauer, nur verzoegert: beim Erscheinen sofort da,
+     beim Verschwinden erst nach dem Ausblenden. Mit einer Dauer wuerde
+     sie erst auf halber Strecke umspringen - der Knopf waere eine
+     Zehntelsekunde lang unsichtbar und trotzdem schon eingeblendet. */
+  transition:opacity .22s ease,visibility 0s linear .22s;
 }
+.nach-oben--da{opacity:1;visibility:visible;transition:opacity .22s ease,visibility 0s}
 .nach-oben a{
-  pointer-events:auto;
   display:inline-flex;align-items:center;gap:.5rem;
   font:700 .88rem/1 var(--schrift);text-decoration:none;
   background:var(--karte);color:var(--ink);
