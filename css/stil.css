@@ -209,9 +209,10 @@ img,svg{max-width:100%}
    auf hellem Grund, und ein durchsichtiger Kopf ließe die Zeilen beim
    Scrollen unsichtbar dahinter durchlaufen.
 
-   Sobald man am Kopfbereich vorbei ist, kommt der Balken zurück –
-   js/navigation.js setzt dafür `kopf--fest`. Ohne das wäre die Marke ab
-   dem zweiten Bildschirm weiß auf Weiß. */
+   Der Kopf bleibt auch beim Scrollen durchsichtig. Umgeschaltet werden
+   nur die Farben: `kopf--fest` setzt js/navigation.js, sobald man am
+   Kopfbereich vorbei ist – ohne das wäre die Marke ab dem zweiten
+   Bildschirm weiß auf Weiß. */
 body:has(.hero) .kopf{
   position:fixed;top:0;left:0;right:0;
   background:transparent;border-bottom:0;
@@ -228,7 +229,10 @@ body:has(.hero) .pille{background:rgba(16,10,34,.55);border-color:rgba(255,255,2
 body:has(.hero) .kopf__ruf{border:1px solid rgba(255,255,255,.7)}
 body:has(.hero) .kopf--fest .kopf__ruf{border-color:transparent}
 
-body:has(.hero) .kopf--fest{background:var(--grund);border-bottom:1px solid var(--rahmen)}
+/* Beim Scrollen bleibt der Kopf ebenfalls durchsichtig - kein Balken,
+   nirgends. Umgeschaltet werden nur die Farben: Ueber der hellen Seite
+   waere die weisse Marke unsichtbar, und Kapsel und Aufruf brauchen
+   ihren hellen Umriss nicht mehr. */
 body:has(.hero) .kopf--fest .logo .lw{fill:var(--ink)}
 body:has(.hero) .kopf--fest .logo .lm{fill:var(--violett-hell)}
 body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}

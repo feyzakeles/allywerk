@@ -198,14 +198,13 @@
 })();
 
 /* ------------------------------------------- Balken hinter dem Kopf */
-/* Auf der Startseite schwebt der Kopf durchsichtig über dem
-   Kopfbereich. Sobald man daran vorbei ist, steht er über hellem
-   Inhalt – dann kommt sein Balken zurück, sonst wäre die Marke weiß
-   auf Weiß.
+/* Auf der Startseite schwebt der Kopf durchsichtig – über der Tafel
+   wie über allem danach. Umgeschaltet werden nur die Farben: Sobald man
+   an der Tafel vorbei ist, steht der Kopf über hellem Inhalt, und die
+   weiße Marke wäre unsichtbar. Dafür setzt dieses Stück `kopf--fest`.
 
-   Umgeschaltet wird kurz bevor die Tafel oben verschwindet, nicht erst
-   danach: Sonst läuft eine Zeile Fließtext sichtbar durch den
-   durchsichtigen Kopf, ehe er zumacht. */
+   Umgeschaltet wird, kurz bevor die Tafel oben verschwindet, nicht erst
+   danach – sonst steht die weiße Marke einen Augenblick auf Hell. */
 (function () {
   var kopf  = document.querySelector('.kopf');
   var tafel = document.querySelector('.hero__tafel');
