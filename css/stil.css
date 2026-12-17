@@ -1513,6 +1513,120 @@ footer strong{color:var(--ink)}
   .buendel__fach:nth-child(4):is(:hover,:focus-within) .buendel__karte{translate:1.2rem 8rem}
 }
 
+/* ---------------------------------------------------- Leistungsliste */
+/* Acht nummerierte Zeilen, die sich aufklappen – nach einer
+   Bildschirmaufnahme gebaut.
+
+   Ohne JavaScript steht alles offen da: Nummer, Titel, Schwerpunkte,
+   Beschreibung, Verweis. Erst das Skript setzt `js-liste` auf <html>,
+   macht aus jedem Kopf einen Knopf und klappt die Fächer zu. Ein Knopf,
+   der ohne Skript nichts tut, wäre schlimmer als keiner.
+
+   Vier helle Töne im Wechsel. Sie sind bewusst sehr blass: Der Fließtext
+   steht in --ink-soft, und der muss auf jeder der vier Flächen über
+   4,5:1 bleiben. Im dunklen Thema dieselbe Abfolge, nur als dunkle
+   Flächen – aufgehellte Pastelltöne würden dort weiß erscheinen. */
+:root{
+  --ton-a:#e6ecf4;   /* Graublau   */
+  --ton-b:#f7f1dc;   /* Pastellgelb */
+  --ton-c:#f5e7ea;   /* Altrosa    */
+  --ton-d:#e6efe8;   /* Salbeigrün */
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ton-a:#1a2231; --ton-b:#2a2718; --ton-c:#2b1e23; --ton-d:#1b2620;
+  }
+}
+:root[data-theme="dark"]{
+  --ton-a:#1a2231; --ton-b:#2a2718; --ton-c:#2b1e23; --ton-d:#1b2620;
+}
+
+.leistungsliste{
+  list-style:none;margin:0;padding:0;
+  border-top:1px solid var(--rahmen);
+}
+.reihe{border-bottom:1px solid var(--rahmen);transition:background-color .3s ease}
+.reihe:nth-child(4n+1){--flaeche:var(--ton-a)}
+.reihe:nth-child(4n+2){--flaeche:var(--ton-b)}
+.reihe:nth-child(4n+3){--flaeche:var(--ton-c)}
+.reihe:nth-child(4n+4){--flaeche:var(--ton-d)}
+.reihe--auf{background:var(--flaeche)}
+
+.reihe__kopf{margin:0;font-size:1rem;font-weight:400;letter-spacing:normal}
+/* Der Knopf baut das Skript aus dem Inhalt des Kopfes. Beide Regeln
+   stehen da, damit die Zeile ohne Skript genauso aussieht. */
+.reihe__kopf,
+.reihe__knopf{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  gap:clamp(.9rem,3vw,2.4rem);width:100%;text-align:left;
+  padding:clamp(1.1rem,2.3vw,1.5rem) clamp(.4rem,1.6vw,1.1rem);
+}
+.reihe__knopf{
+  background:transparent;border:0;cursor:pointer;font:inherit;color:inherit;
+}
+/* Sobald der Knopf drin sitzt, traegt er das Raster - der Kopf wird zum
+   schlichten Block. Ohne das bliebe die Ueberschrift ein Raster mit
+   genau einem Kind, der Knopf stuende in der ersten Spalte und waere
+   nur so breit wie sein Inhalt; der Pfeil klebte am Titel. */
+.js-liste .reihe__kopf{display:block;padding:0}
+.reihe__knopf:focus-visible{outline-offset:-3px;border-radius:var(--radius-klein)}
+.reihe__zahl{
+  font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;align-self:start;padding-top:.45rem;
+}
+.reihe__titel{display:block;font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:700;
+  letter-spacing:-.022em;line-height:1.15}
+.reihe__punkte{display:block;margin-top:.35rem;font-size:.9rem;color:var(--ink-soft)}
+.reihe__trenner{padding-inline:.4rem;opacity:.6}
+/* Der Pfeil gehört zum Aufklappen – ohne Skript klappt nichts auf. */
+.reihe__pfeil{display:none}
+.js-liste .reihe__pfeil{
+  display:grid;place-items:center;width:2.1rem;height:2.1rem;flex:none;
+  border:1px solid var(--rahmen-stark);border-radius:50%;color:var(--ink-soft);
+  transition:rotate .3s ease,border-color .2s ease,color .2s ease;
+}
+.js-liste .reihe__pfeil svg{width:1.05rem;height:1.05rem;stroke:currentColor;fill:none;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.js-liste .reihe--auf .reihe__pfeil{rotate:180deg;border-color:var(--ink);color:var(--ink)}
+
+.reihe__fach{padding:0 clamp(.4rem,1.6vw,1.1rem) clamp(1.2rem,2.4vw,1.7rem)}
+/* Aufgeklappt rückt der Text unter den Titel, nicht unter die Nummer. */
+@media (min-width:46rem){
+  .reihe__fach{padding-left:calc(clamp(.4rem,1.6vw,1.1rem) + 1.6rem + clamp(.9rem,3vw,2.4rem))}
+}
+.reihe__inhalt{min-height:0;overflow:hidden;display:grid;gap:1.1rem;justify-items:start}
+.reihe__text{max-width:62ch;color:var(--ink-soft);line-height:1.6}
+.reihe__ruf{
+  display:inline-flex;align-items:center;gap:.6rem;min-height:2.7rem;
+  padding:0 1.25rem;border-radius:999px;
+  /* Rahmen in --ink-soft, nicht in --rahmen-stark: Auf den vier
+     Toenen misst --rahmen-stark nur 2,7 bis 3,0:1, WCAG 1.4.11
+     verlangt 3:1 fuer den Umriss eines Bedienelements. --ink-soft
+     liegt dort zwischen 5,5 und 7,2:1. */
+  border:1px solid var(--ink-soft);color:var(--ink);text-decoration:none;
+  font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.reihe__ruf:hover{background:var(--ink);color:var(--grund);border-color:var(--ink)}
+
+/* Zugeklappt: Höhe auf null über grid-template-rows, damit die Bewegung
+   weich läuft – mit height:auto geht das nicht. visibility nimmt den
+   Verweis darin aus dem Tabulatorlauf; ohne Dauer, nur verzögert, damit
+   er beim Aufklappen sofort da ist und erst nach dem Zuklappen geht. */
+.js-liste .reihe__fach{
+  display:grid;grid-template-rows:0fr;
+  padding-block:0;opacity:0;visibility:hidden;
+  transition:grid-template-rows .32s ease,padding-block .32s ease,
+             opacity .24s ease,visibility 0s linear .32s;
+}
+.js-liste .reihe--auf .reihe__fach{
+  grid-template-rows:1fr;opacity:1;visibility:visible;
+  padding-bottom:clamp(1.2rem,2.4vw,1.7rem);
+  transition:grid-template-rows .32s ease,padding-block .32s ease,
+             opacity .24s ease .06s,visibility 0s;
+}
+
 /* ------------------------------------------------------------------ Kachelwand
    Acht Leistungen als geschlossenes Raster, links eine Markenkachel.
    Auf breiten Schirmen fünf Spalten: eine für die Marke (über zwei
