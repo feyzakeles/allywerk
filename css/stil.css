@@ -1276,6 +1276,25 @@ footer strong{color:var(--ink)}
 .buendel__karte strong{font-size:1.02rem;align-self:end}
 .buendel__zeile{font-size:.86rem;color:var(--ink-soft);align-self:start}
 
+/* Die Karten werden beim Laden aufgefächert: jede kommt von unten
+   rechts und leicht verdreht herein und legt sich an ihren Platz.
+
+   Animiert wird das Fach (das <li>), nicht die Karte. Die Karte trägt
+   ihren Versatz und ihre Drehung schon als Ruhezustand, und `translate`
+   und `rotate` wären auf demselben Element dieselbe Eigenschaft – die
+   Animation würde den Fächer überschreiben. Auf zwei Elementen setzen
+   sie sich stattdessen zusammen.
+
+   Die Karten starten, während die Überschrift noch einfährt; die letzte
+   steht nach 1,13 s. Bei prefers-reduced-motion fällt alles weg und die
+   Karten liegen sofort da, wo sie hingehören. */
+@keyframes buendel-herein{ from{opacity:0;translate:1.4rem 2rem;rotate:4deg} }
+.buendel__fach{animation:buendel-herein .55s cubic-bezier(.22,1,.36,1) both}
+.buendel__fach:nth-child(1){animation-delay:.34s}
+.buendel__fach:nth-child(2){animation-delay:.42s}
+.buendel__fach:nth-child(3){animation-delay:.50s}
+.buendel__fach:nth-child(4){animation-delay:.58s}
+
 @media (min-width:62rem){
   /* Alle Karten in dieselbe Rasterzelle, dann einzeln versetzt. */
   .buendel{display:grid;gap:0;padding-block:1.5rem}
