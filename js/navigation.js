@@ -1,116 +1,13 @@
-/* Markiert den Navigationspunkt des Bereichs, in dem man gerade ist.
-   Das Einzige auf dieser Seite, das JavaScript braucht. Ohne das Skript
-   funktionieren die Links weiterhin, nur die Markierung fehlt. */
-(function () {
-  var links = Array.prototype.slice.call(
-    document.querySelectorAll('.kopf nav a[href^="#"]')
-  );
-  if (!links.length) return;
+/* Kopf und Menü.
+   Vier kleine Dinge, mehr nicht: Adressen aufräumen, das Menü öffnen und
+   schließen, das Thema umschalten, den Scrollstand anzeigen.
 
-  var ziele = links.map(function (a) {
-    return document.getElementById(a.getAttribute('href').slice(1));
-  });
-  var kopf = document.querySelector('.kopf');
-  var wartet = false;
+   Grundregel überall: Jedes Bedienelement steht mit `hidden` im HTML und
+   wird erst hier freigeschaltet. Ohne JavaScript gibt es keinen Knopf,
+   der nichts tut – und das Menü bleibt als gewöhnliche Liste stehen. */
 
-  function aktualisieren() {
-    wartet = false;
-    // Die Linie liegt knapp unter dem festen Kopf. Aktiv ist der letzte
-    // Bereich, dessen Anfang sie schon passiert hat.
-    var linie = (kopf ? kopf.offsetHeight : 0) + 48;
-    var aktiv = -1;
-    ziele.forEach(function (ziel, i) {
-      if (ziel && ziel.getBoundingClientRect().top <= linie) aktiv = i;
-    });
-    links.forEach(function (a, i) {
-      if (i === aktiv) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
-  }
-
-  function anstossen() {
-    if (wartet) return;
-    wartet = true;
-    requestAnimationFrame(aktualisieren);
-  }
-
-  addEventListener('scroll', anstossen, { passive: true });
-  addEventListener('resize', anstossen);
-  addEventListener('hashchange', anstossen);
-  aktualisieren();
-})();
-
-/* Menü-Schublade fürs Handy.
-   Der Knopf steht mit `hidden` im HTML und wird erst hier freigeschaltet –
-   ohne JavaScript bleibt die Navigation als normale Leiste sichtbar.
-   Eine Schublade, die über der Seite liegt, ist ein Dialog: Der Fokus
-   gehört hinein und darf nicht dahinter entwischen, Esc schließt, und der
-   Fokus kehrt zum Knopf zurück. Genau daran scheitern die meisten. */
-(function () {
-  var knopf = document.querySelector('.menue-knopf');
-  var kopf = document.querySelector('.kopf');
-  var lade = document.getElementById('schublade');
-  var schleier = document.querySelector('.schublade__schleier');
-  var zuKnopf = document.querySelector('.schublade__zu');
-  if (!knopf || !kopf || !lade || !schleier || !zuKnopf) return;
-
-  document.documentElement.classList.add('js-nav');
-  knopf.hidden = false;
-
-  function offen() { return knopf.getAttribute('aria-expanded') === 'true'; }
-
-  // Nur was wirklich sichtbar ist, kommt in den Fokuslauf.
-  function ziele() {
-    return Array.prototype.filter.call(
-      lade.querySelectorAll('a[href], button'),
-      function (el) { return el.offsetParent !== null || el === zuKnopf; }
-    );
-  }
-
-  function auf() {
-    kopf.classList.add('kopf--offen');
-    knopf.setAttribute('aria-expanded', 'true');
-    schleier.hidden = false;
-    document.body.style.overflow = 'hidden';   // Seite dahinter nicht mitscrollen
-    // preventScroll: sonst scrollt der Browser das frisch fokussierte
-    // Element in den Blick – und die Seite springt bei jedem Öffnen.
-    zuKnopf.focus({ preventScroll: true });
-  }
-
-  function zu(fokusZurueck) {
-    kopf.classList.remove('kopf--offen');
-    knopf.setAttribute('aria-expanded', 'false');
-    schleier.hidden = true;
-    document.body.style.overflow = '';
-    if (fokusZurueck) knopf.focus({ preventScroll: true });
-  }
-
-  knopf.addEventListener('click', function () { offen() ? zu(false) : auf(); });
-  zuKnopf.addEventListener('click', function () { zu(true); });
-  schleier.addEventListener('click', function () { zu(false); });
-
-  // Ein Sprung im Menü schließt es, sonst verdeckt es sein eigenes Ziel.
-  lade.addEventListener('click', function (e) {
-    if (offen() && e.target.closest('a')) zu(false);
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (!offen()) return;
-    if (e.key === 'Escape') { zu(true); return; }
-    if (e.key !== 'Tab') return;
-
-    // Fokus im Dialog halten.
-    var liste = ziele();
-    if (!liste.length) return;
-    var erstes = liste[0], letztes = liste[liste.length - 1];
-    if (!lade.contains(document.activeElement)) { e.preventDefault(); erstes.focus(); return; }
-    if (e.shiftKey && document.activeElement === erstes) { e.preventDefault(); letztes.focus(); }
-    else if (!e.shiftKey && document.activeElement === letztes) { e.preventDefault(); erstes.focus(); }
-  });
-})();
-
-/* Saubere Adressen.
-   Zwei Dinge, die vorher in der Adressleiste standen und dort nicht
+/* ---------------------------------------------------- Saubere Adressen */
+/* Zwei Dinge, die vorher in der Adressleiste standen und dort nicht
    hingehören:
 
    1. `/index.html`. Dieselbe Seite ist unter `/` und unter
@@ -120,16 +17,14 @@
       verkürzt. Für Suchmaschinen steht zusätzlich ein canonical im
       Kopf; das Aufräumen hier ist nur fürs Auge.
 
-   2. `#seitenanfang`. Das Logo und „Nach oben“ springen an den Anfang.
+   2. `#seitenanfang`. Die Marke und „Nach oben“ springen an den Anfang.
       Die Sprungmarke steht im href, damit das ohne JavaScript
       funktioniert – geteilt wird so ein Link aber nie, also gehört er
       nicht in die Adresse.
 
    replaceState statt pushState: sonst wächst die Zurück-Liste bei jedem
    Klick auf „Nach oben“ um einen Eintrag, und Zurück führt nicht mehr
-   dahin, wo man herkam. Die Sprungmarken der Bereiche (#leistungen und
-   die anderen) bleiben bewusst stehen: Genau die machen einen Einseiter
-   verlinkbar. */
+   dahin, wo man herkam. */
 (function () {
   if (!window.history || !history.replaceState) return;
 
@@ -152,79 +47,152 @@
   });
 })();
 
-/* Das Leistungen-Feld im Kopf.
-   Im HTML steht „Leistungen“ als ganz normaler Link auf /leistungen/,
-   daneben ein versteckter Pfeilknopf. Ohne dieses Skript bleibt es dabei:
-   ein Link, der funktioniert, und kein Knopf, der nichts tut.
+/* ------------------------------------------------------------- Menü */
+/* Die Vollbildfläche ist ein Dialog: Der Fokus gehört hinein und darf
+   nicht dahinter entwischen, Esc schließt, und der Fokus kehrt zum Knopf
+   zurück. Genau daran scheitern die meisten.
 
-   Mit Skript werden beide zu einem einzigen Knopf verschmolzen. Ein Klick
-   klappt dann das Feld auf, statt auf die Seite zu springen – auf die
-   Übersicht führt der Balken „Alle Leistungen“ unten im Feld. Ein echtes
-   <button> statt eines Links mit role="button": nur so stimmen
-   Tastatur (Leertaste!) und Screenreader-Ausgabe von allein.
-
-   Aufgeklappt wird per Klick. Beim Überfahren mit der Maus aufzuklappen
-   sieht hübsch aus und ist für Touch und Tastatur unbrauchbar.
-
-   Auf dem Handy ist dasselbe Feld keine schwebende Fläche, sondern eine
-   eingerückte Unterliste in der Schublade. Dort darf es nicht beim ersten
-   Klick daneben wieder zuklappen – deshalb fragt `schwebt()` nach, welche
-   der beiden Gestalten gerade gilt, statt die Breite zu raten. */
+   role und aria-modal werden erst hier gesetzt. Stünden sie im HTML,
+   läge ohne JavaScript ein Dialog auf der Seite, den niemand schließen
+   kann – und der Navigationsbereich als Landmarke wäre weg. */
 (function () {
-  var aus = document.querySelector('.nav-aus');
-  var zeile = aus && aus.querySelector('.nav-aus__zeile');
-  var link = zeile && zeile.querySelector('a');
-  var pfeil = aus && aus.querySelector('.nav-aus__knopf');
-  var feld = document.getElementById('nav-leistungen');
-  if (!aus || !zeile || !link || !pfeil || !feld) return;
+  var knopf  = document.querySelector('.pille__menue');
+  var kasten = document.getElementById('menue');
+  var zu     = kasten && kasten.querySelector('.menue__zu');
+  var kopf   = document.querySelector('.kopf');
+  if (!knopf || !kasten || !zu || !kopf) return;
 
-  var knopf = document.createElement('button');
-  knopf.type = 'button';
-  knopf.className = 'nav-aus__auf';
-  knopf.setAttribute('aria-expanded', 'false');
-  knopf.setAttribute('aria-controls', 'nav-leistungen');
-  while (link.firstChild) knopf.appendChild(link.firstChild);  // Symbol und Wort
-  knopf.appendChild(pfeil.querySelector('svg'));               // der Pfeil
-  zeile.replaceChild(knopf, link);
-  pfeil.parentNode.removeChild(pfeil);
+  document.documentElement.classList.add('js-menue');
+  knopf.hidden = false;
+  zu.hidden = false;
+  kasten.hidden = true;
+  kasten.setAttribute('role', 'dialog');
+  kasten.setAttribute('aria-modal', 'true');
+  kasten.setAttribute('aria-label', 'Menü');
 
   function offen() { return knopf.getAttribute('aria-expanded') === 'true'; }
-  function schwebt() { return getComputedStyle(feld).position === 'absolute'; }
 
   function auf() {
+    kasten.hidden = false;
+    kopf.classList.add('kopf--menue');
     knopf.setAttribute('aria-expanded', 'true');
-    feld.hidden = false;
+    document.body.style.overflow = 'hidden';   // Seite dahinter nicht mitscrollen
+    // preventScroll: sonst scrollt der Browser das frisch fokussierte
+    // Element in den Blick – und die Seite springt bei jedem Öffnen.
+    zu.focus({ preventScroll: true });
   }
 
-  function zu(fokusZurueck) {
+  function schliessen(fokusZurueck) {
+    kasten.hidden = true;
+    kopf.classList.remove('kopf--menue');
     knopf.setAttribute('aria-expanded', 'false');
-    feld.hidden = true;
+    document.body.style.overflow = '';
     if (fokusZurueck) knopf.focus({ preventScroll: true });
   }
 
-  knopf.addEventListener('click', function () { offen() ? zu(false) : auf(); });
+  knopf.addEventListener('click', function () { offen() ? schliessen(false) : auf(); });
+  zu.addEventListener('click', function () { schliessen(true); });
 
-  // Ein Sprung im Feld schließt es, sonst verdeckt es sein eigenes Ziel.
-  feld.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('a')) zu(false);
+  // Ein Sprung im Menü schließt es, sonst verdeckt es sein eigenes Ziel.
+  kasten.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) schliessen(false);
   });
 
-  // Daneben klicken schließt (WCAG 1.4.13: Eingeblendetes muss wegzubekommen
-  // sein, ohne den Zeiger zu bewegen oder die Seite zu verlassen).
-  document.addEventListener('click', function (e) {
-    if (offen() && schwebt() && !aus.contains(e.target)) zu(false);
-  });
-
-  // Esc schließt. Im Capture-Lauf, damit die Schublade dahinter offen
-  // bleibt – sonst nimmt ein einziges Esc auf dem Handy beides mit.
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || !offen()) return;
-    e.stopPropagation();
-    zu(true);
-  }, true);
+    if (!offen()) return;
+    if (e.key === 'Escape') { schliessen(true); return; }
+    if (e.key !== 'Tab') return;
 
-  // Wandert der Fokus ganz aus dem Menüpunkt heraus, ist das Feld erledigt.
-  aus.addEventListener('focusout', function (e) {
-    if (offen() && schwebt() && !aus.contains(e.relatedTarget)) zu(false);
+    // Fokus im Dialog halten.
+    var liste = kasten.querySelectorAll('a[href], button');
+    if (!liste.length) return;
+    var erstes = liste[0], letztes = liste[liste.length - 1];
+    if (!kasten.contains(document.activeElement)) { e.preventDefault(); erstes.focus(); return; }
+    if (e.shiftKey && document.activeElement === erstes) { e.preventDefault(); letztes.focus(); }
+    else if (!e.shiftKey && document.activeElement === letztes) { e.preventDefault(); erstes.focus(); }
   });
+})();
+
+/* ------------------------------------------- Seite, auf der man steht */
+/* Dreizehn Punkte im Menü – einer davon ist der, auf dem man gerade ist.
+   Der Verweis auf einen Abschnitt (webdesign/#umsetzung) zählt nicht mit,
+   sonst wären auf /webdesign/ gleich drei Punkte markiert. */
+(function () {
+  var kasten = document.getElementById('menue');
+  if (!kasten) return;
+  var hier = location.pathname.replace(/index\.html$/, '');
+  Array.prototype.forEach.call(kasten.querySelectorAll('.menue__nav a[href]'), function (a) {
+    if (a.hash) return;
+    if (a.pathname.replace(/index\.html$/, '') === hier) {
+      a.setAttribute('aria-current', 'page');
+    }
+  });
+})();
+
+/* ------------------------------------------------------------ Thema */
+/* Gespeichert wird nur eine ausdrückliche Wahl. Wer nichts anfasst,
+   bekommt weiter das, was das Betriebssystem sagt – und merkt es auch,
+   wenn es dort umschaltet: Dann wechselt die Beschriftung mit.
+   Gesetzt wird das Thema schon im <head>, sonst blitzt beim
+   Seitenwechsel kurz das falsche auf. Hier steht nur der Umschalter. */
+(function () {
+  var knopf    = document.querySelector('.pille__thema');
+  var trenner  = document.querySelector('.pille__trenner');
+  var wort     = document.getElementById('thema-wort');
+  if (!knopf || !wort) return;
+
+  knopf.hidden = false;
+  if (trenner) trenner.hidden = false;
+
+  var system = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function dunkel() {
+    var gesetzt = document.documentElement.getAttribute('data-theme');
+    if (gesetzt === 'dark') return true;
+    if (gesetzt === 'light') return false;
+    return !!(system && system.matches);
+  }
+
+  function beschriften() {
+    wort.textContent = dunkel() ? 'Helles Thema einschalten' : 'Dunkles Thema einschalten';
+  }
+
+  beschriften();
+  if (system && system.addEventListener) system.addEventListener('change', beschriften);
+
+  knopf.addEventListener('click', function () {
+    var neu = dunkel() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', neu);
+    try { localStorage.setItem('allywerk-thema', neu === 'dark' ? 'dunkel' : 'hell'); } catch (e) {}
+    beschriften();
+  });
+})();
+
+/* ------------------------------------------------------- Scrollstand */
+/* Reine Anzeige, im HTML mit aria-hidden. Eine Zahl, die sich bei jeder
+   Scrollbewegung ändert, wäre im Screenreader nur Lärm. */
+(function () {
+  var feld = document.querySelector('.pille__stand');
+  if (!feld) return;
+  feld.hidden = false;
+
+  var wartet = false;
+
+  function rechnen() {
+    wartet = false;
+    var d = document.documentElement;
+    var weg = d.scrollHeight - window.innerHeight;
+    var teil = weg > 8 ? Math.min(1, Math.max(0, window.scrollY / weg)) : 0;
+    feld.textContent = Math.round(teil * 100) + ' %';
+  }
+
+  function anstossen() {
+    if (wartet) return;
+    wartet = true;
+    requestAnimationFrame(rechnen);
+  }
+
+  addEventListener('scroll', anstossen, { passive: true });
+  addEventListener('resize', anstossen);
+  rechnen();
 })();

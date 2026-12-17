@@ -23,7 +23,7 @@ https://allywerk.de
     impressum.html      Impressum nach § 5 DDG
     datenschutz.html    Datenschutzerklärung
     css/stil.css        Schriften, Farben, Abstände
-    js/navigation.js    Bereichsmarkierung, Schublade und Leistungen-Feld
+    js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -36,8 +36,8 @@ https://allywerk.de
     .htaccess           nur für den Fall eines Umzugs auf Apache-Webspace
 
 Kein Baukasten, keine Abhängigkeiten. JavaScript steckt nur in
-`js/navigation.js`: Bereichsmarkierung, Menü-Schublade und das
-Leistungen-Feld im Kopf. Ohne die Datei funktioniert alles andere
+`js/navigation.js`: das Menü im Kopf, der Umschalter für hell und
+dunkel, der Scrollstand. Ohne die Datei funktioniert alles andere
 weiter – „Leistungen“ ist selbst ein Link, Knopf und Feld stehen mit
 `hidden` im HTML und werden erst im Skript freigeschaltet. `index.html`
 doppelklicken reicht zum Anschauen. Zum Veröffentlichen den ganzen
@@ -123,7 +123,7 @@ Die zehn Leistungsseiten sind **erzeugt, nicht von Hand geschrieben**.
 Inhalt und Gerüst stehen getrennt:
 
 - `bauskripte/dienste.py` – die Texte, ein Eintrag je Leistung
-- `bauskripte/nav.py` – der Navigationsblock, aus einem Präfix gebaut
+- `bauskripte/nav.py` – das Menü im Kopf, aus einem Präfix gebaut
 - `bauskripte/bauen.py` / `bauen2.py` – setzt beides zu Seiten zusammen
 
 Wer eine Leistung ändern will, ändert die Tabelle und lässt neu bauen –
@@ -157,50 +157,63 @@ und die beiden Rechtsseiten – ein Verkaufsaufruf unter Impressum und
 Datenschutzerklärung ist fehl am Platz. Gesteuert über `OHNE_TAFEL` in
 `bauskripte/bauen2.py`.
 
-## Das Leistungen-Feld im Kopf
+## Kopf, Kapsel und Menü
 
-Die Navigation hat drei Punkte: Über mich (`/ueber/`), Leistungen und
-Kontakt (`/kontakt/`) – alle drei führen auf eigene Seiten, keiner
-springt mehr in einen Abschnitt der Startseite. Hinter
-„Leistungen“ klappt ein Feld mit drei Spalten auf (Web & App ·
-Marketing · KI) und einem Balken „Alle Leistungen“ darunter. Die
-Punkte darin führen auf eigene Seiten, nicht mehr auf Sprungmarken. Vorbild ist
-pinienmedia.de.
+Der Kopf hat drei Plätze: die Marke links, eine schwebende Kapsel in der
+Mitte, der Aufruf „Website prüfen lassen" rechts. In der Kapsel stehen
+der Menüknopf, ein Umschalter für hell und dunkel und der Scrollstand in
+Prozent. Vorbild ist agentur-pacemaker.de.
 
-**Überschriftenstufen:** Auf `/ueber/` ist die Bereichsüberschrift die
-`h1`, die Personenkarte darunter deshalb eine `h2` – auf der
-Startseite war sie eine `h3` unter der Bereichs-`h2`. Genau der
-Stufensprung, vor dem der Abschnitt oben warnt; `.person h2,.person h3`
-hält beide gleich aussehend.
+Hinter dem Menüknopf liegt kein Klappfeld mehr, sondern eine
+Vollbildfläche: zwei Spalten, links die sieben Punkte zu Web und App,
+rechts Marketing & KI und darunter Unternehmen. Jede Zeile trägt
+Symbol, Namen und einen kurzen Untertitel. Unten links der Aufruf, unten
+rechts Impressum und Datenschutz. Gebaut wird der ganze Kasten aus
+`bauskripte/nav.py` – wer einen Punkt ändert, ändert ihn dort und lässt
+`bauen.py`, `bauen2.py` und `start.py` laufen.
 
-- **Im HTML steht ein Link** auf `/leistungen/`, daneben ein
-  versteckter Pfeilknopf. **Das Skript verschmilzt beide zu einem
-  echten `<button>`** – ein Klick klappt dann auf, statt zu springen
-  (so wollte Feyza es am 16.12.2026). Ohne JavaScript bleibt der Link
-  stehen und führt wie bisher auf die Seite; auf die Übersicht kommt
-  man sonst über den Balken im Feld.
-- **Ein `<button>`, kein Link mit `role="button"`.** Nur so stimmen
-  Leertaste und Screenreader-Ausgabe von allein.
-- **Aufgeklappt wird per Klick, nicht beim Überfahren mit der Maus.**
-  Ein Menü, das nur auf Hover reagiert, ist für Touch und Tastatur
-  kaputt. Esc schließt und gibt den Fokus an den Knopf zurück, ein
-  Klick daneben schließt ebenfalls (WCAG 1.4.13).
+**Die Fläche ist ein Dialog.** Das sind die Stellen, an denen so etwas
+üblicherweise scheitert:
 
-Auf dem Handy ist dasselbe Feld keine schwebende Fläche, sondern eine
-eingerückte Unterliste in der Schublade. Das Skript fragt dafür
-`getComputedStyle(feld).position` ab, statt die Breite zu raten – wer
-den Haltepunkt in `css/stil.css` verschiebt, muss nichts im Skript
-nachziehen.
+- `role="dialog"`, `aria-modal` und der Name werden **erst im Skript**
+  gesetzt. Stünden sie im HTML, läge ohne JavaScript ein Dialog auf der
+  Seite, den niemand schließen kann – und der Navigationsbereich wäre
+  als Landmarke verschwunden. Deshalb umschließt ein `<div>` das `<nav>`:
+  der Dialog ist der Kasten, die Navigation bleibt die Navigation.
+- **Der Fokus bleibt drin.** Tab und Shift+Tab laufen im Kreis, Esc
+  schließt, der Fokus kehrt zum Menüknopf zurück.
+- `focus({preventScroll:true})` überall – sonst springt die Seite bei
+  jedem Öffnen.
+- **Solange das Menü offen ist, steigt der Kopf auf `z-index:90`.** Der
+  Kasten liegt im Stapelkontext des Kopfes und käme aus eigener Kraft nie
+  über das Einwilligungsbanner (70); das verdeckte sonst zwei Menüpunkte,
+  während der Fokus im Menü festgehalten wird. Dauerhaft darf der Kopf
+  nicht so hoch liegen, sonst verschwindet der Sprunglink (50) dahinter.
 
-**Zwei Fallen, beide schon hineingetappt:**
+**Ohne JavaScript steht alles offen da.** Menüknopf, Umschalter und
+Prozentzahl tragen `hidden` im HTML und werden erst vom Skript
+freigeschaltet – ein Knopf, der nichts tut, eine Zahl, die ewig 0
+behauptet, wären Bedienelemente, die lügen. Die Kapsel selbst bleibt
+dann ganz weg (`.pille{display:none}`), und das Menü steht als
+gewöhnliche Liste unter dem Kopf. Lang, aber vollständig.
 
-- Das Feld richtet sich an `.kopf` aus, nicht am Menüpunkt. Ein
-  `position:relative` auf `.nav-aus` macht es sofort schmal und schief.
-- Die Kopfzeilen-Regeln heißen seit dem Umbau `.kopf .nav-haupt > li > a`
-  statt `.kopf nav a` – das ist eine Klasse mehr. Damit gewannen sie
-  plötzlich gegen `.js-nav .schublade a`, und die Zeilen der Schublade
-  wurden fett. Deshalb steht in den Schubladen-Regeln jetzt `.kopf` mit
-  drin. Wer dort etwas ändert, muss die Spezifität nachrechnen.
+**Das Thema.** Gespeichert wird nur eine ausdrückliche Wahl, unter
+`allywerk-thema` im localStorage. Wer nichts anfasst, bekommt weiter das,
+was das Betriebssystem sagt. Gesetzt wird es von vier Zeilen im `<head>`
+– liefe das erst unten mit `navigation.js`, blitzte bei jedem
+Seitenwechsel kurz das falsche Thema auf. Die Beschriftung des Knopfes
+wechselt mit („Dunkles Thema einschalten" / „Helles Thema einschalten"),
+das Sinnbild auch: Mond, solange es hell ist, Sonne, sobald es dunkel
+ist.
+
+**Der Scrollstand ist reine Anzeige** und trägt `aria-hidden`. Eine Zahl,
+die sich bei jeder Scrollbewegung ändert, wäre im Screenreader nur Lärm
+– dieselbe Überlegung wie beim Zähler der fünf Schritte.
+
+Gemessen, mit verstecktem Text: Weiß auf der Menüfläche 17,9:1, die
+Untertitel 9,6:1 (auch auf einer überfahrenen Zeile noch 7,5:1), der
+Fokusrahmen 11,1:1. Weiß auf der Kapsel 12,5:1, ihr Umriss gegen den
+Grund 12,0:1 im hellen und 3,3:1 im dunklen Thema.
 
 ## Eine Person, nicht zwei
 
@@ -440,70 +453,33 @@ aus seinem Kasten läuft. Die Umbruchpunkte stehen in `css/stil.css`:
     56 rem   Ablauf fünfspaltig, Preispakete nebeneinander
     62 rem   Hero bekommt das Prüffenster daneben
 
-Unter 34 rem rutscht die Navigation in eine eigene Zeile, unter 30 rem
-schrumpft der Nach-oben-Knopf auf einen runden Pfeil.
+**Der Kopf.** Unter 62 rem fällt der Aufruf rechts weg – er steht im Menü
+noch einmal. Unter 30 rem gehen zusätzlich der Scrollstand und der
+Trennstrich in der Kapsel, und die Marke wird kleiner. Das Menü wird
+unter 52 rem einspaltig. Der Kopf ist dadurch auf jeder Breite rund
+70 px hoch; `scroll-padding-top` steht auf 5,5 rem (88 px) und deckt ihn
+– sonst landete ein angesprungenes Ziel hinter dem Kopf (WCAG 2.4.11).
+Wie das Menü im Einzelnen gebaut ist, steht unter „Kopf, Kapsel und
+Menü".
 
-**Menü-Schublade bis 34 rem (544 px).** Darüber stehen alle fünf Links
-offen im Kopf, darunter fährt eine Schublade von links über die Seite –
-runder Knopf links, Schublade mit Markenkopf und Schließen-Knopf,
-Symbol plus Text je Eintrag, darunter Impressum und Datenschutz,
-dahinter die Seite abgedunkelt. Der Kopf ist dadurch auf jeder Breite
-66 bis 67 px hoch.
+Unter 30 rem schrumpft der Nach-oben-Knopf auf einen runden Pfeil.
 
-Eine Schublade über der Seite ist ein Dialog. Das sind die Stellen, an
-denen so etwas üblicherweise durch eine Prüfung fällt:
-
-- Der Knopf steht mit `hidden` im HTML und wird erst von
-  `js/navigation.js` freigeschaltet, das dazu `js-nav` auf `<html>` setzt.
-  **Ohne JavaScript bleibt die Navigation als normale Leiste sichtbar.**
-- Zugeklappt `visibility:hidden` – das nimmt die Links aus Tabulatorlauf
-  und Screenreader und lässt die Bewegung trotzdem zu. Nur verschieben
-  würde beides nicht tun.
-- **`visibility` schaltet beim Öffnen sofort um, beim Schließen erst nach
-  der Fahrt** (`transition:… visibility 0s linear .25s`). Ohne das steht
-  die Schublade im Moment des `focus()` noch auf `hidden`, und ein Fokus
-  auf etwas Unsichtbares verpufft wirkungslos.
-- Beim Öffnen springt der Fokus auf den Schließen-Knopf und **bleibt in
-  der Schublade** – Tab und Shift+Tab laufen im Kreis.
-- Esc schließt und gibt den Fokus an den Knopf zurück. Klick auf den
-  Schleier schließt, Klick auf einen Link auch.
-- **`focus()` immer mit `{preventScroll:true}`.** Ohne das scrollt der
-  Browser den frisch fokussierten Knopf in den Blick, und die Seite
-  springt beim Schließen 434 px nach oben. Gemessen: `knopf.focus()`
-  bringt scrollY von 1200 auf 766, mit `preventScroll` bleibt es bei
-  1200. Der Schließen-Knopf in der Schublade macht das nicht, der liegt
-  fest im Fenster – es trifft nur den Hamburger im Seitenfluss.
-- `document.body.style.overflow` sperrt die Seite dahinter.
-- `prefers-reduced-motion` schaltet die Fahrt ab.
-- Trefferflächen: Knopf 44 × 44, Einträge mindestens 48 px hoch.
-
-Geprüft mit 27 Einzelprüfungen und axe über drei Seiten × hell/dunkel ×
-zugeklappt/offen × 320/390/1280 px: 24 Kombinationen, keine Verstöße.
-
-**Vorsicht bei der Spezifität.** `.kopf nav ul` wiegt schwerer als eine
-einzelne Klasse. Deshalb steht die Regel für `.schublade__zweit` als
-`.kopf nav ul.schublade__zweit` da – sonst stehen Impressum und
-Datenschutz auch auf dem Desktop in der Leiste. Und `.schublade__icon`
-ist auf dem Desktop ausgeblendet, sonst wachsen die SVGs ungebremst und
-machen den Kopf doppelt so hoch.
-
-**Das Logo sitzt auf dem Handy mittig.** Dafür ist `.kopf .bahn` dort ein
-Raster aus drei Spalten – Knopf, Logo, Leerraum. Die dritte Spalte ist
-leer und sieht überflüssig aus, hält aber die Mitte: ohne sie säße das
-Logo nur rechts neben dem Knopf.
-
-**Impressum und Datenschutz stehen nur in der Fußzeile.** Sie waren eine
-Zeit lang auch in der Schublade – auf dem Handy also doppelt. Die
-Fußzeile ist der Ort, an dem Leute danach suchen, und sie ist auf jeder
-Breite da.
+**Impressum und Datenschutz stehen in der Fußzeile und unten im Menü.**
+Eine Zeit lang standen sie nur in der Fußzeile, weil sie in der alten
+Schublade auf dem Handy doppelt erschienen. In der Vollbildfläche sind
+sie wieder dabei: Dort ist die Fußzeile gerade nicht sichtbar, und ein
+Menü, das den ganzen Bildschirm einnimmt, soll nicht erst geschlossen
+werden müssen, um das Impressum zu finden.
 
 **Alle Abschnittsköpfe sind mittig** (`kopfzeile--mitte`), der Text in
 den Karten darunter linksbündig. Vorher war die Hälfte der Köpfe links,
 die andere mittig – auf dem Handy fiel das sofort auf. Wer einen
 Abschnitt ergänzt, nimmt `kopfzeile--mitte`.
 
-**Alle drei Seiten tragen denselben Kopf.** Wer die Navigation ändert,
-ändert sie in `index.html`, `impressum.html` und `datenschutz.html`.
+**Alle fünfzehn Seiten tragen denselben Kopf.** Er wird aus
+`check/index.html` als Vorlage gezogen und von `bauen2.py` überall
+ersetzt. Wer die Navigation ändert, ändert `bauskripte/nav.py` oder die
+Vorlage – nie eine einzelne Seite.
 
 ## Zwei Dinge, die man leicht kaputtmacht
 

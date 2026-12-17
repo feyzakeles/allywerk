@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bauen import seite, kopf, schluss, fuss, muster_nav, entity_frei
+from bauen import seite, kopf, kopf_ersetzen, schluss, fuss, muster_nav, entity_frei
 from nav import block
 from dienste import DIENSTE, KURZCHECK, EXTRA_KARTEN
 
@@ -67,7 +67,7 @@ print('gebaut: /leistungen/ mit %d Karten' % len(ALLE))
 for ordner in ['ueber', 'kontakt']:
     p = ordner + '/index.html'
     s = io.open(p, encoding='utf-8').read()
-    s = muster_nav.sub(lambda m: block('../'), s, count=1)
+    s = kopf_ersetzen(s, '../')
     s = re.sub(r'<footer>.*?</footer>', lambda m: fuss('../'), s, count=1, flags=re.S)
     if ordner != 'kontakt' and 't-schluss' not in s:
         s = s.replace('\n</main>', '\n\n' + schluss('../') + '\n\n</main>')
@@ -83,7 +83,7 @@ UEBRIGE = {'index.html': '', 'check/index.html': '../',
 OHNE_TAFEL = {'index.html', 'impressum.html', 'datenschutz.html'}
 for datei, pre in UEBRIGE.items():
     s = io.open(datei, encoding='utf-8').read()
-    s = muster_nav.sub(lambda m: block(pre), s, count=1)
+    s = kopf_ersetzen(s, pre)
     if datei not in OHNE_TAFEL and 't-schluss' not in s:
         s = s.replace('\n</main>', '\n\n' + schluss(pre) + '\n\n</main>')
     io.open(datei, 'w', encoding='utf-8').write(s)

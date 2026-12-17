@@ -184,44 +184,171 @@ img,svg{max-width:100%}
 }
 
 /* ------------------------------------------------------------------ Kopf */
-.kopf{
-  position:sticky;top:0;z-index:40;
-  background:var(--grund);border-bottom:1px solid var(--rahmen);
-}
-.kopf .bahn{display:flex;align-items:center;gap:1.5rem;padding-block:.85rem;flex-wrap:wrap}
-@media (max-width:34rem){
-  .kopf .bahn{gap:.6rem;padding-block:.65rem}
-  .kopf nav{margin-left:0;width:100%}
-  .kopf .nav-haupt{gap:1rem;justify-content:space-between}
-}
-.logo-link{display:inline-flex;align-items:center;border-radius:6px;text-decoration:none;
-  padding-block:.35rem}  /* sonst nur 23 px hoch – WCAG 2.5.8 verlangt 24 */
-.logo{display:block;width:clamp(128px,15vw,158px);height:auto;
-  transition:opacity .15s ease}
-.logo-link:hover .logo{opacity:.72}
+/* Marke links, schwebende Kapsel in der Mitte, Handlungsaufruf rechts –
+   Aufbau nach der Vorlage. Das Menü darunter steht im HTML als ganz
+   gewöhnliche Liste im Kopf. Erst js/navigation.js setzt `js-menue` auf
+   <html>, macht daraus die Vollbildfläche und blendet sie aus.
+
+   Ohne JavaScript bleibt die ganze Navigation offen stehen: lang, aber
+   vollständig bedienbar – und der Kopf klebt dann nicht, sonst stünde
+   eine bildschirmhohe Leiste dauerhaft im Weg. */
+
 .nur-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
   overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+.kopf{background:var(--grund);border-bottom:1px solid var(--rahmen)}
+.js-menue .kopf{position:sticky;top:0;z-index:40}
+/* Solange das Menü offen ist, steigt der ganze Kopf über das
+   Einwilligungsbanner (70). Der Kasten liegt im Stapelkontext des
+   Kopfes und käme aus eigener Kraft nie darüber – der Banner verdeckte
+   sonst zwei Menüpunkte, während der Fokus im Menü festgehalten wird:
+   sichtbar, aber unerreichbar. Dauerhaft darf der Kopf nicht so hoch
+   liegen, sonst verschwindet der Sprunglink (50) dahinter. */
+.js-menue .kopf--menue{z-index:90}
+.kopf__bahn{
+  width:100%;max-width:var(--breite);margin-inline:auto;
+  padding-inline:clamp(1rem,4vw,2rem);padding-block:.65rem;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;
+}
+.kopf__marke{display:inline-flex;align-items:center;justify-self:start;
+  border-radius:6px;text-decoration:none;padding-block:.35rem}
+.logo{display:block;width:clamp(112px,13vw,148px);height:auto;transition:opacity .15s ease}
+.kopf__marke:hover .logo{opacity:.72}
 .logo .lw{fill:var(--ink)}
 .logo .lm{fill:var(--violett-hell)}
-/* Logo links, Menü in der Mitte – wie in der Referenz. Drei Spalten, die
-   dritte bleibt leer; ohne sie säße das Menü nicht mittig, sondern nur
-   rechts neben dem Logo. Unter 34rem übernimmt die Schublade. */
-@media (min-width:34.01rem){
-  .kopf .bahn{display:grid;grid-template-columns:1fr auto 1fr}
-  .logo-link{grid-column:1;justify-self:start}
-  .kopf nav{grid-column:2}
+
+/* Die Kapsel. Dunkel auf hellem Grund – im dunklen Thema etwas heller als
+   die Seite, mit Rahmen, damit sie überhaupt als Fläche zu erkennen ist
+   (WCAG 1.4.11 verlangt 3:1 für die Umrisse von Bedienelementen). */
+/* Ohne JavaScript ist in der Kapsel nichts drin - dann bleibt auch die
+   Kapsel weg statt als leerer Punkt dazustehen. */
+.pille{display:none}
+.js-menue .pille{
+  justify-self:center;display:flex;align-items:center;
+  background:#3a2e4d;border:1px solid #3a2e4d;color:#fff;
+  border-radius:999px;padding:.2rem;box-shadow:var(--schatten);
 }
-/* Nur die oberste Ebene. Die Listen im Leistungen-Feld sehen anders aus
-   und dürfen diese Regeln nicht erben. */
-.kopf .nav-haupt{display:flex;gap:clamp(.9rem,2.2vw,1.9rem);list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.kopf .nav-haupt > li > a,
-.kopf .nav-aus__zeile > a{text-decoration:none;font-size:.95rem;font-weight:700;color:var(--ink-soft);
-  padding:.35rem 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
-.kopf .nav-haupt > li > a:hover,
-.kopf .nav-aus__zeile > a:hover{color:var(--ink);border-bottom-color:var(--violett-hell)}
-/* Bereich, in dem man gerade ist – Farbe UND Strich, nie nur Farbe (WCAG 1.4.1) */
-.kopf .nav-haupt > li > a[aria-current],
-.kopf .nav-aus__zeile > a[aria-current]{color:var(--ink);border-bottom-color:var(--teal)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .pille{background:#3c2f55;border-color:var(--rahmen-stark)}
+}
+:root[data-theme="dark"] .pille{background:#3c2f55;border-color:var(--rahmen-stark)}
+
+.pille__menue,.pille__thema{
+  display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;
+  min-height:2.5rem;padding:0 .95rem;border:0;border-radius:999px;
+  background:transparent;color:inherit;font:inherit;font-size:.95rem;font-weight:700;
+}
+.pille__thema{padding:0 .7rem}
+.pille__menue:hover,.pille__thema:hover{background:rgba(255,255,255,.16)}
+.pille__striche{display:grid;gap:3px;width:1.05rem}
+.pille__striche span{display:block;height:2px;background:currentColor;border-radius:2px}
+.pille__trenner{width:1px;align-self:stretch;margin-block:.5rem;background:rgba(255,255,255,.3)}
+.pille__mond,.pille__sonne{width:1.15rem;height:1.15rem;flex:none;
+  stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pille__stand{
+  align-self:stretch;min-width:3.5rem;display:flex;align-items:center;justify-content:center;
+  padding-inline:.7rem;border-radius:999px;background:rgba(255,255,255,.14);
+  font-family:var(--mono);font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums;
+}
+/* Mond, solange es hell ist; Sonne, sobald es dunkel ist. Drei Zustände:
+   gesetztes Thema hell, gesetztes Thema dunkel, nichts gesetzt (System). */
+.pille__sonne{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .pille__mond{display:none}
+  :root:not([data-theme="light"]) .pille__sonne{display:block}
+}
+:root[data-theme="dark"] .pille__mond{display:none}
+:root[data-theme="dark"] .pille__sonne{display:block}
+:root[data-theme="light"] .pille__mond{display:block}
+:root[data-theme="light"] .pille__sonne{display:none}
+
+.kopf__ruf{
+  justify-self:end;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
+  min-height:2.75rem;padding:0 1.15rem;border-radius:999px;
+  background:var(--teal);color:var(--teal-ink);font-size:.95rem;font-weight:700;
+  text-decoration:none;transition:background .15s ease;
+}
+.kopf__ruf:hover{background:var(--teal-hover)}
+/* Eng wird es zuerst rechts: Der Aufruf steht im Menü noch einmal. */
+@media (max-width:62rem){.kopf__ruf{display:none}}
+@media (max-width:30rem){
+  .pille__stand{display:none}
+  .pille__trenner{display:none}
+  .logo{width:104px}
+}
+
+/* ---------- Das Menü ---------- */
+/* Als Vollbildfläche ist der Kasten ein Dialog: Der Fokus gehört hinein
+   und darf nicht dahinter entwischen, Esc schließt, der Fokus kehrt zum
+   Knopf zurück. role und aria-modal setzt erst das Skript – ohne
+   JavaScript ist es kein Dialog, sondern eine Liste, und ein Dialog, den
+   niemand schließen kann, wäre das Schlimmste von beidem.
+
+   Die Fläche ist deckend, nicht durchscheinend: Über beliebigem
+   Seiteninhalt lässt sich sonst kein Kontrast garantieren. */
+.menue{background:#1b1427;color:#fff}
+.js-menue .menue{position:fixed;inset:0;z-index:1;
+  overflow-y:auto;overscroll-behavior:contain}
+.menue__bahn{
+  position:relative;width:100%;max-width:var(--breite);margin-inline:auto;
+  padding:clamp(1.4rem,4vw,2rem) clamp(1rem,4vw,2rem) clamp(1.8rem,4vw,2.6rem);
+}
+.js-menue .menue__bahn{
+  min-height:100%;display:flex;flex-direction:column;justify-content:center;
+  padding-block:clamp(4.8rem,10vh,6.5rem) clamp(2rem,5vh,3rem);
+}
+.menue__zu{
+  position:absolute;top:1rem;right:clamp(1rem,4vw,2rem);
+  width:2.9rem;height:2.9rem;display:grid;place-items:center;cursor:pointer;
+  border:1px solid rgba(255,255,255,.34);border-radius:50%;
+  background:rgba(255,255,255,.1);color:#fff;
+}
+.menue__zu:hover{background:rgba(255,255,255,.22)}
+.menue__zu svg{width:1.15rem;height:1.15rem;stroke:currentColor;fill:none;
+  stroke-width:2;stroke-linecap:round}
+
+.menue__spalten{display:grid;gap:clamp(1.8rem,4vw,2.6rem)}
+@media (min-width:52rem){
+  .menue__spalten{grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
+}
+.menue__gruppe + .menue__gruppe{margin-top:clamp(1.6rem,3vw,2.2rem)}
+.menue__titel{
+  font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:#c6b8de;margin:0 0 .25rem;
+  padding-bottom:.7rem;border-bottom:1px solid rgba(255,255,255,.2);
+}
+.menue ul{list-style:none;margin:0;padding:0}
+.menue li + li{border-top:1px solid rgba(255,255,255,.1)}
+.menue__nav a{
+  display:flex;align-items:center;gap:1rem;text-decoration:none;color:#fff;
+  padding:.8rem .6rem;margin-inline:-.6rem;border-radius:var(--radius-klein);
+}
+.menue__nav a:hover{background:rgba(255,255,255,.09)}
+/* Seite, auf der man steht – Fläche UND Strich, nie nur Farbe (WCAG 1.4.1) */
+.menue__nav a[aria-current]{background:rgba(255,255,255,.11);
+  box-shadow:inset 3px 0 0 var(--teal-hover)}
+.menue__icon{flex:none;width:1.7rem;height:1.7rem;display:grid;place-items:center;color:#c6b8de}
+.menue__icon svg{width:1.45rem;height:1.45rem;stroke:currentColor;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.menue__wort strong{display:block;font-size:1.02rem;letter-spacing:-.01em}
+.menue__wort > span{display:block;font-size:.84rem;line-height:1.4;color:#c6b8de}
+.menue__pille{
+  display:inline-block;margin-left:.5rem;vertical-align:.08em;
+  font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;padding:.1rem .45rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,.45);color:#fff;
+}
+.menue__fuss{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+  margin-top:clamp(1.8rem,4vw,2.6rem);padding-top:clamp(1.2rem,3vw,1.8rem);
+  border-top:1px solid rgba(255,255,255,.2);
+}
+.menue__recht{display:flex;gap:1.4rem;margin:0;font-size:.88rem}
+/* inline-block mit Polsterung: als nackte Zeile waeren die beiden nur
+   23 px hoch, WCAG 2.5.8 verlangt 24. */
+.menue__recht a{display:inline-block;padding-block:.3rem;color:#c6b8de}
+/* Der übliche Fokusrahmen ist auf der dunklen Fläche zu dunkel. */
+.menue :focus-visible,.pille :focus-visible{outline-color:#6ee0c0}
 
 /* ------------------------------------------------------------------ Hero */
 /* Randlos von Kante zu Kante, wie in allen vier Referenzen. Die Tafel ist
@@ -874,106 +1001,6 @@ footer strong{color:var(--ink)}
 .leistungen--zwei > article:last-child{grid-column:auto}
 @media (min-width:56rem){.leistungen--zwei{grid-template-columns:1fr 1fr}}
 
-/* ---------- Menü-Schublade fürs Handy ---------- */
-/* Der Knopf steht mit `hidden` im HTML und wird erst von js/navigation.js
-   freigeschaltet, das dazu `js-nav` auf <html> setzt. Ohne JavaScript
-   bleibt die Navigation als normale Leiste sichtbar – niemand steht vor
-   einem Knopf, der nichts tut.
-   Zugeklappt steht die Schublade auf visibility:hidden. Das nimmt die Links
-   aus Tabulatorlauf und Screenreader, lässt aber die Bewegung zu.
-   Nur verschieben würde beides nicht tun. */
-
-.menue-knopf{display:none}
-.menue-knopf__striche{display:grid;gap:4px;width:1.2rem}
-.menue-knopf__striche span{display:block;height:2px;background:currentColor;border-radius:2px}
-/* Auf dem Desktop ist die Schublade einfach die Navigationsleiste: kein
-   Schubladenkopf, keine Symbole, keine Zweitlinks, kein Schleier. */
-.schublade__kopf,.schublade__schleier,.schublade__icon{display:none}
-
-@media (max-width:34rem){
-
-  /* Der Knopf: links, rund, mit Schatten – wie in der Vorlage. */
-  .js-nav .menue-knopf{
-    display:inline-grid;place-items:center;order:-1;
-    width:2.75rem;height:2.75rem;flex:none;cursor:pointer;
-    background:var(--karte);color:var(--ink);
-    border:1px solid var(--rahmen-stark);border-radius:50%;
-    box-shadow:var(--schatten);
-  }
-  .js-nav .menue-knopf:hover{background:var(--lila)}
-  /* Drei Spalten: Knopf, Logo, Leerraum. Ohne die dritte Spalte säße das
-     Logo nicht in der Mitte, sondern nur rechts neben dem Knopf. */
-  .js-nav .kopf .bahn{
-    display:grid;grid-template-columns:2.75rem 1fr 2.75rem;
-    align-items:center;gap:.6rem;
-  }
-  .js-nav .logo-link{justify-self:center}
-
-  /* Die Schublade selbst. */
-  .js-nav .schublade{
-    position:fixed;top:0;bottom:0;left:0;width:min(86vw,20rem);
-    z-index:60;margin:0;display:flex;flex-direction:column;
-    background:var(--karte);border-radius:0 20px 20px 0;
-    box-shadow:var(--schatten-hoch);
-    transform:translateX(-100%);visibility:hidden;
-    /* visibility schaltet beim Schließen ERST nach der Fahrt um, beim Öffnen
-       sofort. Sonst steht die Schublade im Moment des focus() noch auf
-       hidden – und ein Fokus auf etwas Unsichtbares verpufft wirkungslos. */
-    transition:transform .25s ease,visibility 0s linear .25s;
-  }
-  .js-nav .kopf--offen .schublade{
-    transform:none;visibility:visible;
-    transition:transform .25s ease,visibility 0s;
-  }
-
-  .js-nav .schublade__kopf{
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    background:var(--violett);color:#fff;
-    padding:1.1rem 1.1rem 1.1rem 1.4rem;flex:none;
-  }
-  .js-nav .schublade__marke{font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
-  .js-nav .schublade__zu{
-    display:grid;place-items:center;width:2.5rem;height:2.5rem;flex:none;cursor:pointer;
-    background:rgba(255,255,255,.14);color:#fff;
-    border:1px solid rgba(255,255,255,.4);border-radius:50%;
-  }
-  .js-nav .schublade__zu:hover{background:rgba(255,255,255,.26)}
-  .js-nav .schublade__zu svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;
-    stroke-width:2.2;stroke-linecap:round}
-
-  .js-nav .schublade__rollen{overflow-y:auto;padding:.6rem 0 1.2rem;flex:1}
-  .js-nav .schublade ul{list-style:none;margin:0;padding:0;display:block}
-  .js-nav .schublade li{width:100%}
-  /* .kopf steht hier mit drin, weil die Regeln oben seit dem Umbau auf
-     .nav-haupt spezifischer sind – ohne das blieben die Zeilen fett. */
-  .js-nav .kopf .schublade a{
-    display:flex;align-items:center;gap:1rem;
-    padding:.95rem 1.4rem;min-height:3rem;
-    font-size:1.02rem;font-weight:400;color:var(--ink);
-    text-decoration:none;border-bottom:0;
-  }
-  .js-nav .kopf .schublade a:hover{background:var(--lila);border-bottom-color:transparent}
-  .js-nav .kopf .schublade a[aria-current]{box-shadow:inset 4px 0 0 var(--teal);background:var(--lila);border-bottom-color:transparent}
-  .js-nav .schublade__icon{
-    flex:none;display:grid;place-items:center;width:2rem;height:2rem;
-    color:var(--violett-hell);
-  }
-  .js-nav .schublade__icon svg{width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;
-    stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-
-
-  /* Der Schleier über der Seite. */
-  .js-nav .schublade__schleier:not([hidden]){
-    display:block;position:fixed;inset:0;z-index:50;
-    background:rgba(46,36,64,.55);
-  }
-}
-
-/* Wer Bewegung reduziert haben will, bekommt die Schublade ohne Fahrt. */
-@media (prefers-reduced-motion:reduce){
-  .js-nav .schublade{transition:none}
-}
-
 /* ---------- Einwilligung für die Statistik ---------- */
 /* Steht im HTML weit vorn, damit Tastaturnutzer nicht erst die ganze
    Seite durchtabben müssen – angezeigt wird es unten.
@@ -1075,111 +1102,6 @@ footer strong{color:var(--ink)}
   margin:1.2rem 0 1rem!important}
 .weiter__preis span{display:block;font-size:.72rem;font-weight:400;color:var(--ink-soft);
   letter-spacing:.06em;text-transform:uppercase;margin-top:.3rem}
-
-/* ------------------------------------------------- Leistungen-Dropdown */
-/* Aufbau wie in der Vorlage: ein breites Feld unter dem Kopf, drei Spalten,
-   darunter ein Balken zur Übersichtsseite.
-   Zwei Unterschiede, mit Absicht:
-   1. „Leistungen“ ist selbst ein Link. Ohne JavaScript – und für alle, die
-      gar nicht erst aufklappen wollen – führt er direkt auf die Seite.
-   2. Aufgeklappt wird per Klick, nicht beim Überfahren mit der Maus. Ein
-      Menü, das nur auf Hover reagiert, ist für Touch und Tastatur kaputt.
-   Der Knopf steht mit `hidden` im HTML; freigeschaltet wird er erst im
-   Skript. Ohne JavaScript gibt es also keinen Knopf, der nichts tut.
-   Das Feld liegt absolut zu .kopf (sticky, also positioniert) – .bahn ist
-   static und steht dem nicht im Weg. */
-/* Kein position:relative hier – das Feld soll sich an .kopf ausrichten und
-   die volle Breite einnehmen, nicht an der Breite des Menüpunktes kleben. */
-.nav-aus__zeile{display:flex;align-items:center;gap:.25rem}
-.nav-aus__knopf{
-  display:inline-grid;place-items:center;width:2rem;height:2rem;flex:none;
-  cursor:pointer;background:transparent;border:1px solid transparent;
-  border-radius:6px;color:var(--ink-soft);
-}
-.nav-aus__knopf:hover{background:var(--lila);color:var(--ink)}
-.nav-aus__knopf svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;
-  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .18s ease}
-.nav-aus__knopf[aria-expanded="true"] svg{rotate:180deg}
-
-/* Aus Link und Pfeilknopf macht js/navigation.js einen einzigen Knopf.
-   Er sieht aus wie die anderen Menüpunkte, ist aber ein echtes <button>. */
-.nav-aus__auf{
-  display:flex;align-items:center;gap:.4rem;cursor:pointer;
-  background:transparent;border:0;border-bottom:2px solid transparent;
-  font:inherit;font-size:.95rem;font-weight:700;color:var(--ink-soft);
-  padding:.35rem 0;transition:color .15s,border-color .15s;
-}
-.nav-aus__auf:hover,
-.nav-aus__auf[aria-expanded="true"]{color:var(--ink);border-bottom-color:var(--violett-hell)}
-.nav-aus__auf svg{width:1.1rem;height:1.1rem;flex:none;stroke:currentColor;fill:none;
-  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .18s ease}
-.nav-aus__auf[aria-expanded="true"] svg{rotate:180deg}
-
-.nav-panel{
-  position:absolute;left:0;right:0;top:100%;
-  background:var(--karte);border-bottom:1px solid var(--rahmen);
-  box-shadow:var(--schatten-hoch);
-  padding-block:clamp(1.6rem,3vw,2.4rem);
-}
-.nav-panel__bahn{
-  width:100%;max-width:var(--breite);margin-inline:auto;
-  padding-inline:clamp(1rem,4vw,2rem);
-  display:grid;gap:1.6rem 2.5rem;
-}
-/* Zwei Gruppen, links ausgerichtet unter der Inhaltskante – nicht über
-   die ganze Breite gezogen, sonst stehen drei Wörter verloren da. */
-@media (min-width:44rem){
-  .nav-panel__bahn{grid-template-columns:repeat(3,minmax(11rem,17rem));
-    justify-content:start;gap:1.6rem 3.5rem}
-}
-.nav-panel__titel{
-  font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--ink-soft);margin-bottom:.9rem;
-}
-.nav-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
-.nav-panel__bahn a{
-  display:block;text-decoration:none;color:var(--ink);font-size:.98rem;
-  padding:.5rem .6rem;margin-inline:-.6rem;border-radius:var(--radius-klein);
-  min-height:1.5rem;
-}
-.nav-panel__bahn a:hover{background:var(--lila)}
-.nav-panel__bahn a[aria-current]{background:var(--lila);box-shadow:inset 3px 0 0 var(--teal)}
-.nav-panel__bahn a span{color:var(--ink-soft);font-size:.86rem}
-.nav-panel__fuss{
-  width:100%;max-width:var(--breite);margin-inline:auto;
-  padding-inline:clamp(1rem,4vw,2rem);margin-top:clamp(1.3rem,3vw,1.9rem);
-}
-.nav-panel__alle{
-  display:flex;align-items:center;justify-content:center;gap:.6rem;
-  min-height:3rem;padding:.8rem 1.2rem;border-radius:var(--radius-klein);
-  background:var(--teal);color:var(--teal-ink);font-weight:700;text-decoration:none;
-}
-.nav-panel__alle:hover{background:var(--teal-hover)}
-
-/* In der Schublade ist das Feld kein schwebendes Fenster, sondern eine
-   eingerückte Unterliste. */
-@media (max-width:34rem){
-  .js-nav .nav-aus__zeile{justify-content:space-between;gap:0}
-  .js-nav .nav-aus__zeile > a{flex:1}
-  .js-nav .nav-aus__knopf{width:2.75rem;height:2.75rem}
-  .js-nav .nav-aus__auf{
-    width:100%;gap:1rem;padding:.95rem 1.4rem;min-height:3rem;
-    font-size:1.02rem;font-weight:400;color:var(--ink);
-    border-bottom:0;text-align:left;
-  }
-  .js-nav .nav-aus__auf:hover{background:var(--lila);border-bottom:0}
-  .js-nav .nav-aus__auf svg{margin-left:auto}
-  .js-nav .nav-panel{
-    position:static;background:var(--lila);border:0;box-shadow:none;
-    padding-block:.4rem;
-  }
-  .js-nav .nav-panel__bahn{display:block;padding-inline:0;gap:0}
-  .js-nav .nav-panel__titel{padding:.8rem 1.4rem .2rem;margin-bottom:0}
-  .js-nav .nav-panel__bahn a{
-    margin-inline:0;border-radius:0;padding:.7rem 1.4rem .7rem 3.2rem;min-height:2.75rem;
-  }
-  .js-nav .nav-panel__fuss{padding:.6rem 1.4rem 1rem;margin-top:0}
-}
 
 /* -------------------------------------------------------- Expertise */
 /* Acht Kacheln in vier Spalten, Layout nach der Vorlage. Darüber eine

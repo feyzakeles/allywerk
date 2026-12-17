@@ -8,10 +8,39 @@ from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
 check = io.open('check/index.html', encoding='utf-8').read()
 kopf_vorlage = re.search(r'<header class="kopf">.*?</header>', check, re.S).group(0)
 banner = re.search(r'<div class="statistik" id="statistik-banner".*?\n</div>', check, re.S).group(0)
-muster_nav = re.compile(r'      <div class="schublade__rollen">.*?\n      </div>', re.S)
+muster_nav = re.compile(r'  <div class="menue" id="menue".*?\n  </div>', re.S)
 
 def kopf(pre):
-    return muster_nav.sub(lambda m: block(pre), kopf_vorlage, count=1)
+    """Kopf fuer eine Seite in der Tiefe `pre`. Die Vorlage stammt aus
+       /check/, dort zeigt jeder Verweis zur Wurzel mit '../'. Erst die
+       Praefixe tauschen, dann das Menue einsetzen - umgekehrt wuerde der
+       frisch gebaute Block gleich wieder umgeschrieben."""
+    t = kopf_vorlage
+    # Die Marke selbst: auf der Startseite waere href="" sinnlos, dort
+    # springt sie an den Anfang (dasselbe Ziel wie "Nach oben").
+    t = t.replace('href="../"', 'href="%s"' % (pre if pre else '#seitenanfang'))
+    t = t.replace('href="../', 'href="%s' % pre)
+    return muster_nav.sub(lambda m: block(pre), t, count=1)
+
+THEMA = ("<!-- Das gewählte Thema steht vor dem ersten Bild fest. Läuft es erst\n"
+         "     unten mit navigation.js, blitzt bei jedem Seitenwechsel kurz das\n"
+         "     falsche auf. Vier Zeilen, kein Netzverkehr, kein Cookie. -->\n"
+         "<script>(function(){try{var t=localStorage.getItem('allywerk-thema');\n"
+         "if(t==='hell'||t==='dunkel')document.documentElement."
+         "setAttribute('data-theme',t==='hell'?'light':'dark');}catch(e){}})();</script>\n")
+
+muster_kopf = re.compile(r'<header class="kopf">.*?</header>', re.S)
+
+def kopf_ersetzen(s, pre):
+    """Tauscht in einer fertigen Seite den ganzen Kopf gegen die Vorlage
+       und setzt den Thema-Schnipsel in den <head>, falls er fehlt."""
+    s = muster_kopf.sub(lambda m: kopf(pre), s, count=1)
+    # Nicht ueber das Praefix suchen: Impressum und Datenschutz schreiben
+    # "css/stil.css", die uebrigen "../css/stil.css" oder "./css/...".
+    m = re.search(r'<link rel="stylesheet" href="[^"]*css/stil\.css">\n', s)
+    if 'allywerk-thema' not in s and m:
+        s = s[:m.end()] + THEMA + s[m.end():]
+    return s
 
 def schluss(pre):
     return '''  <section class="schluss" aria-labelledby="t-schluss">
@@ -99,6 +128,11 @@ def seite(ordner, titel, besch, inhalt, pre='../'):
 <meta property="og:image:alt" content="Allywerk. Erreichbar für alle, und auffindbar. Zugänglichkeit und Auffindbarkeit, Köln. Geprüft nach BFSG, EN 301 549 und WCAG 2.2 AA.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="%(p)scss/stil.css">
+<!-- Das gewählte Thema steht vor dem ersten Bild fest. Läuft es erst
+     unten mit navigation.js, blitzt bei jedem Seitenwechsel kurz das
+     falsche auf. Vier Zeilen, kein Netzverkehr, kein Cookie. -->
+<script>(function(){try{var t=localStorage.getItem('allywerk-thema');
+if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t==='hell'?'light':'dark');}catch(e){}})();</script>
 <!-- Kein Tracking-Schnipsel hier einfügen. Der Tag Manager läuft über
      js/statistik.js und wird erst nach Einwilligung geladen (§ 25 TDDDG). -->
 </head>
