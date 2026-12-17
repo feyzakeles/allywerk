@@ -54,7 +54,11 @@ REIHEN = [
   ['Workflows', 'Zeitersparnis', 'Praxis-Tools'],
   'Sinnvolle KI-Unterst&uuml;tzung und automatisierte Abl&auml;ufe dort, wo sie im Arbeitsalltag '
   'wirklich Zeit sparen und Prozesse verl&auml;sslicher machen.',
-  'Gespr&auml;ch vereinbaren', 'ki-automatisierung/', 'r-ki'),
+  # Diese eine zeigt auf den Kontakt, nicht auf die Leistungsseite:
+  # Der Knopf verspricht ein Gespraech, also muss er dorthin fuehren,
+  # wo man eines bekommt. Die Seite /ki-automatisierung/ steht weiter
+  # im Menue und auf /leistungen/.
+  'Gespr&auml;ch vereinbaren', 'kontakt/', 'r-ki'),
 ]
 
 
