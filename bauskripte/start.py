@@ -18,19 +18,19 @@ REIHEN = [
   ['WCAG 2.2 AA', 'BFSG', 'Tastatur &amp; Screenreader'],
   'Pr&uuml;fung und Umsetzung nach WCAG 2.2 AA und EN 301&nbsp;549 &ndash; automatisiert und von Hand '
   'getestet, mit klaren Ma&szlig;nahmen statt reiner Overlay-Versprechen.',
-  'Pr&uuml;fung anfragen', 'webdesign/#barrierefreiheit', 'r-barrierefreiheit'),
+  'Mehr erfahren', 'webdesign/#barrierefreiheit', 'r-barrierefreiheit'),
 
  ('03', 'Content-Management-System',
   ['Redaktionsbereich', 'Pflegeleicht', 'Einweisung'],
   'Intuitive Redaktionsbereiche, in denen Texte und Bilder sicher gepflegt werden k&ouml;nnen, '
   'ohne dass Layout, Kontraste oder Struktur verloren gehen.',
-  'Details ansehen', 'cms/', 'r-cms'),
+  'Mehr erfahren', 'cms/', 'r-cms'),
 
  ('04', 'UX / UI',
   ['Nutzerf&uuml;hrung', 'Interfaces', 'Bedienbarkeit'],
   'Durchdachte Benutzeroberfl&auml;chen und klare Abl&auml;ufe, die Besucher schnell ans Ziel f&uuml;hren '
   'und auf Desktop wie Smartphone zuverl&auml;ssig funktionieren.',
-  'Kontakt aufnehmen', 'ux-ui/', 'r-ux-ui'),
+  'Mehr erfahren', 'ux-ui/', 'r-ux-ui'),
 
  ('05', 'Hosting',
   ['Domain', 'SSL', 'Performance'],
@@ -42,13 +42,13 @@ REIHEN = [
   ['Suchmaschinen', 'Seitenstruktur', 'Ladezeit'],
   'Technische und strukturelle Grundlagen f&uuml;r bessere Auffindbarkeit: saubere &Uuml;berschriften, '
   'sinnvolle Verlinkung, starke Ladezeiten und nachvollziehbare Auswertung.',
-  'Beratung anfragen', 'seo/', 'r-seo'),
+  'Mehr erfahren', 'seo/', 'r-seo'),
 
  ('07', 'Social Media',
   ['Content', 'Kampagnen', 'Reichweite'],
   'Gezielte Inhalte und Auftritte f&uuml;r soziale Kan&auml;le, die zur Marke passen und Unternehmen '
   'im Alltag sichtbar machen.',
-  'Projekt besprechen', 'social-media/', 'r-social'),
+  'Mehr erfahren', 'social-media/', 'r-social'),
 
  ('08', 'KI &amp; Automatisierung',
   ['Workflows', 'Zeitersparnis', 'Praxis-Tools'],
@@ -97,14 +97,6 @@ neu = ('      <ol class="leistungsliste">\n'
        + '\n      </ol>')
 alt = re.search(r'      <ol class="leistungsliste">.*?\n      </ol>', s, re.S).group(0)
 s = s.replace(alt, neu)
-
-# Einleitung über der Liste
-alt_ein = re.search(r'<p>(Ich|Wir) pr&uuml;f[et].{0,400}?</p>', s, re.S).group(0)
-neu_ein = ('<p>Wir pr&uuml;fen, bauen und betreuen &ndash; vom kostenlosen Kurzcheck &uuml;ber Barrierefreiheit '
-           'und Webdesign bis zu SEO, Social Media und Automatisierung. Alles aus einer Hand, von Leuten, die den Code '
-           'selbst schreiben. Was Sie bei uns nicht bekommen: Branding-Workshops, Google-Anzeigen und '
-           'Overlay-Kn&ouml;pfe, die Barrierefreiheit nur behaupten.</p>')
-s = s.replace(alt_ein, neu_ein)
 
 s = re.sub(r'<footer>.*?</footer>', lambda m: fuss(''), s, count=1, flags=re.S)
 io.open(p, 'w', encoding='utf-8').write(s)
