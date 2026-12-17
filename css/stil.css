@@ -198,6 +198,47 @@ img,svg{max-width:100%}
 
 .kopf{background:var(--grund);border-bottom:1px solid var(--rahmen)}
 .js-menue .kopf{position:sticky;top:0;z-index:40}
+
+/* ---------- Startseite: kein Balken hinter dem Kopf ----------
+   Nur dort, wo ein Kopfbereich darunterliegt (`:has(.hero)`). Der Kopf
+   wird fest positioniert und durchsichtig, die Tafel fängt oben an und
+   läuft hinter ihm durch; ihre obere Polsterung wächst um die Kopfhöhe,
+   damit die Augenbraue nicht darunter verschwindet.
+
+   Auf den Unterseiten bleibt alles, wie es war: Dort steht heller Text
+   auf hellem Grund, und ein durchsichtiger Kopf ließe die Zeilen beim
+   Scrollen unsichtbar dahinter durchlaufen.
+
+   Sobald man am Kopfbereich vorbei ist, kommt der Balken zurück –
+   js/navigation.js setzt dafür `kopf--fest`. Ohne das wäre die Marke ab
+   dem zweiten Bildschirm weiß auf Weiß. */
+body:has(.hero) .kopf{
+  position:fixed;top:0;left:0;right:0;
+  background:transparent;border-bottom:0;
+}
+body:has(.hero) .hero__tafel{padding-top:calc(clamp(3rem,7vw,5.5rem) + 4.4rem)}
+body:has(.hero) .logo .lw{fill:#fff}
+body:has(.hero) .logo .lm{fill:#c6b8de}
+/* Über der dunklen Tafel braucht die Kapsel einen hellen Umriss, sonst
+   verschwindet ihre Kante (WCAG 1.4.11 verlangt 3:1). */
+body:has(.hero) .pille{background:rgba(16,10,34,.55);border-color:rgba(255,255,255,.66)}
+/* Dasselbe für den Aufruf: Teal auf dunklem Violett ergibt 1,8:1, seine
+   Kante wäre nicht zu erkennen. Der Rahmen liegt dank border-box innen
+   und verschiebt nichts. Über hellem Grund braucht er ihn nicht. */
+body:has(.hero) .kopf__ruf{border:1px solid rgba(255,255,255,.7)}
+body:has(.hero) .kopf--fest .kopf__ruf{border-color:transparent}
+
+body:has(.hero) .kopf--fest{background:var(--grund);border-bottom:1px solid var(--rahmen)}
+body:has(.hero) .kopf--fest .logo .lw{fill:var(--ink)}
+body:has(.hero) .kopf--fest .logo .lm{fill:var(--violett-hell)}
+body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body:has(.hero) .kopf--fest .pille{
+    background:#3c2f55;border-color:var(--rahmen-stark)}
+}
+:root[data-theme="dark"] body:has(.hero) .kopf--fest .pille{
+  background:#3c2f55;border-color:var(--rahmen-stark)}
+
 /* Solange das Menü offen ist, steigt der ganze Kopf über das
    Einwilligungsbanner (70). Der Kasten liegt im Stapelkontext des
    Kopfes und käme aus eigener Kraft nie darüber – der Banner verdeckte

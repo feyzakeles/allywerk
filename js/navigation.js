@@ -196,3 +196,36 @@
   addEventListener('resize', anstossen);
   rechnen();
 })();
+
+/* ------------------------------------------- Balken hinter dem Kopf */
+/* Auf der Startseite schwebt der Kopf durchsichtig über dem
+   Kopfbereich. Sobald man daran vorbei ist, steht er über hellem
+   Inhalt – dann kommt sein Balken zurück, sonst wäre die Marke weiß
+   auf Weiß.
+
+   Umgeschaltet wird kurz bevor die Tafel oben verschwindet, nicht erst
+   danach: Sonst läuft eine Zeile Fließtext sichtbar durch den
+   durchsichtigen Kopf, ehe er zumacht. */
+(function () {
+  var kopf  = document.querySelector('.kopf');
+  var tafel = document.querySelector('.hero__tafel');
+  if (!kopf || !tafel) return;
+
+  var wartet = false;
+
+  function pruefen() {
+    wartet = false;
+    var unten = tafel.getBoundingClientRect().bottom;
+    kopf.classList.toggle('kopf--fest', unten <= kopf.offsetHeight + 8);
+  }
+
+  function anstossen() {
+    if (wartet) return;
+    wartet = true;
+    requestAnimationFrame(pruefen);
+  }
+
+  addEventListener('scroll', anstossen, { passive: true });
+  addEventListener('resize', anstossen);
+  pruefen();
+})();
