@@ -411,11 +411,35 @@ img,svg{max-width:100%}
   padding:.4rem .85rem;border-radius:999px;margin-bottom:1.4rem;
 }
 .hero h1{font-size:clamp(2.3rem,4.8vw,3.7rem);line-height:1.05;letter-spacing:-.03em;
-  margin-bottom:1.35rem;max-width:20ch}
-.hero h1 span{color:var(--auf-violett-soft)}
-.hero__lead{font-size:clamp(1.05rem,1.8vw,1.22rem);color:var(--auf-violett-soft);max-width:46ch;margin-bottom:2rem}
-.hero__lead strong{color:#fff}
+  margin-bottom:2rem;max-width:20ch}
+.hero__zeile--soft > span{color:var(--auf-violett-soft)}
 .hero__knoepfe{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* ---------- Der Text fährt herein ----------
+   Jede Überschriftzeile sitzt in einem Fenster (overflow:hidden), der
+   Text darin kommt von unten. Augenbraue und Knöpfe blenden auf und
+   steigen ein Stück.
+
+   Polsterung und gleich großer negativer Außenabstand am Fenster: Bei
+   Zeilenhöhe 1,05 schneidet overflow:hidden sonst die Pünktchen über
+   dem ü und die Unterlängen ab. Am Platz ändert sich dadurch nichts.
+
+   Wie überall auf dieser Seite steht der Endzustand in der Grundregel,
+   die Verschiebung nur im from{}. Wer Bewegung abbestellt hat, bekommt
+   den fertigen Text – die Regel bei prefers-reduced-motion schaltet
+   alle Animationen ab. */
+.hero__zeile{display:block;overflow:hidden;padding-block:.14em;margin-block:-.14em}
+.hero__zeile > span{display:block}
+
+@keyframes zeile-herein{ from{translate:0 110%} }
+@keyframes text-auf{ from{opacity:0;translate:0 14px} }
+
+.hero__augen{animation:text-auf .5s ease-out both}
+.hero__zeile:nth-of-type(1) > span{animation:zeile-herein .7s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:.1s}
+.hero__zeile:nth-of-type(2) > span{animation:zeile-herein .7s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:.22s}
+.hero__knoepfe{animation:text-auf .5s ease-out both;animation-delay:.52s}
 
 /* Illustration: ein kleines Prüffenster */
 .fenster{

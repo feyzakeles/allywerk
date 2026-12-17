@@ -197,8 +197,14 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         <div class="hero__raster">
           <div>
             <p class="hero__augen">Zugänglichkeit · Auffindbarkeit · Köln</p>
-            <h1>Erreichbar für alle. <span>Und auffindbar.</span></h1>
-            <p class="hero__lead">Wir sehen nach, ob Ihre Website benutzbar ist und gefunden wird – automatisch da, wo Maschinen zuverlässig messen, und <strong>von Hand da, wo nur ein Mensch merkt, dass etwas nicht funktioniert.</strong> Dann bringen wir sie in Ordnung oder bauen eine neue. Social-Media-Kanäle betreuen wir nach denselben Maßstäben.</p>
+            <!-- Zwei Zeilen, jede in einem eigenen Fenster: Beim Laden
+                 fährt der Text von unten herein. Die Zeilen stehen fest
+                 im Markup, damit der Umbruch nicht vom Zufall der Breite
+                 abhängt – ein halber Satz hinter der Kante sähe kaputt aus. -->
+            <h1>
+              <span class="hero__zeile"><span>Erreichbar für alle.</span></span>
+              <span class="hero__zeile hero__zeile--soft"><span>Und auffindbar.</span></span>
+            </h1>
             <div class="hero__knoepfe">
               <a class="knopf knopf--voll" href="#kontakt">Projekt anfragen</a>
               <a class="knopf knopf--hell" href="leistungen/">Leistungen ansehen</a>
