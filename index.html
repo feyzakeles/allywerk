@@ -197,6 +197,11 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
              jedem Bild die ganze Tafel neu zu zeichnen: bewegt werden
              translate und scale, das erledigt der Compositor. -->
         <div class="hero__grund" aria-hidden="true"></div>
+        <!-- Sternenhimmel, selbst gerechnet (bauskripte/sterne.py),
+             damit keine fremde Lizenz daran haengt. Liegt ueber dem
+             Licht, aber nach unten ausgeblendet: Dort, wo der Verlauf
+             hell wird und der Text steht, sind keine Sterne. -->
+        <div class="hero__sterne" aria-hidden="true"></div>
         <!-- Licht, das dem Zeiger folgt. Steht auf unsichtbar, bis das
              Skript es freischaltet – ohne Maus und ohne JavaScript bleibt
              es aus, statt irgendwo stehenzubleiben. -->

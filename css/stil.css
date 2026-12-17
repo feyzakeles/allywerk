@@ -513,12 +513,49 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 .hero__raster{display:grid;gap:clamp(2rem,4vw,3.5rem);position:relative;z-index:4}
 
+/* ---------- Sternenhimmel ----------
+   Selbst gerechnet statt aus der Vorlage uebernommen - dieselbe
+   Ueberlegung wie beim Linienmuster: Ein Sternenfoto von einer
+   Stockseite haengt an einer Lizenz, dieses SVG nicht. 400 Punkte,
+   27 KB roh, 4,7 KB ueber die Leitung.
+
+   Drei Dinge halten ihn dezent und die Farben unveraendert:
+
+   1. Die Punkte sind nicht reinweiss, sondern violettstichig (#e8ddff).
+      Reines Weiss wuerde auf dem Anthrazitviolett kalt herausstechen.
+   2. Die Ebene liegt bei 55 Prozent Deckkraft.
+   3. Eine Maske blendet sie nach unten aus, und zwar frueh: Bei 33
+      Prozent der Ebene ist Schluss, das liegt knapp ueber der
+      Augenbraue. Das ist nicht nur huebscher, es haelt den Kontrast.
+      Die erste Fassung reichte bis 72 Prozent - dort stand ein
+      einzelner Stern hinter der Augenbraue und drueckte sie auf
+      4,27:1. Gefunden nur, weil die Messung jede Pixelzeile abgeht;
+      mit jeder zweiten Zeile faellt so ein Punkt durch.
+
+   Die Bewegung ist eine geschlossene Bahn ueber dreieinhalb Minuten -
+   knapp zwei Prozent Weg. Kein Blinken, kein Funkeln: Die Punkte
+   aendern ihre Helligkeit nie, die ganze Ebene zieht nur langsam. */
+@keyframes sterne-ziehen{
+  0%  {translate:0 0;         scale:1}
+  50% {translate:-1.8% 1.2%;  scale:1.035}
+  100%{translate:0 0;         scale:1}
+}
+.hero__sterne{
+  position:absolute;inset:-8%;z-index:1;pointer-events:none;
+  background:url(../img/sterne.svg) center/cover no-repeat;
+  opacity:.55;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 13%,transparent 33%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 13%,transparent 33%);
+  animation:sterne-ziehen 212s ease-in-out infinite;
+}
+
 /* Angehalten wird mit animation-play-state, nicht mit animation:none -
    pausiert steht jede Ebene da, wo sie war, statt in den Anfangszustand
    zurueckzuspringen. Das Licht an der Maus geht mit aus; es laeuft zwar
    nicht von allein, ist aber dieselbe Art von Unruhe. */
 :root.ruhe .hero__grund,
-:root.ruhe .hero__grund::before{animation-play-state:paused}
+:root.ruhe .hero__grund::before,
+:root.ruhe .hero__sterne{animation-play-state:paused}
 :root.ruhe .hero__leuchten{display:none}
 
 /* Der Weiter-Hinweis am unteren Rand der Tafel. */
