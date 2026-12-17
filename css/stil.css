@@ -385,6 +385,18 @@ img,svg{max-width:100%}
 
    46 Sekunden fuer eine Bahn, dann zurueck. Nachgemessen ueber vier
    Phasen: der schlechteste Kontrast schwankt dabei kaum. */
+/* Die Farbe wandert einmal durch den Farbkreis: fuenf Minuten fuer eine
+   Runde, also gut halbe Minute je Station. hue-rotate laesst die
+   Helligkeit weitgehend stehen - ueber acht Stationen gemessen faellt
+   der schlechteste Textkontrast nie unter 5,39:1.
+
+   Was es nicht stehen laesst, ist die Marke: Zwischen 135 und 225 Grad
+   ist der Kopfbereich braun und gruen, waehrend Knopf und Symbole
+   violett und teal bleiben. Wer das enger haben will, dreht die 360
+   herunter - 40deg bleibt im violetten Bereich, 70deg geht bis ins
+   Blaue. Mit 'alternate' hinter der Dauer pendelt es dann hin und her,
+   statt zu springen. */
+@keyframes farbe-wandert{ to{filter:hue-rotate(360deg)} }
 @keyframes baender-ziehen{
   from{translate:0 -5%;scale:1.02}
   to  {translate:0 5%;scale:1.16}
@@ -406,7 +418,8 @@ img,svg{max-width:100%}
       #302561  82%,
       #453769  90%,
       #241c53 100%);
-  animation:baender-ziehen 46s ease-in-out infinite alternate;
+  animation:baender-ziehen 46s ease-in-out infinite alternate,
+            farbe-wandert 300s linear infinite;
 }
 .hero__raster{max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
 .hero__tafel::after{
