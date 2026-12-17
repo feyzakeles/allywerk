@@ -33,6 +33,16 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 <body>
 <a class="springen" href="#inhalt">Zum Inhalt springen</a>
 
+<!-- Anhalten der Lichtbewegung. Kein Knopf, der auf der Seite steht:
+     Er liegt wie der Sprunglink ausserhalb des Bildes und kommt erst
+     hervor, wenn man ihn mit der Tastatur erreicht. Gebraucht wird er
+     trotzdem - im Kopfbereich wandert das Licht dauerhaft, und WCAG
+     2.2.2 verlangt dafuer eine Moeglichkeit zum Anhalten. Mit `hidden`
+     im HTML: ohne JavaScript gaebe es nichts anzuhalten. -->
+<button class="springen springen--ruhe" type="button" id="ruhe-knopf" hidden>
+  <span id="ruhe-wort">Bewegung anhalten</span>
+</button>
+
 <div class="statistik" id="statistik-banner" role="region" aria-labelledby="statistik-titel" hidden>
   <div class="statistik__kasten">
     <p class="statistik__titel" id="statistik-titel">Statistik erlauben?</p>
@@ -83,7 +93,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
       <span class="pille__stand" aria-hidden="true" hidden>0&#8239;%</span>
     </div>
 
-    <a class="kopf__ruf" href="kontakt/">Website pr&uuml;fen lassen <span aria-hidden="true">&rarr;</span></a>
+    <a class="kopf__ruf" href="kontakt/">Jetzt starten <span aria-hidden="true">&rarr;</span></a>
   </div>
 
   <div class="menue" id="menue">

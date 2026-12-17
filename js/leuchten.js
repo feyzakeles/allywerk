@@ -47,3 +47,39 @@
   setzen();
 })();
 
+
+/* Bewegung anhalten.
+   Im Kopfbereich wandert das Licht dauerhaft, und WCAG 2.2.2 verlangt
+   dafür eine Möglichkeit, es anzuhalten. Auf der Seite soll dafür kein
+   Knopf stehen – also liegt er dort, wo schon der Sprunglink liegt:
+   außerhalb des Bildes, hervorgeholt von der Tastatur.
+
+   Der Knopf steht mit `hidden` im HTML. Ohne JavaScript gäbe es nichts
+   anzuhalten, und wer Bewegung grundsätzlich abbestellt hat, ist über
+   prefers-reduced-motion schon bedient – ganz ohne Skript.
+
+   Die Wahl bleibt gespeichert. Wer die Seite anhält, will sie beim
+   nächsten Besuch nicht wieder wandern sehen. */
+(function () {
+  var knopf = document.getElementById('ruhe-knopf');
+  var wort  = document.getElementById('ruhe-wort');
+  if (!knopf || !wort) return;
+
+  var wurzel = document.documentElement;
+  var still = false;
+  try { still = localStorage.getItem('allywerk-ruhe') === 'ja'; } catch (e) {}
+
+  function zeigen() {
+    wurzel.classList.toggle('ruhe', still);
+    wort.textContent = still ? 'Bewegung abspielen' : 'Bewegung anhalten';
+  }
+
+  zeigen();
+  knopf.hidden = false;
+
+  knopf.addEventListener('click', function () {
+    still = !still;
+    try { localStorage.setItem('allywerk-ruhe', still ? 'ja' : 'nein'); } catch (e) {}
+    zeigen();
+  });
+})();
