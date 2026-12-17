@@ -42,6 +42,13 @@ def kopf_ersetzen(s, pre):
         s = s[:m.end()] + THEMA + s[m.end():]
     return s
 
+OBEN = """  <div class="nach-oben">
+    <a href="#seitenanfang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Nach oben</span>
+    </a>
+  </div>"""
+
 def schluss(pre):
     return '''  <section class="schluss" aria-labelledby="t-schluss">
     <div class="bahn">
@@ -141,6 +148,8 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 %(banner)s
 
+<div id="seitenanfang" tabindex="-1"></div>
+
 %(kopf)s
 
 <main id="inhalt">
@@ -148,6 +157,8 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 %(inhalt)s
 
 %(schluss)s
+
+%(oben)s
 
 </main>
 
@@ -158,7 +169,8 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 </body>
 </html>
 ''' % dict(titel=titel, besch=besch, ordner=ordner, p=pre, banner=banner,
-           kopf=kopf(pre), inhalt=inhalt, schluss=schluss(pre), fuss=fuss(pre))
+           kopf=kopf(pre), inhalt=inhalt, schluss=schluss(pre), fuss=fuss(pre),
+           oben=OBEN)
     if not os.path.isdir(ordner):
         os.makedirs(ordner)
     io.open(ordner + '/index.html', 'w', encoding='utf-8').write(s)

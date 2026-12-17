@@ -208,8 +208,6 @@
 (function () {
   var kopf  = document.querySelector('.kopf');
   var tafel = document.querySelector('.hero__tafel');
-  // Den Knopf gibt es nur auf der Startseite - dort, wo auch die Tafel
-  // steht. Auf den Unterseiten ist er gar nicht im Markup.
   var oben  = document.querySelector('.nach-oben');
   if (!kopf || !tafel) return;
 
@@ -233,3 +231,29 @@
   pruefen();
 })();
 
+/* ------------------------------------ Nach oben auf den Unterseiten */
+/* Dort gibt es keinen Kopfbereich, an dem sich der Knopf ausrichten
+   könnte – er kommt, sobald man eine gute Fensterhöhe weit gescrollt
+   hat. Der Block darüber kümmert sich um die Startseite; dieser steigt
+   dann aus, damit nicht zwei Regeln denselben Knopf schalten. */
+(function () {
+  var oben = document.querySelector('.nach-oben');
+  if (!oben || document.querySelector('.hero__tafel')) return;
+
+  var wartet = false;
+
+  function pruefen() {
+    wartet = false;
+    oben.classList.toggle('nach-oben--da', window.scrollY > window.innerHeight * 0.7);
+  }
+
+  function anstossen() {
+    if (wartet) return;
+    wartet = true;
+    requestAnimationFrame(pruefen);
+  }
+
+  addEventListener('scroll', anstossen, { passive: true });
+  addEventListener('resize', anstossen);
+  pruefen();
+})();
