@@ -1407,9 +1407,9 @@ footer strong{color:var(--ink)}
 }
 
 /* ---------- Bewegung anhalten ----------
-   Im Kopfbereich laufen zwei Bewegungen von allein: der Bandverlauf und
-   das Linienmuster, beide länger als fünf Sekunden. WCAG 2.2.2 verlangt
-   dafür eine Möglichkeit, sie zu stoppen.
+   Im Kopfbereich läuft der Bandverlauf von allein, und zwar länger als
+   fünf Sekunden. WCAG 2.2.2 verlangt dafür eine Möglichkeit, ihn zu
+   stoppen.
 
    Angehalten wird mit animation-play-state, nicht mit animation:none –
    pausiert steht jede Ebene da, wo sie gerade war, statt in den
@@ -1438,60 +1438,13 @@ footer strong{color:var(--ink)}
 :root.ruhe .ruhe-knopf__halt{display:none}
 :root.ruhe .ruhe-knopf__lauf{display:block}
 
-:root.ruhe .hero__grund,
-:root.ruhe .hero__linien__zug{animation-play-state:paused}
+:root.ruhe .hero__grund{animation-play-state:paused}
 :root.ruhe .hero__leuchten{display:none}
 
 /* Auf schmalen Schirmen steht der Knopf unter dem Inhalt statt in der
    Ecke - in der Ecke läge er sonst über der letzten Karte. */
 @media (max-width:61.99rem){
   .ruhe-knopf{position:static;margin:1.6rem 0 0 clamp(1rem,4vw,2rem)}
-}
-
-/* --------------------------------------------- Linienmuster im Kopfbereich */
-/* Selbst gerechnet, nicht aus einer Vorlage übernommen: Höhenlinien eines
-   Feldes aus zehn weichen Zentren. Wo zwei Zentren aneinanderstoßen,
-   drängen sich die Linien. Erzeugt von bauskripte/muster.py.
-
-   Als Vektor: 88 KB roh, über die Leitung rund 37 KB – weniger als die
-   59 KB, die dasselbe Muster als WebP gekostet hätte, dazu scharf auf
-   jedem Bildschirm. Eingesetzt als Maske, nicht als Bild: So bestimmt das
-   Stylesheet die Farbe.
-
-   ZWEI EBENEN, mit Absicht:
-   Außen liegt die Ausblendung nach links – rechts hinter den Karten darf
-   das Muster zu sehen sein, links hinter Überschrift und Vorspann nicht.
-   Innen zieht das Muster. Lägen beide Masken auf einem Element, würde die
-   Ausblendung mitwandern und ihren Sinn verlieren.
-
-   Bewegt wird `translate` und `scale` am inneren Element, nicht die
-   Maskenposition: Das kann der Browser auf der Grafikkarte schieben,
-   statt die Maske bei jedem Bild neu zu rechnen. Der Überstand von 12 %
-   sorgt dafür, dass beim Wandern oben keine Kante auftaucht.
-
-   58 Sekunden – wieder eine Zahl, die mit den 64 und 41 Sekunden der
-   Wolkenebenen nicht aufgeht, damit sich nichts synchronisiert. */
-.hero__linien{display:none}
-@media (min-width:62rem){
-  .hero__linien{
-    display:block;position:absolute;inset:0;z-index:3;
-    pointer-events:none;overflow:hidden;
-    -webkit-mask-image:linear-gradient(100deg,transparent 18%,#000 58%);
-    mask-image:linear-gradient(100deg,transparent 18%,#000 58%);
-  }
-  .hero__linien__zug{
-    position:absolute;inset:-12%;display:block;
-    background:rgba(255,255,255,.3);
-    -webkit-mask:url(../img/linienmuster.svg) center/cover no-repeat;
-    mask:url(../img/linienmuster.svg) center/cover no-repeat;
-    animation:muster-zieht 58s ease-in-out infinite alternate;
-  }
-}
-/* Grundzustand ist die Mitte: Ohne Bewegung steht das Muster still und
-   mittig, nicht an einem Ende der Bahn. */
-@keyframes muster-zieht{
-  from{translate:-2.6% 1.6%;scale:1}
-  to{translate:2.6% -1.6%;scale:1.07}
 }
 
 /* ------------------------------------------------------------------ Kachelwand

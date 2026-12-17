@@ -191,10 +191,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
              Skript es freischaltet – ohne Maus und ohne JavaScript bleibt
              es aus, statt irgendwo stehenzubleiben. -->
         <div class="hero__leuchten" aria-hidden="true"></div>
-        <!-- Selbst gerechnetes Linienmuster (bauskripte/muster.py), damit
-             keine fremde Lizenz daran hängt. Erst ab 62rem geladen: Auf dem
-             Handy käme es hinter zwei Spalten gar nicht zur Geltung. -->
-        <div class="hero__linien" aria-hidden="true"><span class="hero__linien__zug"></span></div>
         <div class="hero__raster">
           <div>
             <p class="hero__augen">Zugänglichkeit · Auffindbarkeit · Köln</p>
@@ -251,10 +247,10 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         </div>
 
         <!-- Anhalten. Im Kopfbereich laufen zwei Bewegungen von allein –
-             der Bandverlauf und das Linienmuster – und beide länger als
-             fünf Sekunden. WCAG 2.2.2 verlangt dafür eine Möglichkeit,
-             sie zu stoppen. Der Knopf hält beide an und schaltet das
-             Licht an der Maus ab; die Wahl bleibt gespeichert.
+             der Bandverlauf – und zwar länger als fünf Sekunden.
+             WCAG 2.2.2 verlangt dafür eine Möglichkeit, ihn zu stoppen.
+             Der Knopf hält ihn an und schaltet das Licht an der Maus
+             ab; die Wahl bleibt gespeichert.
              Er steht mit `hidden` im HTML: ohne JavaScript gäbe es
              nichts anzuhalten und also auch nichts zu drücken. -->
         <button class="ruhe-knopf" type="button" hidden>

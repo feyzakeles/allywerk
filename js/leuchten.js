@@ -48,9 +48,9 @@
 })();
 
 /* Bewegung anhalten.
-   Im Kopfbereich laufen zwei Bewegungen von allein – der Bandverlauf und
-   das Linienmuster – und beide länger als fünf Sekunden. WCAG 2.2.2
-   verlangt dafür eine Möglichkeit, sie zu stoppen.
+   Im Kopfbereich läuft der Bandverlauf von allein, und zwar länger als
+   fünf Sekunden. WCAG 2.2.2 verlangt dafür eine Möglichkeit, ihn zu
+   stoppen.
 
    Der Knopf steht mit `hidden` im HTML. Ohne JavaScript gäbe es nichts
    anzuhalten: Dann liefen die Animationen zwar trotzdem, aber ein Knopf,
