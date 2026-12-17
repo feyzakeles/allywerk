@@ -217,7 +217,11 @@ body:has(.hero) .kopf{
   position:fixed;top:0;left:0;right:0;
   background:transparent;border-bottom:0;
 }
-body:has(.hero) .hero__tafel{padding-top:calc(clamp(3rem,7vw,5.5rem) + 4.4rem)}
+body:has(.hero) .hero__tafel{
+  padding-top:calc(4.4rem + clamp(1.5rem,4vh,3rem));
+  /* Platz fuer den Weiter-Hinweis, auch wenn der Inhalt hoch wird. */
+  padding-bottom:clamp(6.2rem,10vh,7.5rem);
+}
 body:has(.hero) .logo .lw{fill:#fff}
 body:has(.hero) .logo .lm{fill:#c6b8de}
 /* Über der dunklen Tafel braucht die Kapsel einen hellen Umriss, sonst
@@ -412,64 +416,83 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    sind dunkler (die hellsten Stellen der Vorlage tragen die
    Vorspannfarbe nur mit 3,9:1 - nötig sind 4,5), und der Blauanteil
    bleibt oben, damit die Fläche violett bleibt und nicht grau wird. */
+/* Volle Fensterhoehe: 100dvh folgt der Leiste, die auf dem Handy beim
+   Scrollen ein- und ausfaehrt; 100vh steht als Rueckfall davor, fuer
+   Browser, die dvh nicht kennen. min-height statt height - auf einem
+   flachen Fenster darf die Tafel wachsen, statt den Inhalt zu quetschen.
+   Der Inhalt sitzt mittig, die Polsterung oben haelt ihn unter dem
+   schwebenden Kopf, die unten laesst Platz fuer den Weiter-Hinweis. */
 .hero__tafel{
-  background:#2b2063;
+  background:#120d1f;
   color:var(--auf-violett);
-  padding-block:clamp(3rem,7vw,5.5rem);
   position:relative;overflow:hidden;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;align-items:center;
+  padding-block:clamp(3rem,7vw,5.5rem);
 }
 
-/* Der Bandverlauf liegt auf einer eigenen Ebene. Er setzt sich beim
-   Laden einmal: Die Baender fahren ein Stueck herunter, die Farbe kippt
-   aus dem Blauen in den Grundton. Nach gut vier Sekunden steht alles.
+/* Die Lichtebene. Nach der Vorlage: ein grosser Lichtbogen von unten,
+   ein kuehler Schleier oben links, ein leiser Teal-Akzent unten rechts,
+   darunter die anthrazitviolette Grundflaeche. Keine Sterne.
 
-   Warum einmalig und nicht endlos: Bewegung, die von allein laeuft und
-   laenger als fuenf Sekunden dauert, braucht nach WCAG 2.2.2 einen
-   Schalter zum Anhalten. Der Schalter sollte weg - also hoert die
-   Bewegung vorher von selbst auf. Unter fuenf Sekunden greift die Regel
-   nicht.
+   Der Bogen sitzt tief (bei 50 % 112 %), damit die hellste Stelle unter
+   dem Text liegt und nicht hinter ihm - oben, wo Augenbraue und
+   Ueberschrift stehen, bleibt die Flaeche dunkel.
 
-   Bewegt werden translate, scale und filter - das erledigt der
-   Compositor. Wuerde stattdessen background-position wandern, muesste
-   der Browser bei jedem Bild die ganze Tafel neu zeichnen.
+   Sie setzt sich beim Laden einmal und steht dann. Warum nicht endlos:
+   Bewegung, die von allein laeuft und laenger als fuenf Sekunden
+   dauert, braucht nach WCAG 2.2.2 einen Schalter zum Anhalten. Der
+   Schalter sollte weg - also hoert die Bewegung vorher von selbst auf.
 
-   Die Ebene ist oben und unten groesser als die Tafel, sonst kaeme
-   beim Einfahren eine Kante zum Vorschein; overflow:hidden der Tafel
-   beschneidet sie.
-
-   Der Endzustand steht in der Grundregel, der Versatz nur im from{}:
-   ohne Animation - bei prefers-reduced-motion - gilt filter:none und
-   kein Versatz, also genau der Grundton, auf dem die Kontraste
-   gemessen sind. */
-@keyframes farbe-setzt-sich{ from{filter:hue-rotate(-26deg)} }
-@keyframes baender-setzen{ from{translate:0 -4.5%;scale:1.02} }
+   Bewegt werden opacity und scale, das erledigt der Compositor. Der
+   Endzustand steht in der Grundregel, der Versatz nur im from{}: ohne
+   Animation - bei prefers-reduced-motion - steht die Flaeche fertig da. */
+@keyframes licht-setzt-sich{ from{opacity:0;scale:1.14} }
 .hero__grund{
-  position:absolute;inset:-18% 0;z-index:0;pointer-events:none;
+  position:absolute;inset:-12% 0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(54% 44% at 62% 22%,rgba(228,182,172,.13),transparent 64%),
-    linear-gradient(100deg,rgba(18,11,42,.46) 0%,rgba(18,11,42,.12) 42%,transparent 62%),
-    linear-gradient(to bottom,
-      #221a52   0%,
-      #2e2359  10%,
-      #45366a  20%,
-      #352a60  31%,
-      #272055  46%,
-      #262053  52%,
-      #332a5f  61%,
-      #1a1348  73%,
-      #302561  82%,
-      #453769  90%,
-      #241c53 100%);
-  animation:baender-setzen 3.8s cubic-bezier(.22,1,.36,1) both,
-            farbe-setzt-sich 4.4s ease-out both;
+    radial-gradient(30% 22% at 50% 98%,rgba(224,198,255,.50),transparent 64%),
+    radial-gradient(44% 36% at 88% 80%,rgba(34,186,150,.30),transparent 66%),
+    radial-gradient(58% 46% at 10% 2%,rgba(92,118,230,.34),transparent 70%),
+    radial-gradient(140% 96% at 50% 100%,
+      rgba(170,124,246,.66) 0%,
+      rgba(112,78,182,.40) 30%,
+      rgba(54,38,100,.16) 54%,
+      transparent 72%),
+    linear-gradient(to bottom,#161029 0%,#1d1534 44%,#130e21 100%);
+  animation:licht-setzt-sich 4.2s cubic-bezier(.22,1,.36,1) both;
 }
-.hero__raster{max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+/* Ein weicher Rand ringsum: nimmt der Flaeche die Kante und dunkelt
+   genau dort ab, wo Text steht. */
+.hero__grund::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(92% 78% at 50% 44%,transparent 52%,rgba(9,5,18,.46) 100%);
+}
+.hero__raster{width:100%;max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
 .hero__tafel::after{
   content:"";position:absolute;inset:auto -12% -45% auto;width:60%;aspect-ratio:1;z-index:1;
   background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);
   border-radius:50%;pointer-events:none;
 }
 .hero__raster{display:grid;gap:clamp(2rem,4vw,3.5rem);position:relative;z-index:4}
+
+/* Der Weiter-Hinweis am unteren Rand der Tafel. */
+.hero__weiter{
+  position:absolute;left:50%;translate:-50% 0;bottom:clamp(1.2rem,3vh,2rem);z-index:4;
+  display:inline-flex;flex-direction:column;align-items:center;gap:.2rem;
+  padding:.5rem .9rem;border-radius:999px;
+  color:var(--auf-violett-soft);text-decoration:none;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  transition:color .18s ease,translate .18s ease;
+}
+.hero__weiter svg{width:1.3rem;height:1.3rem;stroke:currentColor;fill:none;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero__weiter:hover{color:#fff;translate:-50% 4px}
+.hero__weiter:focus-visible{outline-color:#6ee0c0}
+/* Auf flachen Fenstern ist unten kein Platz dafuer - dann steht der
+   Hinweis im Weg statt im Dienst. */
+@media (max-height:34rem){.hero__weiter{display:none}}
 /* Zwei Spalten: Text links, Prüffenster rechts. Am 14.12.2026 war der
    Kopfbereich einspaltig und mittig (Luminai-Vorlage), seit dem 16.12.2026
    wieder zweispaltig – Feyzas Entscheidung nach der Solumio-Vorlage.
