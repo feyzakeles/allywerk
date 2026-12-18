@@ -349,7 +349,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 .js-menue .menue__bahn{
   min-height:100%;display:flex;flex-direction:column;justify-content:center;
-  padding-block:clamp(4.8rem,10vh,6.5rem) clamp(2rem,5vh,3rem);
+  padding-block:clamp(4.2rem,8.5vh,5.6rem) clamp(1.4rem,3.5vh,2.4rem);
 }
 .menue__zu{
   position:absolute;top:1rem;right:clamp(1rem,4vw,2rem);
@@ -361,21 +361,28 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .menue__zu svg{width:1.15rem;height:1.15rem;stroke:currentColor;fill:none;
   stroke-width:2;stroke-linecap:round}
 
-.menue__spalten{display:grid;gap:clamp(1.8rem,4vw,2.6rem)}
+/* Alle Abstände im Menü hängen an der Fenster*höhe*, nicht an der Breite:
+   Das Menü soll auf einen Blick vollständig dastehen – Schließen-Knopf
+   oben, „Unternehmen“ unten – und auf hohen Schirmen trotzdem luftig
+   bleiben. Die Fläche darf weiter scrollen (overflow-y oben), sonst wäre
+   sie auf einem liegenden Telefon abgeschnitten statt nur eng. */
+.menue__spalten{display:grid;gap:clamp(1.4rem,3vh,2.4rem)}
 @media (min-width:52rem){
   .menue__spalten{grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
 }
-.menue__gruppe + .menue__gruppe{margin-top:clamp(1.6rem,3vw,2.2rem)}
+.menue__gruppe + .menue__gruppe{margin-top:clamp(1.1rem,2.6vh,2rem)}
 .menue__titel{
   font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.12em;
-  text-transform:uppercase;color:#c6b8de;margin:0 0 .25rem;
-  padding-bottom:.7rem;border-bottom:1px solid rgba(255,255,255,.2);
+  text-transform:uppercase;color:#c6b8de;margin:0 0 .2rem;
+  padding-bottom:clamp(.45rem,1vh,.7rem);border-bottom:1px solid rgba(255,255,255,.2);
 }
 .menue ul{list-style:none;margin:0;padding:0}
 .menue li + li{border-top:1px solid rgba(255,255,255,.1)}
 .menue__nav a{
-  display:flex;align-items:center;gap:1rem;text-decoration:none;color:#fff;
-  padding:.8rem .6rem;margin-inline:-.6rem;border-radius:var(--radius-klein);
+  display:flex;align-items:center;gap:clamp(.75rem,1.6vh,1rem);
+  text-decoration:none;color:#fff;
+  padding:clamp(.5rem,1.15vh,.8rem) .6rem;margin-inline:-.6rem;
+  border-radius:var(--radius-klein);
 }
 .menue__nav a:hover{background:rgba(255,255,255,.09)}
 /* Seite, auf der man steht – Fläche UND Strich, nie nur Farbe (WCAG 1.4.1) */
@@ -385,16 +392,10 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .menue__icon svg{width:1.45rem;height:1.45rem;stroke:currentColor;fill:none;
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .menue__wort strong{display:block;font-size:1.02rem;letter-spacing:-.01em}
-.menue__wort > span{display:block;font-size:.84rem;line-height:1.4;color:#c6b8de}
-.menue__pille{
-  display:inline-block;margin-left:.5rem;vertical-align:.08em;
-  font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.06em;
-  text-transform:uppercase;padding:.1rem .45rem;border-radius:999px;
-  border:1px solid rgba(255,255,255,.45);color:#fff;
-}
+.menue__wort > span{display:block;font-size:.84rem;line-height:1.35;color:#c6b8de}
 .menue__fuss{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
-  margin-top:clamp(1.8rem,4vw,2.6rem);padding-top:clamp(1.2rem,3vw,1.8rem);
+  margin-top:clamp(1.2rem,2.8vh,2.2rem);padding-top:clamp(.9rem,2vh,1.5rem);
   border-top:1px solid rgba(255,255,255,.2);
 }
 .menue__recht{display:flex;gap:1.4rem;margin:0;font-size:.88rem}

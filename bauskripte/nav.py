@@ -21,49 +21,53 @@ IC = {
  'hosting':   '<rect x="3.5" y="5" width="17" height="5.5" rx="1.6"/><rect x="3.5" y="13.5" width="17" height="5.5" rx="1.6"/><path d="M7 7.75h.01M7 16.25h.01"/>',
  'seo':       '<path d="M4 19h16"/><path d="m6 15 4-4 3 3 5-6"/><path d="M18 8h-3M18 8v3"/>',
  'social':    '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12.5h5"/>',
- 'texte':     '<path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/>',
  'ki':        '<rect x="5" y="7" width="14" height="11" rx="2.5"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/>',
  'ueber':     '<circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
  'kontakt':   '<path d="M3.5 6h17v12h-17z"/><path d="m3.5 7 8.5 6 8.5-6"/>',
 }
 
 # (Schlüssel, Überschrift, [(Ziel relativ zur Wurzel, Name, Untertitel,
-#  Symbol, Zusatz)]). Barrierefreiheit und Umsetzung sind Abschnitte von
+#  Symbol)]).
+#
 # Kurzcheck und Umsetzung stehen seit dem 18.12.2026 nicht mehr im
 # Menü: Sie sind Abschnitte von /barrierefreiheit/ (#kurzcheck und
 # #umsetzung) und dort im Zusammenhang besser aufgehoben als als zwei
 # weitere Zeilen zwischen acht anderen.
+#
+# Seit dem 18.12.2026 steht alles, was zur Website selbst gehört, in der
+# linken Spalte – auch SEO: Wer eine Seite bauen lässt, sucht sie dort
+# und nicht unter Marketing. Rechts bleibt, was ohne die Seite stattfindet.
+# „Texte und Bilder“ steht nicht mehr im Menü; die Seite gibt es weiter
+# und sie ist über die Leistungsliste auf der Startseite erreichbar.
+# Hinweispillen („neu“) trägt das Menü keine mehr: Sie veralten still,
+# und zwischen acht Einträgen war die Typografie dadurch unruhig.
 SPALTEN = [
  ('webdesign', 'Webdesign', [
-  ('webdesign/',                  'Webdesign',                 'Neu gebaut, zug&auml;nglich von der ersten Zeile an', 'webdesign', ''),
-  ('barrierefreiheit/',           'Barrierefreiheit',          'Pr&uuml;fen, beheben, nachpr&uuml;fen',             'barriere',  ''),
-  ('app/',                        'App-Entwicklung',           'Wenn eine Website nicht reicht',                     'app',       'neu'),
-  ('cms/',                        'Content-Management-System', 'WordPress oder selbst programmiert',                 'cms',       ''),
-  ('ux-ui/',                      'UX / UI',                   'Aufbau, Wege, Bedienbarkeit',                        'uxui',      ''),
-  ('hosting/',                    'Hosting &amp; Domain',      'Wo die Seite liegt und wie sie hei&szlig;t',         'hosting',   ''), ]),
+  ('webdesign/',        'Webdesign',                 'Neu gebaut, zug&auml;nglich von der ersten Zeile an', 'webdesign'),
+  ('barrierefreiheit/', 'Barrierefreiheit',          'Pr&uuml;fen, beheben, nachpr&uuml;fen',               'barriere'),
+  ('app/',              'App-Entwicklung',           'Wenn eine Website nicht reicht',                      'app'),
+  ('cms/',              'Content-Management-System', 'WordPress oder selbst programmiert',                  'cms'),
+  ('ux-ui/',            'UX / UI',                   'Aufbau, Wege, Bedienbarkeit',                         'uxui'),
+  ('seo/',              'SEO',                       'Damit Google versteht, worum es geht',                'seo'),
+  ('hosting/',          'Hosting &amp; Domain',      'Wo die Seite liegt und wie sie hei&szlig;t',          'hosting'), ]),
  ('marketing', 'Marketing &amp; KI', [
-  ('seo/',                 'SEO',                     'Damit Google versteht, worum es geht', 'seo',    ''),
-  ('social-media/',        'Social Media',            'Mit Alternativtext und Untertiteln',   'social', ''),
-  ('texte-und-bilder/',    'Texte und Bilder',        'Was auf der Seite steht und zu sehen ist', 'texte', ''),
-  ('ki-automatisierung/',  'KI &amp; Automatisierung','Pr&uuml;fungen, die mitlaufen',        'ki',     'neu'),
- ]),
+  ('social-media/',       'Social Media',             'Mit Alternativtext und Untertiteln', 'social'),
+  ('ki-automatisierung/', 'KI &amp; Automatisierung', 'Pr&uuml;fungen, die mitlaufen',      'ki'), ]),
  ('firma', 'Unternehmen', [
-  ('ueber/',   '&Uuml;ber uns', 'Wer hinter Allywerk steckt', 'ueber',   ''),
-  ('kontakt/', 'Kontakt',       'Schreiben Sie uns',          'kontakt', ''),
- ]),
+  ('ueber/',   '&Uuml;ber uns', 'Wer hinter Allywerk steckt', 'ueber'),
+  ('kontakt/', 'Kontakt',       'Schreiben Sie uns',          'kontakt'), ]),
 ]
 
 def gruppe(pre, schluessel, titel, punkte):
     z = ['            <div class="menue__gruppe">',
          '              <p class="menue__titel" id="m-%s">%s</p>' % (schluessel, titel),
          '              <ul aria-labelledby="m-%s">' % schluessel]
-    for ziel, name, unter, sym, zusatz in punkte:
-        pille = ' <span class="menue__pille">%s</span>' % zusatz if zusatz else ''
+    for ziel, name, unter, sym in punkte:
         z.append('                <li><a href="%s%s">' % (pre, ziel))
         z.append('                  <span class="menue__icon" aria-hidden="true">'
                  '<svg viewBox="0 0 24 24">%s</svg></span>' % IC[sym])
-        z.append('                  <span class="menue__wort"><strong>%s%s</strong>'
-                 '<span>%s</span></span>' % (name, pille, unter))
+        z.append('                  <span class="menue__wort"><strong>%s</strong>'
+                 '<span>%s</span></span>' % (name, unter))
         z.append('                </a></li>')
     z += ['              </ul>', '            </div>']
     return '\n'.join(z)

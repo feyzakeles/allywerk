@@ -169,12 +169,25 @@ der Menüknopf, ein Umschalter für hell und dunkel und der Scrollstand in
 Prozent. Vorbild ist agentur-pacemaker.de.
 
 Hinter dem Menüknopf liegt kein Klappfeld mehr, sondern eine
-Vollbildfläche: zwei Spalten, links die sieben Punkte zu Web und App,
-rechts Marketing & KI und darunter Unternehmen. Jede Zeile trägt
-Symbol, Namen und einen kurzen Untertitel. Unten links der Aufruf, unten
-rechts Impressum und Datenschutz. Gebaut wird der ganze Kasten aus
+Vollbildfläche: zwei Spalten, links die sieben Punkte zur Website selbst
+– Webdesign, Barrierefreiheit, App, CMS, UX/UI, SEO, Hosting –, rechts
+Marketing & KI und darunter Unternehmen. **SEO steht links**, obwohl es
+oft als Marketing gilt: Wer eine Seite bauen lässt, sucht es dort.
+Rechts bleibt, was ohne die Seite stattfindet. Jede Zeile trägt Symbol,
+Namen und einen kurzen Untertitel. Unten links der Aufruf, unten rechts
+Impressum und Datenschutz. Gebaut wird der ganze Kasten aus
 `bauskripte/nav.py` – wer einen Punkt ändert, ändert ihn dort und lässt
 `bauen.py`, `bauen2.py` und `start.py` laufen.
+
+**Das Menü passt auf einen Bildschirm.** Alle Abstände darin hängen an
+der Fenster*höhe* (`vh`), nicht an der Breite: Ab etwa 650 px Höhe stehen
+Schließen-Knopf, beide Spalten und der Fuß vollständig da, ohne zu
+scrollen; darüber wird es von allein luftiger. Die Fläche darf trotzdem
+scrollen – auf einem liegenden Telefon wäre sie sonst abgeschnitten
+statt nur eng. Keine Zeile trägt mehr eine „neu“-Pille: Sie veralten
+still, und zwischen sieben Einträgen machten sie die Typografie unruhig.
+„Texte und Bilder“ steht nicht mehr im Menü; die Seite gibt es weiter
+und sie hängt in der Leistungsliste auf der Startseite.
 
 **Die Fläche ist ein Dialog.** Das sind die Stellen, an denen so etwas
 üblicherweise scheitert:
