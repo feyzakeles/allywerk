@@ -29,14 +29,14 @@ IC = {
 
 # (Schlüssel, Überschrift, [(Ziel relativ zur Wurzel, Name, Untertitel,
 #  Symbol, Zusatz)]). Barrierefreiheit und Umsetzung sind Abschnitte von
-# /webdesign/, keine eigenen Seiten – sie stehen deshalb direkt unter
-# Webdesign, zusammen mit dem Kurzcheck, der auf dasselbe zielt.
+# Kurzcheck und Umsetzung stehen seit dem 18.12.2026 nicht mehr im
+# Menü: Sie sind Abschnitte von /barrierefreiheit/ (#kurzcheck und
+# #umsetzung) und dort im Zusammenhang besser aufgehoben als als zwei
+# weitere Zeilen zwischen acht anderen.
 SPALTEN = [
  ('webdesign', 'Webdesign', [
   ('webdesign/',                  'Webdesign',                 'Neu gebaut, zug&auml;nglich von der ersten Zeile an', 'webdesign', ''),
-  ('webdesign/#barrierefreiheit', 'Barrierefreiheit',          '45 Pr&uuml;fpunkte nach WCAG 2.2 AA',                'barriere',  ''),
-  ('check/',                      'Kurzcheck',                 'Acht Kernpunkte in Sekunden',                        'check',     'kostenlos'),
-  ('webdesign/#umsetzung',        'Umsetzung',                 'Befunde beheben und nachpr&uuml;fen',                'umsetzung', ''),
+  ('barrierefreiheit/',           'Barrierefreiheit',          'Pr&uuml;fen, beheben, nachpr&uuml;fen',             'barriere',  ''),
   ('app/',                        'App-Entwicklung',           'Wenn eine Website nicht reicht',                     'app',       'neu'),
   ('cms/',                        'Content-Management-System', 'WordPress oder selbst programmiert',                 'cms',       ''),
   ('ux-ui/',                      'UX / UI',                   'Aufbau, Wege, Bedienbarkeit',                        'uxui',      ''),

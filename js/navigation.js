@@ -6,6 +6,29 @@
    wird erst hier freigeschaltet. Ohne JavaScript gibt es keinen Knopf,
    der nichts tut – und das Menü bleibt als gewöhnliche Liste stehen. */
 
+/* --------------------------------- Alte Sprungmarken auf /webdesign/ */
+/* Barrierefreiheit und Umsetzung waren vom 16. bis zum 18.12.2026
+   Abschnitte von /webdesign/ und standen in dieser Form im Menü, in der
+   Fußzeile und in der Leistungsliste. Seit dem 18.12. sind sie
+   Abschnitte von /barrierefreiheit/.
+
+   Eine Sprungmarke lässt sich auf GitHub Pages nicht serverseitig
+   weiterleiten – der Teil hinter dem # erreicht den Server nie.
+   Deshalb hier: Wer mit einer alten Adresse ankommt, wird einmal
+   weitergeschickt. replace statt assign, damit der Zurück-Knopf nicht
+   in einer Schleife landet. Sofort, nicht nach ein paar Sekunden:
+   WCAG 2.2.1 erlaubt die Zeit 0 ausdrücklich. */
+(function () {
+  if (!/\/webdesign\/?$/.test(location.pathname)) return;
+  var marke = location.hash.replace('#', '');
+  if (marke !== 'barrierefreiheit' && marke !== 'umsetzung') return;
+  // Die Pruefung ist dort der erste Abschnitt und traegt die h1 -
+  // dorthin fuehrt die nackte Adresse, keine Sprungmarke noetig.
+  location.replace(marke === 'umsetzung'
+    ? '../barrierefreiheit/#umsetzung'
+    : '../barrierefreiheit/');
+})();
+
 /* ---------------------------------------------------- Saubere Adressen */
 /* Zwei Dinge, die vorher in der Adressleiste standen und dort nicht
    hingehören:

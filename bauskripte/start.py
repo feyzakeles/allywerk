@@ -18,7 +18,7 @@ REIHEN = [
   ['WCAG 2.2 AA', 'BFSG', 'Tastatur &amp; Screenreader'],
   'Pr&uuml;fung und Umsetzung nach WCAG 2.2 AA und EN 301&nbsp;549 &ndash; automatisiert und von Hand '
   'getestet, mit klaren Ma&szlig;nahmen statt reiner Overlay-Versprechen.',
-  'Mehr erfahren', 'webdesign/#barrierefreiheit', 'r-barrierefreiheit'),
+  'Mehr erfahren', 'barrierefreiheit/', 'r-barrierefreiheit'),
 
  ('03', 'Content-Management-System',
   ['Redaktionsbereich', 'Pflegeleicht', 'Einweisung'],

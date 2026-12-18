@@ -3,7 +3,8 @@ import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block, SPALTEN
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
-                     WEBDESIGN_EINLEITUNG, BAUSTEINE, WD_BAUSTEINE)
+                     WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
+                     BAUSTEINE, WD_BAUSTEINE)
 
 check = io.open('check/index.html', encoding='utf-8').read()
 kopf_vorlage = re.search(r'<header class="kopf">.*?</header>', check, re.S).group(0)
@@ -79,7 +80,7 @@ def fuss(pre):
       <nav class="fuss-spalte" aria-labelledby="f-leistungen">
         <h2 id="f-leistungen">Leistungen</h2>
         <ul>
-          <li><a href="%(p)swebdesign/#barrierefreiheit">Barrierefreiheit</a></li>
+          <li><a href="%(p)sbarrierefreiheit/">Barrierefreiheit</a></li>
           <li><a href="%(p)swebdesign/">Webdesign</a></li>
           <li><a href="%(p)sseo/">SEO</a></li>
           <li><a href="%(p)ssocial-media/">Social Media</a></li>
@@ -202,51 +203,71 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
           BESCHREIBUNG[ordner], inhalt)
     print('gebaut: /%s/' % ordner)
 
-# ------------------------------------------------- /webdesign/, vierteilig
-# Die einzige Seite mit mehreren Abschnitten. Der erste trägt die h1
-# „Webdesign", die drei übrigen sind h2 mit Sprungmarke.
-def wd_abschnitt(i, anker, titel, einleitung, punkte, knopf):
+# ------------------------------- Seiten mit mehreren Abschnitten
+# /webdesign/ hat heute nur noch einen, /barrierefreiheit/ drei. Der
+# erste Abschnitt traegt die h1 der Seite, die uebrigen sind h2 mit
+# Sprungmarke. Steht nur ein Abschnitt da, faellt seine h2 weg - h1 und
+# h2 untereinander waeren zweimal dasselbe Wort.
+def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf,
+                   h1=None, augenbraue=None, seiten_ein=None, allein=False):
     lis = "\n".join('        <li><strong>%s</strong> %s</li>' % (k, v) for k, v in punkte)
     cta = ""
     if knopf:
         cta = ('\n      <p class="knopfzeile">\n        '
                '<a class="knopf knopf--voll" href="%s">%s</a>\n      </p>' % knopf)
     if i == 0:
-        kopfzeile = (
-            '      <p class="brotkrumen"><a href="../#expertise">'
-            '<span aria-hidden="true">&larr;</span> Alle Leistungen</a></p>\n'
-            '      <div class="kopfzeile kopfzeile--breit">\n'
-            '        <div>\n'
-            '          <span class="augenbraue">Web &amp; App</span>\n'
-            '          <h1>Webdesign</h1>\n'
-            '        </div>\n'
-            '        <p>%s</p>\n'
-            '      </div>\n'
-            '      <div class="kopfzeile">\n'
-            '        <h2 id="t2-%s">%s</h2>\n'
-            '        <p>%s</p>\n'
-            '      </div>' % (WEBDESIGN_EINLEITUNG, anker, titel, einleitung))
+        kopf = ('      <p class="brotkrumen"><a href="../#expertise">'
+                '<span aria-hidden="true">&larr;</span> Alle Leistungen</a></p>\n'
+                '      <div class="kopfzeile kopfzeile--breit">\n'
+                '        <div>\n'
+                '          <span class="augenbraue">%s</span>\n'
+                '          <h1>%s</h1>\n'
+                '        </div>\n'
+                '        <p>%s</p>\n'
+                '      </div>' % (augenbraue, h1, seiten_ein))
+        if not allein:
+            kopf += ('\n      <div class="kopfzeile">\n'
+                     '        <h2 id="t2-%s">%s</h2>\n'
+                     '        <p>%s</p>\n'
+                     '      </div>' % (anker, titel, einleitung))
+        else:
+            # Ohne eigene h2 traegt die Einleitung des Abschnitts den Text.
+            kopf += ('\n      <div class="kopfzeile">\n'
+                     '        <p>%s</p>\n'
+                     '      </div>' % einleitung)
     else:
-        # Keine Augenbraue: Die h1 der Seite heißt schon Webdesign,
-        # ein „Webdesign" über jedem Abschnitt wäre dreimal dasselbe Wort.
-        kopfzeile = (
-            '      <div class="kopfzeile kopfzeile--breit">\n'
-            '        <div>\n'
-            '          <h2 id="t2-%s">%s</h2>\n'
-            '        </div>\n'
-            '        <p>%s</p>\n'
-            '      </div>' % (anker, titel, einleitung))
+        # Keine Augenbraue: Die h1 der Seite steht schon oben.
+        kopf = ('      <div class="kopfzeile kopfzeile--breit">\n'
+                '        <div>\n'
+                '          <h2 id="t2-%s">%s</h2>\n'
+                '        </div>\n'
+                '        <p>%s</p>\n'
+                '      </div>' % (anker, titel, einleitung))
     rumpf = WD_BAUSTEINE.get(
         anker, '      <ul class="grenzen">\n%s\n      </ul>' % lis)
+    beschriftung = ('' if (i == 0 and allein)
+                    else ' aria-labelledby="t2-%s"' % anker)
     return (
-        '  <section class="abschnitt%s" id="%s" aria-labelledby="t2-%s">\n'
+        '  <section class="abschnitt%s" id="%s"%s>\n'
         '    <div class="bahn">\n'
         '%s\n'
         '%s%s\n'
         '    </div>\n'
-        '  </section>' % (' abschnitt--tint' if i % 2 else '', anker, anker,
-                          kopfzeile, rumpf, cta))
+        '  </section>' % (' abschnitt--tint' if i % 2 else '', anker,
+                          beschriftung, kopf, rumpf, cta))
 
-inhalt_wd = "\n\n".join(wd_abschnitt(i, *a) for i, a in enumerate(WEBDESIGN))
-seite('webdesign', 'Webdesign – Allywerk, Köln', BESCHREIBUNG['webdesign'], inhalt_wd)
-print('gebaut: /webdesign/ mit %d Abschnitten' % len(WEBDESIGN))
+
+def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag):
+    allein = len(tabelle) == 1
+    teile = [lang_abschnitt(i, *a, h1=h1, augenbraue=augenbraue,
+                            seiten_ein=seiten_ein, allein=allein)
+             for i, a in enumerate(tabelle)]
+    seite(ordner, titel_tag, BESCHREIBUNG[ordner], "\n\n".join(teile))
+    print('gebaut: /%s/ mit %d Abschnitt%s' % (ordner, len(tabelle),
+                                               '' if allein else 'en'))
+
+
+lange_seite('webdesign', 'Webdesign', 'Web &amp; App', WEBDESIGN_EINLEITUNG,
+            WEBDESIGN, 'Webdesign – Allywerk, Köln')
+lange_seite('barrierefreiheit', 'Barrierefreiheit', 'Pr&uuml;fen und beheben',
+            BARRIERE_EINLEITUNG, BARRIERE, 'Barrierefreiheit – Allywerk, Köln')

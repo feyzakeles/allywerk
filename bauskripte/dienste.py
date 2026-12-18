@@ -108,15 +108,21 @@ WEBDESIGN = [
    ('Ihre Marke, nicht unsere Vorlage', 'Wir arbeiten mit Ihren Farben, Ihren Bildern und Ihrer Sprache. Wenn es noch nichts davon gibt, legen wir es gemeinsam fest.'),
    ('Sauberer Code', 'Handgeschrieben, ohne Baukasten. Was darin steht, kann jemand anderes sp&auml;ter lesen und weiterpflegen.')],
   ('../kontakt/', 'Projekt anfragen')),
+]
 
- ('kurzcheck', 'Kurzcheck',
-  'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden, kostenlos und ohne Anmeldung. Der schnellste Weg herauszufinden, ob sich mehr lohnt.',
-  [('Was gepr&uuml;ft wird', 'Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.'),
-   ('Was Sie bekommen', 'Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.'),
-   ('Was er nicht ist', 'Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.')],
-  ('../check/', 'Kurzcheck starten')),
+# /barrierefreiheit/ ist seit dem 18.12.2026 wieder eine eigene Seite.
+# Sie war es bis zum 16.12. schon einmal, dann wurde sie zum Abschnitt
+# von /webdesign/. Jetzt trägt sie drei Abschnitte: die Prüfung selbst,
+# den Kurzcheck als kleinen Einstieg und die Umsetzung als das, was
+# danach kommt. Dieselbe Reihenfolge, in der ein Auftrag entsteht.
+BARRIERE_EINLEITUNG = (
+  'Barrierefreiheit ist keine Zeile Code, die man zukauft. Sie entsteht aus Pr&uuml;fen, '
+  'Beheben und Nachpr&uuml;fen &ndash; in dieser Reihenfolge. Hier steht, wie wir das machen: '
+  'vom kostenlosen Kurzcheck in Sekunden &uuml;ber die Pr&uuml;fung nach WCAG 2.2 AA bis zur '
+  'Umsetzung in Ihrem System.')
 
- ('barrierefreiheit', 'Barrierefreiheit',
+BARRIERE = [
+ ('barrierefreiheit', 'Die Pr&uuml;fung',
   '45 Pr&uuml;fpunkte nach WCAG 2.2 AA an bis zu sechs Seiten. Automatisch da, wo Maschinen zuverl&auml;ssig messen &ndash; von Hand da, wo nur ein Mensch merkt, dass etwas nicht funktioniert.',
   [('Von Hand', 'Bedienung nur mit der Tastatur, Reihenfolge des Fokus, Screenreader, Formulare und Fehlermeldungen, Bedienung auf dem Handy und mit dem Finger.'),
    ('Gemessen', 'Kontraste, &Uuml;berschriftenstruktur, Alternativtexte, Beschriftungen, Sprachauszeichnung, Ladezeit.'),
@@ -124,6 +130,13 @@ WEBDESIGN = [
    ('Was Sie bekommen', 'Einen Bericht als PDF. Jeder Befund mit Priorit&auml;t, Screenshot und einem konkreten Vorschlag &ndash; keine kryptische Technikliste, sondern etwas, das ein Team abarbeiten kann.'),
    ('Automatik allein reicht nicht', 'Es gibt Anbieter, die eine Zeile Code verkaufen und versprechen, eine Website sei damit barrierefrei. Ein Programm kann messen, ob ein Kontrast 4,5:1 erreicht. Es kann nicht beurteilen, ob ein Alternativtext das Bild beschreibt.')],
   ('../kontakt/', 'Pr&uuml;fung anfragen')),
+
+ ('kurzcheck', 'Kurzcheck',
+  'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden, kostenlos und ohne Anmeldung. Der schnellste Weg herauszufinden, ob sich mehr lohnt.',
+  [('Was gepr&uuml;ft wird', 'Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.'),
+   ('Was Sie bekommen', 'Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.'),
+   ('Was er nicht ist', 'Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.')],
+  ('../check/', 'Kurzcheck starten')),
 
  ('umsetzung', 'Umsetzung',
   'Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach.',
@@ -154,6 +167,7 @@ KURZCHECK = ('check', 'Web &amp; App', 'Kurzcheck',
 BESCHREIBUNG = {
  'webdesign': 'Websites neu bauen, nach WCAG 2.2 AA von Hand prüfen und in Ordnung bringen – plus kostenloser Kurzcheck. Köln.',
  'app': 'App-Entwicklung aus Köln: erst prüfen, ob eine Website reicht – und wenn nicht, barrierefrei für iPhone und Android, mit Übergabe von Stores und Quelltext.',
+ 'barrierefreiheit': 'Barrierefreiheit prüfen und umsetzen: 45 Prüfpunkte nach WCAG 2.2 AA und EN 301 549, von Hand getestet. Kostenloser Kurzcheck, Bericht als PDF, Umsetzung inklusive. Köln.',
  'cms': 'Content-Management-System für Ihre Website: WordPress sauber aufgesetzt oder ein eigenes, das wir für Ihre Abläufe programmieren. Köln.',
  'ux-ui': 'Erst der Weg, dann die Seite: Aufbau und Bedienung entwerfen, bevor gebaut wird – geprüft mit Maus, Finger und Tastatur. Köln.',
  'hosting': 'Hosting und Domain laufen auf Ihren Namen, nicht auf unseren. HTTPS, regelmäßige Sicherungen und der Umzug Ihrer alten Seite inbegriffen. Köln.',
