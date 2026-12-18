@@ -388,6 +388,58 @@ Zuhause gefunden: die **Abgrenzung** („Was bekommen wir bei euch
 Overlay-Knöpfe) und der Hinweis **„keine Rechtsberatung"** an der
 Stelle, an der jemand ihn wirklich braucht.
 
+## Der Kopfbereich
+
+Einspaltig, mittig, grosse Schrift: `clamp(2.75rem, 6.5vw, 5.5rem)`,
+Zeilenhöhe 1,02. Gemessen: 88 px ab 1440 Breite, 44 px bei 500. Darunter
+ein kurzer Untertitel und zwei Aufrufe – „Jetzt starten" auf `/kontakt/`
+und „Kurzcheck starten" auf `/barrierefreiheit/#kurzcheck`.
+
+**Keine Rechtecke mehr.** Vom 16. bis zum 18.12.2026 standen rechts
+neben dem Satz vier Karten als aufgefächerter Stapel (`.buendel`). Sie
+sind weg, mit ihnen rund 110 Zeilen CSS. Am 14.12. war der Kopfbereich
+schon einmal einspaltig und mittig – diesmal deutlich grösser.
+
+Gebaut wird der ganze Block aus `bauskripte/hero.py`. Die Tafel füllt
+das Fenster (`100dvh`), oben 7 bis 8,5 rem Polsterung, damit die
+schwebende Kapsel nicht auf der ersten Zeile liegt.
+
+### Die Videolage
+
+Die bewegte Maske kommt als Video. **`bauskripte/hero.py` setzt das
+`<video>` nur dann ein, wenn die Datei auch im Verzeichnis liegt:**
+
+    img/hero-maske.webm     bevorzugt, kleiner
+    img/hero-maske.mp4      Rückfall für Safari ohne WebM
+    img/hero-maske.jpg      Standbild für poster=
+
+Fehlt sie, steht im HTML kein `<video>`. Ein Element, dessen Quelle 404
+liefert, schickt bei jedem Aufruf eine Anfrage ins Leere und schreibt
+einen Fehler in die Konsole – für eine Zierde, die niemand sieht. Ohne
+Video trägt der Verlauf darunter die Fläche allein; er war vorher schon
+da und bleibt. Nach dem Einlegen der Datei das Skript nochmal laufen
+lassen.
+
+`mix-blend-mode: screen`, nicht volle Deckung: Das Video ist eine Maske
+auf Schwarz, kein Bild. Screen lässt Schwarz durch und addiert nur das
+Helle – so legt sich die Maske auf den Verlauf, statt ihn zuzudecken.
+**Wer das Video exportiert, braucht deshalb schwarzen Grund, nicht
+transparenten.**
+
+**Bewegung lässt sich abbestellen.** Bei `prefers-reduced-motion`
+verschwindet die Lage ganz. Dazu hängt sie am selben Schalter wie die
+übrigen Animationen (`:root.ruhe`, siehe „Bewegung anhalten"): CSS
+blendet aus, `js/leuchten.js` ruft zusätzlich `pause()` – `display:none`
+allein beendet in manchen Browsern das Dekodieren nicht, und ein Film,
+der unsichtbar weiterläuft, kostet Strom und erfüllt WCAG 2.2.2 nicht.
+
+**Der Leseschleier liegt über allem Bewegten und unter dem Text.** Ohne
+ihn hinge der Kontrast der Überschrift davon ab, wo die Maske gerade
+steht, und das ist keine Zusage, die man geben kann. Gemessen mit
+verstecktem Text, jede Pixelzeile: Überschrift **16,61:1**, zweite
+Zeile in hellem Flieder **12,43:1**, Untertitel **12,76:1**, Augenbraue
+**17,24:1**.
+
 ## Kopf, Kapsel und Menü
 
 Der Kopf hat drei Plätze: die Marke links, eine schwebende Kapsel in der

@@ -223,7 +223,9 @@ body:has(.hero) .kopf{
   background:transparent;border-bottom:0;
 }
 body:has(.hero) .hero__tafel{
-  padding-top:calc(4.4rem + clamp(1.5rem,4vh,3rem));
+  /* 7 bis 8,5 rem oben: Die schwebende Kapsel steht fest im Fenster
+     und laege sonst bei grosser Schrift auf der ersten Zeile. */
+  padding-top:calc(5.5rem + clamp(1.5rem,4vh,3rem));
   /* Platz fuer den Weiter-Hinweis, auch wenn der Inhalt hoch wird. */
   padding-bottom:clamp(6.2rem,10vh,7.5rem);
 }
@@ -536,13 +538,17 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   content:"";position:absolute;inset:0;
   background:radial-gradient(92% 78% at 50% 44%,transparent 52%,rgba(9,5,18,.46) 100%);
 }
-.hero__raster{width:100%;max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.hero__mitte{width:100%;max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
 .hero__tafel::after{
   content:"";position:absolute;inset:auto -12% -45% auto;width:60%;aspect-ratio:1;z-index:1;
   background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);
   border-radius:50%;pointer-events:none;
 }
-.hero__raster{display:grid;gap:clamp(2rem,4vw,3.5rem);position:relative;z-index:4}
+/* Alles in der Mitte, eine Spalte. Bis zum 18.12.2026 stand hier ein
+   Raster mit dem Satz links und vier Karten rechts; die Karten sind
+   weg, und damit auch der Grund fuer zwei Spalten. */
+.hero__mitte{display:grid;justify-items:center;text-align:center;
+  gap:clamp(1rem,2.4vh,1.6rem);position:relative;z-index:4}
 
 /* ---------- Sternenhimmel ----------
    Selbst gerechnet statt aus der Vorlage uebernommen - dieselbe
@@ -571,6 +577,41 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   50% {translate:-1.8% 1.2%;  scale:1.035}
   100%{translate:0 0;         scale:1}
 }
+/* ------------------------------------------------- Die Videolage
+   Die bewegte Maske. Sie steht nur dann im HTML, wenn die Datei auch
+   im Verzeichnis liegt (bauskripte/hero.py) - ein Video-Element mit
+   einer Quelle, die es nicht gibt, schickt bei jedem Aufruf eine
+   Anfrage ins Leere.
+
+   mix-blend-mode:screen statt voller Deckung: Das Video ist eine Maske
+   auf Schwarz, kein Bild. Screen laesst Schwarz durch und addiert nur
+   das Helle - so legt sich die Maske auf den Verlauf, statt ihn
+   zuzudecken. Wer das Video selbst exportiert, braucht deshalb
+   schwarzen Grund, nicht transparenten. */
+.hero__video{
+  position:absolute;inset:0;z-index:2;
+  width:100%;height:100%;object-fit:cover;
+  mix-blend-mode:screen;opacity:.72;pointer-events:none;
+}
+/* Wer weniger Bewegung will, bekommt sie nicht: Die Lage verschwindet,
+   und js/leuchten.js haelt das Video zusaetzlich an. display:none
+   allein beendet in manchen Browsern das Dekodieren nicht. */
+@media (prefers-reduced-motion:reduce){ .hero__video{display:none} }
+:root.ruhe .hero__video{display:none}
+
+/* Der Leseschleier ueber allem Bewegten. Ohne ihn haengt der Kontrast
+   der Ueberschrift davon ab, wo die Maske gerade steht, und das ist
+   keine Zusage, die man geben kann. Oben und unten dichter als in der
+   Mitte - dort steht der Text, dort darf die Flaeche atmen. */
+.hero__schleier{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(78% 56% at 50% 52%,rgba(9,6,15,.62),rgba(9,6,15,.30) 62%,
+                    rgba(9,6,15,0) 100%),
+    linear-gradient(to bottom,rgba(9,6,15,.58) 0%,rgba(9,6,15,.12) 28%,
+                    rgba(9,6,15,.12) 70%,rgba(9,6,15,.62) 100%);
+}
+
 .hero__sterne{
   position:absolute;inset:-8%;z-index:1;pointer-events:none;
   background:url(../img/sterne.svg) center/cover no-repeat;
@@ -605,26 +646,27 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 /* Auf flachen Fenstern ist unten kein Platz dafuer - dann steht der
    Hinweis im Weg statt im Dienst. */
 @media (max-height:34rem){.hero__weiter{display:none}}
-/* Zwei Spalten: Text links, Prüffenster rechts. Am 14.12.2026 war der
-   Kopfbereich einspaltig und mittig (Luminai-Vorlage), seit dem 16.12.2026
-   wieder zweispaltig – Feyzas Entscheidung nach der Solumio-Vorlage.
-   Unter 62rem stapeln beide, dann sitzt das Fenster wieder mittig. */
-@media (min-width:62rem){
-  .hero__raster{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
-    align-items:center}
-}
-.hero .fenster{width:100%;max-width:38rem}
-@media (max-width:61.99rem){.hero .fenster{margin-inline:auto}}
+/* Einspaltig und mittig. Am 14.12.2026 war der Kopfbereich schon
+   einmal so (Luminai-Vorlage), vom 16. bis zum 18.12. zweispaltig mit
+   Karten daneben. Die Karten sind weg, der Satz steht wieder in der
+   Mitte - diesmal deutlich groesser. */
 .hero__augen{
-  display:inline-flex;align-items:center;gap:.5rem;
+  display:inline-flex;align-items:center;gap:.5rem;align-self:center;
   font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
-  padding:.4rem .85rem;border-radius:999px;margin-bottom:1.4rem;
+  padding:.4rem .85rem;border-radius:999px;margin:0 0 .4rem;
 }
-.hero h1{font-size:clamp(2.3rem,4.8vw,3.7rem);line-height:1.05;letter-spacing:-.03em;
-  margin-bottom:2rem;max-width:20ch}
+.hero h1{
+  font-size:clamp(2.75rem,6.5vw,5.5rem);line-height:1.02;letter-spacing:-.035em;
+  margin:0;max-width:18ch;text-wrap:balance;
+}
 .hero__zeile--soft > span{color:var(--auf-violett-soft)}
-.hero__knoepfe{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero__unter{
+  margin:0;max-width:46ch;font-size:clamp(1rem,1.6vw,1.18rem);line-height:1.6;
+  color:var(--auf-violett-soft);
+}
+.hero__knoepfe{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;
+  margin-top:clamp(.6rem,1.6vh,1.2rem)}
 
 /* ---------- Der Text fährt herein ----------
    Jede Überschriftzeile sitzt in einem Fenster (overflow:hidden), der
@@ -650,7 +692,8 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   animation-delay:.1s}
 .hero__zeile:nth-of-type(2) > span{animation:zeile-herein .7s cubic-bezier(.22,1,.36,1) both;
   animation-delay:.22s}
-.hero__knoepfe{animation:text-auf .5s ease-out both;animation-delay:.52s}
+.hero__unter{animation:text-auf .5s ease-out both;animation-delay:.44s}
+.hero__knoepfe{animation:text-auf .5s ease-out both;animation-delay:.56s}
 
 /* Illustration: ein kleines Prüffenster */
 .fenster{
@@ -1486,73 +1529,7 @@ footer strong{color:var(--ink)}
 .hero__tafel--leuchtet .hero__leuchten{opacity:1}
 
 /* ------------------------------------------ Leistungsbündel im Kopfbereich */
-/* Vier Karten, leicht gegeneinander versetzt und gedreht – ein Stapel,
-   den man aufgefächert sieht. Unter 62rem stehen sie gerade untereinander:
-   Auf einem schmalen Schirm ist Überlappung nur im Weg. */
-.buendel{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
-.buendel__karte{
-  display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;row-gap:.2rem;
-  align-items:center;text-decoration:none;
-  background:var(--karte);color:var(--ink);
-  border:1px solid var(--rahmen);border-radius:var(--radius);
-  padding:1rem 1.15rem;box-shadow:0 18px 40px -22px rgba(0,0,0,.55);
-  transition:translate .2s ease,rotate .2s ease,box-shadow .2s ease;
-}
-.buendel__icon{
-  grid-row:1 / span 2;flex:none;width:2.4rem;height:2.4rem;border-radius:var(--radius-klein);
-  display:grid;place-items:center;background:var(--lila);color:var(--violett-hell);
-}
-.buendel__icon svg{width:1.3rem;height:1.3rem;stroke:currentColor;fill:none;stroke-width:1.9;
-  stroke-linecap:round;stroke-linejoin:round}
-.buendel__karte strong{font-size:1.02rem;align-self:end}
-.buendel__zeile{font-size:.86rem;color:var(--ink-soft);align-self:start}
 
-/* Die Karten werden beim Laden aufgefächert: jede kommt von unten
-   rechts und leicht verdreht herein und legt sich an ihren Platz.
-
-   Animiert wird das Fach (das <li>), nicht die Karte. Die Karte trägt
-   ihren Versatz und ihre Drehung schon als Ruhezustand, und `translate`
-   und `rotate` wären auf demselben Element dieselbe Eigenschaft – die
-   Animation würde den Fächer überschreiben. Auf zwei Elementen setzen
-   sie sich stattdessen zusammen.
-
-   Die Karten starten, während die Überschrift noch einfährt; die letzte
-   steht nach 1,13 s. Bei prefers-reduced-motion fällt alles weg und die
-   Karten liegen sofort da, wo sie hingehören. */
-@keyframes buendel-herein{ from{opacity:0;translate:1.4rem 2rem;rotate:4deg} }
-.buendel__fach{animation:buendel-herein .55s cubic-bezier(.22,1,.36,1) both}
-.buendel__fach:nth-child(1){animation-delay:.34s}
-.buendel__fach:nth-child(2){animation-delay:.42s}
-.buendel__fach:nth-child(3){animation-delay:.50s}
-.buendel__fach:nth-child(4){animation-delay:.58s}
-
-@media (min-width:62rem){
-  /* Alle Karten in dieselbe Rasterzelle, dann einzeln versetzt. */
-  .buendel{display:grid;gap:0;padding-block:1.5rem}
-  .buendel__fach{grid-area:1/1}
-  .buendel__fach:nth-child(1) .buendel__karte{translate:0 -7.5rem;rotate:-2.2deg}
-  .buendel__fach:nth-child(2) .buendel__karte{translate:2.2rem -2.5rem;rotate:1.4deg}
-  .buendel__fach:nth-child(3) .buendel__karte{translate:-1.4rem 2.5rem;rotate:-1.1deg}
-  .buendel__fach:nth-child(4) .buendel__karte{translate:1.2rem 7.5rem;rotate:2deg}
-  .buendel__fach:nth-child(1){z-index:4}
-  .buendel__fach:nth-child(2){z-index:3}
-  .buendel__fach:nth-child(3){z-index:2}
-  .buendel__fach:nth-child(4){z-index:1}
-
-  /* Angefasst oder mit der Tastatur erreicht: nach vorn, gerade gestellt,
-     angehoben. Das Geraderücken ist nicht Zierde – eine Karte, die halb
-     hinter einer anderen liegt, verstößt gegen WCAG 2.4.11. */
-  .buendel__fach:hover,
-  .buendel__fach:focus-within{z-index:9}
-  .buendel__fach:hover .buendel__karte,
-  .buendel__fach:focus-within .buendel__karte{
-    rotate:0deg;box-shadow:0 26px 54px -20px rgba(0,0,0,.6);
-  }
-  .buendel__fach:nth-child(1):is(:hover,:focus-within) .buendel__karte{translate:0 -8rem}
-  .buendel__fach:nth-child(2):is(:hover,:focus-within) .buendel__karte{translate:2.2rem -3rem}
-  .buendel__fach:nth-child(3):is(:hover,:focus-within) .buendel__karte{translate:-1.4rem 3rem}
-  .buendel__fach:nth-child(4):is(:hover,:focus-within) .buendel__karte{translate:1.2rem 8rem}
-}
 
 /* ----------------------------------------------- Leistungen: Kacheln
    Dieselbe klebende Leiste wie beim Ablauf weiter unten - bewusst

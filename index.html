@@ -158,63 +158,32 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
              Licht, aber nach unten ausgeblendet: Dort, wo der Verlauf
              hell wird und der Text steht, sind keine Sterne. -->
         <div class="hero__sterne" aria-hidden="true"></div>
+        <!-- Der Leseschleier liegt ueber allem Bewegten und unter dem
+             Text. Ohne ihn haengt der Kontrast der Ueberschrift davon ab,
+             wo die Maske gerade steht - und das ist keine Zusage, die man
+             geben kann. -->
+        <div class="hero__schleier" aria-hidden="true"></div>
         <!-- Licht, das dem Zeiger folgt. Steht auf unsichtbar, bis das
-             Skript es freischaltet – ohne Maus und ohne JavaScript bleibt
+             Skript es freischaltet - ohne Maus und ohne JavaScript bleibt
              es aus, statt irgendwo stehenzubleiben. -->
         <div class="hero__leuchten" aria-hidden="true"></div>
-        <div class="hero__raster">
-          <div>
-            <p class="hero__augen">Zugänglichkeit · Auffindbarkeit · Köln</p>
-            <!-- Zwei Zeilen, jede in einem eigenen Fenster: Beim Laden
-                 fährt der Text von unten herein. Die Zeilen stehen fest
-                 im Markup, damit der Umbruch nicht vom Zufall der Breite
-                 abhängt – ein halber Satz hinter der Kante sähe kaputt aus. -->
-            <h1>
-              <span class="hero__zeile"><span>Erreichbar für alle.</span></span>
-              <span class="hero__zeile hero__zeile--soft"><span>Und auffindbar.</span></span>
-            </h1>
-            <div class="hero__knoepfe">
-              <a class="knopf knopf--voll" href="#kontakt">Projekt anfragen</a>
-              <a class="knopf knopf--hell" href="#expertise">Leistungen ansehen</a>
-            </div>
-          </div>
 
-          <!-- Vier Leistungen statt eines Prüfberichts: Der Kopfbereich
-               soll zeigen, dass es hier nicht nur um Barrierefreiheit geht.
-               Die Karten liegen übereinander wie ein aufgefächerter Stapel.
-               Wichtig dabei: Wer mit der Tastatur hineingeht, bekommt die
-               Karte nach vorn und gerade gestellt – eine Karte, die halb
-               hinter einer anderen liegt, verletzt WCAG 2.4.11. -->
-          <ul class="buendel">
-            <li class="buendel__fach">
-              <a class="buendel__karte" href="webdesign/">
-                <span class="buendel__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9h18M8 9v10"/></svg></span>
-                <strong>Webdesign</strong>
-                <span class="buendel__zeile">Neu gebaut, zug&auml;nglich von der ersten Zeile an.</span>
-              </a>
-            </li>
-            <li class="buendel__fach">
-              <a class="buendel__karte" href="barrierefreiheit/">
-                <span class="buendel__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4"/><path d="M8 9h8M8 12.5h5"/></svg></span>
-                <strong>Barrierefreiheit</strong>
-                <span class="buendel__zeile">45 Pr&uuml;fpunkte nach WCAG 2.2 AA, von Hand.</span>
-              </a>
-            </li>
-            <li class="buendel__fach">
-              <a class="buendel__karte" href="seo/">
-                <span class="buendel__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="m6 15 4-4 3 3 5-6"/><path d="M18 8h-3M18 8v3"/></svg></span>
-                <strong>SEO</strong>
-                <span class="buendel__zeile">Damit Google versteht, worum es geht.</span>
-              </a>
-            </li>
-            <li class="buendel__fach">
-              <a class="buendel__karte" href="social-media/">
-                <span class="buendel__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
-                <strong>Social Media</strong>
-                <span class="buendel__zeile">Beitr&auml;ge mit Alternativtext und Untertiteln.</span>
-              </a>
-            </li>
-          </ul>
+        <div class="hero__mitte">
+          <p class="hero__augen">Zug&auml;nglichkeit &middot; Auffindbarkeit &middot; K&ouml;ln</p>
+          <!-- Zwei Zeilen, jede in einem eigenen Fenster: Beim Laden
+               faehrt der Text von unten herein. Die Zeilen stehen fest
+               im Markup, damit der Umbruch nicht vom Zufall der Breite
+               abhaengt - ein halber Satz hinter der Kante saehe kaputt aus. -->
+          <h1>
+            <span class="hero__zeile"><span>Erreichbar f&uuml;r alle.</span></span>
+            <span class="hero__zeile hero__zeile--soft"><span>Und auffindbar.</span></span>
+          </h1>
+          <p class="hero__unter">Websites, die sich mit Tastatur, Screenreader und Finger
+             bedienen lassen &ndash; gepr&uuml;ft nach WCAG&nbsp;2.2&nbsp;AA, gebaut in K&ouml;ln.</p>
+          <div class="hero__knoepfe">
+            <a class="knopf knopf--voll" href="kontakt/">Jetzt starten <span aria-hidden="true">&rarr;</span></a>
+            <a class="knopf knopf--hell" href="barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
+          </div>
         </div>
 
         <!-- Weiter-Hinweis. Die Tafel fuellt das Fenster; ohne ein Zeichen

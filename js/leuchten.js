@@ -71,6 +71,11 @@
 
   function zeigen() {
     wurzel.classList.toggle('ruhe', still);
+    // Das Video dazu: display:none beendet in manchen Browsern das
+    // Dekodieren nicht, und ein Film, der unsichtbar weiterlaeuft,
+    // kostet Strom und erfuellt WCAG 2.2.2 nicht.
+    var film = document.querySelector('.hero__video');
+    if (film) { if (still) film.pause(); else film.play().catch(function () {}); }
     wort.textContent = still ? 'Bewegung abspielen' : 'Bewegung anhalten';
   }
 

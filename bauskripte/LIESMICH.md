@@ -11,6 +11,8 @@ Die elf Leistungsseiten und die Navigation auf allen Seiten sind
                  /barrierefreiheit/
     bauen2.py    zieht Kopf, Schlussblock, Sprungmarke und
                  Nach-oben-Knopf auf allen Seiten nach
+    hero.py      baut den Kopfbereich der Startseite; setzt die
+                 Videolage nur ein, wenn img/hero-maske.mp4 da ist
     start.py     baut die Leistungssektion und die Fragen der
                  Startseite; FRAGEN ist die Tabelle dazu
     pruef.py     prüft alle Seiten: Verweise, Sprungmarken, doppelte Ids
