@@ -20,6 +20,123 @@ import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bauen import fuss
 
+# ---------------------------------------------------------- Die Fragen
+# Acht Stueck, in der Reihenfolge, in der sie im Gespraech kommen:
+# erst der Preis, dann die Dauer, dann das Gesetz. Die Abgrenzung
+# ("Was bekommen wir bei euch nicht?") steht bewusst mittendrin und
+# nicht am Ende - sie stand seit dem 18.12.2026 nirgends mehr auf der
+# Seite, seit der alte Abschnitt dafuer weggefallen ist.
+#
+# ACHTUNG: Diese Texte sind ein Entwurf und von Feyza nicht geprueft.
+# Besonders die Frage zum BFSG: Das Datum stimmt, die Einordnung ist
+# bewusst vorsichtig und verweist auf die Anwaltskanzlei. Nichts hier
+# darf wie eine Rechtsauskunft klingen.
+FRAGEN = [
+ ('Was kostet eine Pr&uuml;fung?',
+  '<p>Der <a href="barrierefreiheit/#kurzcheck">Kurzcheck</a> kostet nichts und braucht keine '
+  'Anmeldung. Der Detail-Check kostet <strong>149&nbsp;&euro; einmalig</strong> f&uuml;r bis zu '
+  'sechs Seiten: rund 100 Einzelpr&uuml;fungen, automatisch und von Hand, mit Bericht als PDF, '
+  'einem Ma&szlig;nahmenplan nach Wirkung und Aufwand, einem halbst&uuml;ndigen Gespr&auml;ch '
+  'und einer Nachkontrolle nach vier Wochen.</p>'
+  '<p>Gr&ouml;&szlig;ere Vorhaben bekommen vorher ein Angebot mit festem Preis, festem Umfang und '
+  'fester Seitenzahl. Keine &Uuml;berraschungen auf der Rechnung.</p>'),
+
+ ('Wie lange dauert das?',
+  '<p>Von der Anfrage bis zur Nachpr&uuml;fung in der Regel <strong>zwei bis drei Wochen</strong>. '
+  'Das Ergebnis des Kurzchecks steht in Sekunden auf dem Bildschirm.</p>'),
+
+ ('Muss meine Website barrierefrei sein?',
+  '<p>Das Barrierefreiheitsst&auml;rkungsgesetz (BFSG) gilt seit dem <strong>28. Juni 2025</strong>. '
+  'Es betrifft viele Angebote im elektronischen Gesch&auml;ftsverkehr &ndash; aber nicht jedes, und '
+  'f&uuml;r Kleinstunternehmen gelten Ausnahmen.</p>'
+  '<p>Wir sagen Ihnen, <strong>was technisch fehlt</strong>, gemessen nach WCAG 2.2 AA und '
+  'EN&nbsp;301&nbsp;549. Ob und wie das Gesetz auf Ihr Unternehmen zutrifft, ist eine Rechtsfrage. '
+  'Daf&uuml;r wenden Sie sich an eine Anwaltskanzlei: Diese Seite ist keine Rechtsberatung.</p>'),
+
+ ('Reicht nicht ein Overlay-Werkzeug?',
+  '<p>Nein. Ein Programm kann messen, ob ein Kontrast 4,5:1 erreicht. Es kann nicht beurteilen, ob '
+  'ein Alternativtext das Bild beschreibt, ob die Reihenfolge des Fokus einen Sinn ergibt oder ob '
+  'ein Formular verst&auml;ndlich sagt, was fehlt.</p>'
+  '<p>Ein Overlay legt eine Schicht &uuml;ber die bestehende Seite, statt die Ursache zu beheben. '
+  'Wer eine Zeile Code verkauft und Barrierefreiheit verspricht, verkauft eine Behauptung.</p>'),
+
+ ('Was ist der Unterschied zwischen Kurzcheck und Detail-Check?',
+  '<p>Der <strong>Kurzcheck</strong> liest acht Kernpunkte aus dem Quelltext Ihrer Startseite: '
+  'Titel und Beschreibung, Sprache, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf '
+  'dem Handy, Impressum und Datenschutzerkl&auml;rung. Er sagt Ihnen, ob sich eine Pr&uuml;fung '
+  'lohnt.</p>'
+  '<p>Der <strong>Detail-Check</strong> ist die Pr&uuml;fung selbst: rund 100 Einzelpr&uuml;fungen '
+  'auf sechs Seiten, dazu Bedienung nur mit der Tastatur, Reihenfolge des Fokus, Screenreader und '
+  'Bedienung mit dem Finger. Das kann kein Werkzeug, das macht ein Mensch.</p>'),
+
+ ('Was bekommen wir bei euch <em>nicht</em>?',
+  '<p>Branding-Workshops, Google-Anzeigen und Overlay-Kn&ouml;pfe, die Barrierefreiheit nur '
+  'behaupten. Auch keine Versprechen auf Platz eins bei Google und keine gekauften Verlinkungen.</p>'
+  '<p>Wir pr&uuml;fen, bauen und betreuen Websites &ndash; von Leuten, die den Code selbst '
+  'schreiben. Was wir nicht k&ouml;nnen, sagen wir, statt es zu verkaufen.</p>'),
+
+ ('K&ouml;nnt ihr an unserer bestehenden Seite arbeiten?',
+  '<p>Ja. Wir beheben die Befunde direkt in Ihrem System, WordPress eingeschlossen, und pr&uuml;fen '
+  'am Ende nach. Am Schluss steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was '
+  'nicht.</p>'
+  '<p>Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht '
+  'ausgeben kann &ndash;, sagen wir das und bauen lieber neu, statt teuer um etwas '
+  'herumzuarbeiten, das nicht tragen kann.</p>'),
+
+ ('Wem geh&ouml;ren Domain und Hosting?',
+  '<p>Ihnen. Beides l&auml;uft auf Ihren Namen, nicht auf unseren, und der Quelltext geh&ouml;rt '
+  'Ihnen. Wenn Sie morgen jemand anderen beauftragen, nehmen Sie alles mit.</p>'),
+]
+
+# Ohne JavaScript steht jede Antwort offen da: eine Ueberschrift, ein
+# Text. Erst js/fragen.js macht aus der Ueberschrift einen Knopf und
+# klappt die Antworten zu. Ein Knopf, der ohne Skript nichts tut, waere
+# schlimmer als keiner - deshalb steht hier keiner im HTML.
+FRAGE = '''          <div class="frage">
+            <h3 class="frage__kopf" id="f-%(nr)d">%(titel)s</h3>
+            <div class="frage__fach" id="a-%(nr)d">
+              <div class="frage__inhalt">
+%(text)s
+              </div>
+            </div>
+          </div>'''
+
+
+def frage(nr, titel, text):
+    # Die Absaetze stehen in der Tabelle als eine Zeichenkette. Hier
+    # werden sie wieder auseinandergenommen, damit im HTML jeder auf
+    # seiner eigenen Zeile steht - sonst waere der Quelltext der
+    # Startseite eine einzige lange Zeile.
+    zeilen = "\n".join("                " + t + "</p>"
+                       for t in text.split("</p>") if t.strip())
+    return FRAGE % dict(nr=nr, titel=titel, text=zeilen)
+
+
+FRAGEN_ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
+    <div class="bahn">
+      <!-- Dieselbe klebende Leiste wie beim Ablauf darueber. Rechts
+           acht Fragen; ohne JavaScript stehen alle Antworten offen da. -->
+      <div class="leiste">
+        <div class="leiste__fest">
+          <div class="kopfzeile">
+            <span class="augenbraue">Fragen</span>
+            <h2 id="t-fragen">Was uns oft gefragt wird</h2>
+            <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+               wenn am Ende kein Auftrag daraus wird.</p>
+          </div>
+          <p class="knopfzeile">
+            <a class="knopf knopf--rand" href="kontakt/">Frage stellen</a>
+          </p>
+        </div>
+
+        <div class="fragen">
+%(fragen)s
+        </div>
+      </div>
+    </div>
+  </section>'''
+
+
 # (Nummer, Kuerzel, Titel, Ziel, Zeile, Beschriftung oder None)
 KACHELN = [
  ('01', 'webdesign', 'Webdesign', 'webdesign/',
@@ -98,6 +215,27 @@ alt = re.search(r'<section class="abschnitt[^"]*" id="expertise".*?\n  </section
                 s, re.S).group(0)
 s = s.replace(alt, neu)
 
+# ------------------------------------------------- Der Fragenabschnitt
+# Steht zwischen dem Ablauf und der Kontakttafel: Wer bis hierher
+# gelesen hat, weiss, was wir machen und wie es ablaeuft - jetzt kommen
+# die Fragen, die davor noch offen waren.
+fragen = FRAGEN_ABSCHNITT % dict(
+    fragen='\n'.join(frage(i + 1, t, a) for i, (t, a) in enumerate(FRAGEN)))
+
+if 'id="fragen"' in s:
+    alt_f = re.search(r'<section class="abschnitt[^"]*" id="fragen".*?\n  </section>',
+                      s, re.S).group(0)
+    s = s.replace(alt_f, fragen)
+else:
+    s = s.replace('  <section class="schluss"', fragen + '\n\n  <section class="schluss"', 1)
+
+# Ohne dieses Skript bleibt alles lesbar - deshalb steht es unten und
+# traegt defer, wie die uebrigen.
+if 'js/fragen.js' not in s:
+    s = s.replace('<script src="js/leiste.js" defer></script>',
+                  '<script src="js/leiste.js" defer></script>\n'
+                  '<script src="js/fragen.js" defer></script>', 1)
+
 s = re.sub(r'<footer>.*?</footer>', lambda m: fuss(''), s, count=1, flags=re.S)
 io.open(p, 'w', encoding='utf-8').write(s)
-print('Startseite: %d Kacheln im Raster' % len(KACHELN))
+print('Startseite: %d Kacheln im Raster, %d Fragen' % (len(KACHELN), len(FRAGEN)))

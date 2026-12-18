@@ -1795,3 +1795,72 @@ footer strong{color:var(--ink)}
 .kachel--check{box-shadow:inset 0 0 0 2px #6ee0c0}
 .kachel--check:hover{box-shadow:inset 0 0 0 2px #6ee0c0,var(--schatten-hoch)}
 
+
+/* ------------------------------------------------------------ Fragen
+   Acht Fragen neben der klebenden Leiste, dritte Verwendung desselben
+   Musters (siehe .leiste weiter oben).
+
+   Ohne JavaScript steht jede Antwort offen da - die Grundregeln hier
+   beschreiben genau diesen Zustand. Erst `js-fragen` auf <html> macht
+   daraus ein Akkordeon. Dieselbe Reihenfolge wie bei allem anderen auf
+   dieser Seite: Der lesbare Zustand steht in der Grundregel, nicht im
+   Skript. */
+.fragen{border-top:1px solid var(--rahmen)}
+.frage{border-bottom:1px solid var(--rahmen)}
+.frage__kopf{
+  margin:0;font-size:clamp(1.02rem,1.9vw,1.18rem);line-height:1.4;
+  letter-spacing:-.01em;padding-block:1.1rem;
+}
+.frage__inhalt{max-width:62ch}
+.frage__fach{padding-bottom:1.3rem}
+.frage__inhalt p{color:var(--ink-soft);line-height:1.65;margin:0 0 .8rem}
+.frage__inhalt p:last-child{margin-bottom:0}
+.frage__inhalt a{color:var(--ink)}
+
+/* Mit Skript: Der Kopf traegt nur noch den Knopf, und der Knopf traegt
+   das Raster. Liesse man die Polsterung am Kopf, waere die anklickbare
+   Flaeche kleiner als die Zeile - dieselbe Falle wie bei der alten
+   Leistungsliste. */
+.js-fragen .frage__kopf{padding:0}
+.js-fragen .frage__knopf{
+  display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;
+  width:100%;padding:1.1rem .2rem;margin:0;
+  background:none;border:0;cursor:pointer;text-align:left;
+  font:inherit;color:inherit;
+}
+.js-fragen .frage__knopf:hover .frage__wort{text-decoration:underline;
+  text-underline-offset:.18em}
+.js-fragen .frage__knopf:focus-visible{outline-offset:-3px;border-radius:var(--radius-klein)}
+/* Das Zeichen: ein Plus, das sich beim Oeffnen zum Minus dreht. Es ist
+   Zierde - aria-expanded am Knopf sagt dasselbe, und zwar fuer alle. */
+.frage__zeichen{
+  flex:none;width:1.9rem;height:1.9rem;display:grid;place-items:center;
+  border:1px solid var(--rahmen-stark);border-radius:50%;color:var(--ink);
+  transition:rotate .3s ease,background-color .3s ease,border-color .3s ease;
+}
+.frage__zeichen svg{width:.95rem;height:.95rem;stroke:currentColor;fill:none;
+  stroke-width:2;stroke-linecap:round}
+.frage--auf .frage__zeichen{rotate:135deg;background:var(--teal);
+  border-color:var(--teal);color:var(--teal-ink)}
+
+/* Zugeklappt: Hoehe ueber grid-template-rows auf null, damit die
+   Bewegung weich laeuft - mit height:auto geht das nicht. visibility
+   nimmt die Verweise darin aus dem Tabulatorlauf; ohne Dauer, nur
+   verzoegert, damit sie beim Aufklappen sofort da sind und erst nach
+   dem Zuklappen verschwinden. */
+/* padding-bottom wandert mit: Es haengt am Fach, nicht am Inhalt.
+   Am Inhalt blieben zugeklappt 21 px Polsterung stehen - die Zeile
+   hat dann eine Luecke unter sich, obwohl nichts aufgeklappt ist.
+   Nachgemessen, dann verschoben. */
+.js-fragen .frage__fach{
+  display:grid;grid-template-rows:0fr;padding-bottom:0;
+  opacity:0;visibility:hidden;
+  transition:grid-template-rows .3s ease,padding-bottom .3s ease,
+             opacity .22s ease,visibility 0s linear .3s;
+}
+.js-fragen .frage__inhalt{min-height:0;overflow:hidden}
+.js-fragen .frage--auf .frage__fach{
+  grid-template-rows:1fr;padding-bottom:1.3rem;opacity:1;visibility:visible;
+  transition:grid-template-rows .3s ease,padding-bottom .3s ease,
+             opacity .22s ease .06s,visibility 0s;
+}

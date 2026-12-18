@@ -26,6 +26,7 @@ https://allywerk.de
     datenschutz.html    Datenschutzerklärung
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
+    js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -336,6 +337,56 @@ zu verwenden. Mit der Kachelwand ist am 18.12. die letzte Verwendung
 gefallen; `img/linienmuster.svg` (86 KB) und `bauskripte/muster.py` sind
 gelöscht. Wer es wiederhaben will, holt es aus der Geschichte – und
 fragt vorher nach.
+
+## Die Fragen
+
+Acht Fragen am Ende der Startseite, neben derselben klebenden Leiste
+wie der Ablauf darüber – dritte Verwendung desselben Musters.
+
+**Ohne JavaScript steht jede Antwort offen da:** eine Überschrift, ein
+Text, fertig lesbar. Erst `js/fragen.js` macht aus der Überschrift
+einen Knopf und klappt die Antworten zu. Im HTML steht deshalb kein
+`<button>` – einer, der ohne Skript nichts tut, wäre schlimmer als
+keiner. Dieselbe Reihenfolge wie überall sonst auf dieser Seite: Der
+lesbare Zustand steht in der Grundregel, nicht im Skript.
+
+**Die Überschrift bleibt eine Überschrift.** Der Knopf wird *in* die
+`h3` gesetzt, nicht an ihre Stelle – sonst verschwänden acht
+Sprungmarken aus der Überschriftenliste, mit der Screenreader-Nutzer
+eine Seite überfliegen. Erst das Skript setzt auch `role="region"` und
+`aria-labelledby` auf das Fach: Ohne Skript gibt es dort keinen
+aufklappbaren Bereich, sondern einen Absatz.
+
+**Jede Frage klappt für sich.** Es wäre leicht, beim Öffnen die vorige
+zu schließen – aber dann wandert der Boden unter dem Finger, und genau
+darüber kam schon einmal eine Beschwerde. Gemessen: Die Seite wächst
+von 5987 auf 6189 auf 6390 px und schrumpft beim Schließen wieder auf
+6189. Nur was man anfasst, bewegt sich.
+
+Zugeklappt misst das Fach **0 px**. Erst stand die Polsterung am Inhalt
+– dann blieben 21 px unter jeder geschlossenen Zeile stehen, eine Lücke
+ohne Grund. Jetzt hängt sie am Fach und läuft mit auf 0. Aufgeklappt
+sind es 202 px. `visibility` nimmt die Verweise in geschlossenen
+Antworten aus dem Tabulatorlauf; nachgemessen: null erreichbare
+Verweise hinter zugeklappten Fragen.
+
+Gerechnete Kontraste: Frage 14,0:1 (hell) und 15,8:1 (dunkel), Antwort
+6,3:1 und 8,3:1, der Kreis um das Pluszeichen 3,45:1 und 3,29:1 – über
+den 3:1 aus WCAG 1.4.11 für die Umrisse von Bedienelementen. Das
+Zeichen selbst ist Zierde; `aria-expanded` am Knopf sagt dasselbe, und
+zwar für alle.
+
+**Der Text ist ein Entwurf und von Feyza nicht geprüft.** Besonders die
+Frage zum BFSG: Das Datum (28. Juni 2025) stimmt, die Einordnung ist
+bewusst vorsichtig gehalten und verweist auf eine Anwaltskanzlei.
+Nichts darin darf wie eine Rechtsauskunft klingen. Die Antworten stehen
+als Tabelle `FRAGEN` in `bauskripte/start.py`.
+
+Zwei Dinge, die seit Tagen nirgends mehr standen, haben hier ein
+Zuhause gefunden: die **Abgrenzung** („Was bekommen wir bei euch
+*nicht*?" – keine Branding-Workshops, keine Google-Anzeigen, keine
+Overlay-Knöpfe) und der Hinweis **„keine Rechtsberatung"** an der
+Stelle, an der jemand ihn wirklich braucht.
 
 ## Kopf, Kapsel und Menü
 

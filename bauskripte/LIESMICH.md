@@ -11,7 +11,8 @@ Die elf Leistungsseiten und die Navigation auf allen Seiten sind
                  /barrierefreiheit/
     bauen2.py    zieht Kopf, Schlussblock, Sprungmarke und
                  Nach-oben-Knopf auf allen Seiten nach
-    start.py     baut die Leistungssektion der Startseite
+    start.py     baut die Leistungssektion und die Fragen der
+                 Startseite; FRAGEN ist die Tabelle dazu
     pruef.py     prüft alle Seiten: Verweise, Sprungmarken, doppelte Ids
 
 Zwei Skripte rechnen Bilder statt Seiten. Sie laufen **nur bei Bedarf**,
