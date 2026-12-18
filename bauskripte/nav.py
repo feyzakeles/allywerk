@@ -15,6 +15,7 @@ IC = {
  'check':     '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2 21 21"/>',
  'barriere':  '<path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4"/><path d="M8 9h8M8 12.5h5"/>',
  'umsetzung': '<path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+ 'app':       '<rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M10.5 6.2h3M11 18h2"/>',
  'cms':       '<path d="m12 4 8 4-8 4-8-4z"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4"/>',
  'uxui':      '<path d="M4 5h16v14H4z"/><path d="M4 10h16"/><circle cx="7" cy="7.5" r=".9"/>',
  'hosting':   '<rect x="3.5" y="5" width="17" height="5.5" rx="1.6"/><rect x="3.5" y="13.5" width="17" height="5.5" rx="1.6"/><path d="M7 7.75h.01M7 16.25h.01"/>',
@@ -28,17 +29,18 @@ IC = {
 
 # (Schlüssel, Überschrift, [(Ziel relativ zur Wurzel, Name, Untertitel,
 #  Symbol, Zusatz)]). Barrierefreiheit und Umsetzung sind Abschnitte von
-# /webdesign/, keine eigenen Seiten.
+# /webdesign/, keine eigenen Seiten – sie stehen deshalb direkt unter
+# Webdesign, zusammen mit dem Kurzcheck, der auf dasselbe zielt.
 SPALTEN = [
- ('leistungen', 'Leistungen', [
+ ('webdesign', 'Webdesign', [
   ('webdesign/',                  'Webdesign',                 'Neu gebaut, zug&auml;nglich von der ersten Zeile an', 'webdesign', ''),
-  ('check/',                      'Kurzcheck',                 'Acht Kernpunkte in Sekunden',                        'check',     'kostenlos'),
   ('webdesign/#barrierefreiheit', 'Barrierefreiheit',          '45 Pr&uuml;fpunkte nach WCAG 2.2 AA',                'barriere',  ''),
+  ('check/',                      'Kurzcheck',                 'Acht Kernpunkte in Sekunden',                        'check',     'kostenlos'),
   ('webdesign/#umsetzung',        'Umsetzung',                 'Befunde beheben und nachpr&uuml;fen',                'umsetzung', ''),
+  ('app/',                        'App-Entwicklung',           'Wenn eine Website nicht reicht',                     'app',       'neu'),
   ('cms/',                        'Content-Management-System', 'WordPress oder selbst programmiert',                 'cms',       ''),
   ('ux-ui/',                      'UX / UI',                   'Aufbau, Wege, Bedienbarkeit',                        'uxui',      ''),
-  ('hosting/',                    'Hosting &amp; Domain',      'Wo die Seite liegt und wie sie hei&szlig;t',         'hosting',   ''),
- ]),
+  ('hosting/',                    'Hosting &amp; Domain',      'Wo die Seite liegt und wie sie hei&szlig;t',         'hosting',   ''), ]),
  ('marketing', 'Marketing &amp; KI', [
   ('seo/',                 'SEO',                     'Damit Google versteht, worum es geht', 'seo',    ''),
   ('social-media/',        'Social Media',            'Mit Alternativtext und Untertiteln',   'social', ''),

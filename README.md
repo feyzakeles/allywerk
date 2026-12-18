@@ -7,14 +7,15 @@ https://allywerk.de
 
     index.html          die Startseite
     ueber/              Über mich, mit Personenkarte und Prüfweise
-    leistungen/         Übersicht: elf Karten in vier Gruppen
     kontakt/            alle Wege zu Feyza
     webdesign/          vier Abschnitte: Webdesign, Kurzcheck,
                         Barrierefreiheit, Umsetzung
+    leistungen/         nur noch Weiterleitung auf /#expertise
     barrierefreiheit/   nur noch Weiterleitung auf /webdesign/#…
     umsetzung/          nur noch Weiterleitung auf /webdesign/#…
-    cms/                ab hier je eine Seite pro Leistung, Inhalte in
-    ux-ui/              bauskripte/dienste.py, gebaut mit bauen.py
+    app/                ab hier je eine Seite pro Leistung, Inhalte in
+    cms/                bauskripte/dienste.py, gebaut mit bauen.py
+    ux-ui/
     hosting/
     seo/
     social-media/
@@ -73,10 +74,13 @@ Zum Anschauen also den kleinen Webserver nehmen, siehe unten.
 
 ## Nicht mehr nur ein Einseiter
 
-Seit dem 16.12.2026 gibt es eine zweite Inhaltsseite: `/leistungen/`
-mit neun Sprungmarken (`#kurzcheck`, `#check`, `#umsetzung`, `#cms`,
-`#uxui`, `#hosting`, `#seo`, `#social`, `#content`).
-Am selben Tag kamen `/ueber/` und `/kontakt/` dazu: Feyza wollte, dass
+Vom 16. bis zum 18.12.2026 gab es eine Übersichtsseite `/leistungen/`
+mit elf Karten. Ihre Aufgabe übernimmt seither die aufklappbare
+Leistungsliste auf der Startseite (`/#expertise`); unter `/leistungen/`
+steht nur noch eine Weiterleitung, weil die Adresse in der Sitemap
+stand und indexiert ist. Die Brotkrume auf den Leistungsseiten und der
+Fußzeilen-Eintrag „Leistungen“ zeigen jetzt dorthin.
+Am 16.12.2026 kamen `/ueber/` und `/kontakt/` dazu: Feyza wollte, dass
 kein Menüpunkt mehr auf die Startseite zurückspringt, so wie bei
 pinienmedia.de. Auf der Startseite steht von „Über mich“ seither nur
 noch ein Anreißer mit Link; die Personenkarte und das dunkle Band

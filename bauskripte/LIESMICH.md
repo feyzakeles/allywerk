@@ -1,15 +1,15 @@
 # Bauskripte
 
-Die zehn Leistungsseiten und die Navigation auf allen Seiten sind
+Die elf Leistungsseiten und die Navigation auf allen Seiten sind
 **erzeugt, nicht von Hand geschrieben**. Diese Skripte erzeugen sie.
 
     dienste.py   die Texte: DIENSTE für die Seiten mit einem Abschnitt,
-                 WEBDESIGN für die vierteilige Seite /webdesign/,
-                 EXTRA_KARTEN für deren Karten in der Übersicht
-    nav.py       der Navigationsblock, aus einem einzigen Präfix gebaut
-    bauen.py     baut die sieben Einzelseiten und /webdesign/
-    bauen2.py    baut /leistungen/ und zieht Kopf und Schluss überall nach
-    start.py     baut das Expertise-Raster der Startseite
+                 WEBDESIGN für die vierteilige Seite /webdesign/
+    nav.py       das Menü im Kopf, aus einem einzigen Präfix gebaut
+    bauen.py     baut die acht Einzelseiten und /webdesign/
+    bauen2.py    zieht Kopf, Schlussblock, Sprungmarke und
+                 Nach-oben-Knopf auf allen Seiten nach
+    start.py     baut die Leistungsliste der Startseite
     pruef.py     prüft alle Seiten: Verweise, Sprungmarken, doppelte Ids
 
 Alle vom **Projektordner** aus ausführen, nicht aus diesem Ordner:

@@ -71,7 +71,7 @@ def fuss(pre):
         <h2 id="f-seite">Seite</h2>
         <ul>
           <li><a href="%(p)sueber/">&Uuml;ber uns</a></li>
-          <li><a href="%(p)sleistungen/">Leistungen</a></li>
+          <li><a href="%(p)s#expertise">Leistungen</a></li>
           <li><a href="%(p)scheck/">Kurzcheck</a></li>
           <li><a href="%(p)skontakt/">Kontakt</a></li>
         </ul>
@@ -185,7 +185,7 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
                '<a class="knopf knopf--voll" href="../kontakt/">%s</a>\n      </p>' % knopf)
     inhalt = '''  <section class="abschnitt" aria-labelledby="t-d">
     <div class="bahn">
-      <p class="brotkrumen"><a href="../leistungen/">Leistungen</a> <span aria-hidden="true">/</span> %(gruppe)s</p>
+      <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> %(gruppe)s</p>
       <div class="kopfzeile kopfzeile--breit">
         <div>
           <span class="augenbraue">%(gruppe)s</span>
@@ -213,7 +213,7 @@ def wd_abschnitt(i, anker, titel, einleitung, punkte, knopf):
                '<a class="knopf knopf--voll" href="%s">%s</a>\n      </p>' % knopf)
     if i == 0:
         kopfzeile = (
-            '      <p class="brotkrumen"><a href="../leistungen/">'
+            '      <p class="brotkrumen"><a href="../#expertise">'
             '<span aria-hidden="true">&larr;</span> Alle Leistungen</a></p>\n'
             '      <div class="kopfzeile kopfzeile--breit">\n'
             '        <div>\n'

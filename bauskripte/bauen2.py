@@ -1,67 +1,13 @@
 # -*- coding: utf-8 -*-
 import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bauen import seite, kopf, kopf_ersetzen, schluss, fuss, muster_nav, entity_frei, OBEN
-from nav import block
-from dienste import DIENSTE, KURZCHECK, EXTRA_KARTEN
+from bauen import kopf_ersetzen, fuss, schluss, OBEN
 
-# Karten der Übersicht: die vier zu /webdesign/ gehörenden zuerst, dann
-# die Leistungen mit eigener Seite.
-ALLE = list(EXTRA_KARTEN) + [(o + '/', g, t, k, p) for o, g, t, k, p, _, _, _ in DIENSTE]
+# Die Übersichtsseite /leistungen/ gibt es seit dem 18.12.2026 nicht
+# mehr; ihre Aufgabe übernimmt die Leistungsliste auf der Startseite.
+# Unter /leistungen/ steht nur noch eine Weiterleitung, von Hand
+# gepflegt. Alles, was früher hier stand, baute diese eine Seite.
 
-GRUPPEN = ['Webdesign', 'Web &amp; App', 'Marketing', 'KI']
-BESCHREIBUNG = {
- 'Webdesign': 'Alles, was wir an einer Website selbst machen: neu bauen, pr&uuml;fen, in Ordnung bringen &ndash; und der kostenlose Kurzcheck als erster Blick.',
- 'Web &amp; App': 'Der Bereich, in dem Sie danach selbst arbeiten &ndash; und das, worauf Ihre Website l&auml;uft.',
- 'Marketing': 'Damit die fertige Seite auch gefunden wird und etwas darauf steht, das jemand liest.',
- 'KI': 'Wiederkehrende Arbeit an kleine Programme abgeben, mit einem Menschen, der freigibt.',
-}
-
-def karte(ziel, titel, kurz, pille):
-    return '''        <article class="leistung">
-          <span class="leistung__zahl leistung__zahl--allein">%s</span>
-          <h3><a href="../%s">%s</a></h3>
-          <p>%s</p>
-        </article>''' % (pille, ziel, titel, kurz)
-
-teile = []
-for i, g in enumerate(GRUPPEN):
-    karten = '\n'.join(karte(z, t, k, p) for z, gr, t, k, p in ALLE if gr == g)
-    teile.append('''  <section class="abschnitt%(tint)s" id="%(id)s" aria-labelledby="t-%(id)s">
-    <div class="bahn">
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">Gruppe</span>
-          <h2 id="t-%(id)s">%(g)s</h2>
-        </div>
-        <p>%(b)s</p>
-      </div>
-      <div class="expertise">
-%(k)s
-      </div>
-    </div>
-  </section>''' % dict(tint=' abschnitt--tint' if i % 2 else '',
-                       id=['webdesign','web','marketing','ki'][i], g=g,
-                       b=BESCHREIBUNG[g], k=karten))
-
-INHALT = '''  <section class="abschnitt" aria-labelledby="t-oben">
-    <div class="bahn">
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">Leistungen</span>
-          <h1 id="t-oben">Elf Leistungen, alles aus einer Hand</h1>
-        </div>
-        <p>Pr&uuml;fen, bauen, sichtbar werden &ndash; und alles davon selbst gemacht, nicht weitergereicht. Was eine Pr&uuml;fung oder eine Website kostet, sagen wir im Angebot: fester Preis, fester Umfang, feste Seitenzahl.</p>
-      </div>
-    </div>
-  </section>
-
-''' + '\n\n'.join(teile)
-
-seite('leistungen', 'Leistungen – Allywerk, Köln',
-      'Barrierefreiheit, Umsetzung, Webdesign, Content-Management-System, UX/UI, Hosting, SEO, Social Media, Texte und KI. Elf Leistungen aus einer Hand. Köln.',
-      INHALT)
-print('gebaut: /leistungen/ mit %d Karten' % len(ALLE))
 
 def nachruesten(s):
     """Sprungmarke und Nach-oben-Knopf in einer fertigen Seite ergänzen,

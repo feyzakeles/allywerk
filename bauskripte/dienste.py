@@ -4,6 +4,23 @@
 
 DIENSTE = [
 
+ ('app', 'Web &amp; App', 'App-Entwicklung',
+  'Eine App dann, wenn eine Website nicht reicht &ndash; und nicht, weil gerade jede eine hat.',
+  'wenn n&ouml;tig',
+  'Die meisten Dinge, f&uuml;r die eine App gew&uuml;nscht wird, kann eine gute Website genauso gut. '
+  'Eine eigene App lohnt sich dort, wo etwas gebraucht wird, das der Browser nicht kann &ndash; '
+  'offline arbeiten, auf Kamera oder Standort zugreifen, Mitteilungen schicken. '
+  'Wir sagen vorher, welcher der beiden Wege bei Ihnen der g&uuml;nstigere ist.',
+  [('Erst die Frage, dann die App', 'Wir pr&uuml;fen zuerst, ob eine Website mit Startbildschirm-Symbol reicht. '
+    'Das spart in vielen F&auml;llen den gr&ouml;&szlig;ten Teil der Kosten &ndash; und zwei App-Stores, die gepflegt werden wollen.'),
+   ('Barrierefrei von Anfang an', 'Apps haben eigene Regeln daf&uuml;r: VoiceOver auf dem iPhone, TalkBack auf Android, '
+    'Schriftgr&ouml;&szlig;en, die das Ger&auml;t vorgibt. Das geh&ouml;rt in den Entwurf, nicht in eine Nachbesserung.'),
+   ('Eine Grundlage, beide Systeme', 'Wo es geht, bauen wir einmal und ver&ouml;ffentlichen f&uuml;r iPhone und Android. '
+    'Das h&auml;lt die Pflege in Grenzen.'),
+   ('&Uuml;bergabe inbegriffen', 'Die Zug&auml;nge zu den Stores laufen auf Ihren Namen, der Quelltext geh&ouml;rt Ihnen. '
+    'Genau wie bei Hosting und Domain.')],
+  'Projekt besprechen'),
+
  ('cms', 'Web &amp; App', 'Content-Management-System',
   'Der Bereich, in dem Sie Ihre Inhalte selbst pflegen &ndash; mit WordPress oder einem, das wir f&uuml;r Sie programmieren.',
   'zwei Wege',
@@ -136,6 +153,7 @@ KURZCHECK = ('check', 'Web &amp; App', 'Kurzcheck',
 # Einleitungen mitten im Satz abbrachen. Höchstens 160 Zeichen.
 BESCHREIBUNG = {
  'webdesign': 'Websites neu bauen, nach WCAG 2.2 AA von Hand prüfen und in Ordnung bringen – plus kostenloser Kurzcheck. Köln.',
+ 'app': 'App-Entwicklung aus Köln: erst prüfen, ob eine Website reicht – und wenn nicht, barrierefrei für iPhone und Android, mit Übergabe von Stores und Quelltext.',
  'cms': 'Content-Management-System für Ihre Website: WordPress sauber aufgesetzt oder ein eigenes, das wir für Ihre Abläufe programmieren. Köln.',
  'ux-ui': 'Erst der Weg, dann die Seite: Aufbau und Bedienung entwerfen, bevor gebaut wird – geprüft mit Maus, Finger und Tastatur. Köln.',
  'hosting': 'Hosting und Domain laufen auf Ihren Namen, nicht auf unseren. HTTPS, regelmäßige Sicherungen und der Umzug Ihrer alten Seite inbegriffen. Köln.',
