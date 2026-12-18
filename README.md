@@ -404,49 +404,6 @@ Gebaut wird der ganze Block aus `bauskripte/hero.py`. Die Tafel füllt
 das Fenster (`100dvh`), oben 7 bis 8,5 rem Polsterung, damit die
 schwebende Kapsel nicht auf der ersten Zeile liegt.
 
-### Die Negativmaske
-
-Ein Kreis folgt dem Zeiger; was darunter liegt, kehrt sich um – heller
-Text wird dunkel, dunkler Grund wird hell. Vorbild ist der „Negative
-Mask Effect", den Feyza am 18.12.2026 als Bildschirmaufnahme geschickt
-hat.
-
-**Die Aufnahme selbst steht nicht auf der Seite.** Sie zeigt ein
-fremdes Fenster – Browserleiste, Seitenspalte, das Demoblatt einer
-Vorlagenseite mit deren Text und Farben. Das wäre fremdes Material auf
-Feyzas Startseite, mit derselben offenen Lizenzfrage wie bei einem
-Stockbild. Gebraucht wurde sie auch nicht: Der Effekt ist eine Zeile.
-
-    mix-blend-mode: difference;
-
-Mit weißem Kreis rechnet das `|Grund − Weiß|`, und das ist der
-umgekehrte Grund. Deshalb liegt die Lage **über** dem Text (z-index 5)
-und nicht darunter – darunter wäre nur der Hintergrund umgekehrt, und
-das ist nicht der Effekt. `isolation` auf der Tafel, sonst suchte
-`difference` seinen Grund außerhalb und kehrte die halbe Seite um.
-
-**Harte Kante, kein Verlauf.** Ein weicher Rand ergäbe einen Ring, in
-dem die Umkehrung halb greift – und genau dort stünde Grau auf Grau.
-Nachgemessen über den ganzen Überschriftenkasten: **0 von 136 320
-Pixeln** liegen in der Graustufe dazwischen. Jedes Pixel ist entweder
-normal oder ganz umgekehrt.
-
-Gemessen, jede Pixelzeile:
-
-| | außerhalb | im Kreis |
-|---|---|---|
-| erste Zeile | 16,65:1 (Weiß) | 17,28:1 (wird Schwarz) |
-| zweite Zeile | 12,46:1 (Flieder) | 13,19:1 (wird `#19250a`) |
-
-Die Maske springt unter drei Bedingungen gar nicht erst an (siehe
-`js/leuchten.js`): bei `prefers-reduced-motion`, ohne feinen Zeiger –
-auf dem Handy bliebe sie stehen, wo zuletzt getippt wurde – und ohne
-JavaScript. Dazu hängt sie am Schalter „Bewegung anhalten".
-
-Vorher lag an dieser Stelle ein weicher violetter Lichtfleck. Zwei
-Effekte, die beide dem Zeiger folgen, wären Lärm gewesen; der Fleck ist
-der Maske gewichen.
-
 ### Die Videolage
 
 Die bewegte Maske kommt als Video. **`bauskripte/hero.py` setzt das

@@ -1,17 +1,12 @@
-/* Die Negativmaske, die dem Zeiger folgt. Ein Kreis, unter dem sich
-   die Farben umkehren: heller Text wird dunkel, dunkler Grund hell.
-   Vorbild ist der "Negative Mask Effect", den Feyza am 18.12.2026 als
-   Bildschirmaufnahme geschickt hat. Gerechnet wird er im Stylesheet mit
-   einer einzigen Zeile (mix-blend-mode:difference); hier wird nur die
-   Position gesetzt.
+/* Licht, das dem Zeiger folgt – im Kopfbereich, nach der Webflow-Vorlage.
 
    Drei Bedingungen, unter denen es gar nicht erst anspringt:
 
-   - `prefers-reduced-motion`. Ein Kreis, der jeder Mausbewegung folgt, ist
+   - `prefers-reduced-motion`. Ein Fleck, der jeder Mausbewegung folgt, ist
      Bewegung, auch wenn nichts von allein läuft.
    - Kein echter Zeiger (`hover: hover and pointer: fine`). Auf dem Handy
-     bliebe die Maske dort stehen, wo zuletzt getippt wurde – ein
-     umgekehrter Fleck ohne Grund.
+     bliebe das Licht dort stehen, wo zuletzt getippt wurde – ein heller
+     Fleck ohne Grund.
    - Kein JavaScript. Die Ebene steht im CSS auf opacity 0 und wird erst
      hier freigeschaltet.
 
@@ -40,7 +35,7 @@
     if (!wartet) { wartet = true; requestAnimationFrame(setzen); }
   }, { passive: true });
 
-  // Verlässt der Zeiger die Tafel, geht die Maske aus, statt an der
+  // Verlässt der Zeiger die Tafel, geht das Licht aus, statt an der
   // letzten Stelle kleben zu bleiben.
   tafel.addEventListener('pointerleave', function () {
     tafel.classList.remove('hero__tafel--leuchtet');

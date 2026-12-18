@@ -50,12 +50,10 @@ HERO = '''<section class="hero">
              wo die Maske gerade steht - und das ist keine Zusage, die man
              geben kann. -->
         <div class="hero__schleier" aria-hidden="true"></div>
-        <!-- Die Negativmaske: ein Kreis, der dem Zeiger folgt und
-             umkehrt, was darunter liegt. Steht auf unsichtbar, bis das
-             Skript sie freischaltet - ohne Maus und ohne JavaScript
-             bleibt sie aus, statt irgendwo stehenzubleiben. Sie liegt
-             ueber dem Text, sonst waere nur der Hintergrund umgekehrt. -->
-        <div class="hero__maske" aria-hidden="true"></div>
+        <!-- Licht, das dem Zeiger folgt. Steht auf unsichtbar, bis das
+             Skript es freischaltet - ohne Maus und ohne JavaScript bleibt
+             es aus, statt irgendwo stehenzubleiben. -->
+        <div class="hero__leuchten" aria-hidden="true"></div>
 
         <div class="hero__mitte">
           <p class="hero__augen">Zug&auml;nglichkeit &middot; Auffindbarkeit &middot; K&ouml;ln</p>
