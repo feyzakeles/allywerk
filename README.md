@@ -161,29 +161,32 @@ und die beiden Rechtsseiten – ein Verkaufsaufruf unter Impressum und
 Datenschutzerklärung ist fehl am Platz. Gesteuert über `OHNE_TAFEL` in
 `bauskripte/bauen2.py`.
 
-## Klebende Leisten
+## Das Kachelraster der Leistungen
 
-Zwei Abschnitte auf der Startseite tragen dasselbe Muster: links eine
-Spalte, die beim Scrollen stehen bleibt, rechts der Inhalt, der
-durchläuft. Oben die fünf Leistungen als Karten, unten die fünf
-Schritte des Ablaufs. Dieselben Klassen (`.leiste` / `.leiste__fest`),
-dasselbe Skript (`js/leiste.js`), damit es eine Regel gibt und nicht
-zwei, die auseinanderlaufen. Vorbild für die Karten:
+Sechs Kacheln, drei Spalten mal zwei Reihen, über die ganze Bahn.
+Überschrift und Einstieg stehen darüber, nicht daneben. Vorbild:
 dribbble.com/shots/27773906.
 
-**Die rechte Spalte muss deutlich höher sein als die linke.** Sonst
-klebt die Leiste nur ein paar hundert Pixel und der Effekt ist vorbei,
-bevor man ihn bemerkt. Einmal stand rechts ein Raster aus drei Reihen
-neben einer Spalte mit Überschrift *und* Kurzcheck-Kasten – gemessener
-Unterschied: **78 px**. Seit der Kurzcheck als sechste Kachel im Raster
-steht, ist die linke Spalte kurz und der Weg beträgt **403 px**, beim
-Ablauf 544 px. Das ist der Grund für die Form, nicht der Geschmack.
+**Die klebende Spalte links ist am 18.12.2026 gefallen.** Sie kostete
+ein Drittel der Breite; die Kacheln daneben wurden dadurch so schmal,
+dass auf einem 1366er Laptop die zweite Reihe nicht mehr ins Bild
+passte. Dazu kam, dass der Weg, den sie klebte, ohnehin kurz war: Seit
+der Kurzcheck als sechste Kachel im Raster steht statt als Kasten
+links, waren es gemessene 403 px. Der Ablauf weiter unten behält seine
+Leiste (`.leiste` / `.leiste__fest`, 544 px Weg) – dort läuft eine
+Liste durch, kein Raster, und der Zähler daneben braucht den Platz.
 
-`position:sticky` braucht außerdem `align-items:start` auf dem Raster –
-sonst wäre die linke Zelle so hoch wie die rechte und hätte keinen Weg.
-Kein Vorfahr darf `overflow: hidden/auto/scroll` tragen; `.abschnitt`
-hat `overflow:clip`, und das ist unschädlich, weil clip keinen
-Scroll-Container erzeugt. Nachgemessen: kein Fänger in der Kette.
+**Alle Kacheln einer Reihe sind gleich hoch.** `grid-auto-rows:1fr`
+plus `height:100%`; ohne das richtete sich jede nach ihrem eigenen Text
+und die mittlere rutschte nach oben weg. Gemessen bei 1366×768,
+1440×900 und 1920×1080: 249/249/249 in beiden Reihen. Drei Spalten ab
+68 rem, zwei ab 46 rem, darunter eine. Auf flachen Fenstern (unter
+52 rem Höhe) wird die Kachel niedriger und die Polsterung knapper,
+damit beide Reihen ins Bild passen.
+
+`#expertise` trägt `scroll-margin-top:1.5rem`. Das kommt zu den 5,5 rem
+`scroll-padding-top` hinzu – zusammen 7 rem, damit die schwebende
+Kapsel die erste Reihe bei einem Sprung auf den Anker nicht verdeckt.
 
 **Die Kacheln.** Zwei Fotos, sechs Flächen. Feyza hat am 18.12.2026
 zwei Texturen mitgebracht – ein körniges Flieder (A) und einen weichen
@@ -205,11 +208,42 @@ Grund, sie zu rechnen: Was aus einem Stockpaket kommt, hängt an einer
 Lizenz, und niemand kann später nachsehen, an welcher. Wer diese beiden
 Bilder behalten will, sollte den Lizenznachweis zu den Dateien legen.
 
-**Getönt wird mit `background-blend-mode: multiply`.** Beide Texturen
-sind fast weiß; eine dunkle Farbe multipliziert sich hinein, und die
-Struktur bleibt stehen. Ein deckender Farbverlauf darüber würde das Bild
-zudecken statt einfärben – deshalb liegt die Tönung in derselben
-`background-image`-Liste wie das Foto und nicht als Lage darüber.
+**Getönt wird mit `multiply`, und die Textur wird vorher gespreizt.**
+Beide Bilder liegen fast bei Weiß: Ihr Helligkeitsunterschied beträgt
+kaum ein Achtel. Multipliziert man sie so, wie sie sind, in eine dunkle
+Tönung, bleibt von der Struktur nichts übrig – die Kachel sieht aus wie
+ein Verlauf, und genau das sollte sie nicht. In der ersten Fassung mit
+drei Spalten war das deutlich zu sehen.
+
+Deshalb zwei Lagen statt einer: Die Tönung trägt `.kachel__bild`, die
+Textur liegt in deren `::after` und multipliziert sich hinein. Nur so
+liegt der Filter auf der Textur allein – läge er auf der fertigen Lage,
+spreizte er das Ergebnis mitsamt der Tönung.
+
+    filter: brightness(.61) contrast(5) brightness(.95);
+
+Die drei sind zusammen eine Gerade: Sie bilden 0,88 bis 1,0 auf 0,65
+bis 0,95 ab. Ein bloßes `contrast()` kann das nicht, weil es um 0,5
+dreht und alles Helle sofort auf Weiß klemmt; erst das Abdunkeln davor
+holt die Werte in die Mitte, und das Aufhellen danach schiebt sie
+zurück. Aus einem Achtel Unterschied werden so knapp drei Zehntel.
+
+**Zwei Schleier, nicht einer.** Der große hängt an der Kachel und
+dunkelt von unten ab. Wie hoch der Text darin reicht, weiß er nicht –
+beim Kurzcheck mit drei Textblöcken stand Weiß dadurch bei 2,9:1 und
+die mintfarbene Beschriftung bei 2,2:1. Der zweite hängt am Textblock
+selbst (`.kachel__fuss::before`), greift über dessen Kanten hinaus und
+verläuft erst im Überhang ins Nichts:
+
+    background: linear-gradient(to top,
+      rgba(9,6,15,.78) 0,
+      rgba(9,6,15,.76) calc(100% - 3rem),
+      rgba(9,6,15,0) 100%);
+
+`calc()` und nicht 78 %: Ein Prozentwert hängt an der Höhe des Blocks,
+und die ist bei zwei Zeilen eine andere als bei fünf. So bleibt die
+Textur oben sichtbar, und unter dem Text ist es dunkel genug – egal,
+wie viele Zeilen jemand später dazuschreibt.
 
 Die Abwechslung kommt aus drei Stellschrauben, nicht aus sechs Dateien:
 
@@ -224,7 +258,9 @@ Die Abwechslung kommt aus drei Stellschrauben, nicht aus sechs Dateien:
 
 Das Bild liegt als eigene Lage unter dem Schleier – läge beides auf
 derselben, würde der Schleier mitgedreht. Beide tragen `aria-hidden`:
-Sie sind Fläche, kein Inhalt.
+Sie sind Fläche, kein Inhalt. Die Ziffer steht im Fluss, nicht absolut;
+`justify-content: space-between` schiebt sie und den Textblock
+auseinander, und die Polsterung gilt für beide gleich.
 
 **WebP mit echtem Rückfall.** Zwei `background-image`-Erklärungen
 hintereinander: Die erste gibt JPEG, die zweite überschreibt sie mit
@@ -238,22 +274,30 @@ Kachelgröße ohnehin nicht, kostete beim Komprimieren aber das Siebenfache
 weichgezeichnet; das Korn kommt im CSS als 180-px-Kachel zurück, wo es
 nichts kostet. Unter 48 rem fällt diese Lage weg.
 
-Gemessen mit verstecktem Text, jede Pixelzeile: Weiß auf Titel und Zeile
-**7,9 bis 15,5:1**, auf der Ziffernplatte **13,7 bis 19,2:1**, die
-mintfarbene Beschriftung des Kurzchecks **5,4:1**. Die stand zuerst bei
-4,54:1 – vier Hundertstel über der Grenze, das ist keine Reserve;
-deshalb ist sie jetzt heller als der Akzentrahmen. Der Verweis überzieht
-die ganze Kachel (WCAG 2.5.8), der Fokusrahmen legt sich um die Kachel,
-nicht um das Wort. Bewegt wird nichts außer einem Anheben beim Zeigen,
-und das fällt bei `prefers-reduced-motion` ganz weg – nicht nur sein
-Übergang, sonst wäre es ein Sprung.
+Gemessen mit verstecktem Text, jede Pixelzeile einzeln, die Pille der
+Ziffer dabei ausgespart (ihr heller Rand ist keine Schrift):
 
-**Markiert wird nur mit Farbe an der Ziffer**, nie mit Größe oder
-Polsterung – sonst ruckelte das Raster bei jedem Wechsel. Und die
-unbeteiligten Karten werden nicht abgeblendet: Bei 45 % Deckkraft fiele
-der Fließtext auf rund 2,5:1 (WCAG 1.4.3). Ohne JavaScript bleibt
-einfach alles gleich aus; die Markierung sagt, wo man ist, nicht was
-dort steht.
+| | Titel | Zeile | Ziffer | Beschriftung |
+|---|---|---|---|---|
+| 01 Webdesign | 18,77:1 | 19,27:1 | 18,46:1 | – |
+| 02 Barrierefreiheit | 17,99:1 | 18,80:1 | 12,77:1 | – |
+| 03 App-Entwicklung | 19,43:1 | 19,56:1 | 17,19:1 | – |
+| 04 KI & Automatisierung | 18,67:1 | 18,98:1 | 19,42:1 | – |
+| 05 Social Media | 19,13:1 | 19,46:1 | 15,93:1 | – |
+| 06 Kurzcheck | 17,46:1 | 18,28:1 | 16,68:1 | 12,50:1 |
+
+Der Verweis überzieht die ganze Kachel (WCAG 2.5.8), der Fokusrahmen
+legt sich um die Kachel, nicht um das Wort. Bewegt wird nichts außer
+einem Anheben beim Zeigen, und das fällt bei `prefers-reduced-motion`
+ganz weg – nicht nur sein Übergang, sonst wäre es ein Sprung.
+
+**Keine Markierung der sichtbaren Kachel.** Bis zum 18.12.2026 trug
+`js/leiste.js` auch das Raster: Die Kachel an der Mittellinie bekam
+eine mintfarbene Ziffer. Mit drei Kacheln nebeneinander liegen dort
+immer drei gleichzeitig, und markiert würde die letzte davon – also
+immer die rechte. Eine Markierung, die etwas Beliebiges behauptet, ist
+schlechter als keine; sie ist raus. Beim Ablauf, wo die Schritte
+untereinander stehen, bleibt sie.
 
 Vorher standen an dieser Stelle acht Zeilen zum Aufklappen, davor ein
 anderes Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter

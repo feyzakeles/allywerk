@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
-# Baut die Leistungssektion auf der Startseite: links eine Spalte, die
-# beim Scrollen stehen bleibt (Ueberschrift und Einstieg), rechts ein
-# Raster aus sechs Kacheln, zwei Spalten mal drei Reihen.
+# Baut die Leistungssektion auf der Startseite: Ueberschrift und
+# Einstieg ueber der ganzen Breite, darunter sechs Kacheln in drei
+# Spalten mal zwei Reihen.
 #
-# Dieselbe klebende Leiste wie beim Ablauf weiter unten - bewusst
-# dieselben Klassen (.leiste/.leiste__fest), damit es eine Regel gibt
-# und nicht zwei, die auseinanderlaufen.
+# Die klebende Spalte links ist am 18.12.2026 gefallen. Sie kostete
+# ein Drittel der Breite, und die Kacheln daneben wurden dadurch so
+# schmal, dass auf einem Laptop die zweite Reihe nicht mehr ins Bild
+# passte. Jetzt nimmt das Raster die ganze Bahn. Der Ablauf weiter
+# unten behaelt seine Leiste - dort laeuft eine Liste durch, kein
+# Raster, und der Zaehler daneben braucht den Platz.
 #
 # Fuenf Leistungen wie im Menue, dazu der Kurzcheck als sechste Kachel.
-# Er stand bis zum 18.12.2026 als eigener Kasten in der linken Spalte;
-# im Raster faellt er staerker auf, weil er dort die einzige Kachel mit
+# Er faellt dort staerker auf, weil er die einzige Kachel mit
 # Akzentrahmen und Beschriftung ist.
 #
 # CMS, UX/UI, SEO und Hosting haben hier keine eigene Kachel. Sie
@@ -54,11 +56,13 @@ KACHEL = '''          <li class="kachel kachel--%(ton)s">
             <span class="kachel__bild" aria-hidden="true"></span>
             <span class="kachel__schleier" aria-hidden="true"></span>
             <span class="kachel__zahl" aria-hidden="true">%(nr)s</span>
-%(marke)s            <h3 class="kachel__titel"><a href="%(ziel)s">%(titel)s</a></h3>
-            <p class="kachel__zeile">%(zeile)s</p>
+            <div class="kachel__fuss">
+%(marke)s              <h3 class="kachel__titel"><a href="%(ziel)s">%(titel)s</a></h3>
+              <p class="kachel__zeile">%(zeile)s</p>
+            </div>
           </li>'''
 
-MARKE = '            <p class="kachel__marke">%s</p>\n'
+MARKE = '              <p class="kachel__marke">%s</p>\n'
 
 
 def kachel(nr, ton, titel, ziel, zeile, marke):
@@ -68,24 +72,22 @@ def kachel(nr, ton, titel, ziel, zeile, marke):
 
 ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="expertise" aria-labelledby="t-expertise">
     <div class="bahn">
-      <!-- Links bleibt stehen, rechts laeuft durch - dieselbe Leiste wie
-           beim Ablauf. Unter 60 rem Breite stehen beide Spalten einfach
-           untereinander, unter 48 rem auch die Kacheln. Nichts hier
-           klappt auf oder zu: Eine fruehere Fassung tat das und liess
-           beim Scrollen den Boden wandern. -->
-      <div class="leiste">
-        <div class="leiste__fest">
-          <div class="kopfzeile">
-            <span class="augenbraue">Expertise</span>
-            <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
-            <p>%(einstieg)s</p>
-          </div>
+      <!-- Ueberschrift ueber der ganzen Breite, darunter das Raster:
+           drei Spalten ab 68 rem, zwei ab 46 rem, darunter eine. Alle
+           Kacheln einer Reihe sind gleich hoch (grid-auto-rows). Nichts
+           hier klappt auf oder zu - eine fruehere Fassung tat das und
+           liess beim Scrollen den Boden wandern. -->
+      <div class="kopfzeile kopfzeile--breit">
+        <div>
+          <span class="augenbraue">Expertise</span>
+          <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
         </div>
-
-        <ol class="kachelwand">
-%(kacheln)s
-        </ol>
+        <p>%(einstieg)s</p>
       </div>
+
+      <ol class="kachelwand">
+%(kacheln)s
+      </ol>
     </div>
   </section>'''
 

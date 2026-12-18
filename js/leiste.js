@@ -1,7 +1,7 @@
-/* Die klebenden Leisten: bei den fünf Leistungen oben und bei den fünf
-   Schritten weiter unten. Links bleibt die Überschrift stehen, rechts
-   läuft der Inhalt durch, und was gerade an der Mittellinie steht, wird
-   markiert. Vorbild: agentur-pacemaker.de.
+/* Die klebende Leiste bei den fünf Schritten des Ablaufs. Links bleibt
+   die Überschrift stehen, rechts laufen die Schritte durch, und der
+   Schritt an der Mittellinie wird markiert. Vorbild:
+   agentur-pacemaker.de.
 
    Beide Abschnitte teilen sich dieses Skript, weil sie sich dieselbe
    Leiste teilen. Unterschiedlich ist nur, was markiert wird – ein
@@ -26,8 +26,14 @@
    behaupten. Die Markierung sagt, wo man ist – nicht, was dort steht. */
 (function () {
   // (Liste, Klasse für den aktiven Eintrag, Zähler oder null)
+  //
+  // Das Kachelraster der Leistungen stand hier bis zum 18.12.2026 mit
+  // drin. Seit es drei Kacheln nebeneinander sind, ergibt die
+  // Markierung dort keinen Sinn mehr: Auf der Mittellinie liegen immer
+  // drei gleichzeitig, und markiert würde die letzte davon - also
+  // immer die rechte. Eine Markierung, die etwas Beliebiges behauptet,
+  // ist schlechter als keine.
   var leisten = [
-    ['.kachelwand', 'kachel--an', null],
     ['.ablauf--leiste', 'schritt--an', 'zaehler']
   ];
 

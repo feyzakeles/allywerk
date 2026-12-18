@@ -1564,9 +1564,21 @@ footer strong{color:var(--ink)}
    Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
    dem Finger - genau darüber kam die Beschwerde. Hier klappt nichts:
    Jede Kachel steht offen da, der Verweis liegt auf der ganzen Fläche. */
-.kachelwand{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
-@media (min-width:48rem){ .kachelwand{grid-template-columns:1fr 1fr} }
-@media (min-width:75rem){ .kachelwand{gap:1.25rem} }
+/* Drei Spalten mal zwei Reihen auf dem Schreibtisch, zwei auf dem
+   Tablet, eine auf dem Telefon. grid-auto-rows:1fr gibt allen Kacheln
+   einer Reihe dieselbe Hoehe - ohne das richtete sich jede nach ihrem
+   eigenen Text, und die mittlere rutschte nach oben weg.
+
+   scroll-margin-top kommt zu den 5,5 rem scroll-padding oben hinzu:
+   zusammen 7 rem. Springt jemand auf #expertise, steht die erste Reihe
+   damit unter der schwebenden Kapsel und nicht dahinter. */
+.kachelwand{
+  list-style:none;margin:0;padding:0;
+  display:grid;gap:1.25rem;grid-auto-rows:1fr;
+}
+@media (min-width:46rem){ .kachelwand{grid-template-columns:1fr 1fr} }
+@media (min-width:68rem){ .kachelwand{grid-template-columns:repeat(3,1fr);gap:1.5rem} }
+#expertise{scroll-margin-top:1.5rem}
 
 /* Die Kachel. isolation:isolate macht sie zum einzigen positionierten
    Vorfahren, damit der Verweis mit inset:0 wirklich die Kachel überzieht
@@ -1574,12 +1586,19 @@ footer strong{color:var(--ink)}
    schon einmal. */
 .kachel{
   position:relative;isolation:isolate;overflow:hidden;
-  border-radius:var(--radius);min-height:15rem;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:clamp(1.2rem,2.6vw,1.6rem);
+  border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);
+  min-height:13.75rem;height:100%;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:1.5rem;
   color:#fff;
   transition:translate .3s ease,box-shadow .3s ease;
 }
+@media (min-width:68rem){ .kachel{min-height:15.625rem;padding:2rem} }
+/* Flache Fenster - ein 1366x768-Laptop hat nach Browserleiste und Kopf
+   keine 600 px mehr. Dort darf die Kachel niedriger sein, damit beide
+   Reihen ins Bild passen, statt dass die zweite unten abgeschnitten
+   anfaengt. */
+@media (max-height:52rem){ .kachel{min-height:12.5rem;padding:1.5rem} }
 
 /* Zwei Lagen vor dem Text. Erstens das Bild: zwei Fotos, sechs
    Kacheln - die Abwechslung kommt aus Spiegeln, Drehen und
@@ -1592,19 +1611,39 @@ footer strong{color:var(--ink)}
 
    Zweitens der Schleier, als eigene Lage - läge er auf derselben,
    würde er mitgedreht. Seine Richtung wechselt je Kachel (--richtung). */
+/* Die Toenung traegt die Kachel, die Textur multipliziert sich hinein.
+   Zwei Lagen, weil der Filter nur auf der Textur liegen darf: Laege er
+   auf der ganzen Lage, spreizte er das fertige Ergebnis mitsamt der
+   Toenung statt der Struktur im Bild. */
 .kachel__bild{
   position:absolute;inset:0;z-index:-1;
+  background:var(--ton);
+}
+.kachel__bild::after{
+  content:"";position:absolute;inset:0;
   /* Zwei Erklaerungen, nicht eine: Die erste gibt JPEG, die zweite
      ueberschreibt sie mit image-set(). Wer image-set() nicht kennt,
      ignoriert die zweite Zeile und behaelt das JPEG; wer es kennt,
      waehlt WebP, wenn er es decodieren kann. Ein blosses Ueberschreiben
      mit der WebP-Adresse waere keine Pruefung, sondern eine Annahme. */
-  background-image:var(--ton),var(--bild-jpg);
-  background-image:var(--ton),image-set(var(--bild) type("image/webp"),
-                                        var(--bild-jpg) type("image/jpeg"));
-  background-blend-mode:multiply;
-  background-size:cover;background-position:var(--sicht,center);
+  background-image:var(--bild-jpg);
+  background-image:image-set(var(--bild) type("image/webp"),
+                             var(--bild-jpg) type("image/jpeg"));
+  background-size:var(--zoom,cover);background-position:var(--sicht,center);
   transform:var(--dreh,none);
+  /* Beide Texturen liegen fast bei Weiss: Ihr Helligkeitsunterschied
+     betraegt kaum ein Achtel. Multipliziert man sie so, wie sie sind,
+     in die Toenung, bleibt von der Struktur nichts uebrig - die Kachel
+     sieht aus wie ein Verlauf, und genau das sollte sie nicht.
+
+     Die drei Filter sind zusammen eine Gerade: Sie bilden den Bereich
+     0,88 bis 1,0 auf 0,65 bis 0,95 ab. Ein blosses contrast() kann das
+     nicht, weil es um 0,5 dreht und alles Helle sofort auf Weiss
+     klemmt; erst das Abdunkeln davor holt die Werte in die Mitte, und
+     das Aufhellen danach schiebt sie zurueck. Aus einem Achtel
+     Unterschied werden so knapp drei Zehntel. */
+  filter:brightness(.61) contrast(5) brightness(.95);
+  mix-blend-mode:multiply;
 }
 .kachel__schleier{
   position:absolute;inset:0;z-index:-1;
@@ -1622,8 +1661,12 @@ footer strong{color:var(--ink)}
 }
 @media (max-width:47.99rem){ .kachel__schleier::after{display:none} }
 
+/* Die Ziffer steht im Fluss, nicht absolut: justify-content schiebt
+   sie und den Textblock auseinander, und die Polsterung gilt fuer
+   beide gleich. Vorher stand sie mit eigenen Werten obendrauf und
+   musste bei jeder Aenderung der Polsterung nachgezogen werden. */
 .kachel__zahl{
-  position:absolute;top:clamp(1.1rem,2.4vw,1.5rem);left:clamp(1.2rem,2.6vw,1.6rem);
+  align-self:flex-start;
   font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.08em;
   color:#fff;padding:.22rem .55rem;border-radius:999px;
   border:1px solid rgba(255,255,255,.52);background:rgba(9,6,15,.62);
@@ -1633,6 +1676,26 @@ footer strong{color:var(--ink)}
    oben, wo der Leseschleier noch dünn ist. Mit #6ee0c0 waren es dort
    4,54:1 - vier Hundertstel über der Grenze, das ist keine Reserve.
    Gemessen auf dem hellsten Grund darunter: jetzt 5,41:1. */
+/* Ein zweiter Schleier, der am Text haengt statt an der Kachel.
+   Der grosse Schleier darueber rechnet mit der Kachelhoehe; wie hoch
+   der Text darin reicht, weiss er nicht. Beim Kurzcheck - drei Bloecke
+   statt zwei - stand Weiss deshalb bei 2,9:1 und Mint bei 2,2:1.
+
+   Dieser hier waechst mit dem Textblock: Er greift ueber dessen Kanten
+   hinaus und verlaeuft nach oben ins Nichts. Dadurch bleibt die Textur
+   oben sichtbar, und unter dem Text ist es dunkel genug - egal, wie
+   viele Zeilen jemand spaeter dazuschreibt. */
+.kachel__fuss{position:relative}
+.kachel__fuss::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:-3rem -2rem -2.5rem -2rem;
+  /* Deckend ueber dem Text, und erst im Ueberhang darueber verlaufend -
+     deshalb calc() und nicht 78 %: Ein Prozentwert haengt an der Hoehe
+     des Blocks, und die ist bei zwei Zeilen eine andere als bei fuenf.
+     Beim Kurzcheck stand der Verlauf dadurch noch mitten im Text. */
+  background:linear-gradient(to top,
+    rgba(9,6,15,.78) 0,rgba(9,6,15,.76) calc(100% - 3rem),rgba(9,6,15,0) 100%);
+}
 .kachel__marke{
   margin:0 0 .5rem;font-family:var(--mono);font-size:.68rem;font-weight:600;
   letter-spacing:.11em;text-transform:uppercase;color:#8ff0d6;
@@ -1691,19 +1754,7 @@ footer strong{color:var(--ink)}
    und ein Einstieg, keine Leistung, die man beauftragt. */
 /* Fest verdrahtetes Mint, nicht var(--teal-hover): Die Kachel ist in
    beiden Themen dunkel, der Hellmodus-Wert waere dort fast unsichtbar.
-   Dieselbe Falle wie bei der Ziffer der aktiven Kachel. */
+   Dieselbe Falle wie beim Fokusrahmen eine Regel weiter oben. */
 .kachel--check{box-shadow:inset 0 0 0 2px #6ee0c0}
 .kachel--check:hover{box-shadow:inset 0 0 0 2px #6ee0c0,var(--schatten-hoch)}
 
-/* Die Kachel, die gerade an der Mittellinie steht - dezent, und nur über
-   die Ziffer. Es ändert sich ausschließlich Farbe: keine Größe, keine
-   Polsterung, kein Rahmen, der dicker wird. Sonst ruckelte das Raster bei
-   jedem Wechsel, und genau das soll diese Sektion nicht mehr tun. Der
-   Text bleibt, wie er ist - dimmte man die unbeteiligten Kacheln, fiele
-   ihr Kontrast unter 4,5:1 (dieselbe Überlegung wie in js/leiste.js).
-
-   Ohne JavaScript bleibt alles gleich aus. Verloren geht dabei nichts:
-   Die Markierung sagt, wo man ist, nicht was dort steht. */
-.kachel--an .kachel__zahl{
-  color:#0d2b24;border-color:#6ee0c0;background:#6ee0c0;
-}
