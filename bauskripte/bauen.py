@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nav import block, SPALTEN
+from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
                      BAUSTEINE, WD_BAUSTEINE)

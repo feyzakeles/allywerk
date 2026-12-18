@@ -169,25 +169,40 @@ der Menüknopf, ein Umschalter für hell und dunkel und der Scrollstand in
 Prozent. Vorbild ist agentur-pacemaker.de.
 
 Hinter dem Menüknopf liegt kein Klappfeld mehr, sondern eine
-Vollbildfläche: zwei Spalten, links die sieben Punkte zur Website selbst
-– Webdesign, Barrierefreiheit, App, CMS, UX/UI, SEO, Hosting –, rechts
-Marketing & KI und darunter Unternehmen. **SEO steht links**, obwohl es
-oft als Marketing gilt: Wer eine Seite bauen lässt, sucht es dort.
-Rechts bleibt, was ohne die Seite stattfindet. Jede Zeile trägt Symbol,
-Namen und einen kurzen Untertitel. Unten links der Aufruf, unten rechts
-Impressum und Datenschutz. Gebaut wird der ganze Kasten aus
-`bauskripte/nav.py` – wer einen Punkt ändert, ändert ihn dort und lässt
-`bauen.py`, `bauen2.py` und `start.py` laufen.
+Vollbildfläche: **eine Spalte, zentriert, höchstens 34 rem breit.** Unter
+der Überschrift „Leistungen“ stehen fünf Einträge mit Symbol, Namen und
+kurzem Untertitel – Webdesign, Barrierefreiheit, App-Entwicklung, KI &
+Automatisierung, Social Media. Darunter, durch einen Strich getrennt,
+eine ruhige Zeile mit Über uns und Kontakt. Unten links der Aufruf,
+unten rechts Impressum und Datenschutz, im selben Kanal wie die Liste.
+Gebaut wird der ganze Kasten aus `bauskripte/nav.py` – wer einen Punkt
+ändert, ändert ihn dort und lässt `bauen.py`, `bauen2.py` und `start.py`
+laufen.
+
+**Das Menü ist kein Verzeichnis der Website.** Es ist eine Auswahl: Wer
+es öffnet, soll in einem Blick entscheiden können, nicht lesen müssen.
+Fünf Seiten stehen deshalb nicht darin und sind trotzdem erreichbar –
+jede mit eigener Adresse, jede in der `sitemap.xml`:
+
+| Seite | hängt an |
+|---|---|
+| UX / UI, CMS, SEO, Hosting & Domain | Abschnitt „Dazu gehört“ auf `/webdesign/` |
+| Kurzcheck, Umsetzung | Abschnitte `#kurzcheck` und `#umsetzung` auf `/barrierefreiheit/` |
+| Texte und Bilder | Leistungsliste auf der Startseite |
+
+Die Leistungsliste auf der Startseite führt weiterhin zu allen acht
+Seiten; der Abschnitt „Dazu gehört“ zieht Titel und Zeile aus derselben
+Tabelle `DIENSTE`, damit hier nichts doppelt gepflegt wird. Was im Menü
+fehlt, fehlt im Menü – nicht auf der Website.
 
 **Das Menü passt auf einen Bildschirm.** Alle Abstände darin hängen an
-der Fenster*höhe* (`vh`), nicht an der Breite: Ab etwa 650 px Höhe stehen
-Schließen-Knopf, beide Spalten und der Fuß vollständig da, ohne zu
-scrollen; darüber wird es von allein luftiger. Die Fläche darf trotzdem
-scrollen – auf einem liegenden Telefon wäre sie sonst abgeschnitten
-statt nur eng. Keine Zeile trägt mehr eine „neu“-Pille: Sie veralten
-still, und zwischen sieben Einträgen machten sie die Typografie unruhig.
-„Texte und Bilder“ steht nicht mehr im Menü; die Seite gibt es weiter
-und sie hängt in der Leistungsliste auf der Startseite.
+der Fenster*höhe* (`vh`), nicht an der Breite: Ab etwa 500 px Höhe
+stehen Schließen-Knopf, Liste und Fuß vollständig da, ohne zu scrollen;
+darüber wird es von allein luftiger. Unter 34 rem Höhe – ein liegendes
+Telefon – fallen die Untertitel weg, der Name allein trägt den Verweis.
+Die Fläche darf trotzdem scrollen: Auf einem sehr flachen Fenster wäre
+sie sonst abgeschnitten statt nur eng. Keine Zeile trägt eine
+„neu“-Pille: Sie veralten still und machen die Typografie unruhig.
 
 **Die Fläche ist ein Dialog.** Das sind die Stellen, an denen so etwas
 üblicherweise scheitert:

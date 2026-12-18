@@ -100,6 +100,11 @@ WEBDESIGN_EINLEITUNG = (
   'Alltag Arbeit abnehmen. Ob neu gebaut, gepr&uuml;ft oder in Ordnung gebracht &ndash; '
   'hier steht alles, was wir an einer Website selbst machen.')
 
+# Seit dem 18.12.2026 stehen CMS, UX/UI, SEO und Hosting nicht mehr im
+# Menü – dort stehen nur noch fünf Leistungen. Damit die vier Seiten
+# nicht an einem Faden hängen, trägt /webdesign/ einen zweiten
+# Abschnitt, der sie nennt und verlinkt. Die Texte zieht WD_BAUSTEINE
+# unten aus DIENSTE: Wer dort eine Zeile ändert, ändert sie auch hier.
 WEBDESIGN = [
  ('webdesign', 'Neu bauen',
   'Entwurf und Aufbau als ein St&uuml;ck &ndash; nicht Gestaltung hier, Technik dort. Was im Entwurf steht, l&auml;sst sich auch bauen.',
@@ -108,6 +113,12 @@ WEBDESIGN = [
    ('Ihre Marke, nicht unsere Vorlage', 'Wir arbeiten mit Ihren Farben, Ihren Bildern und Ihrer Sprache. Wenn es noch nichts davon gibt, legen wir es gemeinsam fest.'),
    ('Sauberer Code', 'Handgeschrieben, ohne Baukasten. Was darin steht, kann jemand anderes sp&auml;ter lesen und weiterpflegen.')],
   ('../kontakt/', 'Projekt anfragen')),
+
+ ('dazu', 'Dazu geh&ouml;rt',
+  'Eine Website ist nicht nur der Entwurf. Vier Dinge h&auml;ngen daran, und jedes davon '
+  'machen wir selbst &ndash; hier steht, was sich dahinter verbirgt.',
+  [],
+  None),
 ]
 
 # /barrierefreiheit/ ist seit dem 18.12.2026 wieder eine eigene Seite.
@@ -256,3 +267,18 @@ WD_BAUSTEINE = {
         </ul>
       </div>''',
 }
+
+
+# Die vier Seiten, die /webdesign/ nennt. Reihenfolge wie im Projekt:
+# erst der Weg, dann das Pflegen, dann das Gefundenwerden, dann der Ort,
+# an dem alles liegt. Titel und Zeile stammen aus DIENSTE, damit hier
+# nichts eigenes steht, das veralten kann.
+WEGE = ['ux-ui', 'cms', 'seo', 'hosting']
+_zeile = dict((d[0], (d[2], d[3])) for d in DIENSTE)
+
+WD_BAUSTEINE['dazu'] = (
+    '      <ul class="grenzen grenzen--wege">\n'
+    + '\n'.join(
+        '        <li><a href="../%s/"><strong>%s</strong></a> %s</li>'
+        % (o, _zeile[o][0], _zeile[o][1]) for o in WEGE)
+    + '\n      </ul>')
