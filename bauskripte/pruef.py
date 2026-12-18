@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import io, re, os, collections
-SEITEN=['index.html','ueber/index.html','kontakt/index.html','check/index.html','impressum.html','datenschutz.html']+[o+'/index.html' for o in ['webdesign','barrierefreiheit','app','cms','ux-ui','hosting','seo','social-media','texte-und-bilder','ki-automatisierung']]
+SEITEN=['index.html','ueber/index.html','kontakt/index.html','impressum.html','datenschutz.html']+[o+'/index.html' for o in ['webdesign','barrierefreiheit','app','cms','ux-ui','hosting','seo','social-media','texte-und-bilder','ki-automatisierung']]
 fehler=[]
 ids={}
 for f in SEITEN:

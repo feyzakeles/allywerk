@@ -1,65 +1,87 @@
-/* Die klebende Leiste bei den fünf Schritten.
-   Links bleibt die Überschrift stehen, rechts laufen die Schritte durch,
-   und der Zähler links zählt mit. Vorbild: agentur-pacemaker.de.
+/* Die klebenden Leisten: bei den fünf Leistungen oben und bei den fünf
+   Schritten weiter unten. Links bleibt die Überschrift stehen, rechts
+   läuft der Inhalt durch, und was gerade an der Mittellinie steht, wird
+   markiert. Vorbild: agentur-pacemaker.de.
+
+   Beide Abschnitte teilen sich dieses Skript, weil sie sich dieselbe
+   Leiste teilen. Unterschiedlich ist nur, was markiert wird – ein
+   Rahmen bei den Schritten, die Ziffer bei den Karten – und ob es einen
+   Zähler daneben gibt.
 
    Eine Sache aus der Vorlage ist mit Absicht nicht übernommen: Dort werden
    die gerade nicht aktiven Punkte auf etwa 45 % Deckkraft abgeblendet. Bei
    unserem Fließtext (6,3:1) fiele der Kontrast damit auf rund 2,5:1 und
-   verfehlte WCAG 1.4.3. Hier bleibt jeder Schritt voll lesbar; markiert
+   verfehlte WCAG 1.4.3. Hier bleibt jeder Eintrag voll lesbar; markiert
    wird über Rahmen, Balken und die Ziffer – also nicht über Farbe allein
    (WCAG 1.4.1).
 
    Gezählt wird mit Scroll und requestAnimationFrame statt mit einem
    IntersectionObserver: dasselbe Muster wie die Bereichsmarkierung in
-   navigation.js, und es kann nicht passieren, dass ein kurzer Schritt
+   navigation.js, und es kann nicht passieren, dass ein kurzer Eintrag
    durch ein schmales Beobachtungsband rutscht, ohne bemerkt zu werden.
 
-   Ohne dieses Skript bleibt alles lesbar: Die Schritte stehen untereinander,
-   nichts ist abgeblendet, und der Zähler bleibt versteckt, statt auf 01 zu
-   stehen und etwas Falsches zu behaupten. */
+   Ohne dieses Skript bleibt alles lesbar: Karten und Schritte stehen
+   untereinander, nichts ist abgeblendet, nichts ist versteckt, und der
+   Zähler bleibt verborgen, statt auf 01 zu stehen und etwas Falsches zu
+   behaupten. Die Markierung sagt, wo man ist – nicht, was dort steht. */
 (function () {
-  var liste = document.querySelector('.ablauf--leiste');
-  var zaehler = document.getElementById('zaehler');
-  if (!liste || !zaehler) return;
+  // (Liste, Klasse für den aktiven Eintrag, Zähler oder null)
+  var leisten = [
+    ['.karten', 'karte--an', null],
+    ['.ablauf--leiste', 'schritt--an', 'zaehler']
+  ];
 
-  var schritte = Array.prototype.slice.call(liste.children);
-  var ist = zaehler.querySelector('.zaehler__ist');
-  if (!schritte.length || !ist) return;
+  var teile = [];
 
+  leisten.forEach(function (satz) {
+    var liste = document.querySelector(satz[0]);
+    if (!liste) return;
+    var eintraege = Array.prototype.slice.call(liste.children);
+    if (!eintraege.length) return;
+
+    var zaehler = satz[2] ? document.getElementById(satz[2]) : null;
+    var ist = zaehler ? zaehler.querySelector('.zaehler__ist') : null;
+    if (satz[2] && !ist) return;
+    if (zaehler) zaehler.hidden = false;
+
+    teile.push({ eintraege: eintraege, klasse: satz[1], ist: ist, aktiv: -1 });
+  });
+
+  if (!teile.length) return;
   document.documentElement.classList.add('js-leiste');
-  zaehler.hidden = false;
 
-  var aktiv = -1;
   var wartet = false;
 
-  function setzen(i) {
-    if (i === aktiv) return;
-    aktiv = i;
-    schritte.forEach(function (li, n) {
-      li.classList.toggle('schritt--an', n === i);
+  function setzen(teil, i) {
+    if (i === teil.aktiv) return;
+    teil.aktiv = i;
+    teil.eintraege.forEach(function (li, n) {
+      li.classList.toggle(teil.klasse, n === i);
     });
-    ist.textContent = ('0' + (i + 1)).slice(-2);
+    if (teil.ist) teil.ist.textContent = ('0' + (i + 1)).slice(-2);
   }
 
   function aktualisieren() {
     wartet = false;
-    // Die Linie liegt bei der halben Fensterhöhe. Aktiv ist der Schritt,
+    // Die Linie liegt bei der halben Fensterhöhe. Aktiv ist der Eintrag,
     // der sie gerade überdeckt. Nur „letzter, dessen Anfang vorbei ist"
     // zu nehmen, zählte beim ersten Blick auf den Abschnitt schon zwei
     // oder drei mit – die stehen dann zwar oben, sind aber noch nicht dran.
     var linie = window.innerHeight * 0.5;
-    var treffer = -1;
-    schritte.forEach(function (li, n) {
-      var r = li.getBoundingClientRect();
-      if (r.top <= linie && r.bottom > linie) treffer = n;
-    });
-    if (treffer < 0) {
-      // In der Lücke zwischen zwei Karten: der zuletzt passierte Schritt.
-      schritte.forEach(function (li, n) {
-        if (li.getBoundingClientRect().bottom <= linie) treffer = n;
+    teile.forEach(function (teil) {
+      var treffer = -1;
+      teil.eintraege.forEach(function (li, n) {
+        var r = li.getBoundingClientRect();
+        if (r.top <= linie && r.bottom > linie) treffer = n;
       });
-    }
-    setzen(treffer < 0 ? 0 : treffer);
+      if (treffer < 0) {
+        // In der Lücke zwischen zwei Karten: der zuletzt passierte Eintrag.
+        teil.eintraege.forEach(function (li, n) {
+          if (li.getBoundingClientRect().bottom <= linie) treffer = n;
+        });
+      }
+      setzen(teil, treffer < 0 ? 0 : treffer);
+    });
   }
 
   function anstossen() {

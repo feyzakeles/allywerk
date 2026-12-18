@@ -190,9 +190,42 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         <li><strong>Was Sie bekommen</strong> Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.</li>
         <li><strong>Was er nicht ist</strong> Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.</li>
       </ul>
-      <p class="knopfzeile">
-        <a class="knopf knopf--voll" href="../check/">Kurzcheck starten</a>
-      </p>
+
+      <form class="pruefform" id="pruefform" novalidate>
+        <div class="pruefform__zeile">
+          <label class="pruefform__label" for="adresse">Adresse Ihrer Website</label>
+          <input class="pruefform__feld" id="adresse" name="adresse" type="url" inputmode="url"
+                 placeholder="beispiel.de" autocomplete="url" aria-describedby="adresse-hinweis">
+          <p class="pruefform__hinweis" id="adresse-hinweis">Gepr&uuml;ft wird nur die Startseite. Ohne <code>https://</code> geht auch.</p>
+        </div>
+        <button class="knopf knopf--voll" id="losknopf" type="submit">Kostenlos pr&uuml;fen</button>
+      </form>
+
+      <p class="pruefstand" id="pruefstand" role="status" aria-live="polite"></p>
+
+      <section class="ergebnis" id="ergebnis" hidden aria-labelledby="ergebnis-titel">
+        <div class="ergebnis__kopf">
+          <span class="ampel" id="ampel" aria-hidden="true"></span>
+          <div>
+            <h3 id="ergebnis-titel" tabindex="-1">Ergebnis</h3>
+            <p class="ergebnis__adresse" id="ergebnis-adresse"></p>
+          </div>
+        </div>
+        <ul class="befunde" id="befunde"></ul>
+        <div class="ergebnis__knoepfe">
+          <button class="knopf knopf--rand" id="pdfknopf" type="button">Als PDF speichern</button>
+        </div>
+      </section>
+
+      <section class="weiter" id="weiter" hidden aria-labelledby="weiter-titel">
+        <h3 id="weiter-titel">Und wie wird das behoben?</h3>
+        <p>Der Kurzcheck sagt Ihnen, <strong>was</strong> auff&auml;llt. Er kann aber nur lesen, was im Quelltext steht. Ob sich Ihre Seite mit der Tastatur bedienen l&auml;sst, ob ein Screenreader sie versteht, ob die Kontraste reichen &ndash; daf&uuml;r muss ein Mensch die Seite wirklich benutzen.</p>
+        <p>Das ist der <strong>Detail-Check</strong>: rund 100 Einzelpr&uuml;fungen auf sechs Seiten, automatisch und von Hand, mit einem L&ouml;sungsweg zu jedem Befund, einem Ma&szlig;nahmenplan nach Wirkung und Aufwand, einem halbst&uuml;ndigen Gespr&auml;ch und einer Nachkontrolle nach vier Wochen.</p>
+        <p class="weiter__preis"><strong>149&nbsp;&euro;</strong> <span>einmalig, bis 6 Seiten</span></p>
+        <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Detail-Check%20anfragen">Detail-Check anfragen</a>
+      </section>
+
+      <p class="stand">Der Kurzcheck ersetzt keine vollst&auml;ndige Pr&uuml;fung nach BFSG und ist keine Rechtsberatung.</p>
     </div>
   </section>
 
@@ -223,7 +256,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         <p>Schicken Sie uns die Adresse und was Sie besch&auml;ftigt. Wir sehen kurz nach und melden uns mit einer ehrlichen Einsch&auml;tzung &ndash; auch dann, wenn eine Pr&uuml;fung bei Ihnen gerade nichts bringt.</p>
         <p class="knopfzeile knopfzeile--mitte">
           <a class="knopf knopf--voll" href="../kontakt/">Kontakt aufnehmen</a>
-          <a class="knopf knopf--hell" href="../check/">Kurzcheck starten</a>
+          <a class="knopf knopf--hell" href="../barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
         </p>
       </div>
     </div>
@@ -246,7 +279,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         <ul>
           <li><a href="../ueber/">&Uuml;ber uns</a></li>
           <li><a href="../#expertise">Leistungen</a></li>
-          <li><a href="../check/">Kurzcheck</a></li>
+          <li><a href="../barrierefreiheit/#kurzcheck">Kurzcheck</a></li>
           <li><a href="../kontakt/">Kontakt</a></li>
         </ul>
       </nav>
@@ -283,5 +316,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <script src="../js/navigation.js" defer></script>
 <script src="../js/statistik.js" defer></script>
+<script src="../js/kurzcheck.js" defer></script>
 </body>
 </html>

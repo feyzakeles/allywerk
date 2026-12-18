@@ -6,14 +6,19 @@ from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
                      BAUSTEINE, WD_BAUSTEINE)
 
-check = io.open('check/index.html', encoding='utf-8').read()
-kopf_vorlage = re.search(r'<header class="kopf">.*?</header>', check, re.S).group(0)
-banner = re.search(r'<div class="statistik" id="statistik-banner".*?\n</div>', check, re.S).group(0)
+# Kopf und Einwilligungsbanner stammen aus einer von Hand gepflegten
+# Seite in einem Ordner – dort zeigt jeder Verweis zur Wurzel mit '../'.
+# Bis zum 18.12.2026 war das /check/; seit der Kurzcheck nach
+# /barrierefreiheit/#kurzcheck umgezogen ist, steht dort nur noch eine
+# Weiterleitung ohne Kopf. Jetzt liefert /kontakt/ die Vorlage.
+vorlage = io.open('kontakt/index.html', encoding='utf-8').read()
+kopf_vorlage = re.search(r'<header class="kopf">.*?</header>', vorlage, re.S).group(0)
+banner = re.search(r'<div class="statistik" id="statistik-banner".*?\n</div>', vorlage, re.S).group(0)
 muster_nav = re.compile(r'  <div class="menue" id="menue".*?\n  </div>', re.S)
 
 def kopf(pre):
     """Kopf fuer eine Seite in der Tiefe `pre`. Die Vorlage stammt aus
-       /check/, dort zeigt jeder Verweis zur Wurzel mit '../'. Erst die
+       /kontakt/, dort zeigt jeder Verweis zur Wurzel mit '../'. Erst die
        Praefixe tauschen, dann das Menue einsetzen - umgekehrt wuerde der
        frisch gebaute Block gleich wieder umgeschrieben."""
     t = kopf_vorlage
@@ -58,7 +63,7 @@ def schluss(pre):
         <p>Schicken Sie uns die Adresse und was Sie besch&auml;ftigt. Wir sehen kurz nach und melden uns mit einer ehrlichen Einsch&auml;tzung &ndash; auch dann, wenn eine Pr&uuml;fung bei Ihnen gerade nichts bringt.</p>
         <p class="knopfzeile knopfzeile--mitte">
           <a class="knopf knopf--voll" href="%(pre)skontakt/">Kontakt aufnehmen</a>
-          <a class="knopf knopf--hell" href="%(pre)scheck/">Kurzcheck starten</a>
+          <a class="knopf knopf--hell" href="%(pre)sbarrierefreiheit/#kurzcheck">Kurzcheck starten</a>
         </p>
       </div>
     </div>
@@ -73,7 +78,7 @@ def fuss(pre):
         <ul>
           <li><a href="%(p)sueber/">&Uuml;ber uns</a></li>
           <li><a href="%(p)s#expertise">Leistungen</a></li>
-          <li><a href="%(p)scheck/">Kurzcheck</a></li>
+          <li><a href="%(p)sbarrierefreiheit/#kurzcheck">Kurzcheck</a></li>
           <li><a href="%(p)skontakt/">Kontakt</a></li>
         </ul>
       </nav>
@@ -114,7 +119,7 @@ def entity_frei(t):
         t = t.replace(a,b)
     return t
 
-def seite(ordner, titel, besch, inhalt, pre='../'):
+def seite(ordner, titel, besch, inhalt, pre='../', skripte=()):
     s = '''<!doctype html>
 <html lang="de">
 <head>
@@ -167,11 +172,13 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <script src="%(p)sjs/navigation.js" defer></script>
 <script src="%(p)sjs/statistik.js" defer></script>
-</body>
+%(extra)s</body>
 </html>
 ''' % dict(titel=titel, besch=besch, ordner=ordner, p=pre, banner=banner,
            kopf=kopf(pre), inhalt=inhalt, schluss=schluss(pre), fuss=fuss(pre),
-           oben=OBEN)
+           oben=OBEN,
+           extra=''.join('<script src="%sjs/%s" defer></script>\n' % (pre, d)
+                         for d in skripte))
     if not os.path.isdir(ordner):
         os.makedirs(ordner)
     io.open(ordner + '/index.html', 'w', encoding='utf-8').write(s)
@@ -257,17 +264,22 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf,
                           beschriftung, kopf, rumpf, cta))
 
 
-def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag):
+def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,
+                skripte=()):
     allein = len(tabelle) == 1
     teile = [lang_abschnitt(i, *a, h1=h1, augenbraue=augenbraue,
                             seiten_ein=seiten_ein, allein=allein)
              for i, a in enumerate(tabelle)]
-    seite(ordner, titel_tag, BESCHREIBUNG[ordner], "\n\n".join(teile))
+    seite(ordner, titel_tag, BESCHREIBUNG[ordner], "\n\n".join(teile),
+          skripte=skripte)
     print('gebaut: /%s/ mit %d Abschnitt%s' % (ordner, len(tabelle),
                                                '' if allein else 'en'))
 
 
 lange_seite('webdesign', 'Webdesign', 'Web &amp; App', WEBDESIGN_EINLEITUNG,
             WEBDESIGN, 'Webdesign – Allywerk, Köln')
+# Diese eine Seite traegt das Kurzcheck-Werkzeug und braucht deshalb
+# als einzige js/kurzcheck.js.
 lange_seite('barrierefreiheit', 'Barrierefreiheit', 'Pr&uuml;fen und beheben',
-            BARRIERE_EINLEITUNG, BARRIERE, 'Barrierefreiheit – Allywerk, Köln')
+            BARRIERE_EINLEITUNG, BARRIERE, 'Barrierefreiheit – Allywerk, Köln',
+            skripte=('kurzcheck.js',))

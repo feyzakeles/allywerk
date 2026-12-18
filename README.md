@@ -8,11 +8,12 @@ https://allywerk.de
     index.html          die Startseite
     ueber/              Über mich, mit Personenkarte und Prüfweise
     kontakt/            alle Wege zu Feyza
-    webdesign/          vier Abschnitte: Webdesign, Kurzcheck,
-                        Barrierefreiheit, Umsetzung
+    webdesign/          zwei Abschnitte: Neu bauen, Dazu gehört
+    barrierefreiheit/   drei Abschnitte: Die Prüfung, Kurzcheck
+                        (mit dem Werkzeug), Umsetzung
     leistungen/         nur noch Weiterleitung auf /#expertise
-    barrierefreiheit/   nur noch Weiterleitung auf /webdesign/#…
-    umsetzung/          nur noch Weiterleitung auf /webdesign/#…
+    umsetzung/          nur noch Weiterleitung auf /barrierefreiheit/#…
+    check/              nur noch Weiterleitung auf /barrierefreiheit/#…
     app/                ab hier je eine Seite pro Leistung, Inhalte in
     cms/                bauskripte/dienste.py, gebaut mit bauen.py
     ux-ui/
@@ -28,10 +29,9 @@ https://allywerk.de
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
-    check/index.html    kostenloser Kurzcheck für Interessenten
     worker/kurzcheck.js Prüfdienst für Cloudflare – gehört NICHT auf die Website
     js/fremd/           jsPDF, mitgeliefert statt von einem CDN geladen
-    sitemap.xml         13 URLs – ohne die beiden Weiterleitungen,
+    sitemap.xml         13 URLs – ohne die drei Weiterleitungen,
                         ohne Impressum und Datenschutz (noindex)
     robots.txt          verweist auf die Sitemap
     .htaccess           nur für den Fall eines Umzugs auf Apache-Webspace
@@ -75,8 +75,8 @@ Zum Anschauen also den kleinen Webserver nehmen, siehe unten.
 ## Nicht mehr nur ein Einseiter
 
 Vom 16. bis zum 18.12.2026 gab es eine Übersichtsseite `/leistungen/`
-mit elf Karten. Ihre Aufgabe übernimmt seither die aufklappbare
-Leistungsliste auf der Startseite (`/#expertise`); unter `/leistungen/`
+mit elf Karten. Ihre Aufgabe übernimmt seither die Leistungssektion
+auf der Startseite (`/#expertise`); unter `/leistungen/`
 steht nur noch eine Weiterleitung, weil die Adresse in der Sitemap
 stand und indexiert ist. Die Brotkrume auf den Leistungsseiten und der
 Fußzeilen-Eintrag „Leistungen“ zeigen jetzt dorthin.
@@ -160,6 +160,51 @@ selbst), die Startseite (hat ihre eigene Tafel mit der Mailto-Adresse)
 und die beiden Rechtsseiten – ein Verkaufsaufruf unter Impressum und
 Datenschutzerklärung ist fehl am Platz. Gesteuert über `OHNE_TAFEL` in
 `bauskripte/bauen2.py`.
+
+## Klebende Leisten
+
+Zwei Abschnitte auf der Startseite tragen dasselbe Muster: links eine
+Spalte, die beim Scrollen stehen bleibt, rechts der Inhalt, der
+durchläuft. Oben die fünf Leistungen als Karten, unten die fünf
+Schritte des Ablaufs. Dieselben Klassen (`.leiste` / `.leiste__fest`),
+dasselbe Skript (`js/leiste.js`), damit es eine Regel gibt und nicht
+zwei, die auseinanderlaufen. Vorbild für die Karten:
+dribbble.com/shots/27773906.
+
+**Die rechte Spalte muss deutlich höher sein als die linke.** Sonst
+klebt die Leiste nur ein paar hundert Pixel und der Effekt ist vorbei,
+bevor man ihn bemerkt. Die Karten standen zuerst als Raster aus drei
+Reihen da – gemessener Unterschied zur linken Spalte: **78 px**. Als
+eine Spalte untereinander sind es **546 px**, beim Ablauf 544 px. Das
+ist der Grund für die Form, nicht der Geschmack.
+
+`position:sticky` braucht außerdem `align-items:start` auf dem Raster –
+sonst wäre die linke Zelle so hoch wie die rechte und hätte keinen Weg.
+Kein Vorfahr darf `overflow: hidden/auto/scroll` tragen; `.abschnitt`
+hat `overflow:clip`, und das ist unschädlich, weil clip keinen
+Scroll-Container erzeugt. Nachgemessen: kein Fänger in der Kette.
+
+**Die Karten.** Fläche gerechnet, nicht fotografiert: zwei weiche
+Lichtflächen über einem Verlauf, je Karte anders verschoben
+(`--kx`/`--ky`), darüber ein Leseschleier von unten. Fünf Farbpaare im
+Markenbereich Violett–Teal, zweimal Teal, damit die Reihe nicht in einem
+Ton versinkt. Gemessen mit verstecktem Text, jede Pixelzeile: Weiß auf
+Titel und Zeile **9,6 bis 14,1:1**, auf der Ziffernplatte **12,9 bis
+19,0:1**. Der Verweis überzieht die ganze Karte (WCAG 2.5.8), der
+Fokusrahmen legt sich um die Karte, nicht um das Wort.
+
+**Markiert wird nur mit Farbe an der Ziffer**, nie mit Größe oder
+Polsterung – sonst ruckelte das Raster bei jedem Wechsel. Und die
+unbeteiligten Karten werden nicht abgeblendet: Bei 45 % Deckkraft fiele
+der Fließtext auf rund 2,5:1 (WCAG 1.4.3). Ohne JavaScript bleibt
+einfach alles gleich aus; die Markierung sagt, wo man ist, nicht was
+dort steht.
+
+Vorher standen an dieser Stelle acht Zeilen zum Aufklappen, davor ein
+Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
+dem Finger – genau darüber kam die Beschwerde. Mit den Karten klappt
+nichts mehr. Dabei sind rund 150 Zeilen totes CSS weggefallen, darunter
+die letzte Verwendung von `img/linienmuster.svg`.
 
 ## Kopf, Kapsel und Menü
 
@@ -301,12 +346,30 @@ barrierefrei nachrüsten gehört nicht zum Angebot, neue Seiten schon.
 Der Punkt unter „Was ich nicht mache“ sagt genau das – nicht
 verwässern.
 
-## Kurzcheck auf /check
+## Kurzcheck auf /barrierefreiheit/#kurzcheck
 
 Acht Kernpunkte an einer fremden Startseite: Sprache, Titel, Beschreibung,
 Alternativtexte, Überschriftenstruktur, Formularbeschriftungen,
 Pflichtangaben, HTTPS. Ampel auf der Seite, PDF zum Mitnehmen, darunter
 der Hinweis auf den Detail-Check für 149 €.
+
+**Seit dem 18.12.2026 steht das Werkzeug nicht mehr unter `/check/`,
+sondern im Abschnitt `#kurzcheck` auf `/barrierefreiheit/`** – im
+Zusammenhang mit der Prüfung, für die es wirbt. Umgezogen ist das
+Werkzeug selbst, nicht nur ein Verweis: Formular, Ampel, Befunde und das
+PDF stehen dort, `js/kurzcheck.js` wird nur auf dieser einen Seite
+geladen (`skripte=` in `bauen.py`). `/check/` bleibt als Weiterleitung
+stehen.
+
+**Die Weiterleitung ist kein echter 301.** GitHub Pages liefert nur
+statische Dateien aus und kann keinen Statuscode senden. Was in
+`check/index.html` steht, ist das Stärkste, was ohne eigenen Server
+geht: `<link rel="canonical">` auf die neue Adresse, `noindex, follow`
+für diese hier, `<meta http-equiv="refresh" content="0; url=…">` für den
+Besucher und ein sichtbarer Link darunter, falls die Weiterleitung nicht
+greift. Die Zeit 0 ist unbedenklich – WCAG 2.2.1 erlaubt sie
+ausdrücklich, verboten wären nur Verzögerungen zwischen 1 und 20
+Sekunden. Dieselbe Bauart wie bei `/leistungen/` und `/umsetzung/`.
 
 **Warum ohne Browser auf dem Server.** Alle acht Punkte stehen im
 Quelltext. Kontraste und Tastaturbedienung nicht – und genau die sind das

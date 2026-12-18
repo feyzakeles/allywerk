@@ -1,103 +1,106 @@
 # -*- coding: utf-8 -*-
-# Baut die Leistungsliste auf der Startseite: acht nummerierte Zeilen,
-# die sich aufklappen. Die Farben der Flaechen stehen in stil.css bei
-# .reihe:nth-child(4n+...).
+# Baut die Leistungssektion auf der Startseite: links eine Spalte, die
+# beim Scrollen stehen bleibt (Ueberschrift, Einstieg, Kurzcheck),
+# rechts fuenf Karten.
+#
+# Dieselbe klebende Leiste wie beim Ablauf weiter unten - bewusst
+# dieselben Klassen (.leiste/.leiste__fest), damit es eine Regel gibt
+# und nicht zwei, die auseinanderlaufen.
+#
+# Die fuenf sind dieselben wie im Menue - nicht zufaellig, sondern weil
+# beide dieselbe Entscheidung abbilden: Das sind die Leistungen. CMS,
+# UX/UI, SEO und Hosting stehen seit dem 18.12.2026 nicht mehr als
+# eigene Zeilen hier, sondern als Abschnitt "Dazu gehoert" auf
+# /webdesign/. Vorher waren es acht Zeilen zum Aufklappen.
+#
+# Der Kurzcheck steht bewusst daneben und nicht in der Reihe: Er ist
+# kostenlos und ein Einstieg, keine Leistung, die man beauftragt.
 import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bauen import fuss
 
-# (Nummer, Titel, Schwerpunkte, Beschreibung, Knopfbeschriftung, Ziel, Sprungmarke)
-REIHEN = [
- ('01', 'Webdesign',
-  ['Layouts', 'Typografie', 'Responsive'],
-  'Klare, moderne Websites mit starker visueller Hierarchie, sauberer Struktur und Fokus auf '
-  'Lesbarkeit und Nutzerf&uuml;hrung.',
-  'Mehr erfahren', 'webdesign/', 'r-webdesign'),
+EINSTIEG = ('F&uuml;nf Leistungen, die wir selbst erbringen &ndash; vom ersten Entwurf '
+            'bis zum Beitrag im Feed. Was zu einer Website sonst noch geh&ouml;rt, '
+            'steht auf der Seite dahinter, nicht als eigener Punkt in dieser Liste.')
 
- ('02', 'Barrierefreiheit',
-  ['WCAG 2.2 AA', 'BFSG', 'Tastatur &amp; Screenreader'],
-  'Pr&uuml;fung und Umsetzung nach WCAG 2.2 AA und EN 301&nbsp;549 &ndash; automatisiert und von Hand '
-  'getestet, mit klaren Ma&szlig;nahmen statt reiner Overlay-Versprechen.',
-  'Mehr erfahren', 'barrierefreiheit/', 'r-barrierefreiheit'),
+SONDER = dict(
+  marke='Sonder-Service',
+  zusatz='kostenlos',
+  titel='Kurzcheck',
+  text='Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen &ndash; '
+       'unabh&auml;ngig von einem kompletten Relaunch.',
+  ziel='barrierefreiheit/#kurzcheck',
+  wort='Kurzcheck starten')
 
- ('03', 'Content-Management-System',
-  ['Redaktionsbereich', 'Pflegeleicht', 'Einweisung'],
-  'Intuitive Redaktionsbereiche, in denen Texte und Bilder sicher gepflegt werden k&ouml;nnen, '
-  'ohne dass Layout, Kontraste oder Struktur verloren gehen.',
-  'Mehr erfahren', 'cms/', 'r-cms'),
-
- ('04', 'UX / UI',
-  ['Nutzerf&uuml;hrung', 'Interfaces', 'Bedienbarkeit'],
-  'Durchdachte Benutzeroberfl&auml;chen und klare Abl&auml;ufe, die Besucher schnell ans Ziel f&uuml;hren '
-  'und auf Desktop wie Smartphone zuverl&auml;ssig funktionieren.',
-  'Mehr erfahren', 'ux-ui/', 'r-ux-ui'),
-
- ('05', 'Hosting',
-  ['Domain', 'SSL', 'Performance'],
-  'Saubere Einrichtung und Begleitung von Hosting, Domain, Zertifikaten und stabiler Auslieferung '
-  '&ndash; transparent und mit voller Kontrolle auf Ihrer Seite.',
-  'Mehr erfahren', 'hosting/', 'r-hosting'),
-
- ('06', 'SEO',
-  ['Suchmaschinen', 'Seitenstruktur', 'Ladezeit'],
-  'Technische und strukturelle Grundlagen f&uuml;r bessere Auffindbarkeit: saubere &Uuml;berschriften, '
-  'sinnvolle Verlinkung, starke Ladezeiten und nachvollziehbare Auswertung.',
-  'Mehr erfahren', 'seo/', 'r-seo'),
-
- ('07', 'Social Media',
-  ['Content', 'Kampagnen', 'Reichweite'],
-  'Gezielte Inhalte und Auftritte f&uuml;r soziale Kan&auml;le, die zur Marke passen und Unternehmen '
-  'im Alltag sichtbar machen.',
-  'Mehr erfahren', 'social-media/', 'r-social'),
-
- ('08', 'KI &amp; Automatisierung',
-  ['Workflows', 'Zeitersparnis', 'Praxis-Tools'],
-  'Sinnvolle KI-Unterst&uuml;tzung und automatisierte Abl&auml;ufe dort, wo sie im Arbeitsalltag '
-  'wirklich Zeit sparen und Prozesse verl&auml;sslicher machen.',
-  # Diese eine zeigt auf den Kontakt, nicht auf die Leistungsseite:
-  # Der Knopf verspricht ein Gespraech, also muss er dorthin fuehren,
-  # wo man eines bekommt. Die Seite /ki-automatisierung/ steht weiter
-  # im Menue und auf /leistungen/.
-  'Gespr&auml;ch vereinbaren', 'kontakt/', 'r-ki'),
+# (Nummer, Kuerzel fuer die Farben, Titel, Ziel, Zeile)
+KARTEN = [
+ ('01', 'webdesign', 'Webdesign', 'webdesign/',
+  'Neu gebaut, zug&auml;nglich von der ersten Zeile an. '
+  'Inklusive CMS, UX/UI, Hosting und SEO.'),
+ ('02', 'barriere', 'Barrierefreiheit', 'barrierefreiheit/',
+  'Pr&uuml;fen, beheben, nachpr&uuml;fen nach WCAG 2.2 AA und BFSG.'),
+ ('03', 'app', 'App-Entwicklung', 'app/',
+  'Wenn eine Website nicht reicht.'),
+ ('04', 'ki', 'KI &amp; Automatisierung', 'ki-automatisierung/',
+  'Pr&uuml;fungen und Abl&auml;ufe, die mitlaufen.'),
+ ('05', 'social', 'Social Media', 'social-media/',
+  'Mit Alternativtext und Untertiteln.'),
 ]
 
+# Die Ziffer traegt aria-hidden: Das <ol> zaehlt bereits, und
+# "null eins eins Webdesign" waere die Zahl zweimal.
+KARTE = '''          <li class="karte karte--%(ton)s">
+            <span class="karte__grund" aria-hidden="true"></span>
+            <span class="karte__zahl" aria-hidden="true">%(nr)s</span>
+            <h3 class="karte__titel"><a href="%(ziel)s">%(titel)s</a></h3>
+            <p class="karte__zeile">%(zeile)s</p>
+          </li>'''
 
-def punkte(liste):
-    # Die Trennpunkte sind Zierde. Mit aria-hidden liest der Screenreader
-    # "Layouts Typografie Responsive" statt "Layouts Aufzaehlungszeichen".
-    trenner = '<span class="reihe__trenner" aria-hidden="true">&bull;</span>'
-    return trenner.join(' %s ' % p for p in liste).strip()
+
+def karte(nr, ton, titel, ziel, zeile):
+    return KARTE % dict(nr=nr, ton=ton, titel=titel, ziel=ziel, zeile=zeile)
 
 
-def reihe(nr, titel, schwer, text, wort, ziel, marke):
-    return '''        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">%(nr)s</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">%(titel)s</span>
-              <span class="reihe__punkte">%(schwer)s</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="%(marke)s">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">%(text)s</p>
-              <a class="reihe__ruf" href="%(ziel)s">%(wort)s <span aria-hidden="true">&rarr;</span></a>
-            </div>
+ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="expertise" aria-labelledby="t-expertise">
+    <div class="bahn">
+      <!-- Links bleibt stehen, rechts laeuft durch - dieselbe Leiste wie
+           beim Ablauf. Unter 60 rem Breite stehen beide Spalten einfach
+           untereinander. Nichts hier klappt auf oder zu: Die alte Fassung
+           tat das und liess beim Scrollen den Boden wandern. -->
+      <div class="leiste">
+        <div class="leiste__fest">
+          <div class="kopfzeile">
+            <span class="augenbraue">Expertise</span>
+            <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
+            <p>%(einstieg)s</p>
           </div>
-        </li>''' % dict(nr=nr, titel=titel, schwer=punkte(schwer), text=text,
-                        wort=wort, ziel=ziel, marke=marke)
+
+          <div class="sonder">
+            <p class="sonder__marke">%(marke)s <span aria-hidden="true">&middot;</span> %(zusatz)s</p>
+            <h3 class="sonder__titel">%(titel)s</h3>
+            <p class="sonder__text">%(text)s</p>
+            <a class="knopf knopf--voll" href="%(ziel)s">%(wort)s <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <ol class="karten">
+%(karten)s
+        </ol>
+      </div>
+    </div>
+  </section>'''
 
 
 p = 'index.html'
 s = io.open(p, encoding='utf-8').read()
 
-neu = ('      <ol class="leistungsliste">\n'
-       + '\n'.join(reihe(*r) for r in REIHEN)
-       + '\n      </ol>')
-alt = re.search(r'      <ol class="leistungsliste">.*?\n      </ol>', s, re.S).group(0)
+neu = ABSCHNITT % dict(einstieg=EINSTIEG,
+                       karten='\n'.join(karte(*k) for k in KARTEN),
+                       **SONDER)
+alt = re.search(r'<section class="abschnitt[^"]*" id="expertise".*?\n  </section>',
+                s, re.S).group(0)
 s = s.replace(alt, neu)
 
 s = re.sub(r'<footer>.*?</footer>', lambda m: fuss(''), s, count=1, flags=re.S)
 io.open(p, 'w', encoding='utf-8').write(s)
-print('Startseite: %d Zeilen in der Leistungsliste' % len(REIHEN))
+print('Startseite: %d Karten in der Leistungsleiste' % len(KARTEN))

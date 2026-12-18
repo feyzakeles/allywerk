@@ -147,7 +147,7 @@ BARRIERE = [
   [('Was gepr&uuml;ft wird', 'Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.'),
    ('Was Sie bekommen', 'Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.'),
    ('Was er nicht ist', 'Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.')],
-  ('../check/', 'Kurzcheck starten')),
+  None),
 
  ('umsetzung', 'Umsetzung',
   'Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach.',
@@ -157,6 +157,54 @@ BARRIERE = [
    ('Wo wir abraten', 'Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht ausgeben kann &ndash;, sagen wir das und bauen lieber neu, statt teuer um etwas herumzuarbeiten, das nicht tragen kann.')],
   ('../kontakt/', 'Umsetzung anfragen')),
 ]
+
+# Der Kurzcheck ist seit dem 18.12.2026 kein eigener Ordner mehr.
+# Das Werkzeug selbst – Formular, Ampel, Befunde, PDF – steht im
+# Abschnitt #kurzcheck dieser Seite; /check/ leitet dorthin weiter.
+# Die drei Stichpunkte oben erklären, was es tut, der Block hier tut es.
+# Die Kennungen sind dieselben wie vorher unter /check/, weil
+# js/kurzcheck.js sie beim Namen sucht.
+WD_BAUSTEINE_KURZCHECK = '''      <ul class="grenzen">
+        <li><strong>Was gepr&uuml;ft wird</strong> Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.</li>
+        <li><strong>Was Sie bekommen</strong> Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.</li>
+        <li><strong>Was er nicht ist</strong> Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.</li>
+      </ul>
+
+      <form class="pruefform" id="pruefform" novalidate>
+        <div class="pruefform__zeile">
+          <label class="pruefform__label" for="adresse">Adresse Ihrer Website</label>
+          <input class="pruefform__feld" id="adresse" name="adresse" type="url" inputmode="url"
+                 placeholder="beispiel.de" autocomplete="url" aria-describedby="adresse-hinweis">
+          <p class="pruefform__hinweis" id="adresse-hinweis">Gepr&uuml;ft wird nur die Startseite. Ohne <code>https://</code> geht auch.</p>
+        </div>
+        <button class="knopf knopf--voll" id="losknopf" type="submit">Kostenlos pr&uuml;fen</button>
+      </form>
+
+      <p class="pruefstand" id="pruefstand" role="status" aria-live="polite"></p>
+
+      <section class="ergebnis" id="ergebnis" hidden aria-labelledby="ergebnis-titel">
+        <div class="ergebnis__kopf">
+          <span class="ampel" id="ampel" aria-hidden="true"></span>
+          <div>
+            <h3 id="ergebnis-titel" tabindex="-1">Ergebnis</h3>
+            <p class="ergebnis__adresse" id="ergebnis-adresse"></p>
+          </div>
+        </div>
+        <ul class="befunde" id="befunde"></ul>
+        <div class="ergebnis__knoepfe">
+          <button class="knopf knopf--rand" id="pdfknopf" type="button">Als PDF speichern</button>
+        </div>
+      </section>
+
+      <section class="weiter" id="weiter" hidden aria-labelledby="weiter-titel">
+        <h3 id="weiter-titel">Und wie wird das behoben?</h3>
+        <p>Der Kurzcheck sagt Ihnen, <strong>was</strong> auff&auml;llt. Er kann aber nur lesen, was im Quelltext steht. Ob sich Ihre Seite mit der Tastatur bedienen l&auml;sst, ob ein Screenreader sie versteht, ob die Kontraste reichen &ndash; daf&uuml;r muss ein Mensch die Seite wirklich benutzen.</p>
+        <p>Das ist der <strong>Detail-Check</strong>: rund 100 Einzelpr&uuml;fungen auf sechs Seiten, automatisch und von Hand, mit einem L&ouml;sungsweg zu jedem Befund, einem Ma&szlig;nahmenplan nach Wirkung und Aufwand, einem halbst&uuml;ndigen Gespr&auml;ch und einer Nachkontrolle nach vier Wochen.</p>
+        <p class="weiter__preis"><strong>149&nbsp;&euro;</strong> <span>einmalig, bis 6 Seiten</span></p>
+        <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Detail-Check%20anfragen">Detail-Check anfragen</a>
+      </section>
+
+      <p class="stand">Der Kurzcheck ersetzt keine vollst&auml;ndige Pr&uuml;fung nach BFSG und ist keine Rechtsberatung.</p>'''
 
 # Karten der Übersicht /leistungen/, die zu keiner eigenen Seite gehören:
 # (Ziel relativ zur Wurzel, Gruppe, Titel, Zeile, Pille)
@@ -282,3 +330,5 @@ WD_BAUSTEINE['dazu'] = (
         '        <li><a href="../%s/"><strong>%s</strong></a> %s</li>'
         % (o, _zeile[o][0], _zeile[o][1]) for o in WEGE)
     + '\n      </ul>')
+
+WD_BAUSTEINE['kurzcheck'] = WD_BAUSTEINE_KURZCHECK

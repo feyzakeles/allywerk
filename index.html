@@ -251,146 +251,59 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
   <section class="abschnitt abschnitt--tint" id="expertise" aria-labelledby="t-expertise">
     <div class="bahn">
-      <div class="kopfzeile">
-        <span class="augenbraue">Expertise</span>
-        <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
+      <!-- Links bleibt stehen, rechts laeuft durch - dieselbe Leiste wie
+           beim Ablauf. Unter 60 rem Breite stehen beide Spalten einfach
+           untereinander. Nichts hier klappt auf oder zu: Die alte Fassung
+           tat das und liess beim Scrollen den Boden wandern. -->
+      <div class="leiste">
+        <div class="leiste__fest">
+          <div class="kopfzeile">
+            <span class="augenbraue">Expertise</span>
+            <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
+            <p>F&uuml;nf Leistungen, die wir selbst erbringen &ndash; vom ersten Entwurf bis zum Beitrag im Feed. Was zu einer Website sonst noch geh&ouml;rt, steht auf der Seite dahinter, nicht als eigener Punkt in dieser Liste.</p>
+          </div>
+
+          <div class="sonder">
+            <p class="sonder__marke">Sonder-Service <span aria-hidden="true">&middot;</span> kostenlos</p>
+            <h3 class="sonder__titel">Kurzcheck</h3>
+            <p class="sonder__text">Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen &ndash; unabh&auml;ngig von einem kompletten Relaunch.</p>
+            <a class="knopf knopf--voll" href="barrierefreiheit/#kurzcheck">Kurzcheck starten <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <ol class="karten">
+          <li class="karte karte--webdesign">
+            <span class="karte__grund" aria-hidden="true"></span>
+            <span class="karte__zahl" aria-hidden="true">01</span>
+            <h3 class="karte__titel"><a href="webdesign/">Webdesign</a></h3>
+            <p class="karte__zeile">Neu gebaut, zug&auml;nglich von der ersten Zeile an. Inklusive CMS, UX/UI, Hosting und SEO.</p>
+          </li>
+          <li class="karte karte--barriere">
+            <span class="karte__grund" aria-hidden="true"></span>
+            <span class="karte__zahl" aria-hidden="true">02</span>
+            <h3 class="karte__titel"><a href="barrierefreiheit/">Barrierefreiheit</a></h3>
+            <p class="karte__zeile">Pr&uuml;fen, beheben, nachpr&uuml;fen nach WCAG 2.2 AA und BFSG.</p>
+          </li>
+          <li class="karte karte--app">
+            <span class="karte__grund" aria-hidden="true"></span>
+            <span class="karte__zahl" aria-hidden="true">03</span>
+            <h3 class="karte__titel"><a href="app/">App-Entwicklung</a></h3>
+            <p class="karte__zeile">Wenn eine Website nicht reicht.</p>
+          </li>
+          <li class="karte karte--ki">
+            <span class="karte__grund" aria-hidden="true"></span>
+            <span class="karte__zahl" aria-hidden="true">04</span>
+            <h3 class="karte__titel"><a href="ki-automatisierung/">KI &amp; Automatisierung</a></h3>
+            <p class="karte__zeile">Pr&uuml;fungen und Abl&auml;ufe, die mitlaufen.</p>
+          </li>
+          <li class="karte karte--social">
+            <span class="karte__grund" aria-hidden="true"></span>
+            <span class="karte__zahl" aria-hidden="true">05</span>
+            <h3 class="karte__titel"><a href="social-media/">Social Media</a></h3>
+            <p class="karte__zeile">Mit Alternativtext und Untertiteln.</p>
+          </li>
+        </ol>
       </div>
-      <!-- Acht Leistungen als aufklappbare Zeilen, nach einer
-           Bildschirmaufnahme gebaut. Ohne JavaScript steht alles offen
-           da: Nummer, Titel, Schwerpunkte, Beschreibung, Verweis. Erst
-           das Skript macht aus jedem Kopf einen Knopf und klappt die
-           Faecher zu - ein Knopf, der ohne Skript nichts tut, waere
-           schlimmer als keiner. -->
-      <ol class="leistungsliste">
-        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">01</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">Webdesign</span>
-              <span class="reihe__punkte">Layouts <span class="reihe__trenner" aria-hidden="true">&bull;</span> Typografie <span class="reihe__trenner" aria-hidden="true">&bull;</span> Responsive</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="r-webdesign">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">Klare, moderne Websites mit starker visueller Hierarchie, sauberer Struktur und Fokus auf Lesbarkeit und Nutzerf&uuml;hrung.</p>
-              <a class="reihe__ruf" href="webdesign/">Mehr erfahren <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </li>
-        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">02</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">Barrierefreiheit</span>
-              <span class="reihe__punkte">WCAG 2.2 AA <span class="reihe__trenner" aria-hidden="true">&bull;</span> BFSG <span class="reihe__trenner" aria-hidden="true">&bull;</span> Tastatur &amp; Screenreader</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="r-barrierefreiheit">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">Pr&uuml;fung und Umsetzung nach WCAG 2.2 AA und EN 301&nbsp;549 &ndash; automatisiert und von Hand getestet, mit klaren Ma&szlig;nahmen statt reiner Overlay-Versprechen.</p>
-              <a class="reihe__ruf" href="barrierefreiheit/">Mehr erfahren <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </li>
-        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">03</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">Content-Management-System</span>
-              <span class="reihe__punkte">Redaktionsbereich <span class="reihe__trenner" aria-hidden="true">&bull;</span> Pflegeleicht <span class="reihe__trenner" aria-hidden="true">&bull;</span> Einweisung</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="r-cms">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">Intuitive Redaktionsbereiche, in denen Texte und Bilder sicher gepflegt werden k&ouml;nnen, ohne dass Layout, Kontraste oder Struktur verloren gehen.</p>
-              <a class="reihe__ruf" href="cms/">Mehr erfahren <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </li>
-        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">04</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">UX / UI</span>
-              <span class="reihe__punkte">Nutzerf&uuml;hrung <span class="reihe__trenner" aria-hidden="true">&bull;</span> Interfaces <span class="reihe__trenner" aria-hidden="true">&bull;</span> Bedienbarkeit</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="r-ux-ui">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">Durchdachte Benutzeroberfl&auml;chen und klare Abl&auml;ufe, die Besucher schnell ans Ziel f&uuml;hren und auf Desktop wie Smartphone zuverl&auml;ssig funktionieren.</p>
-              <a class="reihe__ruf" href="ux-ui/">Mehr erfahren <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </li>
-        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">05</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">Hosting</span>
-              <span class="reihe__punkte">Domain <span class="reihe__trenner" aria-hidden="true">&bull;</span> SSL <span class="reihe__trenner" aria-hidden="true">&bull;</span> Performance</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="r-hosting">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">Saubere Einrichtung und Begleitung von Hosting, Domain, Zertifikaten und stabiler Auslieferung &ndash; transparent und mit voller Kontrolle auf Ihrer Seite.</p>
-              <a class="reihe__ruf" href="hosting/">Mehr erfahren <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </li>
-        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">06</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">SEO</span>
-              <span class="reihe__punkte">Suchmaschinen <span class="reihe__trenner" aria-hidden="true">&bull;</span> Seitenstruktur <span class="reihe__trenner" aria-hidden="true">&bull;</span> Ladezeit</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="r-seo">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">Technische und strukturelle Grundlagen f&uuml;r bessere Auffindbarkeit: saubere &Uuml;berschriften, sinnvolle Verlinkung, starke Ladezeiten und nachvollziehbare Auswertung.</p>
-              <a class="reihe__ruf" href="seo/">Mehr erfahren <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </li>
-        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">07</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">Social Media</span>
-              <span class="reihe__punkte">Content <span class="reihe__trenner" aria-hidden="true">&bull;</span> Kampagnen <span class="reihe__trenner" aria-hidden="true">&bull;</span> Reichweite</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="r-social">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">Gezielte Inhalte und Auftritte f&uuml;r soziale Kan&auml;le, die zur Marke passen und Unternehmen im Alltag sichtbar machen.</p>
-              <a class="reihe__ruf" href="social-media/">Mehr erfahren <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </li>
-        <li class="reihe">
-          <h3 class="reihe__kopf">
-            <span class="reihe__zahl">08</span>
-            <span class="reihe__mitte">
-              <span class="reihe__titel">KI &amp; Automatisierung</span>
-              <span class="reihe__punkte">Workflows <span class="reihe__trenner" aria-hidden="true">&bull;</span> Zeitersparnis <span class="reihe__trenner" aria-hidden="true">&bull;</span> Praxis-Tools</span>
-            </span>
-            <span class="reihe__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-          </h3>
-          <div class="reihe__fach" id="r-ki">
-            <div class="reihe__inhalt">
-              <p class="reihe__text">Sinnvolle KI-Unterst&uuml;tzung und automatisierte Abl&auml;ufe dort, wo sie im Arbeitsalltag wirklich Zeit sparen und Prozesse verl&auml;sslicher machen.</p>
-              <a class="reihe__ruf" href="kontakt/">Gespr&auml;ch vereinbaren <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -469,7 +382,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         <ul>
           <li><a href="ueber/">&Uuml;ber uns</a></li>
           <li><a href="#expertise">Leistungen</a></li>
-          <li><a href="check/">Kurzcheck</a></li>
+          <li><a href="barrierefreiheit/#kurzcheck">Kurzcheck</a></li>
           <li><a href="kontakt/">Kontakt</a></li>
         </ul>
       </nav>
@@ -506,7 +419,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <script src="js/navigation.js" defer></script>
 <script src="js/leiste.js" defer></script>
-<script src="js/liste.js" defer></script>
 <script src="js/leuchten.js" defer></script>
 <script src="js/statistik.js" defer></script>
 </body>

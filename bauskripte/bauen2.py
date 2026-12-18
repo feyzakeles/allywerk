@@ -12,7 +12,7 @@ from bauen import kopf_ersetzen, fuss, schluss, OBEN
 def nachruesten(s):
     """Sprungmarke und Nach-oben-Knopf in einer fertigen Seite ergänzen,
        falls sie fehlen. Die vom Generator gebauten Seiten bringen beides
-       schon mit; index.html, /check/, /ueber/, /kontakt/ und die beiden
+       schon mit; index.html, /ueber/, /kontakt/ und die beiden
        Rechtsseiten werden nicht neu gebaut, sondern nur nachgezogen."""
     if 'id="seitenanfang"' not in s:
         s = s.replace('<header class="kopf">',
@@ -35,7 +35,10 @@ for ordner in ['ueber', 'kontakt']:
     print('aktualisiert: /%s/' % ordner)
 
 # ---------------- übrige Seiten: Kopf neu, Schlussblock anhängen -----------
-UEBRIGE = {'index.html': '', 'check/index.html': '../',
+# /check/ steht nicht mehr darin: Dort liegt seit dem 18.12.2026 nur
+# noch eine Weiterleitung auf /barrierefreiheit/#kurzcheck, von Hand
+# gepflegt und ohne Kopf, Fuss und Schlussblock.
+UEBRIGE = {'index.html': '',
            'impressum.html': './', 'datenschutz.html': './'}
 # Keine Kontakttafel bekommen: die Startseite (hat ihre eigene, mit der
 # Mailto-Adresse), /kontakt/ (wäre ein Verweis auf sich selbst) und die
