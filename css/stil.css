@@ -1606,16 +1606,36 @@ footer strong{color:var(--ink)}
   color:#fff;
   transition:translate .3s ease,box-shadow .3s ease;
 }
+/* Die Textur. Erste Lage ist eine gerechnete Wellendatei aus
+   bauskripte/wellen.py, darunter liegen dieselben Verläufe wie vorher.
+   Das ist der Rückfall: Fehlt die Datei oder blockiert jemand Bilder,
+   sieht die Karte immer noch richtig aus, nur glatter. Austauschen
+   heißt also: andere Datei unter demselben Namen nach img/ legen,
+   am CSS ist nichts zu tun (background-size steht auf cover). */
 .karte__grund{
   position:absolute;inset:0;z-index:-1;
-  background:
+  background-image:
+    var(--welle),
     radial-gradient(64% 58% at var(--kx) var(--ky),
                     rgba(255,255,255,.26),transparent 62%),
     radial-gradient(96% 86% at var(--kx) var(--ky),var(--f2),transparent 72%),
-    radial-gradient(78% 70% at calc(100% - var(--kx)) calc(100% - var(--ky)),
-                    color-mix(in srgb,var(--f2) 70%,#fff),transparent 64%),
     linear-gradient(152deg,var(--f1),var(--f2) 170%);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
 }
+
+/* Feines Korn darüber, damit die Fläche nicht wie lackiert wirkt. Eine
+   Kachel von 180 px, einmal gerastert und dann wiederholt – das ist
+   billiger als Rauschen über die ganze Karte. Unter 48 rem fällt sie
+   weg: Auf dem Telefon sieht man sie kaum und sie kostet Rasterzeit. */
+.karte__grund::before{
+  content:"";position:absolute;inset:0;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23k)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+@media (max-width:47.99rem){ .karte__grund::before{display:none} }
+
 /* Der Leseschleier. Er setzt erst auf halber Hoehe ein, damit von der
    Flaeche etwas uebrig bleibt, und wird nach unten dicht genug, dass
    Weiss ueberall ueber 4,5:1 steht - gemessen, nicht geschaetzt. */
@@ -1649,11 +1669,16 @@ footer strong{color:var(--ink)}
 /* Je Karte zwei Farben und ein Ausschnitt. Alle Paare liegen im
    Markenbereich Violett–Teal; zweimal Teal, damit die Reihe nicht in
    einem Ton versinkt. */
-.karte--webdesign{--f1:#221a30;--f2:#4a3769;--kx:78%;--ky:24%}
-.karte--barriere {--f1:#0b463b;--f2:#12806a;--kx:26%;--ky:30%}
-.karte--app      {--f1:#2b2142;--f2:#7e5ba6;--kx:70%;--ky:70%}
-.karte--ki       {--f1:#0d3a34;--f2:#15745f;--kx:34%;--ky:66%}
-.karte--social   {--f1:#342a46;--f2:#6b4f95;--kx:58%;--ky:20%}
+.karte--webdesign{--f1:#221a30;--f2:#4a3769;--kx:78%;--ky:24%;
+  --welle:url(../img/welle-webdesign.svg)}
+.karte--barriere {--f1:#0b463b;--f2:#12806a;--kx:26%;--ky:30%;
+  --welle:url(../img/welle-barriere.svg)}
+.karte--app      {--f1:#2b2142;--f2:#7e5ba6;--kx:70%;--ky:70%;
+  --welle:url(../img/welle-app.svg)}
+.karte--ki       {--f1:#0d3a34;--f2:#15745f;--kx:34%;--ky:66%;
+  --welle:url(../img/welle-ki.svg)}
+.karte--social   {--f1:#342a46;--f2:#6b4f95;--kx:58%;--ky:20%;
+  --welle:url(../img/welle-social.svg)}
 
 /* Die Karte, die gerade an der Mittellinie steht – dezent, und nur über
    die Ziffer. Es ändert sich ausschließlich Farbe: keine Größe, keine

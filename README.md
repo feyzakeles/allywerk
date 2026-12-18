@@ -184,14 +184,34 @@ Kein Vorfahr darf `overflow: hidden/auto/scroll` tragen; `.abschnitt`
 hat `overflow:clip`, und das ist unschädlich, weil clip keinen
 Scroll-Container erzeugt. Nachgemessen: kein Fänger in der Kette.
 
-**Die Karten.** Fläche gerechnet, nicht fotografiert: zwei weiche
-Lichtflächen über einem Verlauf, je Karte anders verschoben
-(`--kx`/`--ky`), darüber ein Leseschleier von unten. Fünf Farbpaare im
-Markenbereich Violett–Teal, zweimal Teal, damit die Reihe nicht in einem
-Ton versinkt. Gemessen mit verstecktem Text, jede Pixelzeile: Weiß auf
-Titel und Zeile **9,6 bis 14,1:1**, auf der Ziffernplatte **12,9 bis
-19,0:1**. Der Verweis überzieht die ganze Karte (WCAG 2.5.8), der
-Fokusrahmen legt sich um die Karte, nicht um das Wort.
+**Die Karten.** Fläche gerechnet, nicht fotografiert – wie der
+Sternenhimmel und aus demselben Grund: Eine Seidentextur von einer
+Stockseite hängt an einer Lizenz, und niemand kann später nachsehen,
+welcher. `bauskripte/wellen.py` rechnet je Karte eine SVG-Datei aus
+siebzehn Bändern, jedes die Fläche zwischen zwei Sinuskurven, mit einem
+schmalen hellen Kamm oben und einem Abfall nach unten; jedes vierte ist
+ein Schatten statt eines Kamms. Ohne die dunklen Täler wäscht sich die
+Fläche aus und sieht aus wie Nebel, nicht wie Stoff. Kein einziger
+Weichzeichner – ein `<filter>` müsste der Browser bei jeder Größe neu
+rastern, ein Verlauf nicht. 18 bis 21 KB je Datei, gezippt gut 4.
+
+Darüber liegt ein feines Korn (eine 180-px-Kachel, einmal gerastert und
+wiederholt, unter 48 rem abgeschaltet) und darüber der Leseschleier.
+Fünf Farbfamilien im Markenbereich Violett-Anthrazit bis Petrol,
+zweimal Petrol, damit die Reihe nicht in einem Ton versinkt.
+
+**Der Rückfall steht im selben `background-image`:** unter der Textur
+dieselben gerechneten Verläufe wie vorher. Fehlt die Datei oder
+blockiert jemand Bilder, sieht die Karte immer noch richtig aus, nur
+glatter. Wie man die Texturen austauscht, steht in
+`bauskripte/LIESMICH.md`.
+
+Gemessen mit verstecktem Text, jede Pixelzeile: Weiß auf Titel und
+Zeile **10,9 bis 14,4:1**, auf der Ziffernplatte **12,9 bis 16,4:1**.
+Der Verweis überzieht die ganze Karte (WCAG 2.5.8), der Fokusrahmen
+legt sich um die Karte, nicht um das Wort. Bewegt wird nichts: Die
+Textur liegt still, es gibt keine Animation, die `prefers-reduced-motion`
+abschalten müsste.
 
 **Markiert wird nur mit Farbe an der Ziffer**, nie mit Größe oder
 Polsterung – sonst ruckelte das Raster bei jedem Wechsel. Und die
