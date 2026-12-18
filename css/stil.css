@@ -1610,6 +1610,20 @@ footer strong{color:var(--ink)}
 }
 .reihe__ruf:hover{background:var(--ink);color:var(--grund);border-color:var(--ink)}
 
+/* Einblenden beim Scrollen. Bewegt werden ausschliesslich opacity und
+   translate - beides aendert die Hoehe nicht, also kann beim Scrollen
+   nichts springen. Den Ruhezustand setzt js/liste.js, nicht das
+   Stylesheet: Gaebe es keinen IntersectionObserver, bliebe die Liste
+   sonst fuer immer unsichtbar. Der Endzustand steht hier in der
+   Grundregel. */
+.js-liste .reihe{transition:background-color .3s ease,opacity .5s ease,translate .5s ease}
+.js-liste .reihe--ruht{opacity:0;translate:0 14px}
+
+/* Geht eine Zeile weiter oben zu, waehrend eine andere aufklappt, faehrt
+   sie ohne Uebergang zu - nur so laesst sich der Scrollstand im selben
+   Bild um genau ihre Hoehe nachziehen. Siehe js/liste.js. */
+.js-liste .reihe--ohne-fahrt .reihe__fach{transition:none}
+
 /* Zugeklappt: Höhe auf null über grid-template-rows, damit die Bewegung
    weich läuft – mit height:auto geht das nicht. visibility nimmt den
    Verweis darin aus dem Tabulatorlauf; ohne Dauer, nur verzögert, damit
