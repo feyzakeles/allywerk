@@ -629,7 +629,6 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 :root.ruhe .hero__grund,
 :root.ruhe .hero__grund::before,
 :root.ruhe .hero__sterne{animation-play-state:paused}
-:root.ruhe .hero__leuchten{display:none}
 
 /* Der Weiter-Hinweis am unteren Rand der Tafel. */
 .hero__weiter{
