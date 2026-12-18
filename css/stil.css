@@ -223,6 +223,7 @@ body:has(.hero) .kopf{
   background:transparent;border-bottom:0;
 }
 body:has(.hero) .hero__tafel{
+  isolation:isolate;
   /* 7 bis 8,5 rem oben: Die schwebende Kapsel steht fest im Fenster
      und laege sonst bei grosser Schrift auf der ersten Zeile. */
   padding-top:calc(5.5rem + clamp(1.5rem,4vh,3rem));
@@ -1520,13 +1521,35 @@ footer strong{color:var(--ink)}
    Deckkraft bewusst niedriger als bei den wandernden Wolken – dieses
    Licht kann direkt unter der Überschrift stehen, die Wolken nicht. */
 .hero__tafel{--maus-x:50%;--maus-y:38%}
-.hero__leuchten{
-  position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-  background:radial-gradient(26rem 26rem at var(--maus-x) var(--maus-y),
-    rgba(198,170,240,.15),rgba(255,255,255,.05) 40%,transparent 68%);
-  transition:opacity .45s ease;
+/* Die Negativmaske. Ein Kreis folgt dem Zeiger; was darunter liegt,
+   kehrt sich um - heller Text wird dunkel, dunkler Grund wird hell.
+
+   mix-blend-mode:difference mit weissem Kreis rechnet genau das:
+   |Grund - Weiss| ist der umgekehrte Grund. Deshalb liegt die Lage
+   ueber dem Text (z-index 5) und nicht darunter; unter ihm waere nur
+   der Hintergrund umgekehrt, und das ist nicht der Effekt.
+
+   Harte Kante, kein Verlauf: Ein weicher Rand ergaebe einen Ring, in
+   dem die Umkehrung halb greift - und genau dort stuende Grau auf
+   Grau. Mit harter Kante ist jedes Pixel entweder normal oder ganz
+   umgekehrt, beides mit vollem Kontrast. Nachgemessen.
+
+   isolation auf der Tafel: Ohne sie suchte difference seinen Grund
+   ausserhalb und kehrte die halbe Seite um. */
+.hero__maske{
+  position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
+  background:radial-gradient(circle 7.5rem at var(--maus-x) var(--maus-y),
+    #fff 0 100%,transparent 100%);
+  mix-blend-mode:difference;
+  transition:opacity .3s ease;
 }
-.hero__tafel--leuchtet .hero__leuchten{opacity:1}
+.hero__tafel--leuchtet .hero__maske{opacity:1}
+/* Wer weniger Bewegung will, bekommt sie nicht. js/leuchten.js springt
+   bei prefers-reduced-motion ohnehin nicht an - die Regel hier ist der
+   Guertel zum Hosentraeger, fuer den Fall, dass die Klasse doch einmal
+   gesetzt wird. */
+@media (prefers-reduced-motion:reduce){ .hero__maske{display:none} }
+:root.ruhe .hero__maske{display:none}
 
 /* ------------------------------------------ Leistungsbündel im Kopfbereich */
 
