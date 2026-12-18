@@ -173,10 +173,11 @@ dribbble.com/shots/27773906.
 
 **Die rechte Spalte muss deutlich höher sein als die linke.** Sonst
 klebt die Leiste nur ein paar hundert Pixel und der Effekt ist vorbei,
-bevor man ihn bemerkt. Die Karten standen zuerst als Raster aus drei
-Reihen da – gemessener Unterschied zur linken Spalte: **78 px**. Als
-eine Spalte untereinander sind es **546 px**, beim Ablauf 544 px. Das
-ist der Grund für die Form, nicht der Geschmack.
+bevor man ihn bemerkt. Einmal stand rechts ein Raster aus drei Reihen
+neben einer Spalte mit Überschrift *und* Kurzcheck-Kasten – gemessener
+Unterschied: **78 px**. Seit der Kurzcheck als sechste Kachel im Raster
+steht, ist die linke Spalte kurz und der Weg beträgt **403 px**, beim
+Ablauf 544 px. Das ist der Grund für die Form, nicht der Geschmack.
 
 `position:sticky` braucht außerdem `align-items:start` auf dem Raster –
 sonst wäre die linke Zelle so hoch wie die rechte und hätte keinen Weg.
@@ -184,34 +185,66 @@ Kein Vorfahr darf `overflow: hidden/auto/scroll` tragen; `.abschnitt`
 hat `overflow:clip`, und das ist unschädlich, weil clip keinen
 Scroll-Container erzeugt. Nachgemessen: kein Fänger in der Kette.
 
-**Die Karten.** Fläche gerechnet, nicht fotografiert – wie der
-Sternenhimmel und aus demselben Grund: Eine Seidentextur von einer
-Stockseite hängt an einer Lizenz, und niemand kann später nachsehen,
-welcher. `bauskripte/wellen.py` rechnet je Karte eine SVG-Datei aus
-siebzehn Bändern, jedes die Fläche zwischen zwei Sinuskurven, mit einem
-schmalen hellen Kamm oben und einem Abfall nach unten; jedes vierte ist
-ein Schatten statt eines Kamms. Ohne die dunklen Täler wäscht sich die
-Fläche aus und sieht aus wie Nebel, nicht wie Stoff. Kein einziger
-Weichzeichner – ein `<filter>` müsste der Browser bei jeder Größe neu
-rastern, ein Verlauf nicht. 18 bis 21 KB je Datei, gezippt gut 4.
+**Die Kacheln.** Zwei Fotos, sechs Flächen. Feyza hat am 18.12.2026
+zwei Texturen mitgebracht – ein körniges Flieder (A) und einen weichen
+grauen Wirbel (B) – und wollte sie statt der gerechneten Wellen sehen.
+Beide liegen in `img/` als WebP und als JPEG:
 
-Darüber liegt ein feines Korn (eine 180-px-Kachel, einmal gerastert und
-wiederholt, unter 48 rem abgeschaltet) und darüber der Leseschleier.
-Fünf Farbfamilien im Markenbereich Violett-Anthrazit bis Petrol,
-zweimal Petrol, damit die Reihe nicht in einem Ton versinkt.
+| | Datei | WebP | JPEG |
+|---|---|---|---|
+| A | `textur-a` | 20 KB | 61 KB |
+| B | `textur-b` | 4 KB | 13 KB |
 
-**Der Rückfall steht im selben `background-image`:** unter der Textur
-dieselben gerechneten Verläufe wie vorher. Fehlt die Datei oder
-blockiert jemand Bilder, sieht die Karte immer noch richtig aus, nur
-glatter. Wie man die Texturen austauscht, steht in
-`bauskripte/LIESMICH.md`.
+**Herkunft und Lizenz sind ungeklärt.** Die Dateien kamen als ZIP mit
+EPS und JPG und SEO-Ordnernamen – das Format einer Stockseite. Eine
+Lizenzdatei lag nicht dabei. Für die drei selbst gerechneten Flächen
+(Sternenhimmel, Bandverlauf, früher das Linienmuster) war genau das der
+Grund, sie zu rechnen: Was aus einem Stockpaket kommt, hängt an einer
+Lizenz, und niemand kann später nachsehen, an welcher. Wer diese beiden
+Bilder behalten will, sollte den Lizenznachweis zu den Dateien legen.
 
-Gemessen mit verstecktem Text, jede Pixelzeile: Weiß auf Titel und
-Zeile **10,9 bis 14,4:1**, auf der Ziffernplatte **12,9 bis 16,4:1**.
-Der Verweis überzieht die ganze Karte (WCAG 2.5.8), der Fokusrahmen
-legt sich um die Karte, nicht um das Wort. Bewegt wird nichts: Die
-Textur liegt still, es gibt keine Animation, die `prefers-reduced-motion`
-abschalten müsste.
+**Getönt wird mit `background-blend-mode: multiply`.** Beide Texturen
+sind fast weiß; eine dunkle Farbe multipliziert sich hinein, und die
+Struktur bleibt stehen. Ein deckender Farbverlauf darüber würde das Bild
+zudecken statt einfärben – deshalb liegt die Tönung in derselben
+`background-image`-Liste wie das Foto und nicht als Lage darüber.
+
+Die Abwechslung kommt aus drei Stellschrauben, nicht aus sechs Dateien:
+
+| | Kachel | Textur | Kniff | Schleier |
+|---|---|---|---|---|
+| 01 | Webdesign | A | – | unten |
+| 02 | Barrierefreiheit | B | `scaleX(-1)` | unten |
+| 03 | App-Entwicklung | A | `rotate(180deg)` | unten, dazu feiner Mintrand |
+| 04 | KI & Automatisierung | B | Ausschnitt | von links |
+| 05 | Social Media | A | `scaleX(-1)` | unten |
+| 06 | Kurzcheck | B | `rotate(180deg)` | unten, Akzentrahmen |
+
+Das Bild liegt als eigene Lage unter dem Schleier – läge beides auf
+derselben, würde der Schleier mitgedreht. Beide tragen `aria-hidden`:
+Sie sind Fläche, kein Inhalt.
+
+**WebP mit echtem Rückfall.** Zwei `background-image`-Erklärungen
+hintereinander: Die erste gibt JPEG, die zweite überschreibt sie mit
+`image-set()`. Wer `image-set()` nicht kennt, ignoriert die zweite Zeile
+und behält das JPEG. Ein bloßes Überschreiben mit der WebP-Adresse wäre
+keine Prüfung, sondern eine Annahme.
+
+Textur A trägt starkes Filmkorn. Das überlebt die Verkleinerung auf
+Kachelgröße ohnehin nicht, kostete beim Komprimieren aber das Siebenfache
+– 150 KB statt 20. Deshalb wird sie vor dem Speichern um 0,6 px
+weichgezeichnet; das Korn kommt im CSS als 180-px-Kachel zurück, wo es
+nichts kostet. Unter 48 rem fällt diese Lage weg.
+
+Gemessen mit verstecktem Text, jede Pixelzeile: Weiß auf Titel und Zeile
+**7,9 bis 15,5:1**, auf der Ziffernplatte **13,7 bis 19,2:1**, die
+mintfarbene Beschriftung des Kurzchecks **5,4:1**. Die stand zuerst bei
+4,54:1 – vier Hundertstel über der Grenze, das ist keine Reserve;
+deshalb ist sie jetzt heller als der Akzentrahmen. Der Verweis überzieht
+die ganze Kachel (WCAG 2.5.8), der Fokusrahmen legt sich um die Kachel,
+nicht um das Wort. Bewegt wird nichts außer einem Anheben beim Zeigen,
+und das fällt bei `prefers-reduced-motion` ganz weg – nicht nur sein
+Übergang, sonst wäre es ein Sprung.
 
 **Markiert wird nur mit Farbe an der Ziffer**, nie mit Größe oder
 Polsterung – sonst ruckelte das Raster bei jedem Wechsel. Und die
@@ -221,7 +254,7 @@ einfach alles gleich aus; die Markierung sagt, wo man ist, nicht was
 dort steht.
 
 Vorher standen an dieser Stelle acht Zeilen zum Aufklappen, davor ein
-Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
+anderes Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
 dem Finger – genau darüber kam die Beschwerde. Mit den Karten klappt
 nichts mehr. Dabei sind rund 150 Zeilen totes CSS weggefallen, darunter
 die letzte Verwendung des Linienmusters.

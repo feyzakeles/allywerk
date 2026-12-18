@@ -1554,141 +1554,156 @@ footer strong{color:var(--ink)}
   .buendel__fach:nth-child(4):is(:hover,:focus-within) .buendel__karte{translate:1.2rem 8rem}
 }
 
-/* ------------------------------------------------- Leistungen: Karten
-   Dieselbe klebende Leiste wie beim Ablauf weiter unten – bewusst
+/* ----------------------------------------------- Leistungen: Kacheln
+   Dieselbe klebende Leiste wie beim Ablauf weiter unten - bewusst
    dieselben Klassen (.leiste/.leiste__fest), damit es eine Regel gibt
-   und nicht zwei, die auseinanderlaufen. Links Überschrift, Einstieg
-   und der Kurzcheck, rechts fünf Karten.
+   und nicht zwei, die auseinanderlaufen. Links Überschrift und
+   Einstieg, rechts sechs Kacheln in zwei Spalten.
 
-   Bis zum 18.12.2026 standen hier acht Zeilen zum Aufklappen, davor ein
+   Vorher standen hier acht Zeilen zum Aufklappen, davor ein anderes
    Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
-   dem Finger – genau darüber kam die Beschwerde. Hier klappt nichts:
-   Jede Karte steht offen da, der Verweis liegt auf der ganzen Fläche. */
+   dem Finger - genau darüber kam die Beschwerde. Hier klappt nichts:
+   Jede Kachel steht offen da, der Verweis liegt auf der ganzen Fläche. */
+.kachelwand{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+@media (min-width:48rem){ .kachelwand{grid-template-columns:1fr 1fr} }
+@media (min-width:75rem){ .kachelwand{gap:1.25rem} }
 
-/* Der Kurzcheck steht neben den fünf Karten, nicht darunter: Er ist
-   kostenlos und ein Einstieg, keine Leistung, die man beauftragt. Der
-   Rahmen in der Akzentfarbe reicht als Hervorhebung – eine gefüllte
-   Fläche würde mit dem Knopf darin um dieselbe Aufmerksamkeit streiten. */
-.sonder{
-  display:grid;justify-items:start;gap:.7rem;
-  padding:clamp(1.1rem,2.4vw,1.5rem);
-  border:1px solid var(--teal);border-radius:var(--radius);
-  background:var(--karte);
-}
-.sonder__marke{
-  margin:0;font-family:var(--mono);font-size:.7rem;font-weight:600;
-  letter-spacing:.11em;text-transform:uppercase;color:var(--teal);
-}
-.sonder__titel{margin:0;font-size:1.32rem;letter-spacing:-.02em}
-.sonder__text{margin:0;font-size:.98rem;line-height:1.6;color:var(--ink-soft)}
-
-/* Die fünf Karten stehen untereinander, nicht als Raster nebeneinander.
-   Der Grund ist die klebende Leiste daneben: Sie wandert nur so weit,
-   wie die rechte Spalte höher ist als die linke. Als Raster aus drei
-   Reihen war der Unterschied 78 px – das Kleben war vorbei, bevor man
-   es bemerkt hätte. Gemessen: untereinander sind es über 500 px.
-   Dieselbe Überlegung steht beim Ablauf weiter unten. */
-.karten{list-style:none;margin:0;padding:0;display:grid;gap:clamp(.8rem,1.8vw,1.1rem)}
-
-/* Die Fläche ist gerechnet, nicht fotografiert: zwei weiche Lichtflächen
-   über einem Verlauf, je Karte anders verschoben (--kx/--ky). Darüber ein
-   Leseschleier von unten – ohne ihn stünde Weiß an der hellsten Stelle
-   mancher Karte bei 4,0:1 und verfehlte WCAG 1.4.3.
-
-   isolation:isolate macht die Karte zum einzigen positionierten Vorfahren,
-   damit der Verweis mit inset:0 wirklich die Karte überzieht und nicht
-   den Text darin. Diese Falle hatte das alte Kachelraster schon einmal. */
-.karte{
+/* Die Kachel. isolation:isolate macht sie zum einzigen positionierten
+   Vorfahren, damit der Verweis mit inset:0 wirklich die Kachel überzieht
+   und nicht den Text darin - diese Falle hatte ein früheres Raster
+   schon einmal. */
+.kachel{
   position:relative;isolation:isolate;overflow:hidden;
-  border-radius:var(--radius);min-height:13.5rem;
+  border-radius:var(--radius);min-height:15rem;
   display:flex;flex-direction:column;justify-content:flex-end;
-  padding:clamp(1.2rem,2.6vw,1.7rem);
+  padding:clamp(1.2rem,2.6vw,1.6rem);
   color:#fff;
   transition:translate .3s ease,box-shadow .3s ease;
 }
-/* Die Textur. Erste Lage ist eine gerechnete Wellendatei aus
-   bauskripte/wellen.py, darunter liegen dieselben Verläufe wie vorher.
-   Das ist der Rückfall: Fehlt die Datei oder blockiert jemand Bilder,
-   sieht die Karte immer noch richtig aus, nur glatter. Austauschen
-   heißt also: andere Datei unter demselben Namen nach img/ legen,
-   am CSS ist nichts zu tun (background-size steht auf cover). */
-.karte__grund{
-  position:absolute;inset:0;z-index:-1;
-  background-image:
-    var(--welle),
-    radial-gradient(64% 58% at var(--kx) var(--ky),
-                    rgba(255,255,255,.26),transparent 62%),
-    radial-gradient(96% 86% at var(--kx) var(--ky),var(--f2),transparent 72%),
-    linear-gradient(152deg,var(--f1),var(--f2) 170%);
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-}
 
-/* Feines Korn darüber, damit die Fläche nicht wie lackiert wirkt. Eine
-   Kachel von 180 px, einmal gerastert und dann wiederholt – das ist
-   billiger als Rauschen über die ganze Karte. Unter 48 rem fällt sie
-   weg: Auf dem Telefon sieht man sie kaum und sie kostet Rasterzeit. */
-.karte__grund::before{
-  content:"";position:absolute;inset:0;opacity:.055;
+/* Zwei Lagen vor dem Text. Erstens das Bild: zwei Fotos, sechs
+   Kacheln - die Abwechslung kommt aus Spiegeln, Drehen und
+   Verschieben (--dreh, --sicht) und aus der Tönung.
+
+   Beide Texturen sind fast weiß. Getönt wird deshalb mit
+   background-blend-mode:multiply: Die dunkle Farbe multipliziert sich
+   in das helle Bild, und die Struktur bleibt stehen. Ein deckender
+   Farbverlauf darüber würde das Bild zudecken statt einfärben.
+
+   Zweitens der Schleier, als eigene Lage - läge er auf derselben,
+   würde er mitgedreht. Seine Richtung wechselt je Kachel (--richtung). */
+.kachel__bild{
+  position:absolute;inset:0;z-index:-1;
+  /* Zwei Erklaerungen, nicht eine: Die erste gibt JPEG, die zweite
+     ueberschreibt sie mit image-set(). Wer image-set() nicht kennt,
+     ignoriert die zweite Zeile und behaelt das JPEG; wer es kennt,
+     waehlt WebP, wenn er es decodieren kann. Ein blosses Ueberschreiben
+     mit der WebP-Adresse waere keine Pruefung, sondern eine Annahme. */
+  background-image:var(--ton),var(--bild-jpg);
+  background-image:var(--ton),image-set(var(--bild) type("image/webp"),
+                                        var(--bild-jpg) type("image/jpeg"));
+  background-blend-mode:multiply;
+  background-size:cover;background-position:var(--sicht,center);
+  transform:var(--dreh,none);
+}
+.kachel__schleier{
+  position:absolute;inset:0;z-index:-1;
+  background:var(--richtung,linear-gradient(to top,
+    rgba(9,6,15,.86) 0%,rgba(9,6,15,.66) 30%,rgba(9,6,15,.22) 62%,rgba(9,6,15,0) 90%));
+}
+/* Feines Korn über allem. Eine Kachel von 180 px, einmal gerastert und
+   dann wiederholt - billiger als Rauschen über die ganze Fläche, und es
+   bringt das Korn zurück, das Textur A beim Verkleinern verliert. Unter
+   48 rem fällt es weg: Auf dem Telefon sieht man es kaum. */
+.kachel__schleier::after{
+  content:"";position:absolute;inset:0;opacity:.07;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23k)'/%3E%3C/svg%3E");
   background-size:180px 180px;
 }
-@media (max-width:47.99rem){ .karte__grund::before{display:none} }
+@media (max-width:47.99rem){ .kachel__schleier::after{display:none} }
 
-/* Der Leseschleier. Er setzt erst auf halber Hoehe ein, damit von der
-   Flaeche etwas uebrig bleibt, und wird nach unten dicht genug, dass
-   Weiss ueberall ueber 4,5:1 steht - gemessen, nicht geschaetzt. */
-.karte__grund::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(to top,
-    rgba(9,6,15,.88) 0%,rgba(9,6,15,.78) 26%,rgba(9,6,15,.42) 54%,
-    rgba(9,6,15,.10) 78%,rgba(9,6,15,0) 100%);
-}
-.karte__zahl{
-  position:absolute;top:clamp(1.1rem,2.4vw,1.5rem);left:clamp(1.2rem,2.6vw,1.7rem);
+.kachel__zahl{
+  position:absolute;top:clamp(1.1rem,2.4vw,1.5rem);left:clamp(1.2rem,2.6vw,1.6rem);
   font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.08em;
   color:#fff;padding:.22rem .55rem;border-radius:999px;
   border:1px solid rgba(255,255,255,.52);background:rgba(9,6,15,.62);
   transition:color .3s ease,border-color .3s ease,background-color .3s ease;
 }
-.karte__titel{margin:0;font-size:clamp(1.25rem,2.3vw,1.6rem);letter-spacing:-.02em;color:#fff}
-.karte__titel a{color:#fff;text-decoration:none}
-/* Der Verweis überzieht die ganze Karte: Als bloßes Wort wäre das Ziel
+/* Helleres Mint als der Akzentrahmen: Die Beschriftung steht weiter
+   oben, wo der Leseschleier noch dünn ist. Mit #6ee0c0 waren es dort
+   4,54:1 - vier Hundertstel über der Grenze, das ist keine Reserve.
+   Gemessen auf dem hellsten Grund darunter: jetzt 5,41:1. */
+.kachel__marke{
+  margin:0 0 .5rem;font-family:var(--mono);font-size:.68rem;font-weight:600;
+  letter-spacing:.11em;text-transform:uppercase;color:#8ff0d6;
+}
+.kachel__titel{margin:0;font-size:clamp(1.2rem,2.2vw,1.45rem);letter-spacing:-.02em;color:#fff}
+.kachel__titel a{color:#fff;text-decoration:none}
+/* Der Verweis überzieht die ganze Kachel: Als bloßes Wort wäre das Ziel
    schmaler als die 24 px aus WCAG 2.5.8. */
-.karte__titel a::after{content:"";position:absolute;inset:0;z-index:1}
-.karte__zeile{margin:.5rem 0 0;max-width:46ch;line-height:1.55;font-size:.95rem;
-  color:rgba(255,255,255,.88)}
-.karte:hover{translate:0 -3px;box-shadow:var(--schatten-hoch)}
-.karte:hover .karte__titel a{text-decoration:underline;text-underline-offset:.2em}
+.kachel__titel a::after{content:"";position:absolute;inset:0;z-index:1}
+.kachel__zeile{margin:.45rem 0 0;max-width:42ch;line-height:1.55;font-size:.94rem;
+  color:rgba(255,255,255,.90)}
+.kachel:hover{translate:0 -3px;box-shadow:var(--schatten-hoch)}
+.kachel:hover .kachel__titel a{text-decoration:underline;text-underline-offset:.2em}
 @supports selector(:has(*)){
-  .karte:has(a:focus-visible){outline:3px solid #6ee0c0;outline-offset:3px}
-  .karte a:focus-visible{outline:none}
+  .kachel:has(a:focus-visible){outline:3px solid #6ee0c0;outline-offset:3px}
+  .kachel a:focus-visible{outline:none}
+}
+/* Wer weniger Bewegung will, bekommt keine: Das Anheben beim Zeigen
+   fällt weg, nicht nur sein Übergang. Die globale Regel weiter oben
+   schaltet Übergänge ab - ein translate ohne Übergang wäre ein Sprung. */
+@media (prefers-reduced-motion:reduce){
+  .kachel:hover{translate:none;box-shadow:none}
 }
 
-/* Je Karte zwei Farben und ein Ausschnitt. Alle Paare liegen im
-   Markenbereich Violett–Teal; zweimal Teal, damit die Reihe nicht in
-   einem Ton versinkt. */
-.karte--webdesign{--f1:#221a30;--f2:#4a3769;--kx:78%;--ky:24%;
-  --welle:url(../img/welle-webdesign.svg)}
-.karte--barriere {--f1:#0b463b;--f2:#12806a;--kx:26%;--ky:30%;
-  --welle:url(../img/welle-barriere.svg)}
-.karte--app      {--f1:#2b2142;--f2:#7e5ba6;--kx:70%;--ky:70%;
-  --welle:url(../img/welle-app.svg)}
-.karte--ki       {--f1:#0d3a34;--f2:#15745f;--kx:34%;--ky:66%;
-  --welle:url(../img/welle-ki.svg)}
-.karte--social   {--f1:#342a46;--f2:#6b4f95;--kx:58%;--ky:20%;
-  --welle:url(../img/welle-social.svg)}
+/* Die sechs Varianten. Textur A ist das körnige Flieder, Textur B der
+   weiche graue Wirbel. Gedreht und gespiegelt wird mit transform, der
+   Ausschnitt mit background-position - so sehen zwei Dateien nach sechs
+   Flächen aus. Die Tönung multipliziert sich hinein (s. o.).
 
-/* Die Karte, die gerade an der Mittellinie steht – dezent, und nur über
+   Austauschen: andere Datei unter demselben Namen nach img/ legen.
+   background-size steht auf cover, die Maße sind also beliebig. Danach
+   den Kontrast nachmessen - weißer Text muss über 4,5:1 bleiben. */
+.kachelwand{
+  --a:url(../img/textur-a.webp); --a-j:url(../img/textur-a.jpg);
+  --b:url(../img/textur-b.webp); --b-j:url(../img/textur-b.jpg);
+}
+.kachel--webdesign{--bild:var(--a);--bild-jpg:var(--a-j);
+  --ton:linear-gradient(150deg,#644b96,#2e2246);--sicht:20% 30%}
+.kachel--barriere {--bild:var(--b);--bild-jpg:var(--b-j);
+  --ton:linear-gradient(150deg,#1aa184,#0b4b3e);--sicht:70% 40%;--dreh:scaleX(-1)}
+.kachel--app      {--bild:var(--a);--bild-jpg:var(--a-j);
+  --ton:linear-gradient(150deg,#7a5aa8,#2b2142);--sicht:62% 28%;--dreh:rotate(180deg);
+  --richtung:linear-gradient(to top,rgba(7,5,12,.88) 0%,rgba(7,5,12,.70) 32%,
+             rgba(7,5,12,.28) 64%,rgba(7,5,12,0) 92%)}
+/* Der feine Mintrand bei 03 - innen, damit er die Rundung nicht aufbricht. */
+.kachel--app{box-shadow:inset 0 0 0 1px rgba(110,224,192,.55)}
+.kachel--ki       {--bild:var(--b);--bild-jpg:var(--b-j);
+  --ton:linear-gradient(150deg,#5a4486,#251b39);--sicht:30% 60%;
+  --richtung:linear-gradient(to right,rgba(9,6,15,.88) 0%,rgba(9,6,15,.66) 44%,
+             rgba(9,6,15,.26) 76%,rgba(9,6,15,0) 100%)}
+.kachel--social   {--bild:var(--a);--bild-jpg:var(--a-j);
+  --ton:linear-gradient(150deg,#1d9079,#0d3b32);--sicht:40% 25%;--dreh:scaleX(-1)}
+.kachel--check    {--bild:var(--b);--bild-jpg:var(--b-j);
+  --ton:linear-gradient(150deg,#148a71,#073a30);--sicht:50% 50%;--dreh:rotate(180deg)}
+/* Die einzige Kachel mit Akzentrahmen: der Kurzcheck. Er ist kostenlos
+   und ein Einstieg, keine Leistung, die man beauftragt. */
+/* Fest verdrahtetes Mint, nicht var(--teal-hover): Die Kachel ist in
+   beiden Themen dunkel, der Hellmodus-Wert waere dort fast unsichtbar.
+   Dieselbe Falle wie bei der Ziffer der aktiven Kachel. */
+.kachel--check{box-shadow:inset 0 0 0 2px #6ee0c0}
+.kachel--check:hover{box-shadow:inset 0 0 0 2px #6ee0c0,var(--schatten-hoch)}
+
+/* Die Kachel, die gerade an der Mittellinie steht - dezent, und nur über
    die Ziffer. Es ändert sich ausschließlich Farbe: keine Größe, keine
    Polsterung, kein Rahmen, der dicker wird. Sonst ruckelte das Raster bei
    jedem Wechsel, und genau das soll diese Sektion nicht mehr tun. Der
-   Text bleibt, wie er ist – dimmte man die unbeteiligten Karten, fiele
+   Text bleibt, wie er ist - dimmte man die unbeteiligten Kacheln, fiele
    ihr Kontrast unter 4,5:1 (dieselbe Überlegung wie in js/leiste.js).
 
    Ohne JavaScript bleibt alles gleich aus. Verloren geht dabei nichts:
    Die Markierung sagt, wo man ist, nicht was dort steht. */
-.karte--an .karte__zahl{
+.kachel--an .kachel__zahl{
   color:#0d2b24;border-color:#6ee0c0;background:#6ee0c0;
 }

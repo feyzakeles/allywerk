@@ -42,30 +42,47 @@ diesen Seiten werden nur Kopf und Fuß nachgezogen. Die Kontakttafel
 am Seitenende bekommen sie nur, wenn sie nicht in `OHNE_TAFEL`
 stehen – Startseite, Impressum und Datenschutz stehen dort drin.
 
-## Die Kartentexturen austauschen
+## Die Kacheltexturen austauschen
 
-`wellen.py` rechnet fünf SVG-Dateien, eine je Leistungskarte. Jede
-besteht aus siebzehn Bändern: der Fläche zwischen zwei Sinuskurven, mit
-einem schmalen hellen Kamm an der Oberkante und einem Abfall nach unten.
-Jedes vierte Band ist ein Schatten statt eines Kamms – ohne die dunklen
-Täler wäscht sich die Fläche aus und sieht aus wie Nebel, nicht wie
-Stoff. Kein einziger Weichzeichner: Ein `<filter>` müsste der Browser
-bei jeder Größe neu rastern, ein Verlauf nicht. 18 bis 21 KB je Datei,
-gezippt gut 4.
+Seit dem 18.12.2026 tragen die sechs Kacheln auf der Startseite zwei
+mitgebrachte Fotos statt der gerechneten Wellen:
 
-Der Zufall hat einen festen Startwert, also kommt bei jedem Lauf
-dieselbe Datei heraus. Wer die Farben ändern will, ändert `TOENE` in
-`wellen.py` **und** `--f1`/`--f2` bei `.karte--<name>` in `stil.css` –
-sonst laufen Textur und Rückfallverlauf auseinander.
+    img/textur-a.webp / .jpg   koerniges Flieder
+    img/textur-b.webp / .jpg   weicher grauer Wirbel
 
-Wer eine ganz andere Textur will, legt sie unter demselben Namen nach
-`img/` (`welle-webdesign.svg`, `-barriere`, `-app`, `-ki`, `-social`).
-Am CSS ist nichts zu tun: `background-size` steht auf `cover`, die Maße
-sind also beliebig. **Danach den Kontrast nachmessen** – weißer Text auf
-der Karte muss über 4,5:1 bleiben. Mit den gerechneten Texturen sind es
-10,9 bis 14,4:1 (Titel und Zeile) und 12,9 bis 16,4:1 (Ziffernplatte),
-gemessen mit verstecktem Text über jede Pixelzeile.
+Beide sind fast weiss. Die Farbe kommt aus der Toenung, die sich mit
+`background-blend-mode: multiply` hineinmultipliziert; die Struktur des
+Fotos bleibt dabei stehen. Die sechs Varianten entstehen aus drei
+Stellschrauben, nicht aus sechs Dateien: `--bild` (welches Foto),
+`--ton` (die Farbe), `--sicht` (der Ausschnitt), `--dreh` (`scaleX(-1)`
+oder `rotate(180deg)`) und `--richtung` (woher der Leseschleier kommt).
+Alles steht bei `.kachel--<name>` in `stil.css`.
 
-Fehlt eine Datei, bleibt die Karte richtig: Unter der Textur liegen im
-`background-image` dieselben Verläufe wie vorher. Sie sind der Rückfall,
-nicht Zierde.
+**Ein anderes Foto einsetzen:** unter demselben Namen nach `img/` legen,
+als WebP *und* als JPEG. `background-size` steht auf `cover`, die Masse
+sind also beliebig; 1100x760 reicht fuer die doppelte Pixeldichte.
+Danach **den Kontrast nachmessen** - weisser Text muss ueber 4,5:1
+bleiben. Mit den jetzigen Fotos sind es 7,9 bis 15,5:1 (Titel und
+Zeile), 13,7 bis 19,2:1 (Ziffernplatte) und 5,4:1 (die mintfarbene
+Beschriftung des Kurzchecks).
+
+**Starkes Filmkorn vorher weichzeichnen.** Textur A kostete unbehandelt
+150 KB statt 20, weil Korn sich nicht komprimieren laesst - und auf
+Kachelgroesse verkleinert sieht man es ohnehin nicht mehr. 0,6 px
+Gaussscher Weichzeichner vor dem Speichern loesen das; das Korn kommt im
+CSS als 180-px-Kachel zurueck, wo es nichts kostet.
+
+**Zur Lizenz:** Die beiden Fotos kamen als ZIP mit EPS und JPG und
+SEO-Ordnernamen, ohne Lizenzdatei - das Format einer Stockseite. Wer sie
+behaelt, sollte den Lizenznachweis dazulegen. Die uebrigen Flaechen der
+Seite (Sternenhimmel, Bandverlauf) sind aus genau diesem Grund
+gerechnet und nicht gekauft.
+
+## Die alten Wellentexturen
+
+`wellen.py` und `img/welle-*.svg` haben die Kacheln vom Vormittag des
+18.12.2026 bis zum Nachmittag getragen. Sie sind seither **nicht mehr
+eingebunden**, aber noch da - falls die Fotos wieder wegsollen. Das
+Skript rechnet je Kachel ein SVG aus siebzehn Baendern: der Flaeche
+zwischen zwei Sinuskurven, mit schmalem hellem Kamm oben und Abfall nach
+unten, jedes vierte ein Schatten statt eines Kamms.

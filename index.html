@@ -253,54 +253,61 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
     <div class="bahn">
       <!-- Links bleibt stehen, rechts laeuft durch - dieselbe Leiste wie
            beim Ablauf. Unter 60 rem Breite stehen beide Spalten einfach
-           untereinander. Nichts hier klappt auf oder zu: Die alte Fassung
-           tat das und liess beim Scrollen den Boden wandern. -->
+           untereinander, unter 48 rem auch die Kacheln. Nichts hier
+           klappt auf oder zu: Eine fruehere Fassung tat das und liess
+           beim Scrollen den Boden wandern. -->
       <div class="leiste">
         <div class="leiste__fest">
           <div class="kopfzeile">
             <span class="augenbraue">Expertise</span>
             <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
-            <p>F&uuml;nf Leistungen, die wir selbst erbringen &ndash; vom ersten Entwurf bis zum Beitrag im Feed. Was zu einer Website sonst noch geh&ouml;rt, steht auf der Seite dahinter, nicht als eigener Punkt in dieser Liste.</p>
-          </div>
-
-          <div class="sonder">
-            <p class="sonder__marke">Sonder-Service <span aria-hidden="true">&middot;</span> kostenlos</p>
-            <h3 class="sonder__titel">Kurzcheck</h3>
-            <p class="sonder__text">Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen &ndash; unabh&auml;ngig von einem kompletten Relaunch.</p>
-            <a class="knopf knopf--voll" href="barrierefreiheit/#kurzcheck">Kurzcheck starten <span aria-hidden="true">&rarr;</span></a>
+            <p>F&uuml;nf Leistungen, die wir selbst erbringen &ndash; vom ersten Entwurf bis zum Beitrag im Feed. Dazu der Kurzcheck, kostenlos und ohne Anmeldung. Was zu einer Website sonst noch geh&ouml;rt, steht auf der Seite dahinter.</p>
           </div>
         </div>
 
-        <ol class="karten">
-          <li class="karte karte--webdesign">
-            <span class="karte__grund" aria-hidden="true"></span>
-            <span class="karte__zahl" aria-hidden="true">01</span>
-            <h3 class="karte__titel"><a href="webdesign/">Webdesign</a></h3>
-            <p class="karte__zeile">Neu gebaut, zug&auml;nglich von der ersten Zeile an. Inklusive CMS, UX/UI, Hosting und SEO.</p>
+        <ol class="kachelwand">
+          <li class="kachel kachel--webdesign">
+            <span class="kachel__bild" aria-hidden="true"></span>
+            <span class="kachel__schleier" aria-hidden="true"></span>
+            <span class="kachel__zahl" aria-hidden="true">01</span>
+            <h3 class="kachel__titel"><a href="webdesign/">Webdesign</a></h3>
+            <p class="kachel__zeile">Neu gebaut, zug&auml;nglich von der ersten Zeile an. Inklusive CMS, UX/UI, Hosting und SEO.</p>
           </li>
-          <li class="karte karte--barriere">
-            <span class="karte__grund" aria-hidden="true"></span>
-            <span class="karte__zahl" aria-hidden="true">02</span>
-            <h3 class="karte__titel"><a href="barrierefreiheit/">Barrierefreiheit</a></h3>
-            <p class="karte__zeile">Pr&uuml;fen, beheben, nachpr&uuml;fen nach WCAG 2.2 AA und BFSG.</p>
+          <li class="kachel kachel--barriere">
+            <span class="kachel__bild" aria-hidden="true"></span>
+            <span class="kachel__schleier" aria-hidden="true"></span>
+            <span class="kachel__zahl" aria-hidden="true">02</span>
+            <h3 class="kachel__titel"><a href="barrierefreiheit/">Barrierefreiheit</a></h3>
+            <p class="kachel__zeile">Pr&uuml;fen, beheben, nachpr&uuml;fen nach WCAG 2.2 AA und BFSG.</p>
           </li>
-          <li class="karte karte--app">
-            <span class="karte__grund" aria-hidden="true"></span>
-            <span class="karte__zahl" aria-hidden="true">03</span>
-            <h3 class="karte__titel"><a href="app/">App-Entwicklung</a></h3>
-            <p class="karte__zeile">Wenn eine Website nicht reicht.</p>
+          <li class="kachel kachel--app">
+            <span class="kachel__bild" aria-hidden="true"></span>
+            <span class="kachel__schleier" aria-hidden="true"></span>
+            <span class="kachel__zahl" aria-hidden="true">03</span>
+            <h3 class="kachel__titel"><a href="app/">App-Entwicklung</a></h3>
+            <p class="kachel__zeile">Wenn eine Website nicht reicht.</p>
           </li>
-          <li class="karte karte--ki">
-            <span class="karte__grund" aria-hidden="true"></span>
-            <span class="karte__zahl" aria-hidden="true">04</span>
-            <h3 class="karte__titel"><a href="ki-automatisierung/">KI &amp; Automatisierung</a></h3>
-            <p class="karte__zeile">Pr&uuml;fungen und Abl&auml;ufe, die mitlaufen.</p>
+          <li class="kachel kachel--ki">
+            <span class="kachel__bild" aria-hidden="true"></span>
+            <span class="kachel__schleier" aria-hidden="true"></span>
+            <span class="kachel__zahl" aria-hidden="true">04</span>
+            <h3 class="kachel__titel"><a href="ki-automatisierung/">KI &amp; Automatisierung</a></h3>
+            <p class="kachel__zeile">Pr&uuml;fungen und Abl&auml;ufe, die mitlaufen.</p>
           </li>
-          <li class="karte karte--social">
-            <span class="karte__grund" aria-hidden="true"></span>
-            <span class="karte__zahl" aria-hidden="true">05</span>
-            <h3 class="karte__titel"><a href="social-media/">Social Media</a></h3>
-            <p class="karte__zeile">Mit Alternativtext und Untertiteln.</p>
+          <li class="kachel kachel--social">
+            <span class="kachel__bild" aria-hidden="true"></span>
+            <span class="kachel__schleier" aria-hidden="true"></span>
+            <span class="kachel__zahl" aria-hidden="true">05</span>
+            <h3 class="kachel__titel"><a href="social-media/">Social Media</a></h3>
+            <p class="kachel__zeile">Mit Alternativtext und Untertiteln.</p>
+          </li>
+          <li class="kachel kachel--check">
+            <span class="kachel__bild" aria-hidden="true"></span>
+            <span class="kachel__schleier" aria-hidden="true"></span>
+            <span class="kachel__zahl" aria-hidden="true">06</span>
+            <p class="kachel__marke">Sonder-Service <span aria-hidden="true">&middot;</span> kostenlos</p>
+            <h3 class="kachel__titel"><a href="barrierefreiheit/#kurzcheck">Kurzcheck</a></h3>
+            <p class="kachel__zeile">Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen &ndash; unabh&auml;ngig von einem kompletten Relaunch.</p>
           </li>
         </ol>
       </div>

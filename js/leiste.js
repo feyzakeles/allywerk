@@ -5,7 +5,7 @@
 
    Beide Abschnitte teilen sich dieses Skript, weil sie sich dieselbe
    Leiste teilen. Unterschiedlich ist nur, was markiert wird – ein
-   Rahmen bei den Schritten, die Ziffer bei den Karten – und ob es einen
+   Rahmen bei den Schritten, die Ziffer bei den Kacheln – und ob es einen
    Zähler daneben gibt.
 
    Eine Sache aus der Vorlage ist mit Absicht nicht übernommen: Dort werden
@@ -20,14 +20,14 @@
    navigation.js, und es kann nicht passieren, dass ein kurzer Eintrag
    durch ein schmales Beobachtungsband rutscht, ohne bemerkt zu werden.
 
-   Ohne dieses Skript bleibt alles lesbar: Karten und Schritte stehen
+   Ohne dieses Skript bleibt alles lesbar: Kacheln und Schritte stehen
    untereinander, nichts ist abgeblendet, nichts ist versteckt, und der
    Zähler bleibt verborgen, statt auf 01 zu stehen und etwas Falsches zu
    behaupten. Die Markierung sagt, wo man ist – nicht, was dort steht. */
 (function () {
   // (Liste, Klasse für den aktiven Eintrag, Zähler oder null)
   var leisten = [
-    ['.karten', 'karte--an', null],
+    ['.kachelwand', 'kachel--an', null],
     ['.ablauf--leiste', 'schritt--an', 'zaehler']
   ];
 
@@ -75,7 +75,7 @@
         if (r.top <= linie && r.bottom > linie) treffer = n;
       });
       if (treffer < 0) {
-        // In der Lücke zwischen zwei Karten: der zuletzt passierte Eintrag.
+        // In der Lücke zwischen zwei Kacheln: der zuletzt passierte Eintrag.
         teil.eintraege.forEach(function (li, n) {
           if (li.getBoundingClientRect().bottom <= linie) treffer = n;
         });
