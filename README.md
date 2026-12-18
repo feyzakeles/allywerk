@@ -188,6 +188,8 @@ Scroll-Container erzeugt. Nachgemessen: kein Fänger in der Kette.
 **Die Kacheln.** Zwei Fotos, sechs Flächen. Feyza hat am 18.12.2026
 zwei Texturen mitgebracht – ein körniges Flieder (A) und einen weichen
 grauen Wirbel (B) – und wollte sie statt der gerechneten Wellen sehen.
+Die Wellen und ihr Generator sind damit gelöscht; sie liegen in der
+Git-Geschichte.
 Beide liegen in `img/` als WebP und als JPEG:
 
 | | Datei | WebP | JPEG |

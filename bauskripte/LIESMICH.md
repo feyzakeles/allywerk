@@ -78,11 +78,12 @@ behaelt, sollte den Lizenznachweis dazulegen. Die uebrigen Flaechen der
 Seite (Sternenhimmel, Bandverlauf) sind aus genau diesem Grund
 gerechnet und nicht gekauft.
 
-## Die alten Wellentexturen
+## Was es hier nicht mehr gibt
 
-`wellen.py` und `img/welle-*.svg` haben die Kacheln vom Vormittag des
-18.12.2026 bis zum Nachmittag getragen. Sie sind seither **nicht mehr
-eingebunden**, aber noch da - falls die Fotos wieder wegsollen. Das
-Skript rechnet je Kachel ein SVG aus siebzehn Baendern: der Flaeche
-zwischen zwei Sinuskurven, mit schmalem hellem Kamm oben und Abfall nach
-unten, jedes vierte ein Schatten statt eines Kamms.
+`wellen.py` und `img/welle-*.svg` haben die Kacheln am Vormittag des
+18.12.2026 getragen: je Kachel ein gerechnetes SVG aus siebzehn
+Baendern. Sie sind am selben Tag den beiden mitgebrachten Fotos
+gewichen und geloescht. In der Git-Geschichte liegen sie noch.
+
+Ebenso `muster.py` und `img/linienmuster.svg` - das Linienmuster soll
+auf dieser Seite nicht wieder vorkommen.
