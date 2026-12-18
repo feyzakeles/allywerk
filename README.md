@@ -204,7 +204,14 @@ Vorher standen an dieser Stelle acht Zeilen zum Aufklappen, davor ein
 Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
 dem Finger – genau darüber kam die Beschwerde. Mit den Karten klappt
 nichts mehr. Dabei sind rund 150 Zeilen totes CSS weggefallen, darunter
-die letzte Verwendung von `img/linienmuster.svg`.
+die letzte Verwendung des Linienmusters.
+
+**Das Linienmuster ist weg, und zwar für immer.** Feyza hat es am
+17.12.2026 aus dem Kopfbereich genommen, mit der Ansage, es nicht wieder
+zu verwenden. Mit der Kachelwand ist am 18.12. die letzte Verwendung
+gefallen; `img/linienmuster.svg` (86 KB) und `bauskripte/muster.py` sind
+gelöscht. Wer es wiederhaben will, holt es aus der Geschichte – und
+fragt vorher nach.
 
 ## Kopf, Kapsel und Menü
 
