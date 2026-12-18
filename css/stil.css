@@ -1578,27 +1578,49 @@ footer strong{color:var(--ink)}
 }
 @media (min-width:46rem){ .kachelwand{grid-template-columns:1fr 1fr} }
 @media (min-width:68rem){ .kachelwand{grid-template-columns:repeat(3,1fr);gap:1.5rem} }
+/* Mehr Luft ueber der Ueberschrift als in den uebrigen Abschnitten:
+   Die schwebende Kapsel steht fest im Fenster und laege sonst auf der
+   ersten Zeile, sobald man den Abschnitt anfaehrt. */
+.abschnitt--kacheln{padding-top:calc(var(--luft) + 2.5rem)}
 #expertise{scroll-margin-top:1.5rem}
 
 /* Die Kachel. isolation:isolate macht sie zum einzigen positionierten
    Vorfahren, damit der Verweis mit inset:0 wirklich die Kachel überzieht
    und nicht den Text darin - diese Falle hatte ein früheres Raster
    schon einmal. */
+/* Hochformat statt flacher Streifen: vier zu fuenf, auf breiten
+   Schirmen fuenf zu sechs. Das Seitenverhaeltnis gibt die Hoehe vor,
+   die Mindesthoehe faengt den Fall ab, dass eine Kachel sehr schmal
+   wird - dann waere sie sonst auch sehr niedrig.
+
+   Kein height:100% mehr: Das haette das Seitenverhaeltnis ueberstimmt.
+   Gleich hoch werden die Kacheln einer Reihe trotzdem, weil das Raster
+   die Zeilen angleicht (grid-auto-rows:1fr oben) und sie sich darin
+   strecken. */
 .kachel{
   position:relative;isolation:isolate;overflow:hidden;
-  border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);
-  min-height:13.75rem;height:100%;
+  border:1px solid rgba(255,255,255,.12);border-radius:1.5rem;
+  aspect-ratio:4 / 5;min-height:21.25rem;
   display:flex;flex-direction:column;justify-content:space-between;
   padding:1.5rem;
   color:#fff;
   transition:translate .3s ease,box-shadow .3s ease;
 }
-@media (min-width:68rem){ .kachel{min-height:15.625rem;padding:2rem} }
-/* Flache Fenster - ein 1366x768-Laptop hat nach Browserleiste und Kopf
-   keine 600 px mehr. Dort darf die Kachel niedriger sein, damit beide
-   Reihen ins Bild passen, statt dass die zweite unten abgeschnitten
-   anfaengt. */
-@media (max-height:52rem){ .kachel{min-height:12.5rem;padding:1.5rem} }
+@media (min-width:68rem){ .kachel{padding:1.75rem} }
+@media (min-width:80rem){ .kachel{aspect-ratio:5 / 6} }
+/* Eine Spalte - Telefon und Tablet im Hochformat. Hier faellt das
+   Seitenverhaeltnis weg: Die Kachel ist so breit wie die Bahn, und
+   4:5 davon waere ueber 60 rem hoch - man scrollte an einer einzigen
+   vorbei. Stattdessen eine Mindesthoehe, der Rest kommt vom Text.
+   (max-height statt dessen waere falsch: Das Verhaeltnis zieht dann
+   die Breite mit herunter, und die Kachel steht schmal in der Bahn.) */
+@media (max-width:45.99rem){ .kachel{aspect-ratio:auto;min-height:22rem} }
+
+/* Eine fruehere Fassung machte die Kacheln auf flachen Fenstern
+   quadratisch, damit beide Reihen auf einen 1366x768-Laptop passen.
+   Das ist mit dem Hochformat nicht mehr zu haben: Zwei Reihen à 4:5
+   sind dort hoeher als das Fenster. Die Form geht vor, gescrollt wird
+   ohnehin. */
 
 /* Zwei Lagen vor dem Text. Erstens das Bild: zwei Fotos, sechs
    Kacheln - die Abwechslung kommt aus Spiegeln, Drehen und
@@ -1661,15 +1683,30 @@ footer strong{color:var(--ink)}
 }
 @media (max-width:47.99rem){ .kachel__schleier::after{display:none} }
 
-/* Die Ziffer steht im Fluss, nicht absolut: justify-content schiebt
-   sie und den Textblock auseinander, und die Polsterung gilt fuer
-   beide gleich. Vorher stand sie mit eigenen Werten obendrauf und
-   musste bei jeder Aenderung der Polsterung nachgezogen werden. */
+/* Ziffer links, Pfeil rechts, beide im Fluss: justify-content schiebt
+   diese Zeile und den Textblock auseinander, und die Polsterung gilt
+   fuer alle gleich. Vorher stand die Ziffer mit eigenen Werten
+   obendrauf und musste bei jeder Aenderung der Polsterung nachgezogen
+   werden. */
+.kachel__kopf{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+/* Der Pfeil sagt dasselbe wie der Verweis darunter und traegt deshalb
+   aria-hidden - zweimal "Webdesign, Link" waere nur Laerm. */
+.kachel__pfeil{
+  display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;
+  border:1px solid rgba(255,255,255,.34);background:rgba(9,6,15,.42);
+  transition:background-color .3s ease,border-color .3s ease;
+}
+.kachel__pfeil svg{width:1rem;height:1rem;stroke:#fff;fill:none;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kachel:hover .kachel__pfeil{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}
 .kachel__zahl{
-  align-self:flex-start;
   font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.08em;
-  color:#fff;padding:.22rem .55rem;border-radius:999px;
-  border:1px solid rgba(255,255,255,.52);background:rgba(9,6,15,.62);
+  color:#fff;padding:.3rem .7rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,.52);background:rgba(9,6,15,.52);
+  /* Glas: Der Grund dahinter wird weichgezeichnet statt zugedeckt.
+     Wer backdrop-filter nicht kann, behaelt die deckende Flaeche -
+     der Kontrast haengt an ihr, nicht an der Unschaerfe. */
+  backdrop-filter:blur(6px);
   transition:color .3s ease,border-color .3s ease,background-color .3s ease;
 }
 /* Helleres Mint als der Akzentrahmen: Die Beschriftung steht weiter

@@ -176,17 +176,42 @@ links, waren es gemessene 403 px. Der Ablauf weiter unten behält seine
 Leiste (`.leiste` / `.leiste__fest`, 544 px Weg) – dort läuft eine
 Liste durch, kein Raster, und der Zähler daneben braucht den Platz.
 
-**Alle Kacheln einer Reihe sind gleich hoch.** `grid-auto-rows:1fr`
-plus `height:100%`; ohne das richtete sich jede nach ihrem eigenen Text
-und die mittlere rutschte nach oben weg. Gemessen bei 1366×768,
-1440×900 und 1920×1080: 249/249/249 in beiden Reihen. Drei Spalten ab
-68 rem, zwei ab 46 rem, darunter eine. Auf flachen Fenstern (unter
-52 rem Höhe) wird die Kachel niedriger und die Polsterung knapper,
-damit beide Reihen ins Bild passen.
+**Hochformat, nicht flache Streifen.** `aspect-ratio: 4/5`, ab 80 rem
+Breite `5/6`; `min-height: 21.25rem` fängt den Fall ab, dass eine
+Kachel sehr schmal wird – dann wäre sie sonst auch sehr niedrig.
+Gemessen: 343×411 bei 1366×768, 1440×900, 1600×1000 und 1920×1080;
+470×588 bei 1024×768. Alle Kacheln einer Reihe sind auf den Pixel
+gleich hoch, weil das Raster die Zeilen angleicht
+(`grid-auto-rows:1fr`) und sie sich darin strecken.
+
+Kein `height:100%` auf der Kachel – das hätte das Seitenverhältnis
+überstimmt. Drei Spalten ab 68 rem, zwei ab 46 rem, darunter eine. In
+einer Spalte fällt das Verhältnis weg: Die Kachel ist dann so breit wie
+die Bahn, und 4:5 davon wäre über 60 rem hoch – man scrollte an einer
+einzigen vorbei. Dort steht stattdessen `min-height: 22rem`. (Eine
+`max-height` wäre falsch gewesen: Das Verhältnis zieht dann die Breite
+mit herunter, und die Kachel steht schmal in der Bahn. Gemessen, dann
+geändert.)
+
+**Zwei Reihen passen auf einem 1366×768-Laptop nicht mehr in ein
+Fenster** – 846 px Raster gegen 681 px Fensterhöhe. Eine frühere
+Fassung machte die Kacheln auf flachen Fenstern quadratisch, damit es
+aufgeht. Mit dem Hochformat ist das nicht zu haben; die Form geht vor,
+gescrollt wird ohnehin.
 
 `#expertise` trägt `scroll-margin-top:1.5rem`. Das kommt zu den 5,5 rem
-`scroll-padding-top` hinzu – zusammen 7 rem, damit die schwebende
-Kapsel die erste Reihe bei einem Sprung auf den Anker nicht verdeckt.
+`scroll-padding-top` hinzu – zusammen 7 rem. Dazu 2,5 rem mehr
+Polsterung oben als in den übrigen Abschnitten
+(`.abschnitt--kacheln`), damit die schwebende Kapsel nicht auf der
+Überschrift liegt. Nachgemessen beim Sprung auf den Anker: Überschrift
+bei 320 px, Kapsel endet bei 59 px.
+
+**Die Ziffer ist eine Glas-Pille**, oben links, daneben rechts ein
+Pfeil nach außen. Beide tragen `aria-hidden`: Das `<ol>` zählt schon,
+und zweimal „Webdesign, Link" wäre nur Lärm. Der `backdrop-filter`
+zeichnet den Grund hinter der Pille weich; wer ihn nicht kann, behält
+die deckende Fläche – der Kontrast hängt an ihr, nicht an der
+Unschärfe.
 
 **Die Kacheln.** Zwei Fotos, sechs Flächen. Feyza hat am 18.12.2026
 zwei Texturen mitgebracht – ein körniges Flieder (A) und einen weichen
@@ -279,12 +304,12 @@ Ziffer dabei ausgespart (ihr heller Rand ist keine Schrift):
 
 | | Titel | Zeile | Ziffer | Beschriftung |
 |---|---|---|---|---|
-| 01 Webdesign | 18,77:1 | 19,27:1 | 18,46:1 | – |
-| 02 Barrierefreiheit | 17,99:1 | 18,80:1 | 12,77:1 | – |
-| 03 App-Entwicklung | 19,43:1 | 19,56:1 | 17,19:1 | – |
-| 04 KI & Automatisierung | 18,67:1 | 18,98:1 | 19,42:1 | – |
-| 05 Social Media | 19,13:1 | 19,46:1 | 15,93:1 | – |
-| 06 Kurzcheck | 17,46:1 | 18,28:1 | 16,68:1 | 12,50:1 |
+| 01 Webdesign | 19,43:1 | 19,48:1 | 18,48:1 | – |
+| 02 Barrierefreiheit | 19,03:1 | 19,18:1 | 10,21:1 | – |
+| 03 App-Entwicklung | 19,49:1 | 19,61:1 | 15,72:1 | – |
+| 04 KI & Automatisierung | 18,87:1 | 19,02:1 | 19,45:1 | – |
+| 05 Social Media | 19,46:1 | 19,45:1 | 14,05:1 | – |
+| 06 Kurzcheck | 19,17:1 | 19,28:1 | 11,70:1 | 14,14:1 |
 
 Der Verweis überzieht die ganze Kachel (WCAG 2.5.8), der Fokusrahmen
 legt sich um die Kachel, nicht um das Wort. Bewegt wird nichts außer

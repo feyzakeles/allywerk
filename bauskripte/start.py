@@ -20,10 +20,6 @@ import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bauen import fuss
 
-EINSTIEG = ('F&uuml;nf Leistungen, die wir selbst erbringen &ndash; vom ersten Entwurf '
-            'bis zum Beitrag im Feed. Dazu der Kurzcheck, kostenlos und ohne Anmeldung. '
-            'Was zu einer Website sonst noch geh&ouml;rt, steht auf der Seite dahinter.')
-
 # (Nummer, Kuerzel, Titel, Ziel, Zeile, Beschriftung oder None)
 KACHELN = [
  ('01', 'webdesign', 'Webdesign', 'webdesign/',
@@ -42,8 +38,7 @@ KACHELN = [
   'Mit Alternativtext und Untertiteln.',
   None),
  ('06', 'check', 'Kurzcheck', 'barrierefreiheit/#kurzcheck',
-  'Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen &ndash; '
-  'unabh&auml;ngig von einem kompletten Relaunch.',
+  'Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen.',
   'Sonder-Service <span aria-hidden="true">&middot;</span> kostenlos'),
 ]
 
@@ -55,7 +50,12 @@ KACHELN = [
 KACHEL = '''          <li class="kachel kachel--%(ton)s">
             <span class="kachel__bild" aria-hidden="true"></span>
             <span class="kachel__schleier" aria-hidden="true"></span>
-            <span class="kachel__zahl" aria-hidden="true">%(nr)s</span>
+            <div class="kachel__kopf">
+              <span class="kachel__zahl" aria-hidden="true">%(nr)s</span>
+              <span class="kachel__pfeil" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+              </span>
+            </div>
             <div class="kachel__fuss">
 %(marke)s              <h3 class="kachel__titel"><a href="%(ziel)s">%(titel)s</a></h3>
               <p class="kachel__zeile">%(zeile)s</p>
@@ -70,19 +70,17 @@ def kachel(nr, ton, titel, ziel, zeile, marke):
                          marke=(MARKE % marke) if marke else '')
 
 
-ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="expertise" aria-labelledby="t-expertise">
+ABSCHNITT = '''<section class="abschnitt abschnitt--tint abschnitt--kacheln" id="expertise" aria-labelledby="t-expertise">
     <div class="bahn">
       <!-- Ueberschrift ueber der ganzen Breite, darunter das Raster:
            drei Spalten ab 68 rem, zwei ab 46 rem, darunter eine. Alle
-           Kacheln einer Reihe sind gleich hoch (grid-auto-rows). Nichts
-           hier klappt auf oder zu - eine fruehere Fassung tat das und
-           liess beim Scrollen den Boden wandern. -->
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">Expertise</span>
-          <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
-        </div>
-        <p>%(einstieg)s</p>
+           Kacheln einer Reihe sind gleich hoch (grid-auto-rows), und
+           jede ist hoeher als breit (aspect-ratio). Nichts hier klappt
+           auf oder zu - eine fruehere Fassung tat das und liess beim
+           Scrollen den Boden wandern. -->
+      <div class="kopfzeile">
+        <span class="augenbraue">Expertise</span>
+        <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
       </div>
 
       <ol class="kachelwand">
@@ -95,8 +93,7 @@ ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="expertise" aria-la
 p = 'index.html'
 s = io.open(p, encoding='utf-8').read()
 
-neu = ABSCHNITT % dict(einstieg=EINSTIEG,
-                       kacheln='\n'.join(kachel(*k) for k in KACHELN))
+neu = ABSCHNITT % dict(kacheln='\n'.join(kachel(*k) for k in KACHELN))
 alt = re.search(r'<section class="abschnitt[^"]*" id="expertise".*?\n  </section>',
                 s, re.S).group(0)
 s = s.replace(alt, neu)
