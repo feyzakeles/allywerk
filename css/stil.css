@@ -201,26 +201,33 @@ img,svg{max-width:100%}
 .nur-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
   overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-.kopf{background:var(--grund);border-bottom:1px solid var(--rahmen)}
-.js-menue .kopf{position:sticky;top:0;z-index:40}
+/* ---------- Kein Balken hinter dem Kopf, auf keiner Seite ----------
+   Weder Fläche noch Strich darunter. Auf der Startseite war das seit
+   dem 17.12.2026 so; seit dem 19.12. gilt es überall.
 
-/* ---------- Startseite: kein Balken hinter dem Kopf ----------
-   Nur dort, wo ein Kopfbereich darunterliegt (`:has(.hero)`). Der Kopf
-   wird fest positioniert und durchsichtig, die Tafel fängt oben an und
-   läuft hinter ihm durch; ihre obere Polsterung wächst um die Kopfhöhe,
-   damit die Augenbraue nicht darunter verschwindet.
+   Dazu gehört zwingend, dass der Kopf auf den Unterseiten **nicht
+   mehr klebt**. Durchsichtig und klebend zugleich ginge nicht: Dort
+   steht dunkler Text auf hellem Grund, und die Zeilen liefen beim
+   Scrollen unsichtbar hinter der Marke durch. Jetzt scrollt der Kopf
+   einfach mit weg. Zurück nach oben kommt man mit dem Knopf unten
+   rechts, den jede Seite hat.
 
-   Auf den Unterseiten bleibt alles, wie es war: Dort steht heller Text
-   auf hellem Grund, und ein durchsichtiger Kopf ließe die Zeilen beim
-   Scrollen unsichtbar dahinter durchlaufen.
+   position:relative mit z-index bleibt: Das Menü ist ein Kind des
+   Kopfes und braucht dessen Stapelkontext (siehe `kopf--menue`). */
+.kopf{background:transparent;border-bottom:0}
+.js-menue .kopf{position:relative;z-index:40}
 
-   Der Kopf bleibt auch beim Scrollen durchsichtig. Umgeschaltet werden
-   nur die Farben: `kopf--fest` setzt js/navigation.js, sobald man am
-   Kopfbereich vorbei ist – ohne das wäre die Marke ab dem zweiten
-   Bildschirm weiß auf Weiß. */
+/* ---------- Startseite: der Kopf schwebt über der Tafel ----------
+   Dort liegt ein dunkler Kopfbereich darunter (`:has(.hero)`). Der Kopf
+   wird fest positioniert, die Tafel fängt oben an und läuft hinter ihm
+   durch; ihre obere Polsterung wächst um die Kopfhöhe, damit die
+   Augenbraue nicht darunter verschwindet.
+
+   Umgeschaltet werden nur die Farben: `kopf--fest` setzt
+   js/navigation.js, sobald man am Kopfbereich vorbei ist – ohne das
+   wäre die Marke ab dem zweiten Bildschirm weiß auf Weiß. */
 body:has(.hero) .kopf{
   position:fixed;top:0;left:0;right:0;
-  background:transparent;border-bottom:0;
 }
 body:has(.hero) .hero__tafel{
   /* 7 bis 8,5 rem oben: Die schwebende Kapsel steht fest im Fenster

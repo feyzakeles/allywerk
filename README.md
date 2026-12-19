@@ -447,6 +447,29 @@ Mitte, der Aufruf „Website prüfen lassen" rechts. In der Kapsel stehen
 der Menüknopf, ein Umschalter für hell und dunkel und der Scrollstand in
 Prozent. Vorbild ist agentur-pacemaker.de.
 
+**Kein Balken hinter dem Kopf, auf keiner Seite.** Weder Fläche noch
+Strich darunter. Auf der Startseite war das seit dem 17.12.2026 so;
+seit dem 19.12. gilt es überall. An den Farben ändert sich dabei
+nichts: `.kopf` trug `background: var(--grund)`, und das ist dieselbe
+Farbe wie der Seitengrund – weg ist nur die Haarlinie.
+
+Dazu gehört zwingend, dass der Kopf auf den Unterseiten **nicht mehr
+klebt**. Durchsichtig und klebend zugleich ginge nicht: Dort steht
+dunkler Text auf hellem Grund, und die Zeilen liefen beim Scrollen
+unsichtbar hinter der Marke durch. Jetzt scrollt der Kopf einfach mit
+weg.
+
+**Das kostet etwas:** Weiter unten auf einer langen Seite ist der
+Menüknopf nicht mehr da. Zurück nach oben kommt man mit dem Knopf unten
+rechts, den jede Seite hat, und die Fußzeile trägt die wichtigsten
+Adressen. Wer den Menüknopf dauerhaft sichtbar haben will, müsste statt
+des ganzen Kopfes nur die Kapsel kleben lassen – dann aber mit dem
+bekannten Preis, dass sie über fremdem Text liegt.
+
+Auf der Startseite bleibt der Kopf fest stehen: Dort liegt ein dunkler
+Kopfbereich darunter, der Text beginnt erst darunter, und `kopf--fest`
+schaltet die Farben um, sobald man an der Tafel vorbei ist.
+
 Hinter dem Menüknopf liegt kein Klappfeld mehr, sondern eine
 Vollbildfläche: **eine Spalte, zentriert, höchstens 34 rem breit.** Unter
 der Überschrift „Leistungen“ stehen fünf Einträge mit Symbol, Namen und
