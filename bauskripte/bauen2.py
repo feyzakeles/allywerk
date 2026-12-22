@@ -1,12 +1,26 @@
 # -*- coding: utf-8 -*-
 import io, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bauen import kopf_ersetzen, fuss, schluss, OBEN
+from bauen import kopf_ersetzen, fuss, OBEN
 
 # Die Übersichtsseite /leistungen/ gibt es seit dem 18.12.2026 nicht
 # mehr; ihre Aufgabe übernimmt die Leistungsliste auf der Startseite.
 # Unter /leistungen/ steht nur noch eine Weiterleitung, von Hand
 # gepflegt. Alles, was früher hier stand, baute diese eine Seite.
+
+
+MUSTER_TAFEL = re.compile(r'\n*  <section class="schluss".*?\n  </section>\n*', re.S)
+
+
+def ohne_tafel(s):
+    """Die Kontakttafel herausnehmen, falls sie noch dasteht.
+
+       Sie ist am 22.12.2026 auf Feyzas Wunsch weggefallen. Die zehn
+       Leistungsseiten werden ohnehin neu gebaut; index.html, /ueber/,
+       /kontakt/ und die beiden Rechtsseiten nicht - dort muss sie
+       herausgeschnitten werden. Laeuft ins Leere, sobald sie weg ist,
+       und kann deshalb bei jedem Lauf mitlaufen."""
+    return MUSTER_TAFEL.sub('\n\n', s, count=1)
 
 
 def nachruesten(s):
@@ -28,9 +42,8 @@ for ordner in ['ueber', 'kontakt']:
     s = io.open(p, encoding='utf-8').read()
     s = kopf_ersetzen(s, '../')
     s = nachruesten(s)
+    s = ohne_tafel(s)
     s = re.sub(r'<footer[^>]*>.*?</footer>', lambda m: fuss('../'), s, count=1, flags=re.S)
-    if ordner != 'kontakt' and 't-schluss' not in s:
-        s = s.replace('\n</main>', '\n\n' + schluss('../') + '\n\n</main>')
     io.open(p, 'w', encoding='utf-8').write(s)
     print('aktualisiert: /%s/' % ordner)
 
@@ -40,19 +53,14 @@ for ordner in ['ueber', 'kontakt']:
 # gepflegt und ohne Kopf, Fuss und Schlussblock.
 UEBRIGE = {'index.html': '',
            'impressum.html': './', 'datenschutz.html': './'}
-# Keine Kontakttafel bekommen: die Startseite (hat ihre eigene, mit der
-# Mailto-Adresse), /kontakt/ (wäre ein Verweis auf sich selbst) und die
-# beiden Rechtsseiten – dort ist ein Verkaufsaufruf fehl am Platz.
-OHNE_TAFEL = {'index.html', 'impressum.html', 'datenschutz.html'}
 for datei, pre in UEBRIGE.items():
     s = io.open(datei, encoding='utf-8').read()
     s = kopf_ersetzen(s, pre)
     s = nachruesten(s)
+    s = ohne_tafel(s)
     # Auch der Fuss, nicht nur der Kopf. Bis zum 22.12.2026 stand hier
     # nur kopf_ersetzen - Impressum und Datenschutz trugen deshalb noch
     # den alten Fuss, waehrend ihn alle anderen Seiten schon neu hatten.
     s = re.sub(r'<footer[^>]*>.*?</footer>', lambda m: fuss(pre), s, count=1, flags=re.S)
-    if datei not in OHNE_TAFEL and 't-schluss' not in s:
-        s = s.replace('\n</main>', '\n\n' + schluss(pre) + '\n\n</main>')
     io.open(datei, 'w', encoding='utf-8').write(s)
     print('aktualisiert: %s' % datei)

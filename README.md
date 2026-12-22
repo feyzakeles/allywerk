@@ -240,12 +240,21 @@ erlaubt; verboten wären nur Verzögerungen zwischen 1 und 20 Sekunden.
 Löschen wäre einfacher gewesen, hätte aber vorhandene Verweise und
 Google-Treffer ins Leere laufen lassen.
 
-**Jede Inhaltsseite endet mit derselben Kontakttafel** („Reden wir über
-Ihre Website“). Drei Ausnahmen: `/kontakt/` (wäre ein Verweis auf sich
-selbst), die Startseite (hat ihre eigene Tafel mit der Mailto-Adresse)
-und die beiden Rechtsseiten – ein Verkaufsaufruf unter Impressum und
-Datenschutzerklärung ist fehl am Platz. Gesteuert über `OHNE_TAFEL` in
-`bauskripte/bauen2.py`.
+**Die Kontakttafel ist weg.** Bis zum 22.12.2026 endete jede
+Inhaltsseite mit „Reden wir über Ihre Website“, einer violetten Tafel
+zwischen dem letzten Abschnitt und dem Fuß. Der Fuß trägt den Aufruf
+jetzt selbst („Kurzcheck starten“), und zwei Aufrufe direkt
+untereinander sind einer zu viel.
+
+`bauskripte/bauen2.py` **entfernt** sie seither statt sie anzuhängen
+(`ohne_tafel()`): Die zehn Leistungsseiten werden ohnehin neu gebaut,
+`index.html`, `/ueber/`, `/kontakt/` und die beiden Rechtsseiten nicht.
+Der Ausdruck läuft ins Leere, sobald sie weg ist, und kann deshalb bei
+jedem Lauf mitlaufen. `schluss()` und `OHNE_TAFEL` gibt es nicht mehr.
+
+Eine Folge davon: **Die Mailadresse steht nicht mehr auf der
+Startseite.** Sie stand in deren eigener Tafel. Zu finden ist sie jetzt
+auf `/kontakt/`, im Impressum und in der Datenschutzerklärung.
 
 ## Das Kachelraster der Leistungen
 
@@ -898,11 +907,17 @@ Gemessen auf `/app/`:
 `padding-block:.15rem` auf 24,8 px. Kein waagerechter Überlauf bei
 390 px; dort steht alles in einer Spalte.
 
-**Nicht mehr im Fuß:** LinkedIn, Portfolio und die Mailadresse. Sie
-standen bis zum 22.12.2026 dort und sind in der Vorlage nicht
-vorgesehen. Die Mailadresse steht weiter auf `/kontakt/` und in der
-Kontakttafel der Startseite; LinkedIn und Portfolio stehen sonst
-nirgends mehr auf der Website.
+**LinkedIn steht unter dem Satz** (`.fuss__anderswo`), als Zeichen mit
+Text daneben – das Zeichen trägt `aria-hidden`, weil der Text dasselbe
+sagt. 164×32 px, Kontrast 5,79:1 hell und 8,09:1 dunkel.
+
+**Das Portfolio ist von der ganzen Website verschwunden**, auf Feyzas
+Wunsch vom 22.12.2026: aus dem Fuß, aus der Kontaktliste auf
+`/kontakt/` und aus deren beiden Beschreibungen im `<head>`.
+
+**Die Mailadresse ist nicht im Fuß.** Sie steht auf `/kontakt/`, im
+Impressum und in der Datenschutzerklärung – seit dem Wegfall der
+Kontakttafel aber nicht mehr auf der Startseite.
 
 ## Statistik: Google Tag Manager, nur mit Einwilligung
 

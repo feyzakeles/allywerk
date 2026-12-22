@@ -249,7 +249,7 @@ if 'id="fragen"' in s:
                       s, re.S).group(0)
     s = s.replace(alt_f, fragen)
 else:
-    s = s.replace('  <section class="schluss"', fragen + '\n\n  <section class="schluss"', 1)
+    s = s.replace('  <div class="nach-oben">', fragen + '\n\n  <div class="nach-oben">', 1)
 
 # Ohne dieses Skript bleibt alles lesbar - deshalb steht es unten und
 # traegt defer, wie die uebrigen.

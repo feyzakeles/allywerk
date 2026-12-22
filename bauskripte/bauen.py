@@ -56,19 +56,13 @@ OBEN = """  <div class="nach-oben">
     </a>
   </div>"""
 
-def schluss(pre):
-    return '''  <section class="schluss" aria-labelledby="t-schluss">
-    <div class="bahn">
-      <div class="schluss__tafel">
-        <h2 id="t-schluss">Reden wir &uuml;ber Ihre Website</h2>
-        <p>Schicken Sie uns die Adresse und was Sie besch&auml;ftigt. Wir sehen kurz nach und melden uns mit einer ehrlichen Einsch&auml;tzung &ndash; auch dann, wenn eine Pr&uuml;fung bei Ihnen gerade nichts bringt.</p>
-        <p class="knopfzeile knopfzeile--mitte">
-          <a class="knopf knopf--voll" href="%(pre)skontakt/">Kontakt aufnehmen</a>
-          <a class="knopf knopf--hell" href="%(pre)sbarrierefreiheit/#kurzcheck">Kurzcheck starten</a>
-        </p>
-      </div>
-    </div>
-  </section>''' % dict(pre=pre)
+# Die Kontakttafel "Reden wir ueber Ihre Website" stand bis zum
+# 22.12.2026 zwischen dem letzten Abschnitt und dem Fuss. Sie ist auf
+# Feyzas Wunsch weg: Der Fuss traegt den Aufruf jetzt selbst
+# ("Kurzcheck starten"), und zwei Aufrufe direkt untereinander sind
+# einer zu viel. bauen2.py nimmt sie auch aus den Seiten heraus, die
+# nicht neu gebaut werden.
+
 
 # Der Fuss, nach einer Vorlage von Feyza vom 22.12.2026: ueber die
 # ganze Breite, zwei weiche Verlaeufe ueber dem Fliederton, links das
@@ -96,6 +90,12 @@ def fuss(pre):
         </a>
         <p class="fuss__claim">
           Barrierefreies Webdesign, Pr&uuml;fung nach WCAG 2.2 AA und Auffindbarkeit aus K&ouml;ln.
+        </p>
+        <p class="fuss__anderswo">
+          <a href="https://www.linkedin.com/company/allywerk">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
+            <span>Allywerk bei LinkedIn</span>
+          </a>
         </p>
       </div>
 
@@ -346,8 +346,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 %(inhalt)s
 
-%(schluss)s
-
 %(oben)s
 
 </main>
@@ -360,7 +358,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 %(extra)s</body>
 </html>
 ''' % dict(titel=titel, besch=besch, ordner=ordner, p=pre, banner=banner,
-           kopf=kopf(pre), inhalt=inhalt, schluss=schluss(pre), fuss=fuss(pre),
+           kopf=kopf(pre), inhalt=inhalt, fuss=fuss(pre),
            oben=OBEN,
            extra=''.join('<script src="%sjs/%s" defer></script>\n' % (pre, d)
                          for d in skripte))

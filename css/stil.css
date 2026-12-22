@@ -1256,14 +1256,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 /* Randlos wie der Hero. Seit der Kopfbereich die volle Breite nimmt, wäre
    die Kontakttafel sonst die einzige abgerundete Karte im Raster – oben und
    unten dieselbe Fläche schließt die Seite. Begrenzt wird nur der Inhalt. */
-.schluss{padding-block:0}
-.schluss > .bahn{max-width:none;padding-inline:0}
-.schluss__tafel{background:var(--verlauf);color:#fff;
-  padding-block:clamp(3rem,7vw,5.5rem);text-align:center;position:relative;overflow:hidden}
-.schluss__tafel > *{max-width:var(--breite);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
-.schluss__tafel h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;letter-spacing:-.025em;
-  margin-bottom:1.1rem}
-.schluss__tafel p{color:var(--auf-violett-soft);max-width:calc(52ch + 2 * clamp(1rem,4vw,2rem));margin:0 auto 2.2rem}
+
 .kontaktliste{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2rem;
   list-style:none;margin:2rem 0 0;padding:1.75rem 0 0;border-top:1px solid rgba(255,255,255,.26)}
 .kontaktliste li{display:grid;gap:.15rem;text-align:left}
@@ -1382,6 +1375,21 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   line-height:1.55;
   color:var(--ink-soft);
 }
+
+/* LinkedIn unter dem Satz. Das Zeichen traegt keine eigene Bedeutung -
+   der Text daneben sagt dasselbe -, deshalb aria-hidden. Polster oben
+   und unten, damit das Ziel ueber 24 px kommt (2.5.8). */
+.fuss__anderswo{margin-top:.9rem;font-size:.92rem}
+.fuss__anderswo a{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding-block:.25rem;
+  color:var(--ink-soft);text-decoration:none;
+}
+.fuss__anderswo a:hover{color:var(--ink);text-decoration:underline;
+  text-underline-offset:3px}
+.fuss__anderswo svg{width:1.15rem;height:1.15rem;flex:none;
+  stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
 
 .fuss__spalte h2,
 .fuss__cta h2{
