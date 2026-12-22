@@ -48,6 +48,10 @@ for datei, pre in UEBRIGE.items():
     s = io.open(datei, encoding='utf-8').read()
     s = kopf_ersetzen(s, pre)
     s = nachruesten(s)
+    # Auch der Fuss, nicht nur der Kopf. Bis zum 22.12.2026 stand hier
+    # nur kopf_ersetzen - Impressum und Datenschutz trugen deshalb noch
+    # den alten Fuss, waehrend ihn alle anderen Seiten schon neu hatten.
+    s = re.sub(r'<footer>.*?</footer>', lambda m: fuss(pre), s, count=1, flags=re.S)
     if datei not in OHNE_TAFEL and 't-schluss' not in s:
         s = s.replace('\n</main>', '\n\n' + schluss(pre) + '\n\n</main>')
     io.open(datei, 'w', encoding='utf-8').write(s)

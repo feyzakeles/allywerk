@@ -70,49 +70,103 @@ def schluss(pre):
     </div>
   </section>''' % dict(pre=pre)
 
+# Der Fuss als Tafel, nach einem Entwurf, den Feyza am 22.12.2026
+# mitgebracht hat (dribbble.com/shots/27224601): links das Emblem mit
+# einem Satz, in der Mitte zwei Spalten, rechts der Aufruf. Darunter
+# ein Strich und die Rechtszeile.
+#
+# Das Emblem ist der .lm-Pfad aus img/logo.svg, also genau dieselbe
+# Form wie im Kopf - nur ohne den Schriftzug daneben. Eigener viewBox
+# (130 116 325 168, gemessen ueber getBBox), weil der des ganzen Logos
+# auch den Schriftzug umfasst und das Emblem darin winzig stuende.
+#
+# Kein Anmeldefeld fuer einen Rundbrief. Im Entwurf steht dort eines;
+# Allywerk verschickt keinen, und ein Feld, das nichts tut, ist
+# schlimmer als keines. An seiner Stelle steht, was es wirklich gibt:
+# der Weg zum Kontakt und die Adresse zum Hineinschreiben.
+EMBLEM = ('<svg class="emblem" viewBox="130 116 325 168" aria-hidden="true" '
+          'focusable="false" xmlns="http://www.w3.org/2000/svg">'
+          '<path d="M138.51,152.42c-4.85-12.43,33.41-28.76,40.58-30.85,14.16-4.14,29.84-4.16,43.31,1.88,21.78,9.76,34.09,33.11,41.19,55.9,7.1,22.79,10.82,47.04,22.89,67.63.64,1.09,1.48,2.29,2.75,2.4,1.79.16,2.87-1.88,3.44-3.58,10.47-31.04,15.41-64.49,32.55-92.4,2.76-4.49,7.65-9.38,12.46-7.23,1.89.85,3.17,2.63,4.29,4.37,17.55,27.31,18.22,62.69,34.89,90.54,1.22,2.03,2.8,4.21,5.15,4.52,3.24.44,5.65-2.83,7.15-5.73,17.16-33.19,17.23-73.19,34.4-106.38,2.56-4.94,5.66-9.88,10.43-12.76,4.77-2.87,11.58-3.02,15.4,1.03,4.82,5.12,2.64,13.37.18,19.96-14.57,38.93-29.14,77.85-43.71,116.78-3.2,8.56-7.6,18.24-16.45,20.52-8.16,2.1-16.42-3.3-21.94-9.67-18.62-21.5-18.47-53.02-28.69-79.56-.58-1.49-1.41-3.18-2.99-3.49-2.04-.41-3.62,1.73-4.53,3.6-6.85,14.15-9,30.03-12.84,45.28-3.83,15.25-9.98,30.85-22.37,40.53-5.21,4.06-12.3,6.94-18.36,4.32-4.1-1.78-6.83-5.69-9-9.59-11.21-20.13-13.08-43.96-19.73-66.01-1.09-3.61-2.42-7.35-5.26-9.82-5.73-5-13.87-2.58-20.38-.84-10.39,2.78-20.86,4.15-31.39,6.12-9.17,1.72-18.45,4.61-25.49,10.74-7.03,6.13-11.32,16.13-8.55,25.03,2.75,8.83,11.47,14.45,20.21,17.5,10.83,3.78,23.63,4.49,33.08-1.99,7.15-4.9,11.26-13.06,17.14-19.44,1.2-1.3,2.54-2.57,4.23-3.06,4.72-1.39,8.84,3.77,10.03,8.54,2.87,11.54-2.5,24.11-11.5,31.88-9,7.77-21.04,11.27-32.91,12.08-18.62,1.27-38.25-4.12-51.47-17.29s-18.54-34.7-10.2-51.39c7.57-15.14,24.16-23.64,40.53-27.91,16.37-4.27,33.54-5.35,49.55-10.83,2.22-.76,4.51-1.66,6.07-3.41,3.7-4.14,1.73-10.79-1.49-15.31-6.6-9.27-17.6-15.05-28.94-16.08-11.34-1.02-22.88,2.51-32.23,9-4.27,2.97-8.16,6.56-12.86,8.8-4.7,2.24-10.61,2.89-14.89-.06-1.95-1.35-3.15-2.78-3.74-4.27Z"/></svg>')
+
+
 def fuss(pre):
     return '''<footer>
   <div class="bahn">
-    <div class="fuss-raster">
-      <nav class="fuss-spalte" aria-labelledby="f-seite">
-        <h2 id="f-seite">Seite</h2>
-        <ul>
-          <li><a href="%(p)sueber/">&Uuml;ber uns</a></li>
-          <li><a href="%(p)s#expertise">Leistungen</a></li>
-          <li><a href="%(p)sbarrierefreiheit/#kurzcheck">Kurzcheck</a></li>
-          <li><a href="%(p)skontakt/">Kontakt</a></li>
-        </ul>
-      </nav>
-      <nav class="fuss-spalte" aria-labelledby="f-leistungen">
-        <h2 id="f-leistungen">Leistungen</h2>
-        <ul>
-          <li><a href="%(p)sbarrierefreiheit/">Barrierefreiheit</a></li>
-          <li><a href="%(p)swebdesign/">Webdesign</a></li>
-          <li><a href="%(p)sseo/">SEO</a></li>
-          <li><a href="%(p)ssocial-media/">Social Media</a></li>
-          <li><a href="%(p)ski-automatisierung/">KI &amp; Automatisierung</a></li>
-        </ul>
-      </nav>
-      <nav class="fuss-spalte" aria-labelledby="f-kontakt">
-        <h2 id="f-kontakt">Kontakt</h2>
-        <ul>
-          <li><a href="mailto:info@allywerk.de">info@allywerk.de</a></li>
-          <li><a href="https://feyzakeles.github.io/portfolioseite/">Portfolio</a></li>
-          <li><a href="https://www.linkedin.com/company/allywerk">LinkedIn</a></li>
-          <li>K&ouml;ln</li>
-        </ul>
-      </nav>
-    </div>
+    <div class="fusstafel">
+      <div class="fusstafel__bogen" aria-hidden="true"></div>
 
-    <p>Diese Seite ist weder Rechts- noch Steuerberatung. Für verbindliche Auskünfte wenden Sie sich an eine Anwaltskanzlei oder eine Steuerberatung.</p>
-    <nav class="fussnav" aria-label="Rechtliches">
-      <a href="%(p)s">Startseite</a>
-      <a href="%(p)simpressum.html">Impressum</a>
-      <a href="%(p)sdatenschutz.html">Datenschutzerklärung</a>
-      <button type="button" id="statistik-aendern" hidden>Statistik-Einstellung ändern</button>
-    </nav>
+      <div class="fuss-raster">
+        <div class="fuss-marke">
+          <a class="fuss-marke__ruf" href="%(p)s">
+            %(emblem)s
+            <span>Allywerk</span>
+          </a>
+          <p class="fuss-marke__satz">Websites, die erreichbar sind &ndash; f&uuml;r alle.
+            Pr&uuml;fen, beheben, nachpr&uuml;fen nach WCAG 2.2 AA und BFSG. Aus K&ouml;ln.</p>
+        </div>
+
+        <nav class="fuss-spalte" aria-labelledby="f-seite">
+          <h2 id="f-seite">Seite</h2>
+          <ul>
+            <li><a href="%(p)sueber/">&Uuml;ber uns</a></li>
+            <li><a href="%(p)s#expertise">Leistungen</a></li>
+            <li><a href="%(p)sbarrierefreiheit/#kurzcheck">Kurzcheck</a></li>
+            <li><a href="%(p)skontakt/">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <nav class="fuss-spalte" aria-labelledby="f-leistungen">
+          <h2 id="f-leistungen">Leistungen</h2>
+          <ul>
+            <li><a href="%(p)sbarrierefreiheit/">Barrierefreiheit</a></li>
+            <li><a href="%(p)swebdesign/">Webdesign</a></li>
+            <li><a href="%(p)sseo/">SEO</a></li>
+            <li><a href="%(p)ssocial-media/">Social Media</a></li>
+            <li><a href="%(p)ski-automatisierung/">KI &amp; Automatisierung</a></li>
+          </ul>
+        </nav>
+
+        <div class="fuss-ruf" aria-labelledby="f-ruf">
+          <h2 id="f-ruf">Kurz nachfragen</h2>
+          <p>Schicken Sie uns die Adresse Ihrer Website. Wir sehen nach
+             und melden uns mit einer ehrlichen Einsch&auml;tzung.</p>
+          <p class="fuss-ruf__zeile">
+            <a class="knopf knopf--voll" href="%(p)skontakt/">Kontakt aufnehmen</a>
+          </p>
+          <p class="fuss-ruf__mail"><a href="mailto:info@allywerk.de">info@allywerk.de</a></p>
+        </div>
+      </div>
+
+      <p class="fuss-hinweis">Diese Seite ist weder Rechts- noch Steuerberatung.
+        F&uuml;r verbindliche Ausk&uuml;nfte wenden Sie sich an eine Anwaltskanzlei
+        oder eine Steuerberatung.</p>
+
+      <div class="fuss-boden">
+        <nav class="fussnav" aria-label="Rechtliches">
+          <a href="%(p)s">Startseite</a>
+          <a href="%(p)simpressum.html">Impressum</a>
+          <a href="%(p)sdatenschutz.html">Datenschutzerkl&auml;rung</a>
+          <button type="button" id="statistik-aendern" hidden>Statistik-Einstellung &auml;ndern</button>
+        </nav>
+
+        <p class="fuss-jahr">&copy; 2026 Allywerk, K&ouml;ln</p>
+
+        <ul class="fuss-rund" aria-label="Allywerk anderswo">
+          <li><a href="https://www.linkedin.com/company/allywerk">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
+            <span class="nur-sr">Allywerk bei LinkedIn</span></a></li>
+          <li><a href="https://feyzakeles.github.io/portfolioseite/">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 8h15v10.5h-15zM9.2 8V6.6a1.4 1.4 0 0 1 1.4-1.4h2.8a1.4 1.4 0 0 1 1.4 1.4V8"/></svg>
+            <span class="nur-sr">Portfolio von Feyza Keles</span></a></li>
+          <li><a href="mailto:info@allywerk.de">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15v10h-15zM4.5 7.6l7.5 5.2 7.5-5.2"/></svg>
+            <span class="nur-sr">E-Mail an info@allywerk.de</span></a></li>
+        </ul>
+      </div>
+    </div>
   </div>
-</footer>''' % dict(p=pre)
+</footer>''' % dict(p=pre, emblem=EMBLEM)
+
 
 def entity_frei(t):
     for a,b in [('&amp;','&'),('&uuml;','ü'),('&Uuml;','Ü'),('&auml;','ä'),('&Auml;','Ä'),

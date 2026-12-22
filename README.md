@@ -848,6 +848,68 @@ anlegen oder `ERLAUBT` dort vorübergehend erweitern.
   ist unnötig und sieht auf einem Kundendokument billig aus. `abspecken()`
   entfernt nur, was WinAnsi wirklich nicht kennt.
 
+## Der Fuß
+
+Eine Tafel statt einer Zeile unter einem Strich, nach einem Entwurf,
+den Feyza am 22.12.2026 mitgebracht hat
+(`dribbble.com/shots/27224601`): links das **Emblem** mit einem Satz,
+in der Mitte zwei Spalten, rechts der Aufruf. Darunter ein Strich und
+die Rechtszeile mit drei runden Verweisen.
+
+**Das Emblem ist der `.lm`-Pfad aus `img/logo.svg`** – genau dieselbe
+Form wie im Kopf, nur ohne den Schriftzug daneben. Es bekommt einen
+eigenen `viewBox` (`130 116 325 168`, über `getBBox()` gemessen), weil
+der des ganzen Logos auch den Schriftzug umfasst und das Emblem darin
+winzig stünde. Und eine Höhe statt einer Breite: Der Ausschnitt ist
+fast doppelt so breit wie hoch.
+
+**Kein Anmeldefeld für einen Rundbrief.** Im Entwurf steht dort eines.
+Allywerk verschickt keinen, und ein Feld, das nichts tut, ist schlimmer
+als keines – an seiner Stelle steht, was es wirklich gibt: der Weg zum
+Kontakt und die Adresse zum Hineinschreiben. Kein Verweis ist dabei
+verloren gegangen; die alte Spalte „Kontakt" ist auf den Markensatz
+(Köln), den Aufruf (Mailadresse) und die drei runden Verweise
+(LinkedIn, Portfolio, E-Mail) verteilt.
+
+**Die Ringe rechts** macht ein `repeating-radial-gradient` auf einer
+eigenen Lage, nicht neun Kreise im Markup: ein Element statt neun, und
+nichts, was vorgelesen würde. Unter 48 rem fallen sie weg.
+
+**Der Strich sitzt am Raster, nicht am Hinweis darunter.** Der trägt
+eine Breitenschranke von 78 ch, und mit ihm hörte der Strich bei 908 px
+auf statt am Rand der Tafel.
+
+Gemessen auf `/app/`, weißer und heller Text auf dem Markenverlauf:
+
+| | |
+|---|---|
+| Markenname / Spaltenüberschrift | 12,52:1 / 11,37:1 |
+| Rechtslinks / Mailadresse | 11,43:1 / 9,16:1 |
+| Markensatz / Spaltenlinks | 8,68:1 / 8,65:1 |
+| Hinweis / Aufruftext / Jahr | 7,00:1 / 6,82:1 / 6,70:1 |
+
+Der Rand der drei runden Verweise liegt bei **4,18:1**. Er stand zuerst
+auf `rgba(255,255,255,.34)` und damit bei 2,68:1 – zu wenig für 1.4.11,
+und das sind Bedienelemente: Ohne den Rand sieht man drei Zeichen, keine
+Knöpfe.
+
+Die Verweise in den beiden Spalten waren 19 px hoch, die Mailadresse
+18 – **2.5.8 will 24**. Sie haben jetzt ein Polster von `.25rem` und
+einen knapperen Abstand dazwischen (`gap` von `.55rem` auf `.3rem`):
+Die Spalte steht so hoch wie vorher, jedes Ziel ist aber 27 px.
+Nachgezählt: **19 von 19** Zielen über 24 px.
+
+**Nicht die oberste Pixelzeile eines Kastens messen.** Beim Nachmessen
+kam für den Hinweis erst 3,85:1 heraus. Gemessen war die Trennlinie
+selbst – sie liegt genau auf der Oberkante des Kastens, und der Text
+beginnt 25,6 px tiefer. Der echte Wert ist 7,00:1. Dieselbe Falle wie
+beim Rand der Kacheln am 19.12.2026.
+
+**`bauen2.py` tauschte nur den Kopf.** Impressum und Datenschutz
+trugen deshalb nach dem Umbau noch den alten Fuß, während ihn alle
+anderen Seiten schon neu hatten. Die `UEBRIGE`-Schleife ersetzt jetzt
+beides.
+
 ## Statistik: Google Tag Manager, nur mit Einwilligung
 
 Container `GTM-THVG4P38`, geladen von `js/statistik.js`.
