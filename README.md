@@ -27,7 +27,6 @@ https://allywerk.de
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
-    js/spur.js          der Fortschrittsbalken unter der Leistungsspur
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -169,57 +168,51 @@ und die beiden Rechtsseiten – ein Verkaufsaufruf unter Impressum und
 Datenschutzerklärung ist fehl am Platz. Gesteuert über `OHNE_TAFEL` in
 `bauskripte/bauen2.py`.
 
-## Die Leistungsspur
+## Das Kachelraster der Leistungen
 
-Sechs Kacheln, waagerecht. Auf dem Schreibtisch sind vier ganze zu
-sehen und ein gutes Stück der fünften – so sieht man, dass es
-weitergeht. Vorbild ist dribbble.com/shots/23564415 und ein Entwurf,
-den Feyza am 22.12.2026 mitgebracht hat.
+Sechs Kacheln, drei Spalten mal zwei Reihen. In der unteren rechten
+Ecke jeder Kachel ist ein Kreis **ausgespart**, und darin sitzt der
+Pfeil – nach einem Entwurf, den Feyza am 22.12.2026 mitgebracht hat,
+und dem Vorbild dribbble.com/shots/23564415.
 
-**Der Aufruf zum Kurzcheck steht oben im Kopf der Sektion.** Die
-sechste Kachel *ist* der Kurzcheck, und sie liegt auf dem Schreibtisch
-hinter dem Rand. Das kostenlose Angebot darf nicht erst nach dem
-Blättern auftauchen.
+**Die Kerbe ist eine Maske, kein Trick mit Schatten:**
 
-**Die Spur ist mit der Tastatur bedienbar.** `role="region"`,
-`aria-label` und `tabindex="0"` stehen im HTML, der Fokusrahmen im
-Stylesheet. Ohne das käme man mit der Tastatur nicht an die Kacheln
-hinter dem Rand. `scroll-snap-type` steht auf `proximity`, nicht
-`mandatory`: `mandatory` kämpft mit dem Browser, wenn der eine
-fokussierte Kachel ins Bild holt.
+    mask-image: radial-gradient(circle 3.35rem
+      at calc(100% - 2.15rem) calc(100% - 2.15rem),
+      transparent 0 2.65rem, #000 2.72rem 100%);
+
+Mitte und Radius müssen zum Knopf passen, sonst bleibt ein Splitter
+stehen. Der Knopf ist 3,2 rem groß und sitzt 0,55 rem vom Rand, seine
+Mitte liegt also 2,15 rem von beiden Kanten – genau dort steht auch die
+Mitte des Lochs. Das Loch hat mit 2,65 rem Radius etwas mehr als der
+Knopf (1,6 rem), damit ein schmaler Spalt um ihn bleibt. Deshalb trägt
+auch nicht die Kachel die Rundung und das `overflow`, sondern die
+Fläche darin: Der Pfeil steht außerhalb und darf nicht mitgeschnitten
+werden.
+
+`padding-right: 5.4rem` am Textblock hält den Text aus der Kerbe
+heraus. Nachgemessen bei fünf Breiten: nirgends Text unter dem Pfeil.
 
 **Jede Kachel ist ein `<a>`**, kein Kasten mit einem Link darin – der
-Verweis umfasst damit von selbst die ganze Fläche (WCAG 2.5.8). Innen:
-Ziffernpille, Titel, eine kurze Zeile, rechts daneben ein weißer
-Pfeil-Knopf. Der Pfeil trägt `aria-hidden`, er sagt dasselbe wie der
-Titel daneben.
+Verweis umfasst damit von selbst die ganze Fläche (WCAG 2.5.8). Der
+Fokusrahmen liegt um die ganze Kachel, nicht um den Pfeil: Fokussiert
+wird der Verweis, und der *ist* die Kachel. Der Pfeil trägt
+`aria-hidden`, er sagt dasselbe wie der Titel daneben.
 
-| | Breite je Kachel | sichtbar | Balken |
-|---|---|---|---|
-| 1920 / 1440 | 232 px | 4,4 | 73 % |
-| 1024 | 206 px | 4,4 | 73 % |
-| 820 / 600 | 248 px | – | 48 / 35 % |
+| Breite | Spalten | Kachel |
+|---|---|---|
+| 1920 / 1440 | 3 | 343 × 377 |
+| 1024 | 3 | 304 × 336 |
+| 820 | 2 | 368 × 405 |
+| 600 | 1 | 552 × 304 |
 
-Erst waren es fünf ganze Kacheln. Bei 189 px je Kachel trennte der
-Browser dann „Barrierefrei-heit" und „Automati-sierung" – lesbar, aber
-unschön. Mit 4,4 Spalten sind es 232 px und die Titel stehen in einer
-Zeile.
+In einer Spalte fällt das Seitenverhältnis weg: Die Kachel ist dann so
+breit wie die Bahn, und 4 : 4,4 davon wäre über 600 px hoch – sechs
+davon sind ein langer Weg. Dort steht stattdessen `min-height: 19rem`.
 
-**Zwei Fallen beim Bauen**, beide gemessen und behoben:
-
-`aspect-ratio` ohne `width:100%` leitet die Breite aus der Höhe ab. Die
-Kachel wurde dadurch 246 statt 189 px breit, und der Pfeil rutschte
-über den rechten Rand hinaus.
-
-Und die Titel brauchen `hyphens:auto` samt `overflow-wrap:break-word`:
-„Automatisierung" ist länger als die halbe Kachel und schob sich sonst
-unter den Pfeil. Die Seite trägt `lang="de"`, die Silbentrennung weiß
-also, wo sie trennen darf.
-
-**Der Fortschrittsbalken** unter der Spur ist reine Anzeige und trägt
-`aria-hidden`. Ohne `js/spur.js` bleibt er auf voller Breite stehen –
-das ist der richtige Ruhezustand: ein Strich, keine Behauptung. Ein
-Balken, der ohne Skript bei 35 % stünde, würde etwas Falsches zeigen.
+**Die Titel brauchen `hyphens:auto`** samt `overflow-wrap:break-word`:
+„Automatisierung" ist länger als die halbe Kachel. Die Seite trägt
+`lang="de"`, die Silbentrennung weiß also, wo sie trennen darf.
 
 **Die Texturen** liegen als `<picture>` in der Kachel: Der Browser
 wählt WebP oder JPEG selbst (`type` am `<source>`), und alle sechs
@@ -238,22 +231,28 @@ Gemessen mit verstecktem Text, jede Pixelzeile:
 
 | | Ziffer | Titel | Zeile |
 |---|---|---|---|
-| 01 Webdesign | 19,24:1 | 17,74:1 | 17,90:1 |
-| 02 Barrierefreiheit | 18,53:1 | 16,18:1 | 16,86:1 |
-| 03 App-Entwicklung | 19,24:1 | 17,52:1 | 17,59:1 |
-| 04 KI & Automatisierung | 19,17:1 | 15,24:1 | 15,47:1 |
-| 05 Social Media | 19,03:1 | 16,04:1 | 16,04:1 |
-| 06 Kurzcheck | 13,87:1 (mint) | 16,19:1 | 16,72:1 |
+| 01 Webdesign | 18,56:1 | 17,52:1 | 17,83:1 |
+| 02 Barrierefreiheit | 11,37:1 | 15,71:1 | 16,53:1 |
+| 03 App-Entwicklung | 16,04:1 | 17,38:1 | 17,88:1 |
+| 04 KI & Automatisierung | 19,36:1 | 14,74:1 | 14,91:1 |
+| 05 Social Media | 14,53:1 | 17,55:1 | 17,58:1 |
+| 06 Kurzcheck | 9,52:1 (mint) | 16,35:1 | 16,98:1 |
 
 **Nichts folgt hier dem Zeiger.** Am 22.12.2026 standen nacheinander
 zwei Fassungen da: erst ein weicher heller Kreis, dann eine echte
 Negativmaske (`mix-blend-mode: difference`). Feyza wollte beide nicht.
 In der Git-Geschichte liegen sie (`b52220b` und `6866df2`).
 
-Vorher standen an dieser Stelle ein Raster aus sechs Kacheln, davor
-acht Zeilen zum Aufklappen, davor ein anderes Kachelraster. Das Auf-
-und Zuklappen änderte die Höhe der Seite unter dem Finger – genau
-darüber kam die Beschwerde. Seither klappt hier nichts mehr.
+Am selben Tag lief die Sektion eine Fassung lang als **waagerechte
+Spur** mit Fortschrittsbalken (`ed203e2`, `js/spur.js`). Im Raster sind
+alle sechs Kacheln zu sehen – auch der Kurzcheck, der in der Spur
+hinter dem Rand lag. Deshalb ist das Raster zurück und der extra Aufruf
+zum Kurzcheck im Kopf der Sektion wieder weg.
+
+Davor standen hier acht Zeilen zum Aufklappen, davor ein anderes
+Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
+dem Finger – genau darüber kam die Beschwerde. Seither klappt hier
+nichts mehr.
 
 **Das Linienmuster ist weg, und zwar für immer.** Feyza hat es am
 17.12.2026 aus dem Kopfbereich genommen, mit der Ansage, es nicht

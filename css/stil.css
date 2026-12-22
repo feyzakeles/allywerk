@@ -1582,80 +1582,115 @@ footer strong{color:var(--ink)}
    Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
    dem Finger - genau darüber kam die Beschwerde. Hier klappt nichts:
    Jede Kachel steht offen da, der Verweis liegt auf der ganzen Fläche. */
-/* ------------------------------------------- Leistungen: die Spur
-   Sechs Kacheln, waagerecht. Auf dem Schreibtisch sind fuenf zu sehen,
-   die sechste schaut hervor - so sieht man, dass es weitergeht. Vorbild
-   ist dribbble.com/shots/23564415 und ein Entwurf, den Feyza
-   mitgebracht hat.
+/* ------------------------------------- Leistungen: Raster mit Kerbe
+   Drei Spalten mal zwei Reihen. In der unteren rechten Ecke jeder
+   Kachel ist ein Kreis ausgespart, in dem der Pfeil sitzt - nach einem
+   Entwurf, den Feyza am 22.12.2026 mitgebracht hat, und dem Vorbild
+   dribbble.com/shots/23564415.
 
    scroll-margin-top:1.5rem kommt zu den 5,5 rem scroll-padding oben
    hinzu: zusammen 7 rem. Springt jemand auf #expertise, steht die
    erste Reihe damit unter der schwebenden Kapsel und nicht dahinter. */
-.kachelkopf{
-  display:grid;gap:1.5rem;align-items:end;
-  margin-bottom:clamp(2rem,4vw,3rem);
-}
-@media (min-width:52rem){
-  .kachelkopf{grid-template-columns:minmax(0,1fr) auto}
-}
-.kachelkopf .kopfzeile{margin-bottom:0;max-width:none}
-.kachelkopf .knopfzeile{margin:0;justify-self:start}
-@media (min-width:52rem){ .kachelkopf .knopfzeile{justify-self:end} }
-
 .abschnitt--kacheln{padding-top:calc(var(--luft) + 2.5rem)}
 #expertise{scroll-margin-top:1.5rem}
 
-/* Die Spur selbst. grid-auto-flow:column statt flex, damit alle
-   Kacheln gleich breit sind, egal wie lang ihr Titel ist.
-
-   overflow-x:auto braucht Tastaturbedienung: role, aria-label und
-   tabindex stehen deshalb im HTML, und der Fokusrahmen hier. Ohne das
-   kaeme man mit der Tastatur nicht an die Kacheln hinter dem Rand.
-   scroll-snap auf proximity, nicht mandatory - mandatory kaempft mit
-   dem Browser, wenn der eine fokussierte Kachel ins Bild holt. */
 .kachelwand{
-  list-style:none;margin:0;padding:0 0 .5rem;
-  display:grid;grid-auto-flow:column;
-  grid-auto-columns:minmax(15.5rem,1fr);gap:1rem;
-  overflow-x:auto;overscroll-behavior-x:contain;
-  scroll-snap-type:x proximity;
-  scrollbar-width:none;
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:minmax(0,1fr);
+  gap:1.25rem;grid-auto-rows:1fr;
 }
-.kachelwand::-webkit-scrollbar{display:none}
-.kachelwand:focus-visible{outline:3px solid var(--teal);outline-offset:4px;
-  border-radius:var(--radius)}
+@media (min-width:48rem){
+  .kachelwand{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (min-width:64rem){
-  /* Vier ganze Kacheln und ein gutes Stueck der fuenften. Bei fuenf
-     ganzen blieben je Kachel 189 px, und dann trennte der Browser
-     "Barrierefrei-heit" und "Automati-sierung" - lesbar, aber unschoen.
-     Mit 4,4 Spalten sind es 232 px und die Titel stehen in einer
-     Zeile. */
-  .kachelwand{grid-auto-columns:calc((100% - 3.4rem) / 4.4)}
+  .kachelwand{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
 }
 
-.kachel{scroll-snap-align:start}
-/* Die ganze Kachel ist der Verweis. */
+/* Die ganze Kachel ist der Verweis. Der Pfeil steht ausserhalb der
+   Flaeche - deshalb traegt die Kachel selbst keine Rundung und keinen
+   overflow, sondern nur die Flaeche darin. */
 .kachel__ruf{
-  position:relative;isolation:isolate;overflow:hidden;display:flex;
-  align-items:flex-end;justify-content:space-between;gap:.75rem;
-  /* width:100% ist nicht ueberfluessig: Ohne sie leitet aspect-ratio
-     die Breite aus der Hoehe ab, und die Kachel wurde 246 statt 189 px
-     breit - der Pfeil rutschte ueber den rechten Rand hinaus.
-     Gemessen, dann gesetzt. */
-  width:100%;height:100%;min-height:21rem;aspect-ratio:3 / 4.3;
-  border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);
-  padding:1.15rem;color:#fff;text-decoration:none;
-  transition:translate .3s ease,box-shadow .3s ease;
+  position:relative;display:block;isolation:isolate;
+  min-height:21rem;aspect-ratio:4 / 4.4;
+  text-decoration:none;color:#fff;
 }
-.kachel__ruf:hover{translate:0 -4px;box-shadow:var(--schatten-hoch)}
-.kachel__ruf:focus-visible{outline:3px solid #6ee0c0;outline-offset:3px}
+.kachel__ruf:focus-visible{outline:3px solid #6ee0c0;outline-offset:4px;
+  border-radius:var(--radius)}
+/* Eine Spalte - Telefon und Tablet im Hochformat. Hier faellt das
+   Seitenverhaeltnis weg: Die Kachel ist so breit wie die Bahn, und
+   4:4,4 davon waere ueber 600 px hoch. Sechs davon sind ein langer
+   Weg; die Mindesthoehe reicht, der Rest kommt vom Text. */
+@media (max-width:47.99rem){
+  .kachel__ruf{aspect-ratio:auto;min-height:19rem}
+}
+
+/* Die Kerbe. Die Maske stanzt einen Kreis aus der Flaeche, in dem der
+   Pfeil sitzt. Mitte und Radius muessen zum Knopf passen, sonst bleibt
+   ein Splitter stehen: Der Knopf ist 3,2 rem gross und sitzt .55 rem
+   vom Rand, seine Mitte liegt also 2,15 rem von beiden Kanten - genau
+   dort steht auch die Mitte des Lochs. Das Loch ist mit 2,65 rem
+   Radius etwas groesser als der Knopf (1,6 rem), damit ein schmaler
+   Spalt um ihn herum bleibt. */
+.kachel__flaeche{
+  position:relative;display:block;width:100%;height:100%;
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  -webkit-mask-image:radial-gradient(circle 3.35rem at calc(100% - 2.15rem) calc(100% - 2.15rem),
+    transparent 0 2.65rem,#000 2.72rem 100%);
+  mask-image:radial-gradient(circle 3.35rem at calc(100% - 2.15rem) calc(100% - 2.15rem),
+    transparent 0 2.65rem,#000 2.72rem 100%);
+  transition:translate .25s ease;
+}
+.kachel__ruf:hover .kachel__flaeche{translate:0 -4px}
+
+.kachel__inhalt{
+  position:relative;z-index:1;height:100%;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:1.35rem;padding-right:5.4rem;
+}
+.kachel__zahl{
+  align-self:flex-start;
+  font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#fff;padding:.24rem .6rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,.5);background:rgba(9,6,15,.58);
+}
+.kachel--check .kachel__zahl{border-color:#6ee0c0;color:#8ff0d6}
+.kachel__wort{display:grid;gap:.3rem;min-width:0}
+/* Trennen erlaubt: "Automatisierung" ist laenger als die halbe Kachel.
+   Die Seite traegt lang="de", die Silbentrennung weiss also, wo sie
+   trennen darf; break-word faengt Browser ohne Trennmuster ab. */
+.kachel__titel{display:block;font-size:clamp(1.15rem,1.6vw,1.35rem);
+  line-height:1.15;letter-spacing:-.02em;font-weight:700;color:#fff;
+  hyphens:auto;overflow-wrap:break-word}
+.kachel__zeile{display:block;font-size:.86rem;line-height:1.4;
+  color:rgba(255,255,255,.90);hyphens:auto;overflow-wrap:break-word}
+
+/* Der Pfeil in der Kerbe. Er sagt dasselbe wie der Titel daneben und
+   traegt deshalb aria-hidden - zweimal "Webdesign, Link" waere nur
+   Laerm. Der Fokusrahmen liegt um die ganze Kachel, nicht um ihn:
+   Fokussiert wird der Verweis, und der ist die Kachel. */
+.kachel__pfeil{
+  position:absolute;right:.55rem;bottom:.55rem;z-index:2;
+  width:3.2rem;height:3.2rem;border-radius:999px;
+  display:grid;place-items:center;
+  background:var(--teal);color:var(--teal-ink);box-shadow:var(--schatten);
+  transition:translate .2s ease,background-color .15s ease;
+}
+.kachel__pfeil svg{width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;
+  stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.kachel--check .kachel__pfeil{background:#6ee0c0;color:#0d2b24}
+.kachel__ruf:hover .kachel__pfeil{translate:2px -2px;background:var(--teal-hover)}
+
 /* Wer weniger Bewegung will, bekommt keine: Das Anheben faellt weg,
    nicht nur sein Uebergang - ein translate ohne Uebergang waere ein
    Sprung. */
 @media (prefers-reduced-motion:reduce){
-  .kachel__ruf:hover{translate:none;box-shadow:none}
+  .kachel__ruf:hover .kachel__flaeche,
+  .kachel__ruf:hover .kachel__pfeil{translate:none}
 }
-:root.ruhe .kachel__ruf:hover{translate:none;box-shadow:none}
+:root.ruhe .kachel__ruf:hover .kachel__flaeche,
+:root.ruhe .kachel__ruf:hover .kachel__pfeil{translate:none}
 
 /* Die Toenung traegt die Lage, die Textur liegt als echtes Bild darin
    und multipliziert sich hinein. <picture> statt background-image: So
@@ -1689,11 +1724,10 @@ footer strong{color:var(--ink)}
 .kachel__schleier{
   position:absolute;inset:0;z-index:-1;
   background:var(--richtung,linear-gradient(to top,
-    rgba(9,6,15,.90) 0%,rgba(9,6,15,.70) 34%,rgba(9,6,15,.24) 66%,rgba(9,6,15,0) 92%));
+    rgba(9,6,15,.92) 0%,rgba(9,6,15,.72) 36%,rgba(9,6,15,.26) 68%,rgba(9,6,15,0) 94%));
 }
 /* Feines Korn ueber allem. Eine Kachel von 180 px, einmal gerastert und
-   dann wiederholt - billiger als Rauschen ueber die ganze Flaeche, und
-   es bringt das Korn zurueck, das Textur A beim Verkleinern verliert.
+   dann wiederholt - billiger als Rauschen ueber die ganze Flaeche.
    Unter 48 rem faellt es weg: Auf dem Telefon sieht man es kaum. */
 .kachel__schleier::after{
   content:"";position:absolute;inset:0;opacity:.07;
@@ -1701,60 +1735,6 @@ footer strong{color:var(--ink)}
   background-size:180px 180px;
 }
 @media (max-width:47.99rem){ .kachel__schleier::after{display:none} }
-
-/* Der Textblock unten links, der Pfeil unten rechts daneben. */
-.kachel__wort{display:grid;gap:.22rem;min-width:0}
-.kachel__zahl{
-  justify-self:start;margin-bottom:.25rem;
-  font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;
-  text-transform:uppercase;
-  color:#fff;padding:.22rem .55rem;border-radius:999px;
-  border:1px solid rgba(255,255,255,.5);background:rgba(9,6,15,.58);
-}
-/* Die sechste traegt "06 - kostenlos" und darf das zeigen. */
-.kachel--check .kachel__zahl{border-color:#6ee0c0;color:#8ff0d6}
-/* Trennen erlaubt: "Automatisierung" ist laenger als die halbe Kachel
-   und schob sich sonst unter den Pfeil. Die Seite traegt lang="de", die
-   Silbentrennung weiss also, wo sie trennen darf; break-word faengt
-   Browser ohne Trennmuster ab. */
-.kachel__titel{display:block;font-size:1.1rem;line-height:1.18;
-  letter-spacing:-.02em;font-weight:700;color:#fff;
-  hyphens:auto;overflow-wrap:break-word}
-.kachel__zeile{display:block;font-size:.82rem;line-height:1.35;
-  color:rgba(255,255,255,.88);hyphens:auto;overflow-wrap:break-word}
-
-/* Der Pfeil sagt dasselbe wie der Titel daneben und traegt deshalb
-   aria-hidden - zweimal "Webdesign, Link" waere nur Laerm. */
-.kachel__pfeil{
-  flex:none;display:grid;place-items:center;
-  width:2.5rem;height:2.5rem;border-radius:.7rem;
-  background:#fff;color:#17121f;
-  transition:translate .25s ease,background-color .25s ease,color .25s ease;
-}
-.kachel__pfeil svg{width:1.05rem;height:1.05rem;stroke:currentColor;fill:none;
-  stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.kachel--check .kachel__pfeil{background:#6ee0c0;color:#0d2b24}
-.kachel__ruf:hover .kachel__pfeil{translate:2px -2px}
-@media (prefers-reduced-motion:reduce){
-  .kachel__ruf:hover .kachel__pfeil{translate:none}
-}
-:root.ruhe .kachel__ruf:hover .kachel__pfeil{translate:none}
-
-/* Der Fortschrittsbalken unter der Spur. Reine Anzeige: Er sagt, wie
-   weit man geblaettert hat, und traegt deshalb aria-hidden. Ohne
-   JavaScript bleibt er auf voller Breite stehen - dann ist er keine
-   Behauptung, sondern nur ein Strich. */
-.kachelbalken{
-  position:relative;height:3px;margin-top:1.15rem;
-  border-radius:999px;background:var(--rahmen);overflow:hidden;
-}
-.kachelbalken__fuellung{
-  position:absolute;inset:0 auto 0 0;width:100%;
-  border-radius:999px;background:var(--ink-soft);
-  transition:transform .12s linear;
-}
-@media (prefers-reduced-motion:reduce){ .kachelbalken__fuellung{transition:none} }
-:root.ruhe .kachelbalken__fuellung{transition:none}
 
 /* Die sechs Varianten. Textur A ist das körnige Flieder, Textur B der
    weiche graue Wirbel. Gedreht und gespiegelt wird mit transform, der
@@ -1777,7 +1757,7 @@ footer strong{color:var(--ink)}
   --richtung:linear-gradient(to top,rgba(7,5,12,.88) 0%,rgba(7,5,12,.70) 32%,
              rgba(7,5,12,.28) 64%,rgba(7,5,12,0) 92%)}
 /* Der feine Mintrand bei 03 - innen, damit er die Rundung nicht aufbricht. */
-.kachel--app .kachel__ruf{box-shadow:inset 0 0 0 1px rgba(110,224,192,.55)}
+.kachel--app .kachel__flaeche{box-shadow:inset 0 0 0 1px rgba(110,224,192,.55)}
 .kachel--ki       {--bild:var(--b);--bild-jpg:var(--b-j);
   --ton:linear-gradient(150deg,#5a4486,#251b39);--sicht:30% 60%;
   --richtung:linear-gradient(to right,rgba(9,6,15,.88) 0%,rgba(9,6,15,.66) 44%,
@@ -1791,8 +1771,7 @@ footer strong{color:var(--ink)}
 /* Fest verdrahtetes Mint, nicht var(--teal-hover): Die Kachel ist in
    beiden Themen dunkel, der Hellmodus-Wert waere dort fast unsichtbar.
    Dieselbe Falle wie beim Fokusrahmen eine Regel weiter oben. */
-.kachel--check .kachel__ruf{box-shadow:inset 0 0 0 2px #6ee0c0}
-.kachel--check .kachel__ruf:hover{box-shadow:inset 0 0 0 2px #6ee0c0,var(--schatten-hoch)}
+.kachel--check .kachel__flaeche{box-shadow:inset 0 0 0 2px #6ee0c0}
 
 
 /* ------------------------------------------------------------ Fragen

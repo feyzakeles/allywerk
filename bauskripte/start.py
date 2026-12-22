@@ -139,47 +139,48 @@ FRAGEN_ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="fragen" ari
 
 # (Nummer, Kuerzel, Textur a/b, Titel, Ziel, Zeile, Beschriftung oder None)
 #
-# Seit dem 22.12.2026 laufen die Kacheln waagerecht in einer Spur, nach
-# dribbble.com/shots/23564415 und einem Entwurf, den Feyza mitgebracht
-# hat. Auf dem Schreibtisch sind fuenf zu sehen, die sechste schaut
-# hervor - so sieht man, dass es weitergeht. Deshalb steht der Aufruf
-# zum Kurzcheck oben im Kopf der Sektion: Die sechste Kachel ist der
-# Kurzcheck, und das kostenlose Angebot darf nicht hinter dem Rand
-# liegen.
-#
-# Die kurze Zeile ist zurueck, aber knapper als vorher - zwei bis vier
-# Woerter, kein Satz. In der schmalen Kachel traegt sie, was der Titel
-# allein nicht sagt.
+# Drei Spalten mal zwei Reihen, und in der unteren rechten Ecke jeder
+# Kachel ist ein Kreis ausgespart, in dem der Pfeil sitzt - nach einem
+# Entwurf, den Feyza am 22.12.2026 mitgebracht hat, und dem Vorbild
+# dribbble.com/shots/23564415. Die waagerechte Spur davor ist damit
+# wieder weg: Im Raster sind alle sechs zu sehen, auch der Kurzcheck.
 KACHELN = [
  ('01', 'webdesign', 'a', 'Webdesign', 'webdesign/',
-  'CMS, UX/UI, Hosting &amp; SEO', None),
+  'Neu gebaut, zug&auml;nglich von der ersten Zeile an. Inklusive CMS, UX/UI, Hosting und SEO.',
+  None),
  ('02', 'barriere', 'b', 'Barrierefreiheit', 'barrierefreiheit/',
-  'WCAG 2.2 AA &amp; BFSG', None),
+  'Pr&uuml;fen, beheben, nachpr&uuml;fen nach WCAG 2.2 AA und BFSG.', None),
  ('03', 'app', 'a', 'App-Entwicklung', 'app/',
-  'Wenn eine Website nicht reicht', None),
+  'Wenn eine Website nicht reicht.', None),
  ('04', 'ki', 'b', 'KI &amp; Automatisierung', 'ki-automatisierung/',
-  'Pr&uuml;fungen &amp; Abl&auml;ufe', None),
+  'Pr&uuml;fungen und Abl&auml;ufe, die mitlaufen.', None),
  ('05', 'social', 'a', 'Social Media', 'social-media/',
-  'Alternativtext &amp; Untertitel', None),
+  'Mit Alternativtext und Untertiteln.', None),
  ('06', 'check', 'b', 'Kurzcheck', 'barrierefreiheit/#kurzcheck',
-  'Wichtigste Barrieren pr&uuml;fen', 'kostenlos'),
+  'Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen.',
+  'kostenlos'),
 ]
 
 # Die ganze Kachel ist der Verweis - ein <a>, kein Kasten mit einem Link
-# darin. Textur und Schleier tragen aria-hidden, sie sind Flaeche. Die
-# Ziffer ebenfalls: Die Spur ist eine Liste, und "null eins eins
-# Webdesign" waere die Zahl zweimal.
+# darin. Der Pfeil steht ausserhalb der Flaeche, weil die Flaeche an
+# seiner Stelle ausgespart ist (mask-image, siehe stil.css). Textur,
+# Schleier und Pfeil tragen aria-hidden; die Ziffer ebenfalls, denn die
+# Liste zaehlt schon.
 KACHEL = '''          <li class="kachel kachel--%(ton)s">
             <a class="kachel__ruf" href="%(ziel)s">
-              <picture class="kachel__bild" aria-hidden="true">
-                <source srcset="img/textur-%(textur)s.webp" type="image/webp">
-                <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
-              </picture>
-              <span class="kachel__schleier" aria-hidden="true"></span>
-              <span class="kachel__wort">
-                <span class="kachel__zahl" aria-hidden="true">%(nr)s%(marke)s</span>
-                <strong class="kachel__titel">%(titel)s</strong>
-                <span class="kachel__zeile">%(zeile)s</span>
+              <span class="kachel__flaeche">
+                <picture class="kachel__bild" aria-hidden="true">
+                  <source srcset="img/textur-%(textur)s.webp" type="image/webp">
+                  <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
+                </picture>
+                <span class="kachel__schleier" aria-hidden="true"></span>
+                <span class="kachel__inhalt">
+                  <span class="kachel__zahl" aria-hidden="true">%(nr)s%(marke)s</span>
+                  <span class="kachel__wort">
+                    <strong class="kachel__titel">%(titel)s</strong>
+                    <span class="kachel__zeile">%(zeile)s</span>
+                  </span>
+                </span>
               </span>
               <span class="kachel__pfeil" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
@@ -195,29 +196,16 @@ def kachel(nr, ton, textur, titel, ziel, zeile, marke):
                          zeile=zeile, marke=(MARKE % marke) if marke else '')
 
 
-# role und tabindex an der Spur: Ein waagerecht scrollender Bereich muss
-# mit der Tastatur erreichbar sein, sonst kommt man an die Kacheln
-# dahinter nicht heran. Mit dem Namen weiss man auch, was man da
-# erreicht hat. Der Fokusrahmen steht im Stylesheet.
 ABSCHNITT = '''<section class="abschnitt abschnitt--tint abschnitt--kacheln" id="expertise" aria-labelledby="t-expertise">
     <div class="bahn">
-      <div class="kachelkopf">
-        <div class="kopfzeile">
-          <span class="augenbraue">Expertise</span>
-          <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
-        </div>
-        <p class="knopfzeile">
-          <a class="knopf knopf--rand" href="barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
-        </p>
+      <div class="kopfzeile">
+        <span class="augenbraue">Expertise</span>
+        <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
       </div>
 
-      <ol class="kachelwand" tabindex="0" role="region" aria-label="Leistungen, waagerecht zu bl&auml;ttern">
+      <ol class="kachelwand">
 %(kacheln)s
       </ol>
-
-      <div class="kachelbalken" aria-hidden="true">
-        <span class="kachelbalken__fuellung" id="kachelbalken"></span>
-      </div>
     </div>
   </section>'''
 
@@ -246,10 +234,6 @@ else:
 
 # Ohne dieses Skript bleibt alles lesbar - deshalb steht es unten und
 # traegt defer, wie die uebrigen.
-if 'js/spur.js' not in s:
-    s = s.replace('<script src="js/leiste.js" defer></script>',
-                  '<script src="js/leiste.js" defer></script>\n'
-                  '<script src="js/spur.js" defer></script>', 1)
 if 'js/fragen.js' not in s:
     s = s.replace('<script src="js/leiste.js" defer></script>',
                   '<script src="js/leiste.js" defer></script>\n'
