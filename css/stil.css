@@ -1685,7 +1685,6 @@ footer strong{color:var(--ink)}
 }
 .kachel__pfeil svg{width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;
   stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.kachel--check .kachel__pfeil{background:#6ee0c0;color:#0d2b24}
 .kachel__ruf:hover .kachel__pfeil{translate:2px -2px;background:var(--teal-hover)}
 
 /* Wer weniger Bewegung will, bekommt keine: Das Anheben faellt weg,
@@ -1770,17 +1769,13 @@ footer strong{color:var(--ink)}
   --ton:linear-gradient(150deg,#1d9079,#0d3b32);--sicht:40% 25%;--dreh:scaleX(-1)}
 .kachel--check    {--bild:var(--b);--bild-jpg:var(--b-j);
   --ton:linear-gradient(150deg,#148a71,#073a30);--sicht:50% 50%;--dreh:rotate(180deg)}
-/* Die einzige Kachel mit Akzentrahmen: der Kurzcheck. Er ist kostenlos
-   und ein Einstieg, keine Leistung, die man beauftragt.
+/* Keine Kachel hat einen Rahmen. Der Kurzcheck trug bis zum
+   22.12.2026 einen mintfarbenen - er ist kostenlos und ein Einstieg,
+   keine Leistung, die man beauftragt. Feyza wollte ihn weg: Sechs
+   Kacheln, sechs gleiche Konturen.
 
-   "Die einzige" stimmt seit dem 22.12.2026 wieder: Bis dahin trug auch
-   03 einen feinen Mintrand - ein Rest aus einem Auftrag vom 18.12., der
-   laengst ueberholt war. In der rechten Spalte standen dadurch zwei
-   Kacheln mit anderer Kontur als die uebrigen vier. */
-/* Fest verdrahtetes Mint, nicht var(--teal-hover): Die Kachel ist in
-   beiden Themen dunkel, der Hellmodus-Wert waere dort fast unsichtbar.
-   Dieselbe Falle wie beim Fokusrahmen eine Regel weiter oben. */
-.kachel--check .kachel__flaeche{box-shadow:inset 0 0 0 2px #6ee0c0}
+   Was ihn weiter kenntlich macht, sind Worte und keine Zierde: Auf
+   seiner Pille steht "06 - kostenlos", und die steht in Mint. */
 
 
 /* ------------------------------------------------------------ Fragen
