@@ -922,10 +922,28 @@ Bei `opacity:.08` bleibt der Kontrast überall darüber: schlechtester
 Wert **5,13:1** hell und **7,35:1** dunkel, gemessen genau in der Ecke,
 wo das Zeichen hinter dem Text liegt.
 
-Im dunklen Thema verschwindet das violette Quadrat im Untergrund und
-nur das weiße Zeichen steht da. Im hellen ist das Quadrat deckend, und
-seine Kante ist sichtbar – das App-Symbol ist eben ein Symbol mit
-Hintergrund, kein freigestelltes Zeichen.
+**Maske statt Bild.** Zuerst lag dort `img/favicon.svg` als
+`background`. Das App-Symbol ist aber ein deckendes violettes Quadrat
+mit dem Zeichen darin: Im dunklen Thema verschwand das Quadrat im
+Untergrund und sah richtig aus, im hellen lief seine Kante als klare
+Linie quer durch den Kurzcheck-Block.
+
+`img/zeichen.svg` ist derselbe Pfad **ohne** das Quadrat,
+herausgezogen aus dem Favicon, mit einem eng um den Pfad gelegten
+`viewBox` (gemessen über `getBBox()`: 92,5 / 172,8, 327 × 166,4). Er
+wird als Maske geladen – die Farbe kommt aus `background` und ist
+damit `var(--ink)`, in jedem Thema der Textton. Kein Quadrat, keine
+Kante, und nichts, was je zum Untergrund passen müsste.
+`-webkit-mask` steht davor, Chrome und Safari brauchen das Präfix
+noch.
+
+Das Seitenverhältnis ist das des Zeichens (332 zu 172), nicht 1:1 –
+sonst ließe `contain` oben und unten Luft, und das Zeichen wäre
+kleiner als die angegebene Breite.
+
+**Nur so weit über den Rand, dass es angeschnitten wirkt** – rund ein
+Zehntel der Breite, ein Siebtel der Höhe. Mit `-6rem`/`-5rem` blieben
+von „aw" zwei Schwünge übrig, die nichts mehr sagten.
 
 **LinkedIn steht unter dem Satz** (`.fuss__anderswo`), als Zeichen mit
 Text daneben – das Zeichen trägt `aria-hidden`, weil der Text dasselbe

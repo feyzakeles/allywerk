@@ -1325,22 +1325,47 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    ueber den Rand hinaus - overflow:hidden an .fuss schneidet es ab,
    und zu sehen ist nur der Ausschnitt.
 
+   **Maske statt Bild.** Zuerst lag hier img/favicon.svg als
+   background. Das App-Symbol ist aber ein deckendes violettes
+   Quadrat mit dem Zeichen darin: Im dunklen Thema verschwand das
+   Quadrat im Untergrund und sah richtig aus, im hellen lief seine
+   Kante als klare Linie quer durch den Kurzcheck-Block.
+
+   img/zeichen.svg ist derselbe Pfad ohne das Quadrat, und er wird als
+   Maske geladen: Die Farbe kommt aus background und ist damit
+   var(--ink), also in jedem Thema der Textton. Kein Quadrat, keine
+   Kante, und nichts, was je zum Untergrund passen muesste.
+
+   -webkit-mask zuerst: Chrome und Safari brauchen das Praefix noch,
+   und das hier ist eine Seite, deren Besitzerin selbst auf einem
+   Browser sitzt, der kein animation-timeline kann.
+
    url() im Stylesheet loest sich gegen das Stylesheet auf, nicht gegen
-   die Seite: "../img/favicon.svg" trifft aus /css/stil.css heraus auf
+   die Seite: "../img/zeichen.svg" trifft aus /css/stil.css heraus auf
    jeder Seite, egal wie tief sie liegt. Deshalb hier und nicht als
    zweites <img> im Markup - und so wird auch nichts vorgelesen.
+
+   Das Seitenverhaeltnis ist das des Zeichens (332 zu 172), nicht 1:1 -
+   sonst liesse contain oben und unten Luft und das Zeichen waere
+   kleiner als die angegebene Breite.
 
    pointer-events:none, sonst fingen die 34 rem Flaeche Klicks ab, die
    den Rechtsverweisen darunter gelten. */
 .fuss::before{
   content:"";
   position:absolute;
-  right:-6rem;
-  bottom:-7rem;
-  width:clamp(20rem,34vw,34rem);
-  aspect-ratio:1;
-  background:url("../img/favicon.svg") center/contain no-repeat;
-  opacity:.08;
+  /* Nur so weit ueber den Rand, dass es angeschnitten wirkt und nicht
+     wie eine verirrte Grafik mitten in der Flaeche - rund ein Zehntel
+     der Breite und ein Siebtel der Hoehe. Mit -6rem/-5rem blieben von
+     "aw" nur zwei Schwuenge uebrig, die nichts mehr sagten. */
+  right:-3rem;
+  bottom:-2rem;
+  width:clamp(18rem,30vw,30rem);
+  aspect-ratio:332 / 172;
+  background:var(--ink);
+  -webkit-mask:url("../img/zeichen.svg") center/contain no-repeat;
+  mask:url("../img/zeichen.svg") center/contain no-repeat;
+  opacity:.07;
   pointer-events:none;
   z-index:0;
 }
