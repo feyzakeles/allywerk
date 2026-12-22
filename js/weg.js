@@ -1,0 +1,126 @@
+/* Die Prozessspur auf den Leistungsseiten: Der Abschnitt bleibt
+   stehen, und die Halte kommen nacheinander, einer je Scrollstück.
+   Was einmal da ist, bleibt da. Die Linie wächst mit.
+
+   **Der Ruhezustand ist der fertige.** Im Stylesheet stehen alle Halte
+   sichtbar und die Linie voll. Erst dieses Skript setzt `js-weg` auf
+   <html>, und erst dann wird etwas unsichtbar. Ohne Skript, bei
+   prefers-reduced-motion, unter 64 rem und bei eingeschalteter Ruhe
+   steht die ganze Spur einfach da. Ein Halt, der unsichtbar
+   hängenbleibt, wäre hier der schlimmste denkbare Fehler.
+
+   **Unter 64 rem gar nicht erst.** Dort stapelt sich die Spur
+   untereinander; eine klebende Sektion, die vier Bildschirme lang
+   nichts tut als vier Zeilen einzublenden, ist auf dem Telefon ein
+   Hindernis, kein Erzählen.
+
+   **Es zählt die Lage, nicht ein Ereignis** – dieselbe Technik wie bei
+   js/buehne.js und js/auftritt.js. Ein IntersectionObserver meldet nur
+   Zustandswechsel und kann bei einem Schwung am Rad einen ganzen Halt
+   überspringen; hier wird bei jedem Bild nachgerechnet, wie weit die
+   Bühne durchlaufen ist.
+
+   **Kein Framer Motion, keine Bibliothek.** Diese Website hat keinen
+   Bauschritt und keine einzige Abhängigkeit. `useScroll` und
+   `useTransform` machen nichts, was ein Rechteck pro Bild und eine
+   Division nicht auch tun. */
+(function () {
+  if (!window.matchMedia) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var buehne = document.querySelector('.wegbuehne');
+  var spur = document.querySelector('.spurweg');
+  if (!buehne || !spur) return;
+
+  var halte = [].slice.call(spur.querySelectorAll('.halt'));
+  var n = halte.length;
+  if (n < 2) return;
+
+  var wurzel = document.documentElement;
+  var gross = matchMedia('(min-width: 64rem)');
+  var wartet = false, laeuft = false, stand = -1, notbremse = null;
+
+  // Wie weit die Buehne wandert, bis der letzte Halt steht: ihre Hoehe
+  // abzueglich des Fensters, das darin stehen bleibt.
+  function reise() {
+    return Math.max(1, buehne.offsetHeight - window.innerHeight);
+  }
+
+  function zeigen(anzahl, teil) {
+    if (anzahl !== stand) {
+      for (var k = 0; k < n; k++) {
+        halte[k].classList.toggle('halt--da', k < anzahl);
+      }
+      stand = anzahl;
+    }
+    spur.style.setProperty('--fortschritt', teil);
+  }
+
+  function nachsehen() {
+    wartet = false;
+    if (!laeuft) return;
+    var oben = -buehne.getBoundingClientRect().top;
+    var teil = Math.min(1, Math.max(0, oben / reise()));
+    // Beim ersten Bild steht einer da, am Ende alle - und der letzte
+    // kommt ein Stueck vor der Freigabe, damit die Spur nicht im
+    // selben Augenblick fertig wird und weiterscrollt.
+    zeigen(Math.min(n, Math.floor(teil * n) + 1), teil);
+  }
+
+  function anstossen() {
+    if (wartet) return;
+    wartet = true;
+    requestAnimationFrame(nachsehen);
+  }
+
+  function alleZeigen() {
+    for (var k = 0; k < n; k++) halte[k].classList.add('halt--da');
+    spur.style.setProperty('--fortschritt', 1);
+    stand = n;
+  }
+
+  function an() {
+    if (laeuft) return;
+    laeuft = true;
+    wurzel.classList.add('js-weg');
+    addEventListener('scroll', anstossen, { passive: true });
+    addEventListener('resize', anstossen, { passive: true });
+    stand = -1;
+    nachsehen();
+    // Notbremse. Was nach zwoelf Sekunden noch unsichtbar ist, wird es
+    // sofort - gleich, wo es steht und warum es uebersehen wurde.
+    if (notbremse) clearTimeout(notbremse);
+    notbremse = setTimeout(function () {
+      if (laeuft && stand < n) alleZeigen();
+    }, 12000);
+  }
+
+  function aus() {
+    if (!laeuft) return;
+    laeuft = false;
+    removeEventListener('scroll', anstossen);
+    removeEventListener('resize', anstossen);
+    if (notbremse) { clearTimeout(notbremse); notbremse = null; }
+    wurzel.classList.remove('js-weg');
+    for (var k = 0; k < n; k++) halte[k].classList.remove('halt--da');
+    spur.style.removeProperty('--fortschritt');
+    stand = -1;
+  }
+
+  function pruefen() {
+    if (gross.matches && !wurzel.classList.contains('ruhe')) an();
+    else aus();
+  }
+
+  if (gross.addEventListener) gross.addEventListener('change', pruefen);
+  else if (gross.addListener) gross.addListener(pruefen);
+
+  // Die Ruhe-Schaltung sitzt auf <html>; wer sie mitten im Besuch
+  // einschaltet, soll sofort die ganze Spur bekommen.
+  if (window.MutationObserver) {
+    new MutationObserver(pruefen).observe(wurzel,
+      { attributes: true, attributeFilter: ['class'] });
+  }
+
+  pruefen();
+})();

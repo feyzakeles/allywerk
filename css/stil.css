@@ -1517,12 +1517,11 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   color:var(--ink-soft);
 }
 
-/* Der Nach-oben-Knopf steht fest unten rechts im Fenster. Unterhalb von
-   rund 1304 px reicht er in die Bahn hinein und legt sich ueber das,
-   was rechts in der untersten Zeile steht - bei 1024 und 768 px lag er
-   genau auf dem LinkedIn-Verweis, nachgemessen am 22.12.2026. Deshalb
-   hier eine Gasse. Breiter als 81,5 rem schafft die zentrierte Bahn den
-   Abstand von selbst. */
+/* Die beiden schwebenden Knoepfe stehen fest unten rechts im Fenster.
+   Unterhalb von rund 1304 px reichen sie in die Bahn hinein und legen
+   sich ueber das, was rechts in der untersten Zeile steht - bei 1024
+   und 768 px lagen sie genau auf dem LinkedIn-Verweis, der dort einmal
+   stand. Die Gasse bleibt: Jetzt schuetzt sie die Jahreszeile. */
 @media (max-width:81.5rem){
   .fuss__unten{padding-right:9.5rem}
 }
@@ -1542,8 +1541,16 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    waere ein Knopf nach oben sinnlos. visibility statt nur opacity:
    unsichtbar gehoert er auch nicht in den Tabulatorlauf.
    js/navigation.js setzt dafuer `nach-oben--da`. */
-.nach-oben{
+/* Die beiden schwebenden Knoepfe unten rechts, "Nach oben" und darunter
+   LinkedIn. Die Lage sitzt an der Gruppe, nicht mehr am einzelnen
+   Knopf; die Gruppe ist unten verankert, deshalb springt nichts, wenn
+   "Nach oben" kommt und geht. */
+.schwebe{
   position:fixed;right:clamp(1rem,4vw,2rem);bottom:1.5rem;z-index:30;
+  display:flex;flex-direction:column;align-items:flex-end;gap:.55rem;
+}
+
+.nach-oben{
   opacity:0;visibility:hidden;
   /* visibility ohne Dauer, nur verzoegert: beim Erscheinen sofort da,
      beim Verschwinden erst nach dem Ausblenden. Mit einer Dauer wuerde
@@ -1563,7 +1570,32 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .nach-oben a:hover{background:var(--lila);transform:translateY(-2px)}
 .nach-oben svg{width:.95rem;height:.95rem;stroke:currentColor;fill:none;
   stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* LinkedIn kommt und geht mit "Nach oben". Der Geschwisterwaehler
+   genuegt dafuer - js/navigation.js setzt nach-oben--da, und hier
+   haengt der zweite Knopf daran. Kein Skript musste angefasst werden,
+   und ohne JavaScript steht keiner der beiden im Weg. */
+.schwebe__linked{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font:700 .88rem/1 var(--schrift);text-decoration:none;
+  background:var(--karte);color:var(--ink);
+  border:1px solid var(--rahmen-stark);border-radius:999px;
+  padding:.7rem 1.1rem;box-shadow:var(--schatten-hoch);
+  opacity:0;visibility:hidden;
+  transition:opacity .22s ease,visibility 0s linear .22s,
+             transform .15s ease,background-color .15s ease;
+}
+.nach-oben--da ~ .schwebe__linked{
+  opacity:1;visibility:visible;
+  transition:opacity .22s ease,visibility 0s,
+             transform .15s ease,background-color .15s ease;
+}
+.schwebe__linked:hover{background:var(--lila);transform:translateY(-2px)}
+.schwebe__linked svg{width:1.05rem;height:1.05rem;stroke:currentColor;fill:none;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:30rem){
+  .schwebe__linked span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .schwebe__linked{padding:.7rem}
   .nach-oben a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .nach-oben a{width:3rem;height:3rem;padding:0;border-radius:50%;justify-content:center}
   .nach-oben svg{width:1.15rem;height:1.15rem}
@@ -2292,10 +2324,71 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .spurweg::before{
     content:"";position:absolute;top:calc(1.55rem - 1px);height:2px;
     left:calc(50% / var(--halte));right:calc(50% / var(--halte));
-    background:var(--rahmen);
+    background:var(--rahmen);z-index:0;
   }
+  /* Die Halte ueber beide Linien. Ohne das lief die gewachsene Linie
+     mitten durch die Ziffern: Ein ::after wird nach allen Kindern
+     gezeichnet, also ueber den Kreisen. Beim grauen ::before fiel es
+     nicht auf - das wird als erstes Kind gezeichnet, also darunter. */
+  .halt{z-index:1}
   .spurweg--4{--halte:4}
   .spurweg--5{--halte:5}
+}
+
+/* ------------------------------- Die Prozessspur als klebende Buehne
+   Ab 64 rem bleibt der Abschnitt stehen, und die Halte kommen
+   nacheinander - einer je Scrollstueck. Was einmal da ist, bleibt da.
+   Die Linie waechst mit.
+
+   **Die volle Spur ist der Ruhezustand, die Buehne der Sonderfall.**
+   Jede Regel hier haengt an `.js-weg` auf <html>, das nur js/weg.js
+   setzt - und nur ueber 64 rem und nur ohne eingeschaltete Ruhe. Ohne
+   Skript, bei prefers-reduced-motion, auf dem Telefon und bei Ruhe
+   stehen alle Halte da und die Linie ist voll. Umgekehrt - Buehne als
+   Grundregel - waeren ohne Skript vier von fuenf Schritten unsichtbar.
+
+   Die Hoehe: ein Fenster, das stehen bleibt, plus ein halber
+   Bildschirm je Halt ausser dem ersten. Vier Halte sind damit 2,5
+   Bildschirme, fuenf sind 3. Mehr, und der Abschnitt wird zur
+   Sackgasse; weniger, und die Halte huschen vorbei. */
+.js-weg:not(.ruhe) .wegbuehne--4{height:calc(100dvh + 3 * 50dvh)}
+.js-weg:not(.ruhe) .wegbuehne--5{height:calc(100dvh + 4 * 50dvh)}
+.js-weg:not(.ruhe) .wegbuehne__fenster{
+  position:sticky;top:0;height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+}
+
+/* Die Halte selbst. Grundstellung ist der fertige Zustand - erst unter
+   .js-weg werden sie unsichtbar, und zwar nach unten versetzt und
+   einen Hauch kleiner. Ziffer, Titel und Text liegen in einem
+   Element, sie kommen also ohnehin gemeinsam. */
+.js-weg:not(.ruhe) .halt{
+  opacity:0;translate:0 26px;scale:.97;
+  transition:opacity .5s ease-out,
+             translate .6s cubic-bezier(.22,1,.36,1),
+             scale .6s cubic-bezier(.22,1,.36,1);
+}
+.js-weg:not(.ruhe) .halt--da{opacity:1;translate:0 0;scale:1}
+
+/* Die Linie, die mitwaechst. Sie liegt als zweite Lage ueber der
+   grauen Spur und wird ueber scaleX gezogen - das laeuft auf der
+   Grafikkarte, nicht ueber das Layout. --fortschritt setzt js/weg.js
+   bei jedem Bild; ohne Skript steht hier 1, die Linie ist also voll.
+
+   Nur ab 56 rem: Darunter steht die Spur senkrecht und hat gar keine
+   waagerechte Linie, an der etwas wachsen koennte. */
+@media (min-width:56rem){
+  .spurweg{--fortschritt:1}
+  .spurweg::after{
+    content:"";position:absolute;top:calc(1.55rem - 1px);height:2px;
+    left:calc(50% / var(--halte));right:calc(50% / var(--halte));
+    background:var(--teal);z-index:0;
+    transform-origin:left center;
+    transform:scaleX(var(--fortschritt));
+  }
+  /* Ohne Skript und bei abbestellter Bewegung steht sie sofort voll da
+     - kein Uebergang, der dann nie ablaeuft. */
+  .js-weg:not(.ruhe) .spurweg::after{transition:transform .25s linear}
 }
 
 /* ---- 4. Die Fragen ----------------------------------------------

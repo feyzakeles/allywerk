@@ -257,40 +257,44 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
   </section>
 
   <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
-    <div class="bahn">
-      <div class="kopfzeile">
-        <span class="augenbraue">Unser Prozess</span>
-        <h2 id="t-prozess">F&uuml;nf Schritte</h2>
-        <p>Von der ersten Einsch&auml;tzung bis zur Nachpr&uuml;fung.</p>
-      </div>
+    <div class="wegbuehne wegbuehne--5">
+      <div class="wegbuehne__fenster">
+        <div class="bahn">
+          <div class="kopfzeile">
+            <span class="augenbraue">Unser Prozess</span>
+            <h2 id="t-prozess">F&uuml;nf Schritte</h2>
+            <p>Von der ersten Einsch&auml;tzung bis zur Nachpr&uuml;fung.</p>
+          </div>
 
-      <ol class="spurweg spurweg--5">
-        <li class="halt">
-          <span class="halt__zahl" aria-hidden="true">01</span>
-          <h3 class="halt__titel">Gespr&auml;ch</h3>
-          <p class="halt__text">Wir sehen uns die Seite kurz an und sagen offen, was zu erwarten ist. Kostet nichts.</p>
-        </li>
-        <li class="halt">
-          <span class="halt__zahl" aria-hidden="true">02</span>
-          <h3 class="halt__titel">Angebot</h3>
-          <p class="halt__text">Fester Preis, fester Umfang, feste Seitenzahl. Keine &Uuml;berraschungen auf der Rechnung.</p>
-        </li>
-        <li class="halt">
-          <span class="halt__zahl" aria-hidden="true">03</span>
-          <h3 class="halt__titel">Pr&uuml;fung</h3>
-          <p class="halt__text">Erst automatisch &uuml;ber alle Seiten, dann von Hand an den wichtigsten.</p>
-        </li>
-        <li class="halt">
-          <span class="halt__zahl" aria-hidden="true">04</span>
-          <h3 class="halt__titel">Bericht</h3>
-          <p class="halt__text">PDF mit jedem Befund: was ist los, warum st&ouml;rt es, was tun, wie dringend.</p>
-        </li>
-        <li class="halt">
-          <span class="halt__zahl" aria-hidden="true">05</span>
-          <h3 class="halt__titel">Nachpr&uuml;fung</h3>
-          <p class="halt__text">Wenn Ihr Team die Punkte abgearbeitet hat, pr&uuml;fen wir nach und halten fest, was jetzt steht.</p>
-        </li>
-      </ol>
+          <ol class="spurweg spurweg--5">
+            <li class="halt">
+              <span class="halt__zahl" aria-hidden="true">01</span>
+              <h3 class="halt__titel">Gespr&auml;ch</h3>
+              <p class="halt__text">Wir sehen uns die Seite kurz an und sagen offen, was zu erwarten ist. Kostet nichts.</p>
+            </li>
+            <li class="halt">
+              <span class="halt__zahl" aria-hidden="true">02</span>
+              <h3 class="halt__titel">Angebot</h3>
+              <p class="halt__text">Fester Preis, fester Umfang, feste Seitenzahl. Keine &Uuml;berraschungen auf der Rechnung.</p>
+            </li>
+            <li class="halt">
+              <span class="halt__zahl" aria-hidden="true">03</span>
+              <h3 class="halt__titel">Pr&uuml;fung</h3>
+              <p class="halt__text">Erst automatisch &uuml;ber alle Seiten, dann von Hand an den wichtigsten.</p>
+            </li>
+            <li class="halt">
+              <span class="halt__zahl" aria-hidden="true">04</span>
+              <h3 class="halt__titel">Bericht</h3>
+              <p class="halt__text">PDF mit jedem Befund: was ist los, warum st&ouml;rt es, was tun, wie dringend.</p>
+            </li>
+            <li class="halt">
+              <span class="halt__zahl" aria-hidden="true">05</span>
+              <h3 class="halt__titel">Nachpr&uuml;fung</h3>
+              <p class="halt__text">Wenn Ihr Team die Punkte abgearbeitet hat, pr&uuml;fen wir nach und halten fest, was jetzt steht.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -333,10 +337,16 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
     </div>
   </section>
 
-  <div class="nach-oben">
-    <a href="#seitenanfang">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-      <span>Nach oben</span>
+  <div class="schwebe">
+    <div class="nach-oben">
+      <a href="#seitenanfang">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        <span>Nach oben</span>
+      </a>
+    </div>
+    <a class="schwebe__linked" href="https://www.linkedin.com/company/allywerk">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
+      <span>LinkedIn</span>
     </a>
   </div>
 
@@ -395,18 +405,13 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         &copy; 2026 Allywerk <span aria-hidden="true">&middot;</span> K&ouml;ln
         <span aria-hidden="true">&middot;</span> Keine Rechts- oder Steuerberatung.
       </p>
-      <p class="fuss__anderswo">
-        <a href="https://www.linkedin.com/company/allywerk">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
-          <span>Allywerk bei LinkedIn</span>
-        </a>
-      </p>
     </div>
   </div>
 </footer>
 
 <script src="../js/navigation.js" defer></script>
 <script src="../js/auftritt.js" defer></script>
+<script src="../js/weg.js" defer></script>
 <script src="../js/statistik.js" defer></script>
 <script src="../js/kurzcheck.js" defer></script>
 <script src="../js/fragen.js" defer></script>

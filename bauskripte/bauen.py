@@ -49,10 +49,23 @@ def kopf_ersetzen(s, pre):
         s = s[:m.end()] + THEMA + s[m.end():]
     return s
 
-OBEN = """  <div class="nach-oben">
-    <a href="#seitenanfang">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-      <span>Nach oben</span>
+# Die beiden schwebenden Knoepfe unten rechts: "Nach oben" und darunter
+# LinkedIn. Sie gehoeren zusammen und kommen zusammen - js/navigation.js
+# setzt nach-oben--da, und das Stylesheet blendet ueber den
+# Geschwisterwaehler auch LinkedIn ein. Kein Skript musste dafuer
+# angefasst werden.
+#
+# Vor dem 22.12.2026 stand LinkedIn in der untersten Zeile des Fusses.
+OBEN = """  <div class="schwebe">
+    <div class="nach-oben">
+      <a href="#seitenanfang">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        <span>Nach oben</span>
+      </a>
+    </div>
+    <a class="schwebe__linked" href="https://www.linkedin.com/company/allywerk">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
+      <span>LinkedIn</span>
     </a>
   </div>"""
 
@@ -136,12 +149,6 @@ def fuss(pre):
       <p class="fuss__hinweis">
         &copy; 2026 Allywerk <span aria-hidden="true">&middot;</span> K&ouml;ln
         <span aria-hidden="true">&middot;</span> Keine Rechts- oder Steuerberatung.
-      </p>
-      <p class="fuss__anderswo">
-        <a href="https://www.linkedin.com/company/allywerk">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
-          <span>Allywerk bei LinkedIn</span>
-        </a>
       </p>
     </div>
   </div>
@@ -234,23 +241,30 @@ def bieten(einleitung, punkte):
     return BIETEN_V % dict(ein=einleitung, karten=karten)
 
 
-HALT_V = '''        <li class="halt">
-          <span class="halt__zahl" aria-hidden="true">%(nr)02d</span>
-          <h3 class="halt__titel">%(k)s</h3>
-          <p class="halt__text">%(v)s</p>
-        </li>'''
+HALT_V = '''            <li class="halt">
+              <span class="halt__zahl" aria-hidden="true">%(nr)02d</span>
+              <h3 class="halt__titel">%(k)s</h3>
+              <p class="halt__text">%(v)s</p>
+            </li>'''
 
+# Die Buehne um die Spur. Ohne js/weg.js sind .wegbuehne und
+# .wegbuehne__fenster zwei gewoehnliche Kaesten ohne eigene Masse, und
+# die Spur steht darin wie bisher - alle Halte sichtbar, Linie voll.
 PROZESS_V = '''  <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
-    <div class="bahn">
-      <div class="kopfzeile">
-        <span class="augenbraue">Unser Prozess</span>
-        <h2 id="t-prozess">%(titel)s</h2>
-        <p>%(unter)s</p>
-      </div>
+    <div class="wegbuehne wegbuehne--%(n)d">
+      <div class="wegbuehne__fenster">
+        <div class="bahn">
+          <div class="kopfzeile">
+            <span class="augenbraue">Unser Prozess</span>
+            <h2 id="t-prozess">%(titel)s</h2>
+            <p>%(unter)s</p>
+          </div>
 
-      <ol class="spurweg spurweg--%(n)d">
+          <ol class="spurweg spurweg--%(n)d">
 %(halte)s
-      </ol>
+          </ol>
+        </div>
+      </div>
     </div>
   </section>'''
 
@@ -359,6 +373,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <script src="%(p)sjs/navigation.js" defer></script>
 <script src="%(p)sjs/auftritt.js" defer></script>
+<script src="%(p)sjs/weg.js" defer></script>
 <script src="%(p)sjs/statistik.js" defer></script>
 %(extra)s</body>
 </html>

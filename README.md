@@ -29,6 +29,7 @@ https://allywerk.de
     js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
     js/auftritt.js      Texte tauchen auf, wenn sie ins Bild kommen
     js/buehne.js        die Leistungen als Bühne (nur Startseite, ab 64 rem)
+    js/weg.js           die Prozessspur als Bühne (Leistungsseiten, ab 64 rem)
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -208,6 +209,70 @@ Ohne JavaScript steht jede Antwort offen da (**0 von 3** zugeklappt,
 **0 von 8** Karten und Halten unsichtbar, kein `<button>` im Quelltext).
 Auf 390 px stapeln sich die Halte, die Karte ist 358 px breit, die `h1`
 40 px groß, kein waagerechter Überlauf.
+
+### Die Prozessspur als klebende Bühne
+
+Ab 64 rem bleibt der Abschnitt „So gehen wir vor" stehen, und die Halte
+kommen **nacheinander** – einer je Scrollstück, abhängig von der
+Scrollposition. Was einmal da ist, bleibt da. Die Linie wächst mit.
+Gesteuert von `js/weg.js`.
+
+**Kein Framer Motion.** Die Seite hat keinen Bauschritt und keine
+einzige Abhängigkeit; `useScroll` und `useTransform` machen nichts, was
+ein `getBoundingClientRect()` pro Bild und eine Division nicht auch
+tun.
+
+**Die volle Spur ist der Ruhezustand, die Bühne der Sonderfall.** Jede
+Regel hängt an `.js-weg` auf `<html>`, das nur das Skript setzt – und
+nur über 64 rem und nur ohne eingeschaltete Ruhe:
+
+| | Bühne | Halte sichtbar | Linie |
+|---|---|---|---|
+| ohne JavaScript | nein | 4/4 | voll |
+| `prefers-reduced-motion` | nein | 4/4 | voll |
+| 390 px | nein | 4/4 | senkrecht |
+| 900 px / 1023 px | nein | 4/4 | voll |
+| Ruhe eingeschaltet | nein | 5/5 | voll |
+
+Umgekehrt – Bühne als Grundregel – wären ohne Skript vier von fünf
+Schritten unsichtbar.
+
+**Der Durchlauf**, gemessen auf `/barrierefreiheit/` (fünf Halte,
+Bühne 2271 px, Reise 1514 px):
+
+```
+  0 %   1/5   Linie 0,00
+ 20 %   1/5   Linie 0,20
+ 40 %   2/5   Linie 0,40
+ 60 %   3/5   Linie 0,60
+ 80 %   4/5   Linie 0,80
+100 %   5/5   Linie 1,00
+```
+
+Halt *k* erscheint bei `(k−1)/n`, der letzte also kurz vor dem Ende –
+danach bleibt ein Stück Weg übrig, bevor die Sektion wieder freigegeben
+wird. Ohne diesen Rest würde die Spur im selben Augenblick fertig, in
+dem die Seite weiterscrollt.
+
+**Die Höhe:** ein Fenster, das stehen bleibt, plus ein halber
+Bildschirm je Halt außer dem ersten. Vier Halte sind 2,5 Bildschirme,
+fünf sind 3.
+
+**Die Linie** ist ein zweites `::after` über der grauen Spur, gezogen
+über `transform: scaleX(var(--fortschritt))` – das läuft auf der
+Grafikkarte, nicht über das Layout. `--fortschritt` setzt das Skript
+bei jedem Bild; ohne Skript steht dort `1`.
+
+**Ein `::after` wird nach allen Kindern gezeichnet.** Die gewachsene
+Linie lief deshalb zuerst mitten durch die Ziffern. Beim grauen
+`::before` fiel das nie auf – das wird als *erstes* Kind gezeichnet,
+also darunter. Jetzt tragen beide Linien `z-index:0` und die Halte
+`z-index:1`. Nachgemessen: Mitte von Kreis 02 ist Untergrund
+(23, 18, 31), zwischen 01 und 02 ist Teal (79, 213, 176).
+
+**Notbremse** wie überall: Was nach zwölf Sekunden noch unsichtbar ist,
+wird es sofort. Nachgemessen – dreizehn Sekunden auf der Bühne stehen,
+ohne zu scrollen: **5 von 5** sichtbar, Linie voll.
 
 ### Drei Seiten haben eigene Abschnitte
 
