@@ -27,7 +27,7 @@ https://allywerk.de
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
-    js/kacheln.js       das wandernde Licht über den Leistungskacheln
+    js/kacheln.js       die wandernde Negativmaske über den Kacheln
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -304,11 +304,18 @@ sechs Bilder laden `lazy` – sie stehen unter dem Kopfbereich und werden
 beim ersten Blick nicht gebraucht. Nachgemessen: 6 Bilder, 6× `lazy`,
 6× WebP ausgeliefert.
 
-**Das wandernde Licht.** Ein weicher Kreis folgt dem Zeiger über das
-ganze Raster – nach einer Bildschirmaufnahme von agentur-pacemaker.de,
-die Feyza am 22.12.2026 geschickt hat. Dort färbt sich die Kachel unter
-dem Zeiger ein; hier hellt ein Kreis auf, in den Farben, die die Seite
-ohnehin hat.
+**Die wandernde Negativmaske.** Ein Kreis folgt dem Zeiger über das
+ganze Raster, und was darunter liegt, kehrt sich um: Aus dem violetten
+Grund wird ein heller, aus dem petrolfarbenen ein rotbrauner. Vorbild
+ist eine Bildschirmaufnahme von agentur-pacemaker.de, die Feyza am
+22.12.2026 geschickt hat – dort färbt sich die Kachel unter dem Zeiger
+ein.
+
+`mix-blend-mode: difference` mit weißem Kern rechnet `|Grund − Weiß|`,
+also den umgekehrten Grund. Der Kern deckt bis 55 Prozent voll, erst
+danach fällt er weich ab: Die Umkehrung in der Mitte ist vollständig,
+der Rand trotzdem weich. Ein bloßer Lichtkreis war die erste Fassung –
+Feyza wollte einen echten Wechsel, keinen Schimmer.
 
 Der Kniff steckt in `js/kacheln.js`: `--mx`/`--my` werden **je Kachel
 einzeln** gesetzt, in Pixeln und relativ zu dieser Kachel. Die Werte
@@ -316,16 +323,20 @@ dürfen außerhalb liegen – dann ist von dem Kreis dort nur der Rand zu
 sehen, und er läuft über die Fugen hinweg weiter, statt in jeder Kachel
 neu anzufangen. Genau das macht aus sechs Kreisen einen.
 
-Die Maße der Kacheln werden nicht bei jeder Bewegung neu gelesen,
-sondern beim Eintreten und danach nur bei `resize` und `scroll`:
-`getBoundingClientRect` in der Bewegungsschleife zwänge den Browser
-sonst sechsmal je Bild zum Nachrechnen.
+Die Maße der Kacheln werden nicht bei jeder Bewegung neu gelesen –
+`getBoundingClientRect` zwänge den Browser sonst sechsmal je Bild zum
+Nachrechnen. Scrollen und Größenänderung setzen nur ein Fähnchen;
+gemessen wird erst im nächsten Bild, und nur wenn der Zeiger überhaupt
+im Raster ist. So liegt im Scroll-Handler keine einzige Layout-Abfrage.
+Alle fünf Zuhörer sind `passive`, wo sie es sein können, und hängen an
+Elementen, die so lange leben wie die Seite.
 
-**Die Lichtlage liegt unter dem Leseschleier.** So hellt sie die Fläche
-auf, aber nicht den Grund unter der Schrift – der Kontrast hängt weiter
-allein am Schleier und nicht daran, wo der Zeiger gerade steht.
-Nachgemessen mit dem Licht genau auf dem Textblock, also im schlimmsten
-Fall: schlechtester Wert **10,21:1**.
+**Die Maske liegt über der Textur, aber unter dem Leseschleier.** Damit
+kehrt sich die Fläche um, nicht die Schrift: Der Kontrast hängt weiter
+allein am Schleier und nicht daran, wo der Zeiger gerade steht. Im
+Kopfbereich lag dieselbe Maske über dem Text – das wollte Feyza am
+18.12.2026 ausdrücklich nicht. Nachgemessen mit der Maske genau auf dem
+Textblock, also im schlimmsten Fall: schlechtester Wert **12,50:1**.
 
 Drei Bedingungen, unter denen das Licht gar nicht erst anspringt –
 dieselben wie im Kopfbereich: `prefers-reduced-motion`, kein feiner
