@@ -1763,13 +1763,14 @@ footer strong{color:var(--ink)}
   margin:0 0 .5rem;font-family:var(--mono);font-size:.68rem;font-weight:600;
   letter-spacing:.11em;text-transform:uppercase;color:#8ff0d6;
 }
-.kachel__titel{margin:0;font-size:clamp(1.2rem,2.2vw,1.45rem);letter-spacing:-.02em;color:#fff}
+/* Der Titel steht allein auf der Kachel und darf deshalb groesser
+   sein als in der Fassung mit Beschreibungszeile darunter. */
+.kachel__titel{margin:0;font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.15;
+  letter-spacing:-.025em;color:#fff}
 .kachel__titel a{color:#fff;text-decoration:none}
 /* Der Verweis überzieht die ganze Kachel: Als bloßes Wort wäre das Ziel
    schmaler als die 24 px aus WCAG 2.5.8. */
 .kachel__titel a::after{content:"";position:absolute;inset:0;z-index:1}
-.kachel__zeile{margin:.45rem 0 0;max-width:42ch;line-height:1.55;font-size:.94rem;
-  color:rgba(255,255,255,.90)}
 .kachel:hover{translate:0 -3px;box-shadow:var(--schatten-hoch)}
 .kachel:hover .kachel__titel a{text-decoration:underline;text-underline-offset:.2em}
 @supports selector(:has(*)){

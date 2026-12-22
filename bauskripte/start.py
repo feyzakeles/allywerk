@@ -137,25 +137,20 @@ FRAGEN_ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="fragen" ari
   </section>'''
 
 
-# (Nummer, Kuerzel, Textur a/b, Titel, Ziel, Zeile, Beschriftung oder None)
+# (Nummer, Kuerzel, Textur a/b, Titel, Ziel, Beschriftung oder None)
+#
+# Auf der Kachel steht seit dem 22.12.2026 nur noch der Titel - so wie
+# in der Vorlage (dribbble.com/shots/23564415). Die Beschreibungszeilen,
+# die hier bis dahin standen, liessen die Kacheln gedrungen wirken. Was
+# eine Leistung ist, sagen die Untertitel im Menue (bauskripte/nav.py)
+# und die Seite dahinter.
 KACHELN = [
- ('01', 'webdesign', 'a', 'Webdesign', 'webdesign/',
-  'Neu gebaut, zug&auml;nglich von der ersten Zeile an. Inklusive CMS, UX/UI, Hosting und SEO.',
-  None),
- ('02', 'barriere', 'b', 'Barrierefreiheit', 'barrierefreiheit/',
-  'Pr&uuml;fen, beheben, nachpr&uuml;fen nach WCAG 2.2 AA und BFSG.',
-  None),
- ('03', 'app', 'a', 'App-Entwicklung', 'app/',
-  'Wenn eine Website nicht reicht.',
-  None),
- ('04', 'ki', 'b', 'KI &amp; Automatisierung', 'ki-automatisierung/',
-  'Pr&uuml;fungen und Abl&auml;ufe, die mitlaufen.',
-  None),
- ('05', 'social', 'a', 'Social Media', 'social-media/',
-  'Mit Alternativtext und Untertiteln.',
-  None),
+ ('01', 'webdesign', 'a', 'Webdesign', 'webdesign/', None),
+ ('02', 'barriere', 'b', 'Barrierefreiheit', 'barrierefreiheit/', None),
+ ('03', 'app', 'a', 'App-Entwicklung', 'app/', None),
+ ('04', 'ki', 'b', 'KI &amp; Automatisierung', 'ki-automatisierung/', None),
+ ('05', 'social', 'a', 'Social Media', 'social-media/', None),
  ('06', 'check', 'b', 'Kurzcheck', 'barrierefreiheit/#kurzcheck',
-  'Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen.',
   'Sonder-Service <span aria-hidden="true">&middot;</span> kostenlos'),
 ]
 
@@ -174,7 +169,6 @@ KACHEL = '''          <li class="kachel kachel--%(ton)s">
             <div class="kachel__fuss">
               <div class="kachel__wort">
 %(marke)s                <h3 class="kachel__titel"><a href="%(ziel)s">%(titel)s</a></h3>
-                <p class="kachel__zeile">%(zeile)s</p>
               </div>
               <span class="kachel__pfeil" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
@@ -185,9 +179,9 @@ KACHEL = '''          <li class="kachel kachel--%(ton)s">
 MARKE = '                <p class="kachel__marke">%s</p>\n'
 
 
-def kachel(nr, ton, textur, titel, ziel, zeile, marke):
+def kachel(nr, ton, textur, titel, ziel, marke):
     return KACHEL % dict(nr=nr, ton=ton, textur=textur, titel=titel, ziel=ziel,
-                         zeile=zeile, marke=(MARKE % marke) if marke else '')
+                         marke=(MARKE % marke) if marke else '')
 
 
 ABSCHNITT = '''<section class="abschnitt abschnitt--tint abschnitt--kacheln" id="expertise" aria-labelledby="t-expertise">

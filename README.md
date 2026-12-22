@@ -313,6 +313,11 @@ Git-Geschichte liegen sie (`b52220b` und `6866df2`).
 
 **Der Aufbau der Kachel folgt dribbble.com/shots/23564415:** Ziffer
 oben links, Titel unten links, ein runder Pfeil unten rechts daneben.
+**Auf der Kachel steht nur der Titel.** Die Beschreibungszeilen, die
+dort bis zum 22.12.2026 standen, liessen die Kacheln gedrungen wirken –
+in der Vorlage trägt jede Kachel ein Wort und sonst nichts. Was eine
+Leistung ist, sagen die Untertitel im Menü (`bauskripte/nav.py`) und
+die Seite dahinter.
 Der Pfeil trägt `aria-hidden` – er sagt dasselbe wie der Verweis
 daneben, und zweimal „Webdesign, Link" wäre nur Lärm. Beim Zeigen und
 beim Fokus füllt er sich mint.
@@ -333,14 +338,14 @@ nichts kostet. Unter 48 rem fällt diese Lage weg.
 Gemessen mit verstecktem Text, jede Pixelzeile einzeln, die Pille der
 Ziffer dabei ausgespart (ihr heller Rand ist keine Schrift):
 
-| | Titel | Zeile | Ziffer | Beschriftung |
-|---|---|---|---|---|
-| 01 Webdesign | 19,46:1 | 19,52:1 | 18,60:1 | – |
-| 02 Barrierefreiheit | 19,03:1 | 19,27:1 | 10,19:1 | – |
-| 03 App-Entwicklung | 19,59:1 | 19,61:1 | 15,61:1 | – |
-| 04 KI & Automatisierung | 19,02:1 | 19,12:1 | 19,43:1 | – |
-| 05 Social Media | 19,47:1 | 19,47:1 | 14,05:1 | – |
-| 06 Kurzcheck | 19,14:1 | 19,28:1 | 11,56:1 | 13,97:1 |
+| | Titel | Ziffer | Beschriftung |
+|---|---|---|---|
+| 01 Webdesign | 19,57:1 | 18,60:1 | – |
+| 02 Barrierefreiheit | 19,25:1 | 10,19:1 | – |
+| 03 App-Entwicklung | 19,61:1 | 15,61:1 | – |
+| 04 KI & Automatisierung | 19,12:1 | 19,43:1 | – |
+| 05 Social Media | 19,47:1 | 14,05:1 | – |
+| 06 Kurzcheck | 19,39:1 | 11,56:1 | 14,32:1 |
 
 Der Verweis überzieht die ganze Kachel (WCAG 2.5.8), der Fokusrahmen
 legt sich um die Kachel, nicht um das Wort. Bewegt wird nichts außer
