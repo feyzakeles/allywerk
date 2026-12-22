@@ -1615,7 +1615,7 @@ footer strong{color:var(--ink)}
   text-decoration:none;color:#fff;
 }
 .kachel__ruf:focus-visible{outline:3px solid #6ee0c0;outline-offset:4px;
-  border-radius:var(--radius)}
+  border-radius:var(--radius) var(--radius) 2.6rem var(--radius)}
 /* Eine Spalte - Telefon und Tablet im Hochformat. Hier faellt das
    Seitenverhaeltnis weg: Die Kachel ist so breit wie die Bahn, und
    4:4,4 davon waere ueber 600 px hoch. Sechs davon sind ein langer
@@ -1624,21 +1624,21 @@ footer strong{color:var(--ink)}
   .kachel__ruf{aspect-ratio:auto;min-height:19rem}
 }
 
-/* Die Kerbe. Die Maske stanzt einen Kreis aus der Flaeche, in dem der
-   Pfeil sitzt. Mitte und Radius muessen zum Knopf passen, sonst bleibt
-   ein Splitter stehen: Der Knopf ist 3,2 rem gross und sitzt .55 rem
-   vom Rand, seine Mitte liegt also 2,15 rem von beiden Kanten - genau
-   dort steht auch die Mitte des Lochs. Das Loch ist mit 2,65 rem
-   Radius etwas groesser als der Knopf (1,6 rem), damit ein schmaler
-   Spalt um ihn herum bleibt. */
+/* Die Ecke unten rechts ist staerker gerundet als die uebrigen drei -
+   dort sitzt der Pfeil, und die Rundung nimmt seine Form auf. Nach
+   einem Entwurf, den Feyza am 22.12.2026 mitgebracht hat.
+
+   Bis dahin stand hier eine Maske, die einen Kreis aus der Flaeche
+   stanzte. Der Ring um den Pfeil macht dasselbe mit weniger Rechnerei:
+   Er traegt die Farbe des Abschnitts, der Pfeil sieht deshalb aus, als
+   waere er aus der Kachel ausgespart. var(--lila) und nicht ein fester
+   Wert - der Abschnitt ist im hellen Thema hell und im dunklen dunkel,
+   ein fester Ring passte in einem von beiden nicht. */
 .kachel__flaeche{
   position:relative;display:block;width:100%;height:100%;
-  border-radius:var(--radius);overflow:hidden;
+  border-radius:var(--radius) var(--radius) 2.6rem var(--radius);
+  overflow:hidden;
   border:1px solid rgba(255,255,255,.12);
-  -webkit-mask-image:radial-gradient(circle 3.35rem at calc(100% - 2.15rem) calc(100% - 2.15rem),
-    transparent 0 2.65rem,#000 2.72rem 100%);
-  mask-image:radial-gradient(circle 3.35rem at calc(100% - 2.15rem) calc(100% - 2.15rem),
-    transparent 0 2.65rem,#000 2.72rem 100%);
   transition:translate .25s ease;
 }
 .kachel__ruf:hover .kachel__flaeche{translate:0 -4px}
@@ -1671,10 +1671,11 @@ footer strong{color:var(--ink)}
    Laerm. Der Fokusrahmen liegt um die ganze Kachel, nicht um ihn:
    Fokussiert wird der Verweis, und der ist die Kachel. */
 .kachel__pfeil{
-  position:absolute;right:.55rem;bottom:.55rem;z-index:2;
-  width:3.2rem;height:3.2rem;border-radius:999px;
+  position:absolute;right:-.45rem;bottom:-.2rem;z-index:2;
+  width:3.4rem;height:3.4rem;border-radius:50%;
   display:grid;place-items:center;
-  background:var(--teal);color:var(--teal-ink);box-shadow:var(--schatten);
+  background:var(--teal);color:var(--teal-ink);
+  border:5px solid var(--lila);
   transition:translate .2s ease,background-color .15s ease;
 }
 .kachel__pfeil svg{width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;

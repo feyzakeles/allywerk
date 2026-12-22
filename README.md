@@ -175,23 +175,26 @@ Ecke jeder Kachel ist ein Kreis **ausgespart**, und darin sitzt der
 Pfeil – nach einem Entwurf, den Feyza am 22.12.2026 mitgebracht hat,
 und dem Vorbild dribbble.com/shots/23564415.
 
-**Die Kerbe ist eine Maske, kein Trick mit Schatten:**
+**Die Ecke unten rechts ist stärker gerundet** als die übrigen drei
+(`20px 20px 41.6px 20px`) – dort sitzt der Pfeil, und die Rundung nimmt
+seine Form auf.
 
-    mask-image: radial-gradient(circle 3.35rem
-      at calc(100% - 2.15rem) calc(100% - 2.15rem),
-      transparent 0 2.65rem, #000 2.72rem 100%);
+**Der Pfeil liegt außerhalb der Fläche und trägt einen Ring** in der
+Farbe des Abschnitts (`border: 5px solid var(--lila)`). Dadurch sieht
+er aus, als wäre er aus der Kachel ausgespart. `var(--lila)` und nicht
+ein fester Wert: Der Abschnitt ist im hellen Thema hell und im dunklen
+dunkel, ein fester Ring passte in einem von beiden nicht.
 
-Mitte und Radius müssen zum Knopf passen, sonst bleibt ein Splitter
-stehen. Der Knopf ist 3,2 rem groß und sitzt 0,55 rem vom Rand, seine
-Mitte liegt also 2,15 rem von beiden Kanten – genau dort steht auch die
-Mitte des Lochs. Das Loch hat mit 2,65 rem Radius etwas mehr als der
-Knopf (1,6 rem), damit ein schmaler Spalt um ihn bleibt. Deshalb trägt
-auch nicht die Kachel die Rundung und das `overflow`, sondern die
+Bis zum 22.12.2026 stand an der Stelle eine `mask-image`, die einen
+Kreis aus der Fläche stanzte. Der Ring macht dasselbe mit weniger
+Rechnerei – bei der Maske mussten Mitte und Radius auf ein Zehntel
+Millimeter zum Knopf passen, sonst blieb ein Splitter stehen. Deshalb
+trägt auch nicht die Kachel die Rundung und das `overflow`, sondern die
 Fläche darin: Der Pfeil steht außerhalb und darf nicht mitgeschnitten
 werden.
 
-`padding-right: 5.4rem` am Textblock hält den Text aus der Kerbe
-heraus. Nachgemessen bei fünf Breiten: nirgends Text unter dem Pfeil.
+`padding-right: 5.4rem` am Textblock hält den Text aus der Ecke heraus.
+Nachgemessen bei fünf Breiten: nirgends Text unter dem Pfeil.
 
 **Jede Kachel ist ein `<a>`**, kein Kasten mit einem Link darin – der
 Verweis umfasst damit von selbst die ganze Fläche (WCAG 2.5.8). Der
@@ -231,12 +234,14 @@ Gemessen mit verstecktem Text, jede Pixelzeile:
 
 | | Ziffer | Titel | Zeile |
 |---|---|---|---|
-| 01 Webdesign | 18,56:1 | 17,52:1 | 17,83:1 |
+| 01 Webdesign | 18,52:1 | 17,52:1 | 17,83:1 |
 | 02 Barrierefreiheit | 11,37:1 | 15,71:1 | 16,53:1 |
-| 03 App-Entwicklung | 16,04:1 | 17,38:1 | 17,88:1 |
+| 03 App-Entwicklung | 16,04:1 | 17,38:1 | 17,80:1 |
 | 04 KI & Automatisierung | 19,36:1 | 14,74:1 | 14,91:1 |
 | 05 Social Media | 14,53:1 | 17,55:1 | 17,58:1 |
-| 06 Kurzcheck | 9,52:1 (mint) | 16,35:1 | 16,98:1 |
+| 06 Kurzcheck | 9,42:1 (mint) | 16,41:1 | 16,86:1 |
+
+Das Zeichen im Pfeil: 8,27:1 im dunklen Thema, 5,13:1 im hellen.
 
 **Nichts folgt hier dem Zeiger.** Am 22.12.2026 standen nacheinander
 zwei Fassungen da: erst ein weicher heller Kreis, dann eine echte
