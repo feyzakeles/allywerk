@@ -273,6 +273,15 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   padding-inline:clamp(1rem,4vw,2rem);padding-block:.65rem;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;
 }
+/* Jedes der drei Stuecke steht in seiner Spalte, fest benannt. Die
+   automatische Verteilung reicht hier nicht: Die Kapsel faellt aus dem
+   Fluss, sobald sie klebt (Unterseiten) oder ohne JavaScript versteckt
+   ist - und dann rutschte der Aufruf von rechts in die Mitte. Genau
+   das ist am 19.12.2026 passiert, nachgemessen bei x=644 statt rechts
+   aussen. */
+.kopf__marke{grid-column:1}
+.pille{grid-column:2}
+.kopf__ruf{grid-column:3}
 .kopf__marke{display:inline-flex;align-items:center;justify-self:start;
   border-radius:6px;text-decoration:none;padding-block:.35rem}
 .logo{display:block;width:clamp(112px,13vw,148px);height:auto;transition:opacity .15s ease}
@@ -295,6 +304,31 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   :root:not([data-theme="light"]) .pille{background:#3c2f55;border-color:var(--rahmen-stark)}
 }
 :root[data-theme="dark"] .pille{background:#3c2f55;border-color:var(--rahmen-stark)}
+
+/* Auf den Unterseiten klebt nur die Kapsel, nicht der ganze Kopf.
+   Marke und Aufruf scrollen mit weg; der Menueknopf bleibt stehen, wo
+   er ist. So gibt es weiter keinen Balken, und man kommt von jeder
+   Stelle einer langen Seite ins Menue.
+
+   Warum nur die Kapsel: Marke und Aufruf sind Text ohne eigene Flaeche.
+   Klebten sie mit, laegen sie beim Scrollen auf fremden Zeilen. Die
+   Kapsel bringt ihre eigene dunkle Flaeche mit und deckt, was unter ihr
+   durchlaeuft.
+
+   Bewusst ohne z-index: Die Kapsel liegt damit im Stapel des Kopfes an
+   derselben Stelle wie vorher - ueber dem Seiteninhalt (der Kopf traegt
+   z-index 40), aber unter der Menueflaeche (z-index 1 im selben
+   Kontext, schlaegt auto). Mit eigenem z-index stuende sie sonst auf
+   dem offenen Menue.
+
+   top passt zur Polsterung des Kopfes, damit beim Laden nichts springt.
+
+   Die Startseite braucht die Regel nicht: Dort ist der ganze Kopf fest. */
+/* Reihenfolge beachten: js-menue sitzt auf <html>, nicht in <body>.
+   `body … .js-menue .pille` fand deshalb nichts. */
+.js-menue body:not(:has(.hero)) .pille{
+  position:fixed;top:.65rem;left:50%;translate:-50% 0;
+}
 
 .pille__menue,.pille__thema{
   display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;

@@ -459,12 +459,29 @@ dunkler Text auf hellem Grund, und die Zeilen liefen beim Scrollen
 unsichtbar hinter der Marke durch. Jetzt scrollt der Kopf einfach mit
 weg.
 
-**Das kostet etwas:** Weiter unten auf einer langen Seite ist der
-Menüknopf nicht mehr da. Zurück nach oben kommt man mit dem Knopf unten
-rechts, den jede Seite hat, und die Fußzeile trägt die wichtigsten
-Adressen. Wer den Menüknopf dauerhaft sichtbar haben will, müsste statt
-des ganzen Kopfes nur die Kapsel kleben lassen – dann aber mit dem
-bekannten Preis, dass sie über fremdem Text liegt.
+**Dafür klebt die Kapsel allein.** Der Menüknopf soll von jeder Stelle
+einer langen Seite erreichbar bleiben – also bleibt genau das Stück
+stehen, das eine eigene Fläche mitbringt. Marke und Aufruf sind Text
+ohne Hintergrund; klebten sie mit, lägen sie beim Scrollen auf fremden
+Zeilen. Gemessen: Die Kapsel steht nach 900 px Scrollen weiter bei
+`top: 10`, der Kopf ist bei `−900`.
+
+Die Regel steht bewusst **ohne** `z-index`. Die Kapsel liegt damit im
+Stapel des Kopfes an derselben Stelle wie vorher: über dem Seiteninhalt
+(der Kopf trägt 40), aber unter der Menüfläche (1 im selben Kontext,
+schlägt `auto`). Mit eigenem `z-index` stünde sie auf dem offenen Menü.
+Nachgemessen: Bei offenem Menü liegt an der Stelle der Kapsel das Menü
+vorn.
+
+Und: `.js-menue` sitzt auf `<html>`, nicht in `<body>`. Die erste
+Fassung schrieb `body … .js-menue .pille` und fand nichts – die Kapsel
+blieb `static`. Gemessen, dann umgedreht.
+
+**Die drei Plätze im Kopf sind fest benannt** (`grid-column: 1/2/3`).
+Die automatische Verteilung reichte nicht: Sobald die Kapsel aus dem
+Fluss fällt – weil sie klebt oder weil ohne JavaScript `display:none`
+gilt –, rutschte der Aufruf von rechts in die Mitte. Gemessen bei
+`x=644` statt außen; seither stehen alle drei in ihrer Spalte.
 
 Auf der Startseite bleibt der Kopf fest stehen: Dort liegt ein dunkler
 Kopfbereich darunter, der Text beginnt erst darunter, und `kopf--fest`
