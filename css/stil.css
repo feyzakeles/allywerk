@@ -1682,40 +1682,6 @@ footer strong{color:var(--ink)}
   mix-blend-mode:multiply;
 }
 
-/* Die wandernde Negativmaske. Ein Kreis folgt dem Zeiger ueber das
-   ganze Raster, und was darunter liegt, kehrt sich um: Aus dem
-   violetten Grund wird ein heller, aus dem petrolfarbenen ein
-   rotbrauner. Kein Lichtkreis, sondern ein echter Wechsel.
-
-   mix-blend-mode:difference mit weissem Kern rechnet |Grund - Weiss|,
-   also den umgekehrten Grund. Der Kern deckt bis 55 Prozent voll, erst
-   danach faellt er weich ab - so ist die Umkehrung in der Mitte
-   vollstaendig und der Rand trotzdem weich, wie in der Vorlage.
-
-   Die Mitte steht in --mx/--my und wird je Kachel einzeln gesetzt, in
-   Pixeln und relativ zu dieser Kachel. Die Werte duerfen ausserhalb
-   liegen - dann ist von dem Kreis dort nur der Rand zu sehen, und er
-   laeuft ueber die Fugen hinweg weiter, statt in jeder Kachel neu
-   anzufangen. Genau das macht aus sechs Kreisen einen.
-
-   Die Lage liegt ueber der Textur, aber UNTER dem Leseschleier. Damit
-   kehrt sich die Flaeche um, nicht die Schrift: Der Kontrast haengt
-   weiter allein am Schleier und nicht daran, wo der Zeiger gerade
-   steht. Im Kopfbereich lag dieselbe Maske ueber dem Text - das wollte
-   Feyza am 18.12.2026 ausdruecklich nicht. */
-.kachel__licht{
-  position:absolute;inset:0;z-index:-1;opacity:0;
-  background:radial-gradient(circle 15rem at var(--mx,50%) var(--my,50%),
-    #fff 0 55%,rgba(255,255,255,.45) 68%,transparent 82%);
-  mix-blend-mode:difference;
-  transition:opacity .3s ease;
-}
-.kachelwand--leuchtet .kachel__licht{opacity:1}
-/* Wer weniger Bewegung will, bekommt keine: js/kacheln.js springt dann
-   gar nicht erst an, und die Regel hier ist der Guertel dazu. */
-@media (prefers-reduced-motion:reduce){ .kachel__licht{display:none} }
-:root.ruhe .kachel__licht{display:none}
-
 .kachel__schleier{
   position:absolute;inset:0;z-index:-1;
   background:var(--richtung,linear-gradient(to top,

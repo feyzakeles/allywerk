@@ -169,7 +169,6 @@ KACHEL = '''          <li class="kachel kachel--%(ton)s">
               <source srcset="img/textur-%(textur)s.webp" type="image/webp">
               <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
             </picture>
-            <span class="kachel__licht" aria-hidden="true"></span>
             <span class="kachel__schleier" aria-hidden="true"></span>
             <div class="kachel__kopf">
               <span class="kachel__zahl" aria-hidden="true">%(nr)s</span>
@@ -233,12 +232,8 @@ if 'id="fragen"' in s:
 else:
     s = s.replace('  <section class="schluss"', fragen + '\n\n  <section class="schluss"', 1)
 
-# Ohne diese Skripte bleibt alles lesbar - deshalb stehen sie unten und
-# tragen defer, wie die uebrigen.
-if 'js/kacheln.js' not in s:
-    s = s.replace('<script src="js/leiste.js" defer></script>',
-                  '<script src="js/leiste.js" defer></script>\n'
-                  '<script src="js/kacheln.js" defer></script>', 1)
+# Ohne dieses Skript bleibt alles lesbar - deshalb steht es unten und
+# traegt defer, wie die uebrigen.
 if 'js/fragen.js' not in s:
     s = s.replace('<script src="js/leiste.js" defer></script>',
                   '<script src="js/leiste.js" defer></script>\n'
