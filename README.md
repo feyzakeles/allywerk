@@ -176,8 +176,10 @@ Pfeil – nach einem Entwurf, den Feyza am 22.12.2026 mitgebracht hat,
 und dem Vorbild dribbble.com/shots/23564415.
 
 **Die Ecke unten rechts ist stärker gerundet** als die übrigen drei
-(`20px 20px 41.6px 20px`) – dort sitzt der Pfeil, und die Rundung nimmt
-seine Form auf.
+(`13px 13px 42px 13px`) – dort sitzt der Pfeil, und die Rundung nimmt
+seine Form auf. Feste Pixel und nicht `var(--radius)`: Das Verhältnis
+der vier Ecken ist hier der Entwurf, nicht die allgemeine Rundung der
+Seite.
 
 **Der Pfeil liegt außerhalb der Fläche und trägt einen Ring** in der
 Farbe des Abschnitts (`border: 5px solid var(--lila)`). Dadurch sieht
