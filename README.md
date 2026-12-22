@@ -225,10 +225,23 @@ gespreizt (`brightness(.61) contrast(5) brightness(.95)`, zusammen eine
 Gerade von 0,88–1,0 auf 0,65–0,95); ohne das sähe die Kachel aus wie
 ein Verlauf.
 
-**Herkunft und Lizenz der beiden Texturen sind ungeklärt.** Die Dateien
-kamen als ZIP mit EPS und JPG und SEO-Ordnernamen – das Format einer
-Stockseite, ohne Lizenzdatei. Wer sie behalten will, sollte den
-Nachweis dazulegen.
+**Die beiden Texturen stammen von Freepik.** Feyza hat das am
+22.12.2026 gesagt; das erklärt auch das Format, in dem sie ankamen –
+ein ZIP mit EPS und JPG und SEO-Ordnernamen, ohne Lizenzdatei. Der
+Bildnachweis steht jetzt im Impressum.
+
+**Was dabei noch zu klären ist:** Freepik hat zwei Lizenzen. Mit einem
+bezahlten Zugang ist die Namensnennung freiwillig. Beim kostenlosen
+Download ist sie **Pflicht**, und zwar mit dem Namen der Urheberin oder
+des Urhebers – „von Freepik" allein reicht dann nicht, es muss
+„Bild von \<Name\> auf Freepik" heißen. Der Name steht auf der
+Downloadseite der Datei. Wer das nachträgt, ändert den Absatz
+„Bildnachweis" in `impressum.html`.
+
+Unabhängig von der Lizenzstufe gilt bei Freepik: Die Dateien dürfen
+nicht als Logo oder Marke eingetragen und nicht als Datei
+weitergegeben werden. Als Hintergrund auf der eigenen Seite sind beide
+Punkte unproblematisch.
 
 Gemessen mit verstecktem Text, jede Pixelzeile:
 
