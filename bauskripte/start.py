@@ -266,6 +266,6 @@ if 'js/buehne.js' not in s:
                   '<script src="js/leiste.js" defer></script>\n'
                   '<script src="js/buehne.js" defer></script>', 1)
 
-s = re.sub(r'<footer>.*?</footer>', lambda m: fuss(''), s, count=1, flags=re.S)
+s = re.sub(r'<footer[^>]*>.*?</footer>', lambda m: fuss(''), s, count=1, flags=re.S)
 io.open(p, 'w', encoding='utf-8').write(s)
 print('Startseite: %d Kacheln im Raster, %d Fragen' % (len(KACHELN), len(FRAGEN)))

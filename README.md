@@ -850,65 +850,59 @@ anlegen oder `ERLAUBT` dort vorübergehend erweitern.
 
 ## Der Fuß
 
-Eine Tafel statt einer Zeile unter einem Strich, nach einem Entwurf,
-den Feyza am 22.12.2026 mitgebracht hat
-(`dribbble.com/shots/27224601`): links das **Emblem** mit einem Satz,
-in der Mitte zwei Spalten, rechts der Aufruf. Darunter ein Strich und
-die Rechtszeile mit drei runden Verweisen.
+Über die ganze Breite, nach einer Vorlage von Feyza vom 22.12.2026:
+zwei weiche Verläufe über dem Fliederton, links das App-Symbol mit
+einem Satz, dann zwei Spalten, rechts der Kurzcheck. Darunter ein
+Strich, Jahr und Rechtsverweise.
 
-**Das Emblem ist der `.lm`-Pfad aus `img/logo.svg`** – genau dieselbe
-Form wie im Kopf, nur ohne den Schriftzug daneben. Es bekommt einen
-eigenen `viewBox` (`130 116 325 168`, über `getBBox()` gemessen), weil
-der des ganzen Logos auch den Schriftzug umfasst und das Emblem darin
-winzig stünde. Und eine Höhe statt einer Breite: Der Ausschnitt ist
-fast doppelt so breit wie hoch.
+**Das Symbol ist `img/favicon.svg`** – dasselbe, das im Browsertab
+steht –, eingebunden als `<img>` und nicht inline: Es bringt seine
+eigenen Farben mit (weißes Zeichen auf violettem Quadrat) und soll in
+beiden Themen gleich aussehen. `alt=""`, weil „Allywerk" gleich
+daneben steht. `width` und `height` stehen im Markup, sonst rutscht
+beim Laden alles darunter nach oben, sobald das Bild eintrifft.
 
-**Kein Anmeldefeld für einen Rundbrief.** Im Entwurf steht dort eines.
-Allywerk verschickt keinen, und ein Feld, das nichts tut, ist schlimmer
-als keines – an seiner Stelle steht, was es wirklich gibt: der Weg zum
-Kontakt und die Adresse zum Hineinschreiben. Kein Verweis ist dabei
-verloren gegangen; die alte Spalte „Kontakt" ist auf den Markensatz
-(Köln), den Aufruf (Mailadresse) und die drei runden Verweise
-(LinkedIn, Portfolio, E-Mail) verteilt.
+**Die Töne des Fußes stehen ausgeschrieben, nicht als `var()`.** Im
+dunklen Thema liegt er auf `#1a1326` und damit tiefer als der
+Grundton der Seite, damit er als Abschluss liest und nicht als
+weiterer Abschnitt. Drei Blöcke wie überall: die Grundregel hell,
+`prefers-color-scheme` für die Systemeinstellung (mit
+`:not([data-theme="light"])`, damit die eigene Wahl gewinnt) und
+`[data-theme="dark"]` für die eigene Wahl.
 
-**Die Ringe rechts** macht ein `repeating-radial-gradient` auf einer
-eigenen Lage, nicht neun Kreise im Markup: ein Element statt neun, und
-nichts, was vorgelesen würde. Unter 48 rem fallen sie weg.
+**Alle Adressen kommen aus dem Präfix zur Wurzel, nicht aus einem
+führenden Schrägstrich.** In der Vorlage standen `/ueber/` und
+`../img/favicon.svg` nebeneinander – das zweite wäre auf der
+Startseite über die Wurzel hinausgelaufen. Hier gilt dieselbe Regel
+wie im Menü: ein Präfix, und die Seite funktioniert auch, wenn sie
+nicht im Wurzelverzeichnis liegt.
 
-**Der Strich sitzt am Raster, nicht am Hinweis darunter.** Der trägt
-eine Breitenschranke von 78 ch, und mit ihm hörte der Strich bei 908 px
-auf statt am Rand der Tafel.
+**`<footer>` wird jetzt als `<footer[^>]*>` gesucht.** `bauen2.py` und
+`start.py` ersetzen den Fuß über einen regulären Ausdruck. Der stand
+auf `<footer>` ohne Attribute – mit `<footer class="fuss">` hätte er
+beim *nächsten* Lauf nichts mehr gefunden, und der Fuß wäre für immer
+eingefroren, ohne Fehlermeldung. Zweimal hintereinander gebaut und
+nachgezählt: 15 Seiten, kein doppelter Fuß, keiner ohne Klasse.
 
-Gemessen auf `/app/`, weißer und heller Text auf dem Markenverlauf:
+Gemessen auf `/app/`:
 
-| | |
-|---|---|
-| Markenname / Spaltenüberschrift | 12,52:1 / 11,37:1 |
-| Rechtslinks / Mailadresse | 11,43:1 / 9,16:1 |
-| Markensatz / Spaltenlinks | 8,68:1 / 8,65:1 |
-| Hinweis / Aufruftext / Jahr | 7,00:1 / 6,82:1 / 6,70:1 |
+| | hell | dunkel |
+|---|---|---|
+| Marke / Spaltenüberschrift | 12,85:1 | 15,49:1 |
+| Spaltenlinks / Rechtslinks / Claim | 5,79:1 | 8,14:1 |
+| Jahr | 5,78:1 | 8,09:1 |
+| Aufruftext | 5,15:1 | 7,37:1 |
+| Schrift auf dem Knopf | 5,13:1 | 8,27:1 |
 
-Der Rand der drei runden Verweise liegt bei **4,18:1**. Er stand zuerst
-auf `rgba(255,255,255,.34)` und damit bei 2,68:1 – zu wenig für 1.4.11,
-und das sind Bedienelemente: Ohne den Rand sieht man drei Zeichen, keine
-Knöpfe.
+**15 von 15** Zielen über 24 px (2.5.8) – die Spaltenlinks kommen mit
+`padding-block:.15rem` auf 24,8 px. Kein waagerechter Überlauf bei
+390 px; dort steht alles in einer Spalte.
 
-Die Verweise in den beiden Spalten waren 19 px hoch, die Mailadresse
-18 – **2.5.8 will 24**. Sie haben jetzt ein Polster von `.25rem` und
-einen knapperen Abstand dazwischen (`gap` von `.55rem` auf `.3rem`):
-Die Spalte steht so hoch wie vorher, jedes Ziel ist aber 27 px.
-Nachgezählt: **19 von 19** Zielen über 24 px.
-
-**Nicht die oberste Pixelzeile eines Kastens messen.** Beim Nachmessen
-kam für den Hinweis erst 3,85:1 heraus. Gemessen war die Trennlinie
-selbst – sie liegt genau auf der Oberkante des Kastens, und der Text
-beginnt 25,6 px tiefer. Der echte Wert ist 7,00:1. Dieselbe Falle wie
-beim Rand der Kacheln am 19.12.2026.
-
-**`bauen2.py` tauschte nur den Kopf.** Impressum und Datenschutz
-trugen deshalb nach dem Umbau noch den alten Fuß, während ihn alle
-anderen Seiten schon neu hatten. Die `UEBRIGE`-Schleife ersetzt jetzt
-beides.
+**Nicht mehr im Fuß:** LinkedIn, Portfolio und die Mailadresse. Sie
+standen bis zum 22.12.2026 dort und sind in der Vorlage nicht
+vorgesehen. Die Mailadresse steht weiter auf `/kontakt/` und in der
+Kontakttafel der Startseite; LinkedIn und Portfolio stehen sonst
+nirgends mehr auf der Website.
 
 ## Statistik: Google Tag Manager, nur mit Einwilligung
 

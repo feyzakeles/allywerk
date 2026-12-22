@@ -1284,125 +1284,189 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .offen--hell{color:#ffd9a0}           /* auf dem Verlauf */
 
 /* ---------------------------------------------------------- Der Fuss
-   Eine Tafel statt einer Zeile unter einem Strich, nach einem Entwurf,
-   den Feyza am 22.12.2026 mitgebracht hat (dribbble.com/shots/27224601):
-   links das Emblem mit einem Satz, in der Mitte zwei Spalten, rechts
-   der Aufruf. Darunter ein Strich und die Rechtszeile.
+   Ueber die ganze Breite, nach einer Vorlage von Feyza vom
+   22.12.2026: zwei weiche Verlaeufe ueber dem Fliederton, links das
+   App-Symbol mit einem Satz, dann zwei Spalten, rechts der Kurzcheck.
+   Darunter ein Strich, Jahr und Rechtsverweise.
 
-   Die Tafel traegt den Verlauf der Marke, nicht den Grundton - sie
-   soll das Ende der Seite sein, nicht ihr letzter Abschnitt. Der Strich
-   ueber dem Fuss faellt damit weg: Die Tafel grenzt sich selbst ab. */
-footer{border-top:0;padding-block:0 2.5rem;background:transparent}
-footer .bahn{display:block}
+   Die Toene stehen hier ausgeschrieben und nicht als var(): Der Fuss
+   soll im dunklen Thema deutlich tiefer liegen als der Grundton der
+   Seite (#1a1326), damit er als Abschluss liest und nicht als
+   weiterer Abschnitt.
 
-.fusstafel{
-  position:relative;overflow:hidden;isolation:isolate;
-  border-radius:calc(var(--radius) * 1.6);
-  background:var(--verlauf);color:var(--auf-violett);
-  padding:clamp(1.9rem,4vw,3.2rem) clamp(1.4rem,3.4vw,3rem) clamp(1.5rem,2.6vw,2.2rem);
-}
-
-/* Die Ringe rechts. repeating-radial-gradient statt neun Kreisen im
-   Markup: eine Lage, kein Element, und nichts, was vorgelesen wuerde.
-   Sie liegen hinter allem (z-index) und sind so schwach, dass der Text
-   darueber nicht dunkler wird - nachgemessen, siehe README. */
-.fusstafel__bogen{
-  position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:repeating-radial-gradient(circle at 88% 18%,
-    rgba(255,255,255,.07) 0 2px, rgba(255,255,255,0) 2px 46px);
-}
-@media (max-width:47.99rem){ .fusstafel__bogen{display:none} }
-
-/* ---- Die vier Felder ---- */
-.fuss-raster{
-  display:grid;gap:2.2rem;grid-template-columns:minmax(0,1fr);
-  padding-bottom:2rem;
-  /* Der Strich sitzt hier und nicht am Hinweis darunter: Der traegt
-     eine Breitenschranke von 78ch, und mit ihm haette der Strich bei
-     908 px aufgehoert statt am Rand der Tafel. */
-  border-bottom:1px solid rgba(255,255,255,.22);
-}
-@media (min-width:40rem){
-  .fuss-raster{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}
-}
-@media (min-width:68rem){
-  /* Marke breiter als die beiden Spalten, Aufruf wieder breiter -
-     dieselbe Gewichtung wie im Entwurf. */
-  .fuss-raster{grid-template-columns:1.5fr .9fr .9fr 1.4fr;gap:2.5rem}
+   Drei Bloecke fuer das dunkle Thema, wie ueberall auf dieser Seite:
+   die Grundregel ist hell, prefers-color-scheme faengt die
+   Systemeinstellung ab (mit :not([data-theme="light"]), damit die
+   eigene Wahl gewinnt), und [data-theme="dark"] die eigene Wahl. */
+.fuss{
+  position:relative;
+  width:100%;
+  background:
+    radial-gradient(60% 120% at 92% 10%,rgba(126,91,166,.28),transparent 65%),
+    radial-gradient(45% 90% at 8% 100%,rgba(14,124,102,.18),transparent 70%),
+    var(--lila);
+  color:var(--ink);
+  border-top:1px solid var(--rahmen);
+  overflow:hidden;
+  padding-block:0;
 }
 
-.fuss-marke__ruf{
-  display:flex;align-items:center;gap:.6rem;
-  color:inherit;text-decoration:none;
-  font-size:1.18rem;font-weight:700;letter-spacing:-.015em;
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .fuss{
+    background:
+      radial-gradient(60% 120% at 92% 10%,rgba(126,91,166,.34),transparent 65%),
+      radial-gradient(45% 90% at 8% 100%,rgba(79,213,176,.14),transparent 70%),
+      #1a1326;
+    border-top-color:var(--rahmen);
+  }
 }
-.fuss-marke__ruf:hover span{text-decoration:underline;text-underline-offset:3px}
-/* Das Emblem ist derselbe Pfad wie im Kopf, nur ohne Schriftzug.
-   Hoehe statt Breite: Der viewBox ist fast doppelt so breit wie hoch,
-   eine feste Breite machte es neben der Schrift zu klein. */
-.emblem{height:1.5rem;width:auto;flex:none;fill:var(--auf-violett-soft)}
-.fuss-marke__satz{
-  margin:.85rem 0 0;max-width:34ch;
-  font-size:.92rem;line-height:1.6;color:var(--auf-violett-soft);
+:root[data-theme="dark"] .fuss{
+  background:
+    radial-gradient(60% 120% at 92% 10%,rgba(126,91,166,.34),transparent 65%),
+    radial-gradient(45% 90% at 8% 100%,rgba(79,213,176,.14),transparent 70%),
+    #1a1326;
+  border-top-color:var(--rahmen);
 }
 
-.fuss-spalte h2{
-  margin:0 0 .9rem;font-family:var(--mono);font-size:.72rem;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--auf-violett);
+.fuss__innen{
+  width:100%;
+  max-width:var(--breite);
+  margin-inline:auto;
+  padding:clamp(3rem,6vw,4.5rem) clamp(1rem,4vw,2rem) clamp(1.5rem,3vw,2.2rem);
 }
-/* Die Verweise sind 19 px hoch, wenn man sie laesst - 2.5.8 will 24.
-   Deshalb ein Polster und ein knapperer Abstand dazwischen: Zusammen
-   steht die Spalte so hoch wie vorher, jedes Ziel ist aber 27 px. */
-.fuss-spalte ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
-.fuss-spalte li{font-size:.95rem}
-.fuss-spalte a{
-  display:inline-block;padding-block:.25rem;
-  color:var(--auf-violett-soft);text-decoration:none;
-  border-bottom:1px solid transparent;
-}
-.fuss-spalte a:hover{color:var(--auf-violett);border-bottom-color:currentColor}
 
-.fuss-ruf h2{
-  margin:0 0 .6rem;font-size:1.05rem;letter-spacing:-.01em;color:var(--auf-violett);
+.fuss__raster{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(2rem,4vw,3rem);
 }
-.fuss-ruf p{margin:0;font-size:.92rem;line-height:1.6;color:var(--auf-violett-soft);
-  max-width:34ch}
-.fuss-ruf__zeile{margin-top:1.1rem !important}
-.fuss-ruf__mail{margin-top:.9rem !important}
-.fuss-ruf__mail a{display:inline-block;padding-block:.25rem;
-  color:var(--auf-violett);text-decoration:underline;text-underline-offset:3px}
 
-/* ---- Strich, Hinweis und Boden ---- */
-.fuss-hinweis{
-  margin:0;padding-top:1.6rem;
-  font-size:.84rem;line-height:1.6;color:var(--auf-violett-soft);max-width:78ch;
+@media (min-width:48rem){
+  .fuss__raster{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 }
-.fuss-boden{
-  margin-top:1.4rem;display:grid;gap:1rem;align-items:center;
-  grid-template-columns:minmax(0,1fr);
-}
-@media (min-width:62rem){
-  .fuss-boden{grid-template-columns:auto 1fr auto;gap:1.5rem}
-  .fuss-jahr{text-align:center}
-}
-.fussnav{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:0}
-.fussnav a,.fussnav button{
-  color:var(--auf-violett);font-weight:600;font-size:.86rem;padding-block:.35rem;
-}
-.fuss-jahr{margin:0;font-size:.84rem;color:var(--auf-violett-soft)}
 
-/* Drei runde Verweise. 44 px, damit sie auch mit dem Daumen zu treffen
-   sind - 2.5.8 verlangt 24, der Entwurf zeigt sie deutlich groesser,
-   und ein Ziel von 24 px neben zwei anderen ist knapp. */
-.fuss-rund{list-style:none;margin:0;padding:0;display:flex;gap:.6rem}
-.fuss-rund a{
-  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.52);color:var(--auf-violett);
-  transition:background-color .15s ease,border-color .15s ease;
+@media (min-width:64rem){
+  .fuss__raster{
+    grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.25fr);
+    align-items:start;
+  }
 }
-.fuss-rund a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6)}
-.fuss-rund svg{width:1.15rem;height:1.15rem;stroke:currentColor;fill:none;
-  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.fuss__emblem-link{
+  display:inline-flex;
+  align-items:center;
+  gap:.75rem;
+  text-decoration:none;
+  color:var(--ink);
+  font-size:1.25rem;
+  letter-spacing:-.02em;
+}
+
+/* Breite und Hoehe stehen auch im Markup (44/44). Ohne sie rutscht
+   beim Laden alles darunter nach oben, sobald das Bild eintrifft. */
+.fuss__emblem{
+  width:2.75rem;
+  height:2.75rem;
+  border-radius:.75rem;
+  display:block;
+  flex:none;
+  box-shadow:var(--schatten);
+}
+
+.fuss__claim{
+  margin-top:.95rem;
+  max-width:30ch;
+  font-size:.95rem;
+  line-height:1.55;
+  color:var(--ink-soft);
+}
+
+.fuss__spalte h2,
+.fuss__cta h2{
+  font-family:var(--mono);
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin:0 0 1rem;
+}
+
+.fuss__spalte ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:.55rem;
+}
+
+.fuss__spalte a{
+  text-decoration:none;
+  font-size:.95rem;
+  color:var(--ink-soft);
+  display:inline-block;
+  padding-block:.15rem;
+}
+
+.fuss__spalte a:hover{
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.fuss__cta p{
+  font-size:.92rem;
+  line-height:1.5;
+  color:var(--ink-soft);
+  margin-bottom:1.1rem;
+  max-width:30ch;
+}
+
+.fuss__unten{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem 2rem;
+  margin-top:clamp(2.5rem,5vw,3.5rem);
+  padding-top:1.4rem;
+  border-top:1px solid var(--rahmen);
+}
+
+.fuss__hinweis{
+  margin:0;
+  font-size:.86rem;
+  color:var(--ink-soft);
+}
+
+.fuss__recht{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:1.25rem;
+  font-size:.88rem;
+}
+
+.fuss__recht a,
+.fuss__recht button{
+  color:var(--ink-soft);
+  text-decoration:none;
+  background:none;
+  border:0;
+  padding:.25rem 0;
+  font:inherit;
+  cursor:pointer;
+}
+
+.fuss__recht a:hover,
+.fuss__recht button:hover{
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
 
 
 /* ------------------------------------------------------------- Nach oben */
