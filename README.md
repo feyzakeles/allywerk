@@ -394,6 +394,46 @@ verstecktem Text, jede Pixelzeile: Überschrift **16,61:1**, zweite
 Zeile in hellem Flieder **12,43:1**, Untertitel **12,76:1**, Augenbraue
 **17,24:1**.
 
+## Texte werden beim Scrollen scharf
+
+Überschriften, Augenbrauen, Einleitungen, der Text auf den Kacheln und
+die Fragen kommen unscharf ins Bild und werden scharf, während man an
+ihnen vorbeiscrollt. Gerechnet über dieselbe Scroll-Zeitleiste wie die
+Karten darunter:
+
+    @keyframes text-scharf{ from{opacity:0;filter:blur(10px);translate:0 10px} }
+
+**Die Unschärfe steht nur im `from{}`.** Stünde sie in der Grundregel,
+bliebe der Text bei `prefers-reduced-motion` für immer verschwommen –
+und ein Text, der unscharf hängenbleibt, wäre der schlimmste denkbare
+Fehler an dieser Stelle. Nachgemessen mit erzwungenem
+`prefers-reduced-motion`: Überschrift, Kacheltext, Frage und
+Hero-Zeile alle `filter: none`, `opacity: 1`.
+
+**Jeder Text erreicht sein Ende, bevor die Seite zu Ende ist.** Das ist
+die zweite Falle: Ein Element kurz über dem Seitenende kommt nie durch
+seinen vollen `cover`-Bereich, wenn nicht genug Scrollweg übrig ist –
+es bliebe unscharf stehen. Nachgerechnet für jedes animierte Element
+bei 1080, 900, 700 und 600 px Fensterhöhe:
+
+    oben − vh + 0,36 × (vh + h)  ≤  docH − vh
+
+Ergebnis überall: nichts bleibt unscharf. 22 Elemente auf der
+Startseite, 6 bis 8 auf den Unterseiten.
+
+Gestaffelt wird über versetzte `animation-range`, nicht über
+`animation-delay` – eine Verzögerung in Millisekunden hat an einer
+Scroll-Zeitleiste keine Bedeutung. Augenbraue, Überschrift und
+Einleitung kommen dadurch nacheinander.
+
+Im Kopfbereich läuft dieselbe Unschärfe, aber zeitgesteuert: Der Text
+fährt beim Laden herein (`zeile-herein`, `text-auf`) und wird dabei
+scharf. Er steht nicht in einer `.kopfzeile`, sondern in
+`.hero__mitte`, und ist von der Scroll-Regel deshalb gar nicht erst
+betroffen.
+
+`:root.ruhe` schaltet beides ab – die Animation und den Filter.
+
 ## Kopf, Kapsel und Menü
 
 Der Kopf hat drei Plätze: die Marke links, eine schwebende Kapsel in der

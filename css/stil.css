@@ -725,8 +725,12 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .hero__zeile{display:block;overflow:hidden;padding-block:.14em;margin-block:-.14em}
 .hero__zeile > span{display:block}
 
-@keyframes zeile-herein{ from{translate:0 110%} }
-@keyframes text-auf{ from{opacity:0;translate:0 14px} }
+/* Die Zeile faehrt herein und wird dabei scharf. Die Unschaerfe steht
+   nur im from{} - wie die Verschiebung auch. Stuende sie in der
+   Grundregel, bliebe der Text bei prefers-reduced-motion fuer immer
+   verschwommen, und das waere schlimmer als gar keine Bewegung. */
+@keyframes zeile-herein{ from{translate:0 110%;filter:blur(12px)} }
+@keyframes text-auf{ from{opacity:0;translate:0 14px;filter:blur(8px)} }
 
 .hero__augen{animation:text-auf .5s ease-out both}
 .hero__zeile:nth-of-type(1) > span{animation:zeile-herein .7s cubic-bezier(.22,1,.36,1) both;
@@ -1013,6 +1017,47 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   animation-timeline:view();
   animation-range:cover 6% cover 26%;
 }
+
+/* ---------- Texte werden beim Scrollen scharf ----------
+   Dieselbe Regel wie bei den Karten, nur dass hier zusaetzlich die
+   Unschaerfe weicht. Gestaffelt ueber versetzte animation-range, nicht
+   ueber animation-delay: Eine Verzoegerung in Millisekunden hat an
+   einer Scroll-Zeitleiste keine Bedeutung.
+
+   Wie ueberall auf dieser Seite steht der Endzustand in der
+   Grundregel und die Verschiebung nur im from{}. Faellt die Animation
+   weg - bei prefers-reduced-motion, bei :root.ruhe oder in Browsern
+   ohne animation-timeline, wo die Dauer auf 0s faellt - steht der Text
+   scharf und lesbar da. Ein Text, der verschwommen haengenbleibt,
+   waere der schlimmste denkbare Fehler an dieser Stelle. */
+@keyframes text-scharf{ from{opacity:0;filter:blur(10px);translate:0 10px} }
+
+.kopfzeile .augenbraue,
+.kopfzeile h2,
+.kopfzeile p,
+.kachel__wort,
+.frage__kopf{
+  animation:text-scharf linear both;
+  animation-timeline:view();
+  animation-range:cover 8% cover 30%;
+}
+/* Augenbraue, Ueberschrift und Einleitung kommen nacheinander. */
+.kopfzeile h2{animation-range:cover 11% cover 33%}
+.kopfzeile p{animation-range:cover 14% cover 36%}
+
+/* Der Kopfbereich steht hier nicht in der Liste: Sein Text sitzt nicht
+   in einer .kopfzeile, sondern in .hero__mitte, und faehrt schon beim
+   Laden herein - mit derselben Unschaerfe, nur zeitgesteuert. */
+
+@media (prefers-reduced-motion:reduce){
+  .kopfzeile .augenbraue,.kopfzeile h2,.kopfzeile p,
+  .kachel__wort,.frage__kopf{animation:none;filter:none}
+}
+:root.ruhe .kopfzeile .augenbraue,
+:root.ruhe .kopfzeile h2,
+:root.ruhe .kopfzeile p,
+:root.ruhe .kachel__wort,
+:root.ruhe .frage__kopf{animation:none;filter:none}
 :is(.leistung,.paket,.halbe):nth-child(2){ animation-range:cover 10% cover 30% }
 :is(.leistung,.paket,.halbe):nth-child(3){ animation-range:cover 14% cover 34% }
 :is(.leistung,.paket,.halbe):nth-child(4){ animation-range:cover 18% cover 38% }
