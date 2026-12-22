@@ -347,13 +347,22 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
     teile = [dienstkopf(gruppe, titel, kurz, knopf, ordner=ordner)]
     if ordner in BAUSTEINE:
-        teile.append('  <section class="abschnitt abschnitt--tint" id="bieten" '
-                     'aria-labelledby="t-bieten">\n    <div class="bahn">\n'
-                     '      <div class="kopfzeile">\n'
-                     '        <span class="augenbraue">Was wir bieten</span>\n'
-                     '        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>\n'
-                     '        <p>%s</p>\n      </div>\n\n%s\n    </div>\n'
-                     '  </section>' % (einleitung, BAUSTEINE[ordner]))
+        # /cms/ bringt zwei eigene Abschnitte mit ("Zwei Wege" und "Was
+        # Sie in jedem Fall bekommen"), die dasselbe sagen wie die
+        # Karten - nur ausfuehrlicher. Die Karten fallen dort deshalb
+        # weg, und mit ihnen die Ueberschrift "Was dazugehoert": Eine
+        # Ueberschrift, unter der nichts steht, ist schlimmer als keine.
+        #
+        # Der Baustein stammt aus der Zeit, als er als Rumpf *in* einen
+        # offenen Abschnitt gesetzt wurde - er beginnt deshalb damit,
+        # diesen zu schliessen. Hier steht er fuer sich, also muss der
+        # Anfang weg. Die Zusicherung faengt es ab, falls jemand den
+        # Baustein spaeter umschreibt.
+        kopf_zu = '    </div>\n  </section>\n\n'
+        roh = BAUSTEINE[ordner]
+        assert roh.startswith(kopf_zu), \
+            'BAUSTEINE[%r] faengt nicht mehr mit dem Schliesser an' % ordner
+        teile.append(roh[len(kopf_zu):].rstrip() + '\n    </div>\n  </section>')
     else:
         teile.append(bieten(einleitung, punkte))
     teile.append(prozess(ordner))

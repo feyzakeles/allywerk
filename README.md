@@ -209,6 +209,19 @@ Ohne JavaScript steht jede Antwort offen da (**0 von 3** zugeklappt,
 Auf 390 px stapeln sich die Halte, die Karte ist 358 px breit, die `h1`
 40 px groß, kein waagerechter Überlauf.
 
+### Drei Seiten haben eigene Abschnitte
+
+`/cms/` bringt zwei eigene Abschnitte mit – „Zwei Wege" (WordPress
+gegen ein selbst programmiertes System) und „Was Sie in jedem Fall
+bekommen". Sie sagen dasselbe wie die Karten, nur ausführlicher, also
+fallen die Karten dort weg – und mit ihnen die Überschrift „Was
+dazugehört". **Eine Überschrift, unter der nichts steht, ist schlimmer
+als keine**: Genau das stand auf `/cms/` eine Viertelstunde lang live,
+weil `BAUSTEINE['cms']` nicht ein Rumpf ist, sondern mit `</section>`
+beginnt – aus der Zeit, als es *in* einen offenen Abschnitt gesetzt
+wurde. Der Schließer wird jetzt abgeschnitten, und eine Zusicherung im
+Bauskript fängt es ab, falls jemand den Baustein umschreibt.
+
 ### Zwei Seiten haben eigene Abschnitte
 
 `/webdesign/` und `/barrierefreiheit/` tragen zwischen Kopf und Prozess
