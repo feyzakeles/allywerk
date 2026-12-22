@@ -27,6 +27,7 @@ https://allywerk.de
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
+    js/kacheln.js       das wandernde Licht über den Leistungskacheln
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -207,7 +208,9 @@ aufgeht. Mit dem Hochformat ist das nicht zu haben; die Form geht vor,
 gescrollt wird ohnehin.
 
 `#expertise` trägt `scroll-margin-top:1.5rem`. Das kommt zu den 5,5 rem
-`scroll-padding-top` hinzu – zusammen 7 rem. Dazu 2,5 rem mehr
+`scroll-padding-top` hinzu – **zusammen 7 rem**, und das ist der Wert,
+der zählt. Die beiden addieren sich; schriebe man hier noch einmal
+7 rem hin, wären es 12,5 und die Überschrift stünde in der Luft. Dazu 2,5 rem mehr
 Polsterung oben als in den übrigen Abschnitten
 (`.abschnitt--kacheln`), damit die schwebende Kapsel nicht auf der
 Überschrift liegt. Nachgemessen beim Sprung auf den Anker: Überschrift
@@ -294,11 +297,40 @@ Sie sind Fläche, kein Inhalt. Die Ziffer steht im Fluss, nicht absolut;
 `justify-content: space-between` schiebt sie und den Textblock
 auseinander, und die Polsterung gilt für beide gleich.
 
-**WebP mit echtem Rückfall.** Zwei `background-image`-Erklärungen
-hintereinander: Die erste gibt JPEG, die zweite überschreibt sie mit
-`image-set()`. Wer `image-set()` nicht kennt, ignoriert die zweite Zeile
-und behält das JPEG. Ein bloßes Überschreiben mit der WebP-Adresse wäre
-keine Prüfung, sondern eine Annahme.
+**WebP mit echtem Rückfall.** Seit dem 22.12.2026 liegen die Texturen
+als `<picture>` in der Kachel, nicht mehr als `background-image`: Der
+Browser wählt WebP oder JPEG selbst (`type` am `<source>`), und alle
+sechs Bilder laden `lazy` – sie stehen unter dem Kopfbereich und werden
+beim ersten Blick nicht gebraucht. Nachgemessen: 6 Bilder, 6× `lazy`,
+6× WebP ausgeliefert.
+
+**Das wandernde Licht.** Ein weicher Kreis folgt dem Zeiger über das
+ganze Raster – nach einer Bildschirmaufnahme von agentur-pacemaker.de,
+die Feyza am 22.12.2026 geschickt hat. Dort färbt sich die Kachel unter
+dem Zeiger ein; hier hellt ein Kreis auf, in den Farben, die die Seite
+ohnehin hat.
+
+Der Kniff steckt in `js/kacheln.js`: `--mx`/`--my` werden **je Kachel
+einzeln** gesetzt, in Pixeln und relativ zu dieser Kachel. Die Werte
+dürfen außerhalb liegen – dann ist von dem Kreis dort nur der Rand zu
+sehen, und er läuft über die Fugen hinweg weiter, statt in jeder Kachel
+neu anzufangen. Genau das macht aus sechs Kreisen einen.
+
+Die Maße der Kacheln werden nicht bei jeder Bewegung neu gelesen,
+sondern beim Eintreten und danach nur bei `resize` und `scroll`:
+`getBoundingClientRect` in der Bewegungsschleife zwänge den Browser
+sonst sechsmal je Bild zum Nachrechnen.
+
+**Die Lichtlage liegt unter dem Leseschleier.** So hellt sie die Fläche
+auf, aber nicht den Grund unter der Schrift – der Kontrast hängt weiter
+allein am Schleier und nicht daran, wo der Zeiger gerade steht.
+Nachgemessen mit dem Licht genau auf dem Textblock, also im schlimmsten
+Fall: schlechtester Wert **10,21:1**.
+
+Drei Bedingungen, unter denen das Licht gar nicht erst anspringt –
+dieselben wie im Kopfbereich: `prefers-reduced-motion`, kein feiner
+Zeiger, kein JavaScript. Dazu `:root.ruhe`, das auch das Anheben beim
+Zeigen abschaltet.
 
 Textur A trägt starkes Filmkorn. Das überlebt die Verkleinerung auf
 Kachelgröße ohnehin nicht, kostete beim Komprimieren aber das Siebenfache

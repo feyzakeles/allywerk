@@ -137,24 +137,24 @@ FRAGEN_ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="fragen" ari
   </section>'''
 
 
-# (Nummer, Kuerzel, Titel, Ziel, Zeile, Beschriftung oder None)
+# (Nummer, Kuerzel, Textur a/b, Titel, Ziel, Zeile, Beschriftung oder None)
 KACHELN = [
- ('01', 'webdesign', 'Webdesign', 'webdesign/',
+ ('01', 'webdesign', 'a', 'Webdesign', 'webdesign/',
   'Neu gebaut, zug&auml;nglich von der ersten Zeile an. Inklusive CMS, UX/UI, Hosting und SEO.',
   None),
- ('02', 'barriere', 'Barrierefreiheit', 'barrierefreiheit/',
+ ('02', 'barriere', 'b', 'Barrierefreiheit', 'barrierefreiheit/',
   'Pr&uuml;fen, beheben, nachpr&uuml;fen nach WCAG 2.2 AA und BFSG.',
   None),
- ('03', 'app', 'App-Entwicklung', 'app/',
+ ('03', 'app', 'a', 'App-Entwicklung', 'app/',
   'Wenn eine Website nicht reicht.',
   None),
- ('04', 'ki', 'KI &amp; Automatisierung', 'ki-automatisierung/',
+ ('04', 'ki', 'b', 'KI &amp; Automatisierung', 'ki-automatisierung/',
   'Pr&uuml;fungen und Abl&auml;ufe, die mitlaufen.',
   None),
- ('05', 'social', 'Social Media', 'social-media/',
+ ('05', 'social', 'a', 'Social Media', 'social-media/',
   'Mit Alternativtext und Untertiteln.',
   None),
- ('06', 'check', 'Kurzcheck', 'barrierefreiheit/#kurzcheck',
+ ('06', 'check', 'b', 'Kurzcheck', 'barrierefreiheit/#kurzcheck',
   'Bestehende Website schnell auf die wichtigsten Barrieren pr&uuml;fen lassen.',
   'Sonder-Service <span aria-hidden="true">&middot;</span> kostenlos'),
 ]
@@ -165,7 +165,11 @@ KACHELN = [
 # Die Ziffer traegt es ebenfalls: Das <ol> zaehlt bereits, und
 # "null eins eins Webdesign" waere die Zahl zweimal.
 KACHEL = '''          <li class="kachel kachel--%(ton)s">
-            <span class="kachel__bild" aria-hidden="true"></span>
+            <picture class="kachel__bild" aria-hidden="true">
+              <source srcset="img/textur-%(textur)s.webp" type="image/webp">
+              <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
+            </picture>
+            <span class="kachel__licht" aria-hidden="true"></span>
             <span class="kachel__schleier" aria-hidden="true"></span>
             <div class="kachel__kopf">
               <span class="kachel__zahl" aria-hidden="true">%(nr)s</span>
@@ -182,9 +186,9 @@ KACHEL = '''          <li class="kachel kachel--%(ton)s">
 MARKE = '              <p class="kachel__marke">%s</p>\n'
 
 
-def kachel(nr, ton, titel, ziel, zeile, marke):
-    return KACHEL % dict(nr=nr, ton=ton, titel=titel, ziel=ziel, zeile=zeile,
-                         marke=(MARKE % marke) if marke else '')
+def kachel(nr, ton, textur, titel, ziel, zeile, marke):
+    return KACHEL % dict(nr=nr, ton=ton, textur=textur, titel=titel, ziel=ziel,
+                         zeile=zeile, marke=(MARKE % marke) if marke else '')
 
 
 ABSCHNITT = '''<section class="abschnitt abschnitt--tint abschnitt--kacheln" id="expertise" aria-labelledby="t-expertise">
@@ -229,8 +233,12 @@ if 'id="fragen"' in s:
 else:
     s = s.replace('  <section class="schluss"', fragen + '\n\n  <section class="schluss"', 1)
 
-# Ohne dieses Skript bleibt alles lesbar - deshalb steht es unten und
-# traegt defer, wie die uebrigen.
+# Ohne diese Skripte bleibt alles lesbar - deshalb stehen sie unten und
+# tragen defer, wie die uebrigen.
+if 'js/kacheln.js' not in s:
+    s = s.replace('<script src="js/leiste.js" defer></script>',
+                  '<script src="js/leiste.js" defer></script>\n'
+                  '<script src="js/kacheln.js" defer></script>', 1)
 if 'js/fragen.js' not in s:
     s = s.replace('<script src="js/leiste.js" defer></script>',
                   '<script src="js/leiste.js" defer></script>\n'

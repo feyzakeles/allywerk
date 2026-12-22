@@ -1655,21 +1655,17 @@ footer strong{color:var(--ink)}
    Zwei Lagen, weil der Filter nur auf der Textur liegen darf: Laege er
    auf der ganzen Lage, spreizte er das fertige Ergebnis mitsamt der
    Toenung statt der Struktur im Bild. */
+/* Die Toenung traegt die Lage, die Textur liegt als echtes Bild darin
+   und multipliziert sich hinein. <picture> statt background-image: So
+   waehlt der Browser WebP oder JPEG selbst (type am <source>), und die
+   sechs Bilder koennen lazy laden - sie stehen alle unter dem
+   Kopfbereich und werden beim ersten Blick nicht gebraucht. */
 .kachel__bild{
-  position:absolute;inset:0;z-index:-1;
+  position:absolute;inset:0;z-index:-1;display:block;
   background:var(--ton);
 }
-.kachel__bild::after{
-  content:"";position:absolute;inset:0;
-  /* Zwei Erklaerungen, nicht eine: Die erste gibt JPEG, die zweite
-     ueberschreibt sie mit image-set(). Wer image-set() nicht kennt,
-     ignoriert die zweite Zeile und behaelt das JPEG; wer es kennt,
-     waehlt WebP, wenn er es decodieren kann. Ein blosses Ueberschreiben
-     mit der WebP-Adresse waere keine Pruefung, sondern eine Annahme. */
-  background-image:var(--bild-jpg);
-  background-image:image-set(var(--bild) type("image/webp"),
-                             var(--bild-jpg) type("image/jpeg"));
-  background-size:var(--zoom,cover);background-position:var(--sicht,center);
+.kachel__bild img{
+  width:100%;height:100%;object-fit:cover;object-position:var(--sicht,center);
   transform:var(--dreh,none);
   /* Beide Texturen liegen fast bei Weiss: Ihr Helligkeitsunterschied
      betraegt kaum ein Achtel. Multipliziert man sie so, wie sie sind,
@@ -1685,6 +1681,32 @@ footer strong{color:var(--ink)}
   filter:brightness(.61) contrast(5) brightness(.95);
   mix-blend-mode:multiply;
 }
+
+/* Das wandernde Licht. Ein weicher Kreis folgt dem Zeiger ueber das
+   ganze Raster; die Mitte steht in --mx/--my und wird je Kachel
+   einzeln gesetzt, in Pixeln und relativ zu dieser Kachel. Die Werte
+   duerfen dabei ausserhalb liegen - dann ist von dem Kreis in dieser
+   Kachel eben nur der Rand zu sehen, und er laeuft ueber die Fugen
+   hinweg weiter, statt in jeder Kachel neu anzufangen.
+
+   Die Lage liegt unter dem Leseschleier: So hellt das Licht die
+   Flaeche auf, aber nicht den Grund unter der Schrift. Der Kontrast
+   haengt damit weiter allein am Schleier und nicht daran, wo der
+   Zeiger gerade steht. Nachgemessen, mit Licht an der schlimmsten
+   Stelle. */
+.kachel__licht{
+  position:absolute;inset:0;z-index:-1;opacity:0;
+  background:radial-gradient(circle 17rem at var(--mx,50%) var(--my,50%),
+    rgba(255,255,255,.44),rgba(255,255,255,.15) 38%,transparent 72%);
+  mix-blend-mode:screen;
+  transition:opacity .35s ease;
+}
+.kachelwand--leuchtet .kachel__licht{opacity:1}
+/* Wer weniger Bewegung will, bekommt keine: js/kacheln.js springt dann
+   gar nicht erst an, und die Regel hier ist der Guertel dazu. */
+@media (prefers-reduced-motion:reduce){ .kachel__licht{display:none} }
+:root.ruhe .kachel__licht{display:none}
+
 .kachel__schleier{
   position:absolute;inset:0;z-index:-1;
   background:var(--richtung,linear-gradient(to top,
@@ -1774,6 +1796,7 @@ footer strong{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   .kachel:hover{translate:none;box-shadow:none}
 }
+:root.ruhe .kachel:hover{translate:none;box-shadow:none}
 
 /* Die sechs Varianten. Textur A ist das körnige Flieder, Textur B der
    weiche graue Wirbel. Gedreht und gespiegelt wird mit transform, der
