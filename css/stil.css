@@ -1762,8 +1762,6 @@ footer strong{color:var(--ink)}
   --ton:linear-gradient(150deg,#7a5aa8,#2b2142);--sicht:62% 28%;--dreh:rotate(180deg);
   --richtung:linear-gradient(to top,rgba(7,5,12,.88) 0%,rgba(7,5,12,.70) 32%,
              rgba(7,5,12,.28) 64%,rgba(7,5,12,0) 92%)}
-/* Der feine Mintrand bei 03 - innen, damit er die Rundung nicht aufbricht. */
-.kachel--app .kachel__flaeche{box-shadow:inset 0 0 0 1px rgba(110,224,192,.55)}
 .kachel--ki       {--bild:var(--b);--bild-jpg:var(--b-j);
   --ton:linear-gradient(150deg,#5a4486,#251b39);--sicht:30% 60%;
   --richtung:linear-gradient(to right,rgba(9,6,15,.88) 0%,rgba(9,6,15,.66) 44%,
@@ -1773,7 +1771,12 @@ footer strong{color:var(--ink)}
 .kachel--check    {--bild:var(--b);--bild-jpg:var(--b-j);
   --ton:linear-gradient(150deg,#148a71,#073a30);--sicht:50% 50%;--dreh:rotate(180deg)}
 /* Die einzige Kachel mit Akzentrahmen: der Kurzcheck. Er ist kostenlos
-   und ein Einstieg, keine Leistung, die man beauftragt. */
+   und ein Einstieg, keine Leistung, die man beauftragt.
+
+   "Die einzige" stimmt seit dem 22.12.2026 wieder: Bis dahin trug auch
+   03 einen feinen Mintrand - ein Rest aus einem Auftrag vom 18.12., der
+   laengst ueberholt war. In der rechten Spalte standen dadurch zwei
+   Kacheln mit anderer Kontur als die uebrigen vier. */
 /* Fest verdrahtetes Mint, nicht var(--teal-hover): Die Kachel ist in
    beiden Themen dunkel, der Hellmodus-Wert waere dort fast unsichtbar.
    Dieselbe Falle wie beim Fokusrahmen eine Regel weiter oben. */

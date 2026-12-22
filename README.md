@@ -258,6 +258,13 @@ Gemessen mit verstecktem Text, jede Pixelzeile:
 
 Das Zeichen im Pfeil: 8,27:1 im dunklen Thema, 5,13:1 im hellen.
 
+**Nur eine Kachel hat einen Akzentrahmen: der Kurzcheck.** Bis zum
+22.12.2026 trug auch 03 (App-Entwicklung) einen feinen Mintrand – ein
+Rest aus einem Auftrag vom 18.12., der längst überholt war. In der
+rechten Spalte standen dadurch zwei Kacheln mit anderer Kontur als die
+übrigen vier; Feyza ist es aufgefallen. Jetzt haben fünf Kacheln die
+weiße Haarlinie und nur der Kurzcheck den Rahmen.
+
 **Nichts folgt hier dem Zeiger.** Am 22.12.2026 standen nacheinander
 zwei Fassungen da: erst ein weicher heller Kreis, dann eine echte
 Negativmaske (`mix-blend-mode: difference`). Feyza wollte beide nicht.
