@@ -725,12 +725,12 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .hero__zeile{display:block;overflow:hidden;padding-block:.14em;margin-block:-.14em}
 .hero__zeile > span{display:block}
 
-/* Die Zeile faehrt herein und wird dabei scharf. Die Unschaerfe steht
-   nur im from{} - wie die Verschiebung auch. Stuende sie in der
+/* Die Zeile faehrt von unten herein, der uebrige Text blendet auf.
+   Die Verschiebung steht nur im from{} - stuende sie in der
    Grundregel, bliebe der Text bei prefers-reduced-motion fuer immer
-   verschwommen, und das waere schlimmer als gar keine Bewegung. */
-@keyframes zeile-herein{ from{translate:0 110%;filter:blur(12px)} }
-@keyframes text-auf{ from{opacity:0;translate:0 14px;filter:blur(8px)} }
+   verschoben, und das waere schlimmer als gar keine Bewegung. */
+@keyframes zeile-herein{ from{translate:0 110%} }
+@keyframes text-auf{ from{opacity:0;translate:0 14px} }
 
 .hero__augen{animation:text-auf .5s ease-out both}
 .hero__zeile:nth-of-type(1) > span{animation:zeile-herein .7s cubic-bezier(.22,1,.36,1) both;
@@ -1018,47 +1018,50 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   animation-range:cover 6% cover 26%;
 }
 
-/* ---------- Texte werden beim Scrollen scharf ----------
+/* ---------- Texte tauchen beim Scrollen auf ----------
    Ueberschriften, Augenbrauen, Einleitungen, der Text auf den Kacheln
-   und die Fragen kommen unscharf ins Bild und werden scharf.
+   und die Fragen steigen ein Stueck herein und blenden dabei auf.
+   Dieselbe Kurve wie die Hero-Zeilen, damit die Seite eine Handschrift
+   hat. Keine Unschaerfe: Sie war am 22.12.2026 kurz im Einsatz und
+   wieder raus - weichgezeichnete Schrift liest sich schlecht, solange
+   sie laeuft, und auf einem langsamen Geraet laeuft sie lange.
 
-   Gesteuert wird das von js/scharf.js ueber einen
-   IntersectionObserver, nicht ueber animation-timeline:view(). Die
+   Gesteuert wird das von js/auftritt.js, das bei jedem Bild die Lage
+   nachsieht - nicht ueber animation-timeline:view(). Die
    Scroll-Zeitleiste waere die elegantere Loesung, aber sie gibt es
    erst ab Chrome 115, Safari 26 und Firefox 144 - wer sie nicht hat,
    sieht gar keinen Effekt, und genau das ist am 22.12.2026 passiert.
-   Ein Beobachter laeuft ueberall.
 
-   Der Ruhezustand ist der fertige: scharf und sichtbar. Erst das
-   Skript setzt `js-scharf` auf <html> und `scharf` auf die Elemente,
-   und erst dann werden sie unsichtbar. Ohne Skript, ohne Beobachter
-   und bei prefers-reduced-motion steht der Text einfach da. Ein Text,
-   der verschwommen haengenbleibt, waere der schlimmste denkbare
-   Fehler an dieser Stelle. */
-.js-scharf .scharf{
-  opacity:0;filter:blur(14px);translate:0 16px;
-  transition:opacity .75s ease,filter .75s ease,translate .75s ease;
+   Der Ruhezustand ist der fertige: sichtbar und am Platz. Erst das
+   Skript setzt `js-auftritt` auf <html> und `auftritt` auf die
+   Elemente, und erst dann werden sie unsichtbar. Ohne Skript und bei
+   prefers-reduced-motion steht der Text einfach da. Ein Text, der
+   unsichtbar haengenbleibt, waere der schlimmste denkbare Fehler an
+   dieser Stelle. */
+.js-auftritt .auftritt{
+  opacity:0;translate:0 22px;
+  transition:opacity .6s ease-out,translate .7s cubic-bezier(.22,1,.36,1);
 }
-.js-scharf .scharf--da{opacity:1;filter:blur(0);translate:0 0}
+.js-auftritt .auftritt--da{opacity:1;translate:0 0}
 
 /* Augenbraue, Ueberschrift und Einleitung kommen nacheinander, ebenso
    die sechs Kacheln. Hier darf es eine Verzoegerung in Millisekunden
    sein - anders als an einer Scroll-Zeitleiste, wo sie nichts
    bedeutet. */
-.js-scharf .kopfzeile h2.scharf{transition-delay:.09s}
-.js-scharf .kopfzeile p.scharf{transition-delay:.18s}
-.js-scharf .kachel:nth-child(2) .scharf{transition-delay:.06s}
-.js-scharf .kachel:nth-child(3) .scharf{transition-delay:.12s}
-.js-scharf .kachel:nth-child(4) .scharf{transition-delay:.18s}
-.js-scharf .kachel:nth-child(5) .scharf{transition-delay:.24s}
-.js-scharf .kachel:nth-child(6) .scharf{transition-delay:.3s}
+.js-auftritt .kopfzeile h2.auftritt{transition-delay:.09s}
+.js-auftritt .kopfzeile p.auftritt{transition-delay:.18s}
+.js-auftritt .kachel:nth-child(2) .auftritt{transition-delay:.06s}
+.js-auftritt .kachel:nth-child(3) .auftritt{transition-delay:.12s}
+.js-auftritt .kachel:nth-child(4) .auftritt{transition-delay:.18s}
+.js-auftritt .kachel:nth-child(5) .auftritt{transition-delay:.24s}
+.js-auftritt .kachel:nth-child(6) .auftritt{transition-delay:.3s}
 
 /* Guertel zum Hosentraeger: Wer die Bewegung mitten im Besuch
    abbestellt, soll nicht mit unsichtbarem Text dastehen. */
 @media (prefers-reduced-motion:reduce){
-  .js-scharf .scharf{opacity:1;filter:none;translate:none;transition:none}
+  .js-auftritt .auftritt{opacity:1;translate:none;transition:none}
 }
-:root.ruhe .scharf{opacity:1;filter:none;translate:none;transition:none}
+:root.ruhe .auftritt{opacity:1;translate:none;transition:none}
 :is(.leistung,.paket,.halbe):nth-child(2){ animation-range:cover 10% cover 30% }
 :is(.leistung,.paket,.halbe):nth-child(3){ animation-range:cover 14% cover 34% }
 :is(.leistung,.paket,.halbe):nth-child(4){ animation-range:cover 18% cover 38% }

@@ -234,10 +234,10 @@ else:
 
 # Ohne dieses Skript bleibt alles lesbar - deshalb steht es unten und
 # traegt defer, wie die uebrigen.
-if 'js/scharf.js' not in s:
+if 'js/auftritt.js' not in s:
     s = s.replace('<script src="js/leiste.js" defer></script>',
                   '<script src="js/leiste.js" defer></script>\n'
-                  '<script src="js/scharf.js" defer></script>', 1)
+                  '<script src="js/auftritt.js" defer></script>', 1)
 if 'js/fragen.js' not in s:
     s = s.replace('<script src="js/leiste.js" defer></script>',
                   '<script src="js/leiste.js" defer></script>\n'

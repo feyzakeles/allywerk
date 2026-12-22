@@ -27,7 +27,7 @@ https://allywerk.de
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
-    js/scharf.js        Texte werden scharf, wenn sie ins Bild kommen
+    js/auftritt.js      Texte tauchen auf, wenn sie ins Bild kommen
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -395,17 +395,22 @@ verstecktem Text, jede Pixelzeile: Überschrift **16,61:1**, zweite
 Zeile in hellem Flieder **12,43:1**, Untertitel **12,76:1**, Augenbraue
 **17,24:1**.
 
-## Texte werden beim Scrollen scharf
+## Texte tauchen beim Scrollen auf
 
 Überschriften, Augenbrauen, Einleitungen, der Text auf den Kacheln und
-die Fragen kommen unscharf ins Bild und werden scharf. Gesteuert von
-`js/scharf.js`.
+die Fragen steigen ein Stück herein und blenden dabei auf – dieselbe
+Kurve wie die Hero-Zeilen, damit die Seite eine Handschrift hat.
+Gesteuert von `js/auftritt.js`.
+
+**Keine Unschärfe.** Sie war am 22.12.2026 kurz im Einsatz und wieder
+raus: Weichgezeichnete Schrift liest sich schlecht, solange sie läuft,
+und auf einem langsamen Gerät läuft sie lange.
 
 **Der Ruhezustand ist der fertige.** Im Stylesheet steht der Text
-scharf und sichtbar; erst das Skript setzt `js-scharf` auf `<html>` und
-`scharf` auf die Elemente. Ohne Skript und bei
+sichtbar und am Platz; erst das Skript setzt `js-auftritt` auf `<html>`
+und `auftritt` auf die Elemente. Ohne Skript und bei
 `prefers-reduced-motion` steht einfach alles da – nachgemessen:
-`js-scharf=false`, `opacity: 1`, `filter: none`.
+`js-auftritt=false`, `opacity: 1`.
 
 **Zwei Anläufe am 22.12.2026 sind gescheitert, beide mit unsichtbarem
 Text.** Das ist hier der einzige Fehler, der wirklich weh tut, deshalb
@@ -442,12 +447,12 @@ einer, den niemand je zu sehen bekommt.
 Gestaffelt wird über `transition-delay`: Augenbraue, Überschrift und
 Einleitung kommen nacheinander, ebenso die sechs Kacheln.
 
-Im Kopfbereich läuft dieselbe Unschärfe, aber zeitgesteuert: Der Text
-fährt beim Laden herein (`zeile-herein`, `text-auf`) und wird dabei
-scharf. Er sitzt nicht in einer `.kopfzeile` und ist von der
+Im Kopfbereich läuft derselbe Auftritt, aber zeitgesteuert statt beim
+Scrollen: Der Text fährt beim Laden herein (`zeile-herein`,
+`text-auf`). Er sitzt nicht in einer `.kopfzeile` und ist von der
 Scroll-Regel deshalb gar nicht erst betroffen.
 
-`:root.ruhe` schaltet beides ab – Übergang und Filter.
+`:root.ruhe` schaltet beides ab.
 
 ## Kopf, Kapsel und Menü
 

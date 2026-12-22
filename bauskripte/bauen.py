@@ -171,7 +171,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 %(fuss)s
 
 <script src="%(p)sjs/navigation.js" defer></script>
-<script src="%(p)sjs/scharf.js" defer></script>
+<script src="%(p)sjs/auftritt.js" defer></script>
 <script src="%(p)sjs/statistik.js" defer></script>
 %(extra)s</body>
 </html>

@@ -1,13 +1,16 @@
-/* Texte werden scharf, wenn sie ins Bild kommen.
+/* Texte tauchen auf, wenn sie ins Bild kommen.
 
    Überschriften, Augenbrauen, Einleitungen, der Text auf den Kacheln
-   und die Fragen kommen unscharf herein und werden scharf.
+   und die Fragen steigen ein Stück herein und blenden dabei auf.
+   Dieselbe Kurve wie die Hero-Zeilen, damit die Seite eine Handschrift
+   hat.
 
    **Der Ruhezustand ist der fertige.** Im Stylesheet steht der Text
-   scharf und sichtbar; erst dieses Skript setzt `js-scharf` auf <html>
-   und `scharf` auf die Elemente. Ohne Skript und bei
-   prefers-reduced-motion steht einfach alles da. Ein Text, der
-   verschwommen hängenbleibt, wäre der schlimmste denkbare Fehler.
+   sichtbar und an seinem Platz; erst dieses Skript setzt
+   `js-auftritt` auf <html> und `auftritt` auf die Elemente. Ohne
+   Skript und bei prefers-reduced-motion steht einfach alles da. Ein
+   Text, der unsichtbar hängenbleibt, wäre der schlimmste denkbare
+   Fehler.
 
    **Warum weder Scroll-Zeitleiste noch Beobachter.** Zwei Anläufe am
    22.12.2026, beide mit demselben Ergebnis – unsichtbarer Text:
@@ -38,11 +41,11 @@
     '.kachel__wort, .frage__kopf');
   if (!ziele.length) return;
 
-  document.documentElement.classList.add('js-scharf');
+  document.documentElement.classList.add('js-auftritt');
 
   var warten = [];
   Array.prototype.forEach.call(ziele, function (e) {
-    e.classList.add('scharf');
+    e.classList.add('auftritt');
     warten.push(e);
   });
 
@@ -61,7 +64,7 @@
     for (var i = warten.length - 1; i >= 0; i--) {
       // Oberkante im Fenster oder schon darüber: Auftritt.
       if (warten[i].getBoundingClientRect().top < rand) {
-        warten[i].classList.add('scharf--da');
+        warten[i].classList.add('auftritt--da');
         warten.splice(i, 1);
       }
     }
@@ -90,12 +93,12 @@
   // sehen bekommt. Zwei Anläufe am 22.12.2026 sind genau daran
   // gescheitert.
   notbremse = setTimeout(function () {
-    warten.forEach(function (e) { e.classList.add('scharf--da'); });
+    warten.forEach(function (e) { e.classList.add('auftritt--da'); });
     warten.length = 0;
     fertig();
   }, 12000);
 
-  // Was beim Laden schon im Bild steht, wird sofort scharf - sonst
+  // Was beim Laden schon im Bild steht, taucht sofort auf - sonst
   // blitzte die halbe Seite einmal auf.
   nachsehen();
 })();
