@@ -133,25 +133,120 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <main id="inhalt">
 
-  <section class="abschnitt" aria-labelledby="t-d">
+  <section class="abschnitt dienstkopf" aria-labelledby="t-d">
     <div class="bahn">
       <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> Marketing</p>
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">Marketing</span>
-          <h1 id="t-d">Social Media</h1>
-        </div>
-        <p>Die meisten Beitr&auml;ge schlie&szlig;en Menschen aus, ohne dass es jemandem auff&auml;llt: Bilder ohne Alternativtext, Videos ohne Untertitel, Text als Grafik. Wir machen es andersherum.</p>
-      </div>
-      <ul class="grenzen">
-        <li><strong>Beitr&auml;ge, die ankommen</strong> Wir schreiben, was Sie sagen wollen, so dass es jemand liest &ndash; abgestimmt auf den Kanal, ohne Phrasen und ohne erfundene Zahlen.</li>
-        <li><strong>Barrierefrei auch im Feed</strong> Alternativtext zu jedem Bild, Untertitel zu jedem Video, Kontraste, die sitzen, kein Text als Grafik.</li>
-        <li><strong>Redaktionsplan</strong> Wir legen fest, wie oft etwas erscheint und wor&uuml;ber. Sie wissen vier Wochen im Voraus, was kommt &ndash; und m&uuml;ssen nicht jede Woche neu entscheiden.</li>
-        <li><strong>Verzahnt mit Ihrer Website</strong> Beitr&auml;ge f&uuml;hren dorthin, wo die ausf&uuml;hrliche Antwort steht &ndash; auf Ihre eigene Seite, die Ihnen geh&ouml;rt.</li>
-      </ul>
+      <span class="augenbraue">Marketing</span>
+      <h1 id="t-d" class="dienstkopf__titel">Social Media</h1>
+      <p class="dienstkopf__lead">Beitr&auml;ge nach Redaktionsplan, mit Alternativtext und Untertiteln.</p>
       <p class="knopfzeile">
         <a class="knopf knopf--voll" href="../kontakt/">Kan&auml;le besprechen</a>
+        <a class="knopf knopf--rand" href="../barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
       </p>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Was wir bieten</span>
+        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
+        <p>Die meisten Beitr&auml;ge schlie&szlig;en Menschen aus, ohne dass es jemandem auff&auml;llt: Bilder ohne Alternativtext, Videos ohne Untertitel, Text als Grafik. Wir machen es andersherum.</p>
+      </div>
+
+      <ol class="leistungsraster">
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">01</span>
+          <h3 class="lkarte__titel">Beitr&auml;ge, die ankommen</h3>
+          <p class="lkarte__text">Wir schreiben, was Sie sagen wollen, so dass es jemand liest &ndash; abgestimmt auf den Kanal, ohne Phrasen und ohne erfundene Zahlen.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">02</span>
+          <h3 class="lkarte__titel">Barrierefrei auch im Feed</h3>
+          <p class="lkarte__text">Alternativtext zu jedem Bild, Untertitel zu jedem Video, Kontraste, die sitzen, kein Text als Grafik.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">03</span>
+          <h3 class="lkarte__titel">Redaktionsplan</h3>
+          <p class="lkarte__text">Wir legen fest, wie oft etwas erscheint und wor&uuml;ber. Sie wissen vier Wochen im Voraus, was kommt &ndash; und m&uuml;ssen nicht jede Woche neu entscheiden.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">04</span>
+          <h3 class="lkarte__titel">Verzahnt mit Ihrer Website</h3>
+          <p class="lkarte__text">Beitr&auml;ge f&uuml;hren dorthin, wo die ausf&uuml;hrliche Antwort steht &ndash; auf Ihre eigene Seite, die Ihnen geh&ouml;rt.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Unser Prozess</span>
+        <h2 id="t-prozess">So gehen wir vor</h2>
+        <p>Vier Schritte, und nach jedem steht etwas Nachpr&uuml;fbares.</p>
+      </div>
+
+      <ol class="spurweg spurweg--4">
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">01</span>
+          <h3 class="halt__titel">Gespr&auml;ch</h3>
+          <p class="halt__text">Wir sehen uns an, wo Sie heute stehen und was Sie erreichen wollen. Kostet nichts.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">02</span>
+          <h3 class="halt__titel">Bestandsaufnahme</h3>
+          <p class="halt__text">Was ist vorhanden, was fehlt, was bringt am meisten. Nachvollziehbar, nicht aus dem Bauch.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">03</span>
+          <h3 class="halt__titel">Umsetzung</h3>
+          <p class="halt__text">Wir arbeiten die Punkte ab und sagen vorher, was wie lange dauert.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">04</span>
+          <h3 class="halt__titel">Auswertung</h3>
+          <p class="halt__text">Nach ein paar Wochen sehen wir gemeinsam nach, was sich bewegt hat &ndash; und was nicht.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Fragen</span>
+        <h2 id="t-fragen">H&auml;ufige Fragen</h2>
+        <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+           wenn am Ende kein Auftrag daraus wird.</p>
+      </div>
+
+      <div class="fragen fragen--breit">
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s1">&Uuml;bernehmen Sie das Ver&ouml;ffentlichen?</h3>
+          <div class="frage__fach" id="a-s1">
+            <div class="frage__inhalt">
+              <p>Wir legen den Redaktionsplan fest und bereiten die Beitr&auml;ge vor &ndash; Text, Bild, Alternativtext, Untertitel. Wie viel davon wir selbst ver&ouml;ffentlichen und wie viel bei Ihnen bleibt, besprechen wir vorher.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s2">Warum Alternativtext und Untertitel im Feed?</h3>
+          <div class="frage__fach" id="a-s2">
+            <div class="frage__inhalt">
+              <p>Weil die meisten Beitr&auml;ge Menschen ausschlie&szlig;en, ohne dass es jemandem auff&auml;llt: Bilder ohne Alternativtext, Videos ohne Untertitel, Text als Grafik. Untertitel liest &uuml;brigens auch, wer gerade keinen Ton anhaben kann.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s3">Was bringt mir das, wenn die Website schon steht?</h3>
+          <div class="frage__fach" id="a-s3">
+            <div class="frage__inhalt">
+              <p>Beitr&auml;ge f&uuml;hren dorthin, wo die ausf&uuml;hrliche Antwort steht &ndash; auf Ihre eigene Seite, die Ihnen geh&ouml;rt. Ein Kanal, den Ihnen jemand anderes morgen abschalten kann, ersetzt das nicht.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -223,5 +318,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 <script src="../js/navigation.js" defer></script>
 <script src="../js/auftritt.js" defer></script>
 <script src="../js/statistik.js" defer></script>
+<script src="../js/fragen.js" defer></script>
 </body>
 </html>

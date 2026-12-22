@@ -1952,6 +1952,128 @@ footer strong{color:var(--ink)}
   transform-origin:left center;scale:0 1;
 }
 
+/* ====================================== Aufbau einer Leistungsseite
+   Seit dem 22.12.2026 sind alle zehn Leistungsseiten gleich gebaut,
+   nach einem Vorbild, das Feyza mitgebracht hat
+   (agentur-pacemaker.de/websites/):
+
+     1. Kopf      grosse Ueberschrift, ein Satz, zwei Knoepfe
+     2. Karten    "Was dazugehoert"
+     3. Spurweg   "So gehen wir vor"
+     4. Fragen    dasselbe Akkordeon wie auf der Startseite
+
+   Davor stand dort eine Ueberschrift, ein Absatz und eine graue Tafel
+   mit einer Liste. ----------------------------------------------- */
+
+/* ---- 1. Der Kopf ------------------------------------------------
+   Die Ueberschrift steht allein und gross, nicht mehr neben der
+   Einleitung. Trennen ist erlaubt: "Content-Management-System" ist
+   laenger als manche Zeile, und die Seite traegt lang="de", die
+   Silbentrennung weiss also, wo sie trennen darf. */
+.dienstkopf{padding-bottom:calc(var(--luft) * .72)}
+.dienstkopf .brotkrumen{margin-bottom:1.6rem}
+.dienstkopf__titel{
+  margin:.35rem 0 0;
+  font-size:clamp(2.5rem,6.4vw,4.6rem);line-height:1;letter-spacing:-.032em;
+  hyphens:auto;overflow-wrap:break-word;
+}
+.dienstkopf__lead{
+  margin:1.25rem 0 0;max-width:44ch;
+  font-size:clamp(1.08rem,1.6vw,1.35rem);line-height:1.5;color:var(--ink-soft);
+}
+.dienstkopf .knopfzeile{margin-top:2.1rem}
+
+/* ---- 2. Die Karten ----------------------------------------------
+   Drei Spalten, darunter zwei, darunter eine. Nicht `grid-auto-rows:1fr`:
+   Die Karten sind verschieden lang, und eine gemeinsame Hoehe liesse
+   bei der kuerzesten die halbe Flaeche leer. Die Ziffer zaehlt nur
+   mit - sie traegt aria-hidden, die Liste zaehlt schon. */
+.leistungsraster{
+  list-style:none;margin:2.6rem 0 0;padding:0;
+  display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);
+}
+@media (min-width:44rem){
+  .leistungsraster{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:64rem){
+  .leistungsraster{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+}
+.lkarte{
+  background:var(--karte);border:1px solid var(--rahmen);
+  border-radius:var(--radius);padding:1.5rem 1.45rem 1.6rem;
+  display:grid;align-content:start;gap:.5rem;
+}
+.lkarte__zahl{
+  display:grid;place-items:center;width:2.5rem;height:2.5rem;
+  margin-bottom:.45rem;border-radius:var(--radius-klein);
+  background:var(--lila);color:var(--ink);
+  font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.04em;
+}
+.lkarte__titel{margin:0;font-size:1.06rem;line-height:1.25;letter-spacing:-.01em;
+  hyphens:auto;overflow-wrap:break-word}
+.lkarte__text{margin:0;color:var(--ink-soft);line-height:1.6;font-size:.95rem}
+
+/* ---- 3. Der Spurweg ---------------------------------------------
+   Ab 56 rem eine waagerechte Spur mit vier oder fuenf Halten, darunter
+   eine senkrechte - vier Schritte nebeneinander auf 375 px waeren vier
+   Spalten von 80 px.
+
+   Die Linie liegt hinter den Ziffern (z-index) und reicht bewusst nur
+   von der ersten bis zur letzten Ziffer, nicht ueber den Rand hinaus:
+   Sonst zeigte sie an, dass es davor und danach weitergeht. */
+.spurweg{
+  list-style:none;margin:2.6rem 0 0;padding:0;
+  display:grid;gap:1.9rem;grid-template-columns:minmax(0,1fr);
+  position:relative;
+}
+.halt{position:relative;display:grid;gap:.45rem;
+  grid-template-columns:3.1rem minmax(0,1fr);
+  column-gap:1.1rem;align-items:start}
+.halt__zahl{
+  grid-row:1 / 3;align-self:start;
+  display:grid;place-items:center;width:3.1rem;height:3.1rem;
+  border-radius:50%;border:2px solid var(--rahmen-stark);
+  background:var(--grund);color:var(--ink);
+  font-family:var(--mono);font-size:.88rem;font-weight:600;letter-spacing:.04em;
+  position:relative;z-index:1;
+}
+.abschnitt--tint .halt__zahl{background:var(--lila)}
+.halt__titel{margin:0;align-self:center;font-size:1.08rem;letter-spacing:-.01em}
+.halt__text{margin:0;color:var(--ink-soft);line-height:1.6;font-size:.95rem}
+
+/* Senkrechte Linie zwischen den Ziffern, solange untereinander
+   gestapelt wird. Nicht am letzten Halt - sie liefe ins Leere. */
+.halt::before{
+  content:"";position:absolute;left:1.5rem;top:3.1rem;bottom:-1.9rem;
+  width:2px;background:var(--rahmen);
+}
+.halt:last-child::before{display:none}
+
+@media (min-width:56rem){
+  .spurweg{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+    gap:1.5rem;text-align:center}
+  .halt{grid-template-columns:minmax(0,1fr);column-gap:0;
+    justify-items:center;gap:.6rem}
+  .halt__zahl{grid-row:auto;margin-bottom:.35rem}
+  .halt::before{display:none}
+  /* Die waagerechte Linie sitzt auf halber Hoehe der Ziffern. Sie
+     beginnt und endet in der Mitte der ersten und letzten Spalte -
+     deshalb die Einrueckung um eine halbe Spaltenbreite. */
+  .spurweg::before{
+    content:"";position:absolute;top:calc(1.55rem - 1px);height:2px;
+    left:calc(50% / var(--halte));right:calc(50% / var(--halte));
+    background:var(--rahmen);
+  }
+  .spurweg--4{--halte:4}
+  .spurweg--5{--halte:5}
+}
+
+/* ---- 4. Die Fragen ----------------------------------------------
+   Dasselbe Akkordeon wie auf der Startseite, nur ohne die klebende
+   Leiste daneben - auf einer Leistungsseite sind es drei Fragen, nicht
+   acht, und eine Leiste, die neben drei Zeilen klebt, klebt nirgends. */
+.fragen--breit{margin-top:2.4rem;max-width:72ch}
+
 /* ------------------------------------------------------------ Fragen
    Acht Fragen neben der klebenden Leiste, dritte Verwendung desselben
    Musters (siehe .leiste weiter oben).

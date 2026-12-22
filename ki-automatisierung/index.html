@@ -133,26 +133,125 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <main id="inhalt">
 
-  <section class="abschnitt" aria-labelledby="t-d">
+  <section class="abschnitt dienstkopf" aria-labelledby="t-d">
     <div class="bahn">
       <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> KI</p>
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">KI</span>
-          <h1 id="t-d">KI &amp; Automatisierung</h1>
-        </div>
-        <p>Der Kurzcheck auf dieser Website pr&uuml;ft eine Startseite in 1,7 Sekunden und legt das Ergebnis als PDF hin. Dahinter sitzt niemand: Einmal gebaut, seitdem l&auml;uft er. Genau diese Art von Arbeit nehmen wir auch Ihnen ab.</p>
-      </div>
-      <ul class="grenzen">
-        <li><strong>Pr&uuml;fen, ohne daran zu denken</strong> Bei jeder &Auml;nderung an Ihrer Website l&auml;uft die Pr&uuml;fung automatisch mit: Kontraste, Alternativtexte, &Uuml;berschriften, Ladezeit. Sie erfahren von einem Fehler, bevor Ihre Besucher ihn finden.</li>
-        <li><strong>Alternativtexte, die schon im Feld stehen</strong> In einem Redaktionsbereich, den wir bauen, l&auml;sst sich ein Bild ohne Alternativtext nicht speichern. Ein Sprachmodell kann dort einen Vorschlag hineinschreiben &ndash; Sie lesen ihn, &auml;ndern ihn, geben ihn frei. Das ist der Unterschied zwischen Hilfe und Behauptung.</li>
-        <li><strong>Wiederkehrende Handgriffe</strong> Monatsberichte zusammenstellen, Daten aus einem System ins n&auml;chste tragen, Beitr&auml;ge vorbereiten, Dateien ablegen. Wenn Sie den Ablauf in f&uuml;nf S&auml;tzen beschreiben k&ouml;nnen, kann ein kleines Programm ihn &uuml;bernehmen.</li>
-        <li><strong>Ein Werkzeug, kein Abonnement</strong> Sie bekommen etwas, das genau Ihren Ablauf abbildet, statt einer Standardl&ouml;sung mit Monatsgeb&uuml;hr. Der Code geh&ouml;rt Ihnen &ndash; auch dann, wenn Sie morgen jemand anderen damit weiterarbeiten lassen.</li>
-        <li><strong>Was wir nicht machen</strong> Keine Chatbots, die Kundenfragen raten: Eine falsch beantwortete Frage kostet mehr als eine unbeantwortete. Keine Texte, die ungelesen online gehen. Und nichts, was personenbezogene Daten an einen fremden Dienst schickt, ohne dass es in Ihrer Datenschutzerkl&auml;rung steht.</li>
-      </ul>
+      <span class="augenbraue">KI</span>
+      <h1 id="t-d" class="dienstkopf__titel">KI &amp; Automatisierung</h1>
+      <p class="dienstkopf__lead">Wiederkehrende Arbeit an kleine Programme abgeben &ndash; und die Maschine entwerfen lassen, was ein Mensch freigibt.</p>
       <p class="knopfzeile">
         <a class="knopf knopf--voll" href="../kontakt/">Dar&uuml;ber sprechen</a>
+        <a class="knopf knopf--rand" href="../barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
       </p>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Was wir bieten</span>
+        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
+        <p>Der Kurzcheck auf dieser Website pr&uuml;ft eine Startseite in 1,7 Sekunden und legt das Ergebnis als PDF hin. Dahinter sitzt niemand: Einmal gebaut, seitdem l&auml;uft er. Genau diese Art von Arbeit nehmen wir auch Ihnen ab.</p>
+      </div>
+
+      <ol class="leistungsraster">
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">01</span>
+          <h3 class="lkarte__titel">Pr&uuml;fen, ohne daran zu denken</h3>
+          <p class="lkarte__text">Bei jeder &Auml;nderung an Ihrer Website l&auml;uft die Pr&uuml;fung automatisch mit: Kontraste, Alternativtexte, &Uuml;berschriften, Ladezeit. Sie erfahren von einem Fehler, bevor Ihre Besucher ihn finden.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">02</span>
+          <h3 class="lkarte__titel">Alternativtexte, die schon im Feld stehen</h3>
+          <p class="lkarte__text">In einem Redaktionsbereich, den wir bauen, l&auml;sst sich ein Bild ohne Alternativtext nicht speichern. Ein Sprachmodell kann dort einen Vorschlag hineinschreiben &ndash; Sie lesen ihn, &auml;ndern ihn, geben ihn frei. Das ist der Unterschied zwischen Hilfe und Behauptung.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">03</span>
+          <h3 class="lkarte__titel">Wiederkehrende Handgriffe</h3>
+          <p class="lkarte__text">Monatsberichte zusammenstellen, Daten aus einem System ins n&auml;chste tragen, Beitr&auml;ge vorbereiten, Dateien ablegen. Wenn Sie den Ablauf in f&uuml;nf S&auml;tzen beschreiben k&ouml;nnen, kann ein kleines Programm ihn &uuml;bernehmen.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">04</span>
+          <h3 class="lkarte__titel">Ein Werkzeug, kein Abonnement</h3>
+          <p class="lkarte__text">Sie bekommen etwas, das genau Ihren Ablauf abbildet, statt einer Standardl&ouml;sung mit Monatsgeb&uuml;hr. Der Code geh&ouml;rt Ihnen &ndash; auch dann, wenn Sie morgen jemand anderen damit weiterarbeiten lassen.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">05</span>
+          <h3 class="lkarte__titel">Was wir nicht machen</h3>
+          <p class="lkarte__text">Keine Chatbots, die Kundenfragen raten: Eine falsch beantwortete Frage kostet mehr als eine unbeantwortete. Keine Texte, die ungelesen online gehen. Und nichts, was personenbezogene Daten an einen fremden Dienst schickt, ohne dass es in Ihrer Datenschutzerkl&auml;rung steht.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Unser Prozess</span>
+        <h2 id="t-prozess">So gehen wir vor</h2>
+        <p>Vier Schritte, und nach jedem steht etwas Nachpr&uuml;fbares.</p>
+      </div>
+
+      <ol class="spurweg spurweg--4">
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">01</span>
+          <h3 class="halt__titel">Gespr&auml;ch</h3>
+          <p class="halt__text">Wir sehen uns an, wo Sie heute stehen und was Sie erreichen wollen. Kostet nichts.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">02</span>
+          <h3 class="halt__titel">Bestandsaufnahme</h3>
+          <p class="halt__text">Was ist vorhanden, was fehlt, was bringt am meisten. Nachvollziehbar, nicht aus dem Bauch.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">03</span>
+          <h3 class="halt__titel">Umsetzung</h3>
+          <p class="halt__text">Wir arbeiten die Punkte ab und sagen vorher, was wie lange dauert.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">04</span>
+          <h3 class="halt__titel">Auswertung</h3>
+          <p class="halt__text">Nach ein paar Wochen sehen wir gemeinsam nach, was sich bewegt hat &ndash; und was nicht.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Fragen</span>
+        <h2 id="t-fragen">H&auml;ufige Fragen</h2>
+        <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+           wenn am Ende kein Auftrag daraus wird.</p>
+      </div>
+
+      <div class="fragen fragen--breit">
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s1">Schreibt bei Ihnen am Ende eine Maschine die Texte?</h3>
+          <div class="frage__fach" id="a-s1">
+            <div class="frage__inhalt">
+              <p>Nein. Ein Sprachmodell darf vorschlagen, ver&ouml;ffentlicht wird nichts ungelesen. Der Unterschied ist wichtig: Ein Vorschlag spart Zeit, ein ungepr&uuml;fter Text kostet Vertrauen.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s2">Was automatisieren Sie nicht?</h3>
+          <div class="frage__fach" id="a-s2">
+            <div class="frage__inhalt">
+              <p>Keine Chatbots, die Kundenfragen raten &ndash; eine falsch beantwortete Frage kostet mehr als eine unbeantwortete. Und nichts, was danach niemand mehr nachvollziehen kann.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s3">Brauche ich daf&uuml;r ein Abonnement?</h3>
+          <div class="frage__fach" id="a-s3">
+            <div class="frage__inhalt">
+              <p>Nein. Sie bekommen ein Werkzeug, das Ihren Ablauf abbildet, statt einer Standardl&ouml;sung mit Monatsgeb&uuml;hr. Der Code geh&ouml;rt Ihnen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -224,5 +323,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 <script src="../js/navigation.js" defer></script>
 <script src="../js/auftritt.js" defer></script>
 <script src="../js/statistik.js" defer></script>
+<script src="../js/fragen.js" defer></script>
 </body>
 </html>

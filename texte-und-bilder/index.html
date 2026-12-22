@@ -133,21 +133,115 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <main id="inhalt">
 
-  <section class="abschnitt" aria-labelledby="t-d">
+  <section class="abschnitt dienstkopf" aria-labelledby="t-d">
     <div class="bahn">
       <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> Marketing</p>
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">Marketing</span>
-          <h1 id="t-d">Texte und Bilder</h1>
-        </div>
+      <span class="augenbraue">Marketing</span>
+      <h1 id="t-d" class="dienstkopf__titel">Texte und Bilder</h1>
+      <p class="dienstkopf__lead">Klare S&auml;tze, ohne Werbesprache &ndash; und Bilder, die schnell laden und beschrieben sind.</p>
+      <p class="knopfzeile">
+        <a class="knopf knopf--voll" href="../kontakt/">Kontakt aufnehmen</a>
+        <a class="knopf knopf--rand" href="../barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Was wir bieten</span>
+        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
         <p>Gute Technik tr&auml;gt nur, wenn auch etwas darauf steht. Texte und Bilder machen wir nach denselben Ma&szlig;st&auml;ben wie alles andere.</p>
       </div>
-      <ul class="grenzen">
-        <li><strong>Texte</strong> F&uuml;r die Website und f&uuml;r Beitr&auml;ge: in klaren S&auml;tzen, ohne Werbesprache, mit &Uuml;berschriften, an denen man sich entlanghangeln kann.</li>
-        <li><strong>Bilder</strong> Zugeschnitten, komprimiert und mit Alternativtext &ndash; damit sie schnell laden und niemand vor einem leeren Rahmen sitzt.</li>
-        <li><strong>Leichte Sprache, wo sie n&ouml;tig ist</strong> Nicht jeder Text muss das. Wo Ihr Publikum es braucht, schreiben wir eine zweite, einfachere Fassung.</li>
-      </ul>
+
+      <ol class="leistungsraster">
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">01</span>
+          <h3 class="lkarte__titel">Texte</h3>
+          <p class="lkarte__text">F&uuml;r die Website und f&uuml;r Beitr&auml;ge: in klaren S&auml;tzen, ohne Werbesprache, mit &Uuml;berschriften, an denen man sich entlanghangeln kann.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">02</span>
+          <h3 class="lkarte__titel">Bilder</h3>
+          <p class="lkarte__text">Zugeschnitten, komprimiert und mit Alternativtext &ndash; damit sie schnell laden und niemand vor einem leeren Rahmen sitzt.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">03</span>
+          <h3 class="lkarte__titel">Leichte Sprache, wo sie n&ouml;tig ist</h3>
+          <p class="lkarte__text">Nicht jeder Text muss das. Wo Ihr Publikum es braucht, schreiben wir eine zweite, einfachere Fassung.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Unser Prozess</span>
+        <h2 id="t-prozess">So gehen wir vor</h2>
+        <p>Vier Schritte, und Sie wissen nach jedem, woran Sie sind.</p>
+      </div>
+
+      <ol class="spurweg spurweg--4">
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">01</span>
+          <h3 class="halt__titel">Gespr&auml;ch</h3>
+          <p class="halt__text">Wir sehen uns an, was Sie haben und was fehlt, und sagen offen, ob sich der Aufwand lohnt. Kostet nichts.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">02</span>
+          <h3 class="halt__titel">Entwurf</h3>
+          <p class="halt__text">Aufbau und Gestaltung als Skizze, solange &Auml;ndern noch billig ist. Sie geben frei, bevor wir bauen.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">03</span>
+          <h3 class="halt__titel">Umsetzung</h3>
+          <p class="halt__text">Gebaut wird von Hand, zug&auml;nglich von der ersten Zeile an &ndash; nicht als Nachbesserung am Ende.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">04</span>
+          <h3 class="halt__titel">&Uuml;bergabe</h3>
+          <p class="halt__text">Zug&auml;nge, Quelltext und eine kurze Einweisung in Ihrer Sprache. Alles l&auml;uft auf Ihren Namen.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Fragen</span>
+        <h2 id="t-fragen">H&auml;ufige Fragen</h2>
+        <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+           wenn am Ende kein Auftrag daraus wird.</p>
+      </div>
+
+      <div class="fragen fragen--breit">
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s1">Schreiben Sie auch, wenn die Website von jemand anderem ist?</h3>
+          <div class="frage__fach" id="a-s1">
+            <div class="frage__inhalt">
+              <p>Ja. Texte und Bilder h&auml;ngen nicht daran, wer die Seite gebaut hat.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s2">Was ist Leichte Sprache, und brauche ich das?</h3>
+          <div class="frage__fach" id="a-s2">
+            <div class="frage__inhalt">
+              <p>Eine zweite, einfachere Fassung desselben Textes &ndash; kurze S&auml;tze, bekannte W&ouml;rter, ein Gedanke je Satz. Nicht jeder Text muss das. Wo Ihr Publikum es braucht, schreiben wir sie zus&auml;tzlich.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s3">Was macht einen guten Alternativtext aus?</h3>
+          <div class="frage__fach" id="a-s3">
+            <div class="frage__inhalt">
+              <p>Er sagt, was auf dem Bild zu sehen ist und warum es dort steht &ndash; nicht &bdquo;Bild&ldquo; und nicht der Dateiname. Rein schm&uuml;ckende Bilder bekommen bewusst keinen, damit sie beim Vorlesen nicht st&ouml;ren.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -219,5 +313,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 <script src="../js/navigation.js" defer></script>
 <script src="../js/auftritt.js" defer></script>
 <script src="../js/statistik.js" defer></script>
+<script src="../js/fragen.js" defer></script>
 </body>
 </html>

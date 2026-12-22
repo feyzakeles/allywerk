@@ -133,25 +133,120 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <main id="inhalt">
 
-  <section class="abschnitt" aria-labelledby="t-d">
+  <section class="abschnitt dienstkopf" aria-labelledby="t-d">
     <div class="bahn">
       <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> Marketing</p>
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">Marketing</span>
-          <h1 id="t-d">SEO</h1>
-        </div>
-        <p>Die beste Website bringt wenig, wenn niemand sie findet. Eine technisch saubere und zug&auml;ngliche Seite ist daf&uuml;r schon das halbe Fundament &ndash; Suchmaschinen lesen dieselbe Struktur wie ein Screenreader.</p>
-      </div>
-      <ul class="grenzen">
-        <li><strong>Technik</strong> Ladezeit, Seitenstruktur, Verlinkung, Indexierung, Darstellung auf dem Handy, Search Console.</li>
-        <li><strong>Inhalt</strong> Titel und Beschreibungen, die zur Seite passen, aussagekr&auml;ftige &Uuml;berschriften, eine Gliederung, die Menschen wie Maschinen verstehen.</li>
-        <li><strong>Vor Ort gefunden werden</strong> Wer in K&ouml;ln sucht, soll Sie in K&ouml;ln finden: Eintr&auml;ge, Adressangaben und Seitentexte, die den Ort nennen, an dem Sie arbeiten.</li>
-        <li><strong>Keine Tricks</strong> Wir versprechen keinen Platz eins und kaufen keine Verlinkungen. Was wir machen, h&auml;lt auch nach dem n&auml;chsten Google-Update.</li>
-      </ul>
+      <span class="augenbraue">Marketing</span>
+      <h1 id="t-d" class="dienstkopf__titel">SEO</h1>
+      <p class="dienstkopf__lead">Technik und Inhalt so, dass Google versteht, worum es auf Ihrer Seite geht.</p>
       <p class="knopfzeile">
         <a class="knopf knopf--voll" href="../kontakt/">Sichtbarkeit pr&uuml;fen lassen</a>
+        <a class="knopf knopf--rand" href="../barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
       </p>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Was wir bieten</span>
+        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
+        <p>Die beste Website bringt wenig, wenn niemand sie findet. Eine technisch saubere und zug&auml;ngliche Seite ist daf&uuml;r schon das halbe Fundament &ndash; Suchmaschinen lesen dieselbe Struktur wie ein Screenreader.</p>
+      </div>
+
+      <ol class="leistungsraster">
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">01</span>
+          <h3 class="lkarte__titel">Technik</h3>
+          <p class="lkarte__text">Ladezeit, Seitenstruktur, Verlinkung, Indexierung, Darstellung auf dem Handy, Search Console.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">02</span>
+          <h3 class="lkarte__titel">Inhalt</h3>
+          <p class="lkarte__text">Titel und Beschreibungen, die zur Seite passen, aussagekr&auml;ftige &Uuml;berschriften, eine Gliederung, die Menschen wie Maschinen verstehen.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">03</span>
+          <h3 class="lkarte__titel">Vor Ort gefunden werden</h3>
+          <p class="lkarte__text">Wer in K&ouml;ln sucht, soll Sie in K&ouml;ln finden: Eintr&auml;ge, Adressangaben und Seitentexte, die den Ort nennen, an dem Sie arbeiten.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">04</span>
+          <h3 class="lkarte__titel">Keine Tricks</h3>
+          <p class="lkarte__text">Wir versprechen keinen Platz eins und kaufen keine Verlinkungen. Was wir machen, h&auml;lt auch nach dem n&auml;chsten Google-Update.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Unser Prozess</span>
+        <h2 id="t-prozess">So gehen wir vor</h2>
+        <p>Vier Schritte, und nach jedem steht etwas Nachpr&uuml;fbares.</p>
+      </div>
+
+      <ol class="spurweg spurweg--4">
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">01</span>
+          <h3 class="halt__titel">Gespr&auml;ch</h3>
+          <p class="halt__text">Wir sehen uns an, wo Sie heute stehen und was Sie erreichen wollen. Kostet nichts.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">02</span>
+          <h3 class="halt__titel">Bestandsaufnahme</h3>
+          <p class="halt__text">Was ist vorhanden, was fehlt, was bringt am meisten. Nachvollziehbar, nicht aus dem Bauch.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">03</span>
+          <h3 class="halt__titel">Umsetzung</h3>
+          <p class="halt__text">Wir arbeiten die Punkte ab und sagen vorher, was wie lange dauert.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">04</span>
+          <h3 class="halt__titel">Auswertung</h3>
+          <p class="halt__text">Nach ein paar Wochen sehen wir gemeinsam nach, was sich bewegt hat &ndash; und was nicht.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Fragen</span>
+        <h2 id="t-fragen">H&auml;ufige Fragen</h2>
+        <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+           wenn am Ende kein Auftrag daraus wird.</p>
+      </div>
+
+      <div class="fragen fragen--breit">
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s1">Garantieren Sie Platz eins bei Google?</h3>
+          <div class="frage__fach" id="a-s1">
+            <div class="frage__inhalt">
+              <p>Nein &ndash; und niemand kann das seri&ouml;s. Wir machen die Technik sauber, die Inhalte verst&auml;ndlich und die Struktur nachvollziehbar. Das ist, was in unserer Hand liegt. Wer Platz eins verspricht, verkauft Ihnen etwas anderes.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s2">Wie lange dauert es, bis sich etwas tut?</h3>
+          <div class="frage__fach" id="a-s2">
+            <div class="frage__inhalt">
+              <p>Meist Wochen bis Monate, nicht Tage. Technische Fehler wirken schneller, Inhalte brauchen l&auml;nger. Wir sagen vorher, was wir erwarten, und sehen nach ein paar Wochen gemeinsam nach, was davon eingetreten ist.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s3">Was hat Barrierefreiheit mit SEO zu tun?</h3>
+          <div class="frage__fach" id="a-s3">
+            <div class="frage__inhalt">
+              <p>Mehr, als man denkt. Suchmaschinen lesen dieselbe Struktur wie ein Screenreader: &Uuml;berschriften, Alternativtexte, verst&auml;ndliche Verweise. Eine zug&auml;ngliche Seite ist deshalb schon das halbe Fundament.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -223,5 +318,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 <script src="../js/navigation.js" defer></script>
 <script src="../js/auftritt.js" defer></script>
 <script src="../js/statistik.js" defer></script>
+<script src="../js/fragen.js" defer></script>
 </body>
 </html>

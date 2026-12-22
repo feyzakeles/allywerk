@@ -4,7 +4,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
-                     BAUSTEINE, WD_BAUSTEINE)
+                     BAUSTEINE, WD_BAUSTEINE,
+                     FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
 
 # Kopf und Einwilligungsbanner stammen aus einer von Hand gepflegten
 # Seite in einem Ordner – dort zeigt jeder Verweis zur Wurzel mit '../'.
@@ -119,6 +120,160 @@ def entity_frei(t):
         t = t.replace(a,b)
     return t
 
+
+# =================================================== Aufbau einer Leistungsseite
+# Seit dem 22.12.2026 sind alle Leistungsseiten gleich aufgebaut, nach
+# einem Vorbild, das Feyza mitgebracht hat (agentur-pacemaker.de):
+#
+#   1. Kopf      Brotkrumen, Augenbraue, grosse Ueberschrift, ein Satz,
+#                zwei Knoepfe
+#   2. Bieten    "Was dazugehoert": die Punkte der Seite als Karten
+#   3. Prozess   "So gehen wir vor": die Schritte als waagerechte Spur
+#   4. Fragen    drei je Seite, als Akkordeon
+#
+# Davor stand auf jeder Seite nur eine Ueberschrift und eine graue
+# Tafel mit einer Liste. Der Inhalt ist derselbe geblieben: Was in der
+# Tabelle unter `punkte` steht, sind jetzt die Karten; der Einzeiler
+# aus dem Kachelraster ist der Satz unter der Ueberschrift, die
+# Einleitung steht ueber den Karten. Neu geschrieben sind nur Prozess
+# und Fragen.
+
+KOPF_V = '''  <section class="abschnitt dienstkopf" aria-labelledby="%(anker)s">
+    <div class="bahn">
+      <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> %(gruppe)s</p>
+      <span class="augenbraue">%(gruppe)s</span>
+      <h1 id="%(anker)s" class="dienstkopf__titel">%(titel)s</h1>
+      <p class="dienstkopf__lead">%(lead)s</p>
+      <p class="knopfzeile">
+        <a class="knopf knopf--voll" href="../kontakt/">%(erst)s</a>
+        <a class="knopf knopf--rand" href="%(check)s">Kurzcheck starten</a>
+      </p>
+    </div>
+  </section>'''
+
+
+def dienstkopf(gruppe, titel, lead, knopf, anker='t-d', ordner=None):
+    """Der Kopf einer Leistungsseite. Die Ueberschrift steht allein und
+       gross; der Einzeiler darunter ist derselbe, der im Kachelraster
+       auf der Startseite steht - zweimal dasselbe Versprechen, nicht
+       zwei verschiedene.
+
+       Zweiter Knopf immer der Kurzcheck: Er kostet nichts, und wer auf
+       einer Leistungsseite steht und noch nicht schreiben will, hat
+       damit trotzdem einen naechsten Schritt."""
+    # Auf /barrierefreiheit/ steht der Kurzcheck auf derselben Seite -
+    # ein Verweis, der erst hinauf und dann wieder herunter zeigt, waere
+    # derselbe Sprung mit einem Umweg.
+    check = ('#kurzcheck' if ordner == 'barrierefreiheit'
+             else '../barrierefreiheit/#kurzcheck')
+    return KOPF_V % dict(gruppe=gruppe, titel=titel, lead=lead, check=check,
+                         erst=knopf or 'Kontakt aufnehmen', anker=anker)
+
+
+KARTE_V = '''        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">%(nr)02d</span>
+          <h3 class="lkarte__titel">%(k)s</h3>
+          <p class="lkarte__text">%(v)s</p>
+        </li>'''
+
+BIETEN_V = '''  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Was wir bieten</span>
+        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
+        <p>%(ein)s</p>
+      </div>
+
+      <ol class="leistungsraster">
+%(karten)s
+      </ol>
+    </div>
+  </section>'''
+
+
+def bieten(einleitung, punkte):
+    """Die Punkte der Seite als Karten. Die Ziffer traegt aria-hidden -
+       die Liste zaehlt schon, und "01 Erst die Frage" vorgelesen waere
+       nur Laerm."""
+    karten = '\n'.join(KARTE_V % dict(nr=i + 1, k=k, v=v)
+                       for i, (k, v) in enumerate(punkte))
+    return BIETEN_V % dict(ein=einleitung, karten=karten)
+
+
+HALT_V = '''        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">%(nr)02d</span>
+          <h3 class="halt__titel">%(k)s</h3>
+          <p class="halt__text">%(v)s</p>
+        </li>'''
+
+PROZESS_V = '''  <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Unser Prozess</span>
+        <h2 id="t-prozess">%(titel)s</h2>
+        <p>%(unter)s</p>
+      </div>
+
+      <ol class="spurweg spurweg--%(n)d">
+%(halte)s
+      </ol>
+    </div>
+  </section>'''
+
+
+def prozess(ordner):
+    """Die Schritte als waagerechte Spur. Drei Ablaeufe fuer zehn Seiten
+       - siehe FAMILIE in dienste.py. Was wir bauen, was wir pruefen und
+       was wir in Gang bringen, laeuft jeweils gleich ab; zehn erfundene
+       Ablaeufe waeren nur zehnmal dieselbe Erzaehlung."""
+    art = FAMILIE.get(ordner, 'bauen')
+    titel, unter = PROZESS_KOPF[art]
+    halte = '\n'.join(HALT_V % dict(nr=i + 1, k=k, v=v)
+                      for i, (k, v) in enumerate(PROZESS[art]))
+    return PROZESS_V % dict(titel=titel, unter=unter, halte=halte,
+                            n=len(PROZESS[art]))
+
+
+FRAGE_V = '''        <div class="frage">
+          <h3 class="frage__kopf" id="f-s%(n)d">%(f)s</h3>
+          <div class="frage__fach" id="a-s%(n)d">
+            <div class="frage__inhalt">
+%(a)s
+            </div>
+          </div>
+        </div>'''
+
+FRAGEN_V = '''  <section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Fragen</span>
+        <h2 id="t-fragen">H&auml;ufige Fragen</h2>
+        <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+           wenn am Ende kein Auftrag daraus wird.</p>
+      </div>
+
+      <div class="fragen fragen--breit">
+%(fragen)s
+      </div>
+    </div>
+  </section>'''
+
+
+def seitenfragen(ordner):
+    """Drei Fragen je Seite, dasselbe Akkordeon wie auf der Startseite.
+       Ohne js/fragen.js steht jede Antwort offen da - deshalb steht im
+       HTML kein <button>, sondern nur eine Ueberschrift und ein Text."""
+    paare = FRAGEN_SEITE.get(ordner)
+    if not paare:
+        return ''
+    block = []
+    for i, (f, a) in enumerate(paare, 1):
+        zeilen = '\n'.join('              ' + t + '</p>'
+                           for t in a.split('</p>') if t.strip())
+        block.append(FRAGE_V % dict(n=i, f=f, a=zeilen))
+    return FRAGEN_V % dict(fragen='\n'.join(block))
+
+
 def seite(ordner, titel, besch, inhalt, pre='../', skripte=()):
     s = '''<!doctype html>
 <html lang="de">
@@ -185,102 +340,79 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
     io.open(ordner + '/index.html', 'w', encoding='utf-8').write(s)
     return s
 
-# ------------------------------------------------- die zehn Leistungsseiten
+# ------------------------------------------------- die acht Leistungsseiten
+# Vier Abschnitte je Seite, immer in derselben Reihenfolge: Kopf,
+# Karten, Prozess, Fragen. Seiten mit einem eigenen Baustein (BAUSTEINE)
+# setzen diesen an die Stelle der Karten.
 for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
-    lis = '\n'.join('        <li><strong>%s</strong> %s</li>' % (k, v) for k, v in punkte)
-    cta = ''
-    if knopf:
-        cta = ('\n      <p class="knopfzeile">\n        '
-               '<a class="knopf knopf--voll" href="../kontakt/">%s</a>\n      </p>' % knopf)
-    inhalt = '''  <section class="abschnitt" aria-labelledby="t-d">
-    <div class="bahn">
-      <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> %(gruppe)s</p>
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">%(gruppe)s</span>
-          <h1 id="t-d">%(titel)s</h1>
-        </div>
-        <p>%(ein)s</p>
-      </div>
-%(rumpf)s%(cta)s
-    </div>
-  </section>''' % dict(gruppe=gruppe, titel=titel, ein=einleitung, cta=cta,
-                       rumpf=BAUSTEINE.get(ordner,
-                             '      <ul class="grenzen">\n%s\n      </ul>' % lis))
+    teile = [dienstkopf(gruppe, titel, kurz, knopf, ordner=ordner)]
+    if ordner in BAUSTEINE:
+        teile.append('  <section class="abschnitt abschnitt--tint" id="bieten" '
+                     'aria-labelledby="t-bieten">\n    <div class="bahn">\n'
+                     '      <div class="kopfzeile">\n'
+                     '        <span class="augenbraue">Was wir bieten</span>\n'
+                     '        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>\n'
+                     '        <p>%s</p>\n      </div>\n\n%s\n    </div>\n'
+                     '  </section>' % (einleitung, BAUSTEINE[ordner]))
+    else:
+        teile.append(bieten(einleitung, punkte))
+    teile.append(prozess(ordner))
+    f = seitenfragen(ordner)
+    if f:
+        teile.append(f)
     seite(ordner, '%s – Allywerk, Köln' % entity_frei(titel),
-          BESCHREIBUNG[ordner], inhalt)
-    print('gebaut: /%s/' % ordner)
+          BESCHREIBUNG[ordner], '\n\n'.join(teile),
+          skripte=('fragen.js',) if f else ())
+    print('gebaut: /%s/ mit %d Abschnitten' % (ordner, len(teile)))
 
 # ------------------------------- Seiten mit mehreren Abschnitten
-# /webdesign/ hat heute nur noch einen, /barrierefreiheit/ drei. Der
-# erste Abschnitt traegt die h1 der Seite, die uebrigen sind h2 mit
-# Sprungmarke. Steht nur ein Abschnitt da, faellt seine h2 weg - h1 und
-# h2 untereinander waeren zweimal dasselbe Wort.
-def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf,
-                   h1=None, augenbraue=None, seiten_ein=None, allein=False):
+# /webdesign/ hat zwei eigene Abschnitte, /barrierefreiheit/ drei. Sie
+# stehen zwischen den Karten und dem Prozess. Seit dem 22.12.2026
+# traegt der Kopf die h1, nicht mehr der erste Abschnitt - jeder
+# Abschnitt ist jetzt eine h2 mit Sprungmarke, auch der erste.
+def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
     lis = "\n".join('        <li><strong>%s</strong> %s</li>' % (k, v) for k, v in punkte)
     cta = ""
     if knopf:
         cta = ('\n      <p class="knopfzeile">\n        '
                '<a class="knopf knopf--voll" href="%s">%s</a>\n      </p>' % knopf)
-    if i == 0:
-        kopf = ('      <p class="brotkrumen"><a href="../#expertise">'
-                '<span aria-hidden="true">&larr;</span> Alle Leistungen</a></p>\n'
-                '      <div class="kopfzeile kopfzeile--breit">\n'
-                '        <div>\n'
-                '          <span class="augenbraue">%s</span>\n'
-                '          <h1>%s</h1>\n'
-                '        </div>\n'
-                '        <p>%s</p>\n'
-                '      </div>' % (augenbraue, h1, seiten_ein))
-        if not allein:
-            kopf += ('\n      <div class="kopfzeile">\n'
-                     '        <h2 id="t2-%s">%s</h2>\n'
-                     '        <p>%s</p>\n'
-                     '      </div>' % (anker, titel, einleitung))
-        else:
-            # Ohne eigene h2 traegt die Einleitung des Abschnitts den Text.
-            kopf += ('\n      <div class="kopfzeile">\n'
-                     '        <p>%s</p>\n'
-                     '      </div>' % einleitung)
-    else:
-        # Keine Augenbraue: Die h1 der Seite steht schon oben.
-        kopf = ('      <div class="kopfzeile kopfzeile--breit">\n'
-                '        <div>\n'
-                '          <h2 id="t2-%s">%s</h2>\n'
-                '        </div>\n'
-                '        <p>%s</p>\n'
-                '      </div>' % (anker, titel, einleitung))
+    kopf = ('      <div class="kopfzeile kopfzeile--breit">\n'
+            '        <div>\n'
+            '          <h2 id="t2-%s">%s</h2>\n'
+            '        </div>\n'
+            '        <p>%s</p>\n'
+            '      </div>' % (anker, titel, einleitung))
     rumpf = WD_BAUSTEINE.get(
         anker, '      <ul class="grenzen">\n%s\n      </ul>' % lis)
-    beschriftung = ('' if (i == 0 and allein)
-                    else ' aria-labelledby="t2-%s"' % anker)
     return (
-        '  <section class="abschnitt%s" id="%s"%s>\n'
+        '  <section class="abschnitt%s" id="%s" aria-labelledby="t2-%s">\n'
         '    <div class="bahn">\n'
         '%s\n'
         '%s%s\n'
         '    </div>\n'
-        '  </section>' % (' abschnitt--tint' if i % 2 else '', anker,
-                          beschriftung, kopf, rumpf, cta))
+        '  </section>' % (' abschnitt--tint' if i % 2 else '', anker, anker,
+                          kopf, rumpf, cta))
 
 
 def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,
-                skripte=()):
-    allein = len(tabelle) == 1
-    teile = [lang_abschnitt(i, *a, h1=h1, augenbraue=augenbraue,
-                            seiten_ein=seiten_ein, allein=allein)
-             for i, a in enumerate(tabelle)]
+                knopf=None, skripte=()):
+    """Derselbe Aufbau wie bei den acht einfachen Seiten: Kopf, dann der
+       eigene Inhalt, dann Prozess und Fragen."""
+    teile = [dienstkopf(augenbraue, h1, seiten_ein, knopf, ordner=ordner)]
+    teile += [lang_abschnitt(i, *a) for i, a in enumerate(tabelle)]
+    teile.append(prozess(ordner))
+    f = seitenfragen(ordner)
+    if f:
+        teile.append(f)
     seite(ordner, titel_tag, BESCHREIBUNG[ordner], "\n\n".join(teile),
-          skripte=skripte)
-    print('gebaut: /%s/ mit %d Abschnitt%s' % (ordner, len(tabelle),
-                                               '' if allein else 'en'))
+          skripte=skripte + (('fragen.js',) if f else ()))
+    print('gebaut: /%s/ mit %d Abschnitten' % (ordner, len(teile)))
 
 
 lange_seite('webdesign', 'Webdesign', 'Web &amp; App', WEBDESIGN_EINLEITUNG,
-            WEBDESIGN, 'Webdesign – Allywerk, Köln')
+            WEBDESIGN, 'Webdesign – Allywerk, Köln', knopf='Projekt besprechen')
 # Diese eine Seite traegt das Kurzcheck-Werkzeug und braucht deshalb
 # als einzige js/kurzcheck.js.
 lange_seite('barrierefreiheit', 'Barrierefreiheit', 'Pr&uuml;fen und beheben',
             BARRIERE_EINLEITUNG, BARRIERE, 'Barrierefreiheit – Allywerk, Köln',
-            skripte=('kurzcheck.js',))
+            knopf='Pr&uuml;fung anfragen', skripte=('kurzcheck.js',))

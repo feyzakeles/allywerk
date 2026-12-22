@@ -332,3 +332,212 @@ WD_BAUSTEINE['dazu'] = (
     + '\n      </ul>')
 
 WD_BAUSTEINE['kurzcheck'] = WD_BAUSTEINE_KURZCHECK
+
+
+# ------------------------------------------------------------ Prozess
+# Drei Abläufe für zehn Seiten, nicht zehn erfundene. Was wir bauen,
+# was wir prüfen und was wir in Gang bringen, läuft jeweils gleich ab –
+# eine Seite, die sich einen eigenen Ablauf ausdenkt, erzählt nur etwas.
+#
+# Die Schritte sagen, was wir tun, nicht was der Kunde davon hat. Was
+# versprochen wird, steht in den Punkten darüber; hier steht die
+# Reihenfolge.
+FAMILIE = {
+ 'app': 'bauen', 'cms': 'bauen', 'ux-ui': 'bauen', 'hosting': 'bauen',
+ 'texte-und-bilder': 'bauen', 'webdesign': 'bauen',
+ 'barrierefreiheit': 'pruefen',
+ 'seo': 'wirken', 'social-media': 'wirken', 'ki-automatisierung': 'wirken',
+}
+
+PROZESS = {
+ 'bauen': [
+  ('Gespr&auml;ch', 'Wir sehen uns an, was Sie haben und was fehlt, und sagen offen, '
+   'ob sich der Aufwand lohnt. Kostet nichts.'),
+  ('Entwurf', 'Aufbau und Gestaltung als Skizze, solange &Auml;ndern noch billig ist. '
+   'Sie geben frei, bevor wir bauen.'),
+  ('Umsetzung', 'Gebaut wird von Hand, zug&auml;nglich von der ersten Zeile an &ndash; '
+   'nicht als Nachbesserung am Ende.'),
+  ('&Uuml;bergabe', 'Zug&auml;nge, Quelltext und eine kurze Einweisung in Ihrer Sprache. '
+   'Alles l&auml;uft auf Ihren Namen.'),
+ ],
+ 'pruefen': [
+  ('Gespr&auml;ch', 'Wir sehen uns die Seite kurz an und sagen offen, was zu erwarten ist. '
+   'Kostet nichts.'),
+  ('Angebot', 'Fester Preis, fester Umfang, feste Seitenzahl. '
+   'Keine &Uuml;berraschungen auf der Rechnung.'),
+  ('Pr&uuml;fung', 'Erst automatisch &uuml;ber alle Seiten, dann von Hand an den wichtigsten.'),
+  ('Bericht', 'PDF mit jedem Befund: was ist los, warum st&ouml;rt es, was tun, wie dringend.'),
+  ('Nachpr&uuml;fung', 'Wenn Ihr Team die Punkte abgearbeitet hat, pr&uuml;fen wir nach '
+   'und halten fest, was jetzt steht.'),
+ ],
+ 'wirken': [
+  ('Gespr&auml;ch', 'Wir sehen uns an, wo Sie heute stehen und was Sie erreichen wollen. '
+   'Kostet nichts.'),
+  ('Bestandsaufnahme', 'Was ist vorhanden, was fehlt, was bringt am meisten. '
+   'Nachvollziehbar, nicht aus dem Bauch.'),
+  ('Umsetzung', 'Wir arbeiten die Punkte ab und sagen vorher, '
+   'was wie lange dauert.'),
+  ('Auswertung', 'Nach ein paar Wochen sehen wir gemeinsam nach, was sich bewegt hat '
+   '&ndash; und was nicht.'),
+ ],
+}
+
+PROZESS_KOPF = {
+ 'bauen':   ('So gehen wir vor', 'Vier Schritte, und Sie wissen nach jedem, woran Sie sind.'),
+ 'pruefen': ('F&uuml;nf Schritte', 'Von der ersten Einsch&auml;tzung bis zur Nachpr&uuml;fung.'),
+ 'wirken':  ('So gehen wir vor', 'Vier Schritte, und nach jedem steht etwas Nachpr&uuml;fbares.'),
+}
+
+# ------------------------------------------------------------- Fragen
+# Je Seite drei. Entwürfe vom 22.12.2026, von Feyza noch nicht
+# gegengelesen – keine Preise, keine Zusagen, keine Rechtsauskunft.
+FRAGEN_SEITE = {
+
+ 'app': [
+  ('Brauche ich wirklich eine App?',
+   '<p>Oft nicht. Die meisten W&uuml;nsche lassen sich mit einer guten Website erf&uuml;llen, '
+   'die man sich auf den Startbildschirm legen kann. Eine eigene App lohnt sich dort, wo der '
+   'Browser an seine Grenzen kommt: offline arbeiten, Kamera, Standort, Mitteilungen.</p>'
+   '<p>Wir sagen Ihnen das vorher &ndash; auch dann, wenn die Antwort gegen einen Auftrag spricht.</p>'),
+  ('Eine App f&uuml;r iPhone <em>und</em> Android?',
+   '<p>Wo es geht, bauen wir einmal und ver&ouml;ffentlichen f&uuml;r beide Systeme. Das h&auml;lt '
+   'die Pflege in Grenzen. Wo ein System etwas Eigenes braucht, sagen wir vorher, was das '
+   'zus&auml;tzlich bedeutet.</p>'),
+  ('Wem geh&ouml;ren App und Quelltext?',
+   '<p>Ihnen. Die Zug&auml;nge zu den App-Stores laufen auf Ihren Namen, der Quelltext '
+   'geh&ouml;rt Ihnen &ndash; genau wie bei Hosting und Domain.</p>'),
+ ],
+
+ 'cms': [
+  ('WordPress oder etwas Eigenes?',
+   '<p>Das h&auml;ngt davon ab, wie Sie arbeiten. WordPress ist das verbreitetste System der '
+   'Welt: Sie finden &uuml;berall Hilfe und sind nicht an uns gebunden. Ein eigener '
+   'Redaktionsbereich lohnt sich, wenn Sie etwas Besonderes brauchen oder bewusst schlank '
+   'bleiben wollen.</p><p>Wir sagen Ihnen, welcher der beiden Wege bei Ihnen der '
+   'g&uuml;nstigere ist &ndash; vor dem Angebot, nicht danach.</p>'),
+  ('Kann ich die Inhalte wirklich selbst pflegen?',
+   '<p>Ja, darum geht es. Sie bekommen eine Einweisung und eine kurze Anleitung in Ihrer '
+   'Sprache, nicht in der von Entwicklern. Die f&uuml;nf Handgriffe, die Sie jede Woche '
+   'brauchen, stehen an erster Stelle.</p>'),
+  ('Kann ich dabei etwas kaputt machen?',
+   '<p>In einem System, das wir selbst bauen, l&auml;sst sich ein Bild ohne Alternativtext gar '
+   'nicht erst speichern. Sie k&ouml;nnen also nichts &uuml;bersehen, auch wenn Sie es eilig '
+   'haben. Bei WordPress halten wir den Plugin-Stapel klein &ndash; jedes Plugin ist Code von '
+   'jemand anderem, der mitgepflegt werden muss.</p>'),
+ ],
+
+ 'ux-ui': [
+  ('Was ist der Unterschied zwischen UX und UI?',
+   '<p>UX ist der Weg: welche Fragen jemand mitbringt und in welcher Reihenfolge die Seite sie '
+   'beantwortet. UI ist, wie das Ergebnis aussieht und sich bedienen l&auml;sst. Das eine ohne '
+   'das andere ergibt selten etwas Brauchbares.</p>'),
+  ('Bekomme ich Entw&uuml;rfe zu sehen, bevor gebaut wird?',
+   '<p>Ja. Sie sehen den Aufbau als Skizze, solange &Auml;ndern noch billig ist. Dieselbe '
+   '&Auml;nderung kostet sp&auml;ter ein Vielfaches.</p>'),
+  ('Warum vor dem Bauen und nicht danach?',
+   '<p>Weil die meisten Websites nicht an der Technik scheitern, sondern daran, dass niemand '
+   'findet, wof&uuml;r er gekommen ist. Welche Seiten es gibt, ergibt sich aus dem Weg &ndash; '
+   'nicht umgekehrt.</p>'),
+ ],
+
+ 'hosting': [
+  ('Wem geh&ouml;rt meine Domain?',
+   '<p>Ihnen. Hosting und Domain laufen auf Ihren Namen, nicht auf unseren. Wir richten ein '
+   'und &uuml;bergeben die Zug&auml;nge.</p>'),
+  ('Was passiert, wenn wir nicht mehr zusammenarbeiten?',
+   '<p>Sie nehmen alles mit. Weil die Vertr&auml;ge auf Ihren Namen laufen, brauchen Sie dazu '
+   'nichts von uns &ndash; und k&ouml;nnen morgen jemand anderen beauftragen.</p>'),
+  ('Kann meine bestehende Seite umziehen?',
+   '<p>Ja, der Umzug geh&ouml;rt dazu. Mit Weiterleitungen, damit bestehende Verweise und '
+   'Google-Treffer nicht ins Leere laufen.</p>'),
+ ],
+
+ 'seo': [
+  ('Garantieren Sie Platz eins bei Google?',
+   '<p>Nein &ndash; und niemand kann das seri&ouml;s. Wir machen die Technik sauber, die Inhalte '
+   'verst&auml;ndlich und die Struktur nachvollziehbar. Das ist, was in unserer Hand liegt. Wer '
+   'Platz eins verspricht, verkauft Ihnen etwas anderes.</p>'),
+  ('Wie lange dauert es, bis sich etwas tut?',
+   '<p>Meist Wochen bis Monate, nicht Tage. Technische Fehler wirken schneller, Inhalte '
+   'brauchen l&auml;nger. Wir sagen vorher, was wir erwarten, und sehen nach ein paar Wochen '
+   'gemeinsam nach, was davon eingetreten ist.</p>'),
+  ('Was hat Barrierefreiheit mit SEO zu tun?',
+   '<p>Mehr, als man denkt. Suchmaschinen lesen dieselbe Struktur wie ein Screenreader: '
+   '&Uuml;berschriften, Alternativtexte, verst&auml;ndliche Verweise. Eine zug&auml;ngliche Seite '
+   'ist deshalb schon das halbe Fundament.</p>'),
+ ],
+
+ 'social-media': [
+  ('&Uuml;bernehmen Sie das Ver&ouml;ffentlichen?',
+   '<p>Wir legen den Redaktionsplan fest und bereiten die Beitr&auml;ge vor &ndash; Text, Bild, '
+   'Alternativtext, Untertitel. Wie viel davon wir selbst ver&ouml;ffentlichen und wie viel bei '
+   'Ihnen bleibt, besprechen wir vorher.</p>'),
+  ('Warum Alternativtext und Untertitel im Feed?',
+   '<p>Weil die meisten Beitr&auml;ge Menschen ausschlie&szlig;en, ohne dass es jemandem '
+   'auff&auml;llt: Bilder ohne Alternativtext, Videos ohne Untertitel, Text als Grafik. '
+   'Untertitel liest &uuml;brigens auch, wer gerade keinen Ton anhaben kann.</p>'),
+  ('Was bringt mir das, wenn die Website schon steht?',
+   '<p>Beitr&auml;ge f&uuml;hren dorthin, wo die ausf&uuml;hrliche Antwort steht &ndash; auf '
+   'Ihre eigene Seite, die Ihnen geh&ouml;rt. Ein Kanal, den Ihnen jemand anderes morgen '
+   'abschalten kann, ersetzt das nicht.</p>'),
+ ],
+
+ 'texte-und-bilder': [
+  ('Schreiben Sie auch, wenn die Website von jemand anderem ist?',
+   '<p>Ja. Texte und Bilder h&auml;ngen nicht daran, wer die Seite gebaut hat.</p>'),
+  ('Was ist Leichte Sprache, und brauche ich das?',
+   '<p>Eine zweite, einfachere Fassung desselben Textes &ndash; kurze S&auml;tze, bekannte '
+   'W&ouml;rter, ein Gedanke je Satz. Nicht jeder Text muss das. Wo Ihr Publikum es braucht, '
+   'schreiben wir sie zus&auml;tzlich.</p>'),
+  ('Was macht einen guten Alternativtext aus?',
+   '<p>Er sagt, was auf dem Bild zu sehen ist und warum es dort steht &ndash; nicht '
+   '&bdquo;Bild&ldquo; und nicht der Dateiname. Rein schm&uuml;ckende Bilder bekommen bewusst '
+   'keinen, damit sie beim Vorlesen nicht st&ouml;ren.</p>'),
+ ],
+
+ 'ki-automatisierung': [
+  ('Schreibt bei Ihnen am Ende eine Maschine die Texte?',
+   '<p>Nein. Ein Sprachmodell darf vorschlagen, ver&ouml;ffentlicht wird nichts ungelesen. Der '
+   'Unterschied ist wichtig: Ein Vorschlag spart Zeit, ein ungepr&uuml;fter Text kostet '
+   'Vertrauen.</p>'),
+  ('Was automatisieren Sie nicht?',
+   '<p>Keine Chatbots, die Kundenfragen raten &ndash; eine falsch beantwortete Frage kostet mehr '
+   'als eine unbeantwortete. Und nichts, was danach niemand mehr nachvollziehen kann.</p>'),
+  ('Brauche ich daf&uuml;r ein Abonnement?',
+   '<p>Nein. Sie bekommen ein Werkzeug, das Ihren Ablauf abbildet, statt einer '
+   'Standardl&ouml;sung mit Monatsgeb&uuml;hr. Der Code geh&ouml;rt Ihnen.</p>'),
+ ],
+
+ 'webdesign': [
+  ('Was kostet eine Website?',
+   '<p>Das h&auml;ngt vom Umfang ab &ndash; wie viele Seiten, wie viel Text, ob ein '
+   'Redaktionsbereich dazugeh&ouml;rt. Sie bekommen vorher einen festen Preis f&uuml;r einen '
+   'festen Umfang, keine Abrechnung nach Aufwand.</p>'),
+  ('Warum von Hand gebaut und nicht aus einem Baukasten?',
+   '<p>Weil Baukasten-Vorlagen die Barrieren mitliefern, die wir sonst beheben: Kontraste, die '
+   'nicht reichen, Bedienung, die nur mit der Maus geht, Quelltext, an den man nicht '
+   'herankommt. Was wir bauen, k&ouml;nnen wir auch reparieren.</p>'),
+  ('Kann ich die Seite hinterher selbst &auml;ndern?',
+   '<p>Ja, wenn Sie das m&ouml;chten. Dazu geh&ouml;rt ein Redaktionsbereich &ndash; entweder '
+   'WordPress oder einer, den wir f&uuml;r Sie programmieren.</p>'),
+ ],
+
+ 'barrierefreiheit': [
+  ('Betrifft mich das BFSG &uuml;berhaupt?',
+   '<p>Das Barrierefreiheitsst&auml;rkungsgesetz gilt seit dem 28. Juni 2025 f&uuml;r viele '
+   'Angebote an Verbraucher. Ob Ihres dazugeh&ouml;rt, h&auml;ngt von Ihrem Gesch&auml;ft und '
+   'Ihrer Gr&ouml;&szlig;e ab.</p><p>Wir sagen Ihnen, was wir an Ihrer Seite sehen. Eine '
+   'verbindliche Auskunft dar&uuml;ber, ob das Gesetz f&uuml;r Sie gilt, bekommen Sie von einer '
+   'Anwaltskanzlei &ndash; nicht von uns.</p>'),
+  ('Was kostet eine Pr&uuml;fung?',
+   '<p>Sie bekommen vorher einen festen Preis f&uuml;r eine feste Seitenzahl. Der Kurzcheck auf '
+   'dieser Website kostet nichts und zeigt Ihnen in ein paar Sekunden, wo Sie ungef&auml;hr '
+   'stehen.</p>'),
+  ('Reicht ein automatischer Test nicht?',
+   '<p>Nein. Werkzeuge finden einen Teil der Barrieren zuverl&auml;ssig &ndash; fehlende '
+   'Alternativtexte, zu schwache Kontraste &ndash; und den Rest gar nicht. Ob ein Alternativtext '
+   '<em>stimmt</em>, ob die Reihenfolge Sinn ergibt, ob man mit der Tastatur ans Ziel kommt: '
+   'Das sieht nur ein Mensch. Deshalb erst automatisch &uuml;ber alle Seiten, dann von Hand an '
+   'den wichtigsten.</p>'),
+ ],
+}

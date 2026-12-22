@@ -133,18 +133,25 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <main id="inhalt">
 
+  <section class="abschnitt dienstkopf" aria-labelledby="t-d">
+    <div class="bahn">
+      <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> Pr&uuml;fen und beheben</p>
+      <span class="augenbraue">Pr&uuml;fen und beheben</span>
+      <h1 id="t-d" class="dienstkopf__titel">Barrierefreiheit</h1>
+      <p class="dienstkopf__lead">Barrierefreiheit ist keine Zeile Code, die man zukauft. Sie entsteht aus Pr&uuml;fen, Beheben und Nachpr&uuml;fen &ndash; in dieser Reihenfolge. Hier steht, wie wir das machen: vom kostenlosen Kurzcheck in Sekunden &uuml;ber die Pr&uuml;fung nach WCAG 2.2 AA bis zur Umsetzung in Ihrem System.</p>
+      <p class="knopfzeile">
+        <a class="knopf knopf--voll" href="../kontakt/">Pr&uuml;fung anfragen</a>
+        <a class="knopf knopf--rand" href="#kurzcheck">Kurzcheck starten</a>
+      </p>
+    </div>
+  </section>
+
   <section class="abschnitt" id="barrierefreiheit" aria-labelledby="t2-barrierefreiheit">
     <div class="bahn">
-      <p class="brotkrumen"><a href="../#expertise"><span aria-hidden="true">&larr;</span> Alle Leistungen</a></p>
       <div class="kopfzeile kopfzeile--breit">
         <div>
-          <span class="augenbraue">Pr&uuml;fen und beheben</span>
-          <h1>Barrierefreiheit</h1>
+          <h2 id="t2-barrierefreiheit">Die Pr&uuml;fung</h2>
         </div>
-        <p>Barrierefreiheit ist keine Zeile Code, die man zukauft. Sie entsteht aus Pr&uuml;fen, Beheben und Nachpr&uuml;fen &ndash; in dieser Reihenfolge. Hier steht, wie wir das machen: vom kostenlosen Kurzcheck in Sekunden &uuml;ber die Pr&uuml;fung nach WCAG 2.2 AA bis zur Umsetzung in Ihrem System.</p>
-      </div>
-      <div class="kopfzeile">
-        <h2 id="t2-barrierefreiheit">Die Pr&uuml;fung</h2>
         <p>45 Pr&uuml;fpunkte nach WCAG 2.2 AA an bis zu sechs Seiten. Automatisch da, wo Maschinen zuverl&auml;ssig messen &ndash; von Hand da, wo nur ein Mensch merkt, dass etwas nicht funktioniert.</p>
       </div>
       <div class="nebeneinander">
@@ -249,6 +256,83 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
     </div>
   </section>
 
+  <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Unser Prozess</span>
+        <h2 id="t-prozess">F&uuml;nf Schritte</h2>
+        <p>Von der ersten Einsch&auml;tzung bis zur Nachpr&uuml;fung.</p>
+      </div>
+
+      <ol class="spurweg spurweg--5">
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">01</span>
+          <h3 class="halt__titel">Gespr&auml;ch</h3>
+          <p class="halt__text">Wir sehen uns die Seite kurz an und sagen offen, was zu erwarten ist. Kostet nichts.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">02</span>
+          <h3 class="halt__titel">Angebot</h3>
+          <p class="halt__text">Fester Preis, fester Umfang, feste Seitenzahl. Keine &Uuml;berraschungen auf der Rechnung.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">03</span>
+          <h3 class="halt__titel">Pr&uuml;fung</h3>
+          <p class="halt__text">Erst automatisch &uuml;ber alle Seiten, dann von Hand an den wichtigsten.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">04</span>
+          <h3 class="halt__titel">Bericht</h3>
+          <p class="halt__text">PDF mit jedem Befund: was ist los, warum st&ouml;rt es, was tun, wie dringend.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">05</span>
+          <h3 class="halt__titel">Nachpr&uuml;fung</h3>
+          <p class="halt__text">Wenn Ihr Team die Punkte abgearbeitet hat, pr&uuml;fen wir nach und halten fest, was jetzt steht.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Fragen</span>
+        <h2 id="t-fragen">H&auml;ufige Fragen</h2>
+        <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+           wenn am Ende kein Auftrag daraus wird.</p>
+      </div>
+
+      <div class="fragen fragen--breit">
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s1">Betrifft mich das BFSG &uuml;berhaupt?</h3>
+          <div class="frage__fach" id="a-s1">
+            <div class="frage__inhalt">
+              <p>Das Barrierefreiheitsst&auml;rkungsgesetz gilt seit dem 28. Juni 2025 f&uuml;r viele Angebote an Verbraucher. Ob Ihres dazugeh&ouml;rt, h&auml;ngt von Ihrem Gesch&auml;ft und Ihrer Gr&ouml;&szlig;e ab.</p>
+              <p>Wir sagen Ihnen, was wir an Ihrer Seite sehen. Eine verbindliche Auskunft dar&uuml;ber, ob das Gesetz f&uuml;r Sie gilt, bekommen Sie von einer Anwaltskanzlei &ndash; nicht von uns.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s2">Was kostet eine Pr&uuml;fung?</h3>
+          <div class="frage__fach" id="a-s2">
+            <div class="frage__inhalt">
+              <p>Sie bekommen vorher einen festen Preis f&uuml;r eine feste Seitenzahl. Der Kurzcheck auf dieser Website kostet nichts und zeigt Ihnen in ein paar Sekunden, wo Sie ungef&auml;hr stehen.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s3">Reicht ein automatischer Test nicht?</h3>
+          <div class="frage__fach" id="a-s3">
+            <div class="frage__inhalt">
+              <p>Nein. Werkzeuge finden einen Teil der Barrieren zuverl&auml;ssig &ndash; fehlende Alternativtexte, zu schwache Kontraste &ndash; und den Rest gar nicht. Ob ein Alternativtext <em>stimmt</em>, ob die Reihenfolge Sinn ergibt, ob man mit der Tastatur ans Ziel kommt: Das sieht nur ein Mensch. Deshalb erst automatisch &uuml;ber alle Seiten, dann von Hand an den wichtigsten.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="schluss" aria-labelledby="t-schluss">
     <div class="bahn">
       <div class="schluss__tafel">
@@ -318,5 +402,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 <script src="../js/auftritt.js" defer></script>
 <script src="../js/statistik.js" defer></script>
 <script src="../js/kurzcheck.js" defer></script>
+<script src="../js/fragen.js" defer></script>
 </body>
 </html>

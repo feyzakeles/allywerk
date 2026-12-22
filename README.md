@@ -146,14 +146,78 @@ standen zuerst von Hand in den Dateien und waren nach dem nächsten
 Durchlauf wieder überschrieben. Sie stehen jetzt als eigene Tabelle
 `BESCHREIBUNG` in `dienste.py`.
 
-### /webdesign/ ist die Ausnahme
+### Alle zehn gleich gebaut
 
-Feyza wollte am 16.12.2026, dass Webdesign, Kurzcheck, Barrierefreiheit
-und Umsetzung **unter einer Adresse** stehen. `/webdesign/` hat deshalb
-als einzige Leistungsseite vier Abschnitte: Der erste trägt die `h1`,
-die drei übrigen sind `h2` mit Sprungmarke (`#kurzcheck`,
-`#barrierefreiheit`, `#umsetzung`). Gebaut wird das aus `WEBDESIGN` in
-`dienste.py`, nicht aus `DIENSTE`.
+Seit dem 22.12.2026 haben alle Leistungsseiten denselben Aufbau, nach
+einem Vorbild, das Feyza mitgebracht hat
+(`agentur-pacemaker.de/websites/`):
+
+| | Abschnitt | woher der Inhalt kommt |
+|---|---|---|
+| 1 | **Kopf** – Brotkrumen, Augenbraue, große `h1`, ein Satz, zwei Knöpfe | `gruppe`, `titel` und der Einzeiler aus `DIENSTE` |
+| 2 | **„Was dazugehört"** – die Punkte als Karten | `einleitung` und `punkte` aus `DIENSTE` |
+| 3 | **„So gehen wir vor"** – die Schritte als waagerechte Spur | `PROZESS` |
+| 4 | **„Häufige Fragen"** – dasselbe Akkordeon wie auf der Startseite | `FRAGEN_SEITE` |
+
+Davor stand auf jeder Seite nur eine Überschrift, ein Absatz daneben
+und eine graue Tafel mit einer Liste.
+
+**Umgezogen, nicht neu erfunden.** Der Einzeiler unter der Überschrift
+ist derselbe, der im Kachelraster auf der Startseite steht – zweimal
+dasselbe Versprechen, nicht zwei verschiedene. Die Karten sind die
+`punkte`, die vorher die Liste waren. Neu geschrieben sind nur
+**Prozess** und **Fragen**.
+
+**Drei Abläufe für zehn Seiten**, nicht zehn erfundene (`FAMILIE` in
+`dienste.py`): `bauen` für Web und App – vier Schritte, `pruefen` für
+Barrierefreiheit – die bekannten fünf, `wirken` für SEO, Social Media
+und KI – vier Schritte. Was wir bauen, was wir prüfen und was wir in
+Gang bringen, läuft jeweils gleich ab; zehn eigene Abläufe wären
+zehnmal dieselbe Erzählung mit anderen Wörtern.
+
+**Die Fragen sind Entwürfe.** Dreißig Stück, am 22.12.2026 geschrieben
+und von Feyza noch nicht gegengelesen. Keine Preise, keine Zusagen,
+keine Rechtsauskunft – die Frage zum BFSG auf `/barrierefreiheit/`
+nennt das Datum und verweist für alles Verbindliche an eine
+Anwaltskanzlei.
+
+**Die waagerechte Spur** (`.spurweg`) legt die Linie hinter die Ziffern
+und lässt sie in der Mitte der ersten und der letzten Spalte beginnen
+und enden – `left: calc(50% / var(--halte))`. Liefe sie bis zum Rand,
+zeigte sie an, dass es davor und danach weitergeht. Die Zahl der Halte
+steht als Klasse am Element (`.spurweg--4`, `.spurweg--5`), weil CSS
+die Kinder nicht zählen kann. Unter 56 rem stapelt sich alles
+untereinander, mit einer senkrechten Linie zwischen den Ziffern – vier
+Schritte nebeneinander auf 375 px wären vier Spalten von 80 px.
+
+Gemessen auf `/app/`, beide Themen:
+
+| | dunkel | hell |
+|---|---|---|
+| Satz unter der Überschrift | 8,30:1 | 6,31:1 |
+| Karte: Titel / Text / Ziffer | 14,20 / 7,46 / 13,78 | 14,56 / 6,56 / 12,85 |
+| Halt: Titel / Text / Ziffer | 15,79 / 8,30 | 14,00 / 6,31 |
+| Ring um die Ziffer | 3,29:1 | 3,45:1 |
+
+Der Rand der Karten liegt bei 1,28:1. Das ist `var(--rahmen)`, derselbe
+Ton wie an allen anderen Karten der Seite: eine schmückende Kante an
+einem Textkasten, kein Bedienelement – 1.4.11 verlangt die 3:1 für
+Bedienelemente und für Grafiken, die man zum Verstehen braucht.
+
+Ohne JavaScript steht jede Antwort offen da (**0 von 3** zugeklappt,
+**0 von 8** Karten und Halten unsichtbar, kein `<button>` im Quelltext).
+Auf 390 px stapeln sich die Halte, die Karte ist 358 px breit, die `h1`
+40 px groß, kein waagerechter Überlauf.
+
+### Zwei Seiten haben eigene Abschnitte
+
+`/webdesign/` und `/barrierefreiheit/` tragen zwischen Kopf und Prozess
+ihre eigenen Abschnitte statt der Karten – zwei beziehungsweise drei,
+jeder eine `h2` mit Sprungmarke (`#dazu`, `#kurzcheck`, `#umsetzung`).
+Gebaut wird das aus `WEBDESIGN` und `BARRIERE` in `dienste.py`, nicht
+aus `DIENSTE`. Die `h1` steht seit dem 22.12.2026 im Kopf, nicht mehr
+im ersten Abschnitt – vorher hätte dort zweimal dasselbe Wort
+gestanden.
 
 `/barrierefreiheit/` und `/umsetzung/` waren ein paar Stunden lang
 eigene Seiten. Sie sind jetzt **Weiterleitungen** – canonical auf die

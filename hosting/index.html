@@ -133,21 +133,115 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
 <main id="inhalt">
 
-  <section class="abschnitt" aria-labelledby="t-d">
+  <section class="abschnitt dienstkopf" aria-labelledby="t-d">
     <div class="bahn">
       <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> Web &amp; App</p>
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">Web &amp; App</span>
-          <h1 id="t-d">Hosting und Domain</h1>
-        </div>
+      <span class="augenbraue">Web &amp; App</span>
+      <h1 id="t-d" class="dienstkopf__titel">Hosting und Domain</h1>
+      <p class="dienstkopf__lead">Beides l&auml;uft auf Ihren Namen. Die Adresse geh&ouml;rt Ihnen, auch wenn wir nicht mehr zusammenarbeiten.</p>
+      <p class="knopfzeile">
+        <a class="knopf knopf--voll" href="../kontakt/">Kontakt aufnehmen</a>
+        <a class="knopf knopf--rand" href="../barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Was wir bieten</span>
+        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
         <p>Wo Ihre Website liegt und wem die Adresse geh&ouml;rt, entscheidet dar&uuml;ber, wie frei Sie sp&auml;ter sind. Deshalb laufen beide auf Ihren Namen, nicht auf unseren.</p>
       </div>
-      <ul class="grenzen">
-        <li><strong>Ihre Vertr&auml;ge</strong> Wir richten ein und &uuml;bergeben die Zug&auml;nge. Wenn Sie morgen jemand anderen beauftragen, nehmen Sie alles mit.</li>
-        <li><strong>Verschl&uuml;sselung und Sicherungen</strong> HTTPS, regelm&auml;&szlig;ige Sicherungen und Aktualisierungen geh&ouml;ren dazu, nicht in ein Zusatzpaket.</li>
-        <li><strong>Umzug inbegriffen</strong> Liegt Ihre Seite heute woanders, holen wir sie um &ndash; mit Weiterleitungen, damit bestehende Verweise und Google-Treffer nicht ins Leere laufen.</li>
-      </ul>
+
+      <ol class="leistungsraster">
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">01</span>
+          <h3 class="lkarte__titel">Ihre Vertr&auml;ge</h3>
+          <p class="lkarte__text">Wir richten ein und &uuml;bergeben die Zug&auml;nge. Wenn Sie morgen jemand anderen beauftragen, nehmen Sie alles mit.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">02</span>
+          <h3 class="lkarte__titel">Verschl&uuml;sselung und Sicherungen</h3>
+          <p class="lkarte__text">HTTPS, regelm&auml;&szlig;ige Sicherungen und Aktualisierungen geh&ouml;ren dazu, nicht in ein Zusatzpaket.</p>
+        </li>
+        <li class="lkarte">
+          <span class="lkarte__zahl" aria-hidden="true">03</span>
+          <h3 class="lkarte__titel">Umzug inbegriffen</h3>
+          <p class="lkarte__text">Liegt Ihre Seite heute woanders, holen wir sie um &ndash; mit Weiterleitungen, damit bestehende Verweise und Google-Treffer nicht ins Leere laufen.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Unser Prozess</span>
+        <h2 id="t-prozess">So gehen wir vor</h2>
+        <p>Vier Schritte, und Sie wissen nach jedem, woran Sie sind.</p>
+      </div>
+
+      <ol class="spurweg spurweg--4">
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">01</span>
+          <h3 class="halt__titel">Gespr&auml;ch</h3>
+          <p class="halt__text">Wir sehen uns an, was Sie haben und was fehlt, und sagen offen, ob sich der Aufwand lohnt. Kostet nichts.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">02</span>
+          <h3 class="halt__titel">Entwurf</h3>
+          <p class="halt__text">Aufbau und Gestaltung als Skizze, solange &Auml;ndern noch billig ist. Sie geben frei, bevor wir bauen.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">03</span>
+          <h3 class="halt__titel">Umsetzung</h3>
+          <p class="halt__text">Gebaut wird von Hand, zug&auml;nglich von der ersten Zeile an &ndash; nicht als Nachbesserung am Ende.</p>
+        </li>
+        <li class="halt">
+          <span class="halt__zahl" aria-hidden="true">04</span>
+          <h3 class="halt__titel">&Uuml;bergabe</h3>
+          <p class="halt__text">Zug&auml;nge, Quelltext und eine kurze Einweisung in Ihrer Sprache. Alles l&auml;uft auf Ihren Namen.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Fragen</span>
+        <h2 id="t-fragen">H&auml;ufige Fragen</h2>
+        <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+           wenn am Ende kein Auftrag daraus wird.</p>
+      </div>
+
+      <div class="fragen fragen--breit">
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s1">Wem geh&ouml;rt meine Domain?</h3>
+          <div class="frage__fach" id="a-s1">
+            <div class="frage__inhalt">
+              <p>Ihnen. Hosting und Domain laufen auf Ihren Namen, nicht auf unseren. Wir richten ein und &uuml;bergeben die Zug&auml;nge.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s2">Was passiert, wenn wir nicht mehr zusammenarbeiten?</h3>
+          <div class="frage__fach" id="a-s2">
+            <div class="frage__inhalt">
+              <p>Sie nehmen alles mit. Weil die Vertr&auml;ge auf Ihren Namen laufen, brauchen Sie dazu nichts von uns &ndash; und k&ouml;nnen morgen jemand anderen beauftragen.</p>
+            </div>
+          </div>
+        </div>
+        <div class="frage">
+          <h3 class="frage__kopf" id="f-s3">Kann meine bestehende Seite umziehen?</h3>
+          <div class="frage__fach" id="a-s3">
+            <div class="frage__inhalt">
+              <p>Ja, der Umzug geh&ouml;rt dazu. Mit Weiterleitungen, damit bestehende Verweise und Google-Treffer nicht ins Leere laufen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -219,5 +313,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 <script src="../js/navigation.js" defer></script>
 <script src="../js/auftritt.js" defer></script>
 <script src="../js/statistik.js" defer></script>
+<script src="../js/fragen.js" defer></script>
 </body>
 </html>
