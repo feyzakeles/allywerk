@@ -53,8 +53,8 @@ In der Adressleiste soll `allywerk.de/` stehen, nicht
 
 - **Kein Verweis nennt `index.html`.** Vom Impressum, vom Datenschutz
   und von `/check` geht es mit `./` beziehungsweise `../` zurück auf
-  die Startseite, mit Sprungmarke als `./#ueber`. Vorher stand dort
-  `index.html#…`, und genau das landete in der Adresse.
+  die Startseite. Vorher stand dort `index.html#…`, und genau das
+  landete in der Adresse.
 - **`js/navigation.js` kürzt `/index.html` auf `/`** (replaceState) und
   nimmt `#seitenanfang` wieder heraus, sobald das Logo oder
   „Nach oben“ geklickt wurde. Die Sprungmarke steht weiter im href,
@@ -83,14 +83,20 @@ stand und indexiert ist. Die Brotkrume auf den Leistungsseiten und der
 Fußzeilen-Eintrag „Leistungen“ zeigen jetzt dorthin.
 Am 16.12.2026 kamen `/ueber/` und `/kontakt/` dazu: Feyza wollte, dass
 kein Menüpunkt mehr auf die Startseite zurückspringt, so wie bei
-pinienmedia.de. Auf der Startseite steht von „Über mich“ seither nur
-noch ein Anreißer mit Link; die Personenkarte und das dunkle Band
-(„Automatisch finde ich nicht alles“) sind nach `/ueber/` gewandert.
-Die Kontakttafel bleibt als Abschluss der Startseite stehen – sie ist
-der kürzeste Weg zur Anfrage –, hat aber zusätzlich einen Link auf
-`/kontakt/`. Ablauf, Kurzcheck-Einstieg, Grenzen und „Diese Seite“
-stehen vorerst unverändert darunter und warten auf Feyzas
-Entscheidung.
+pinienmedia.de. Die Personenkarte und das dunkle Band („Automatisch
+finde ich nicht alles“) sind damals nach `/ueber/` gewandert, auf der
+Startseite blieb ein Anreißer mit Link.
+
+**Am 22.12.2026 ist auch der Anreißer gefallen.** Die Startseite trägt
+jetzt vier Abschnitte: Kopfbereich, Leistungen, Ablauf, Fragen, dazu
+die Kontakttafel als Abschluss. `/ueber/` hängt seither am Menü
+(Spalte „Unternehmen“) und an der Fußzeile – nicht mehr an der
+Startseite.
+
+Zwei Dinge sind damit nebenbei erledigt: Der „Weiter“-Hinweis unten im
+Kopfbereich zeigt jetzt auf `#expertise` statt auf `#ueber`, und der
+Knopf „Mehr über uns“, auf dem die Marke beim Scrollen lag, gibt es
+nicht mehr.
 
 Eigene Ordner pro Bereich gab es schon einmal, am 23.11.2026 einen Tag
 lang (`/pruefen/`, `/bauen/`, `/ablauf/`, `/preise/`, `/kontakt/`) –

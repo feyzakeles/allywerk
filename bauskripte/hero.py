@@ -77,9 +77,11 @@ HERO = '''<section class="hero">
              unten weiss niemand, dass es weitergeht. Ein echter Link auf
              den naechsten Abschnitt, kein blosses Sinnbild: Wer mit der
              Tastatur unterwegs ist, springt damit am Kopfbereich vorbei.
+             Ziel ist der erste Abschnitt darunter - bis zum 22.12.2026
+             war das "Ueber uns", seither die Leistungen.
              Er wippt nicht - eine Dauerbewegung braeuchte wieder einen
              Anhalten-Knopf. Er hebt sich nur, wenn man ihn anfasst. -->
-        <a class="hero__weiter" href="#ueber">
+        <a class="hero__weiter" href="#expertise">
           <span>Weiter</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
         </a>
