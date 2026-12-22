@@ -166,27 +166,27 @@ KACHELN = [
 # seiner Stelle ausgespart ist (mask-image, siehe stil.css). Textur,
 # Schleier und Pfeil tragen aria-hidden; die Ziffer ebenfalls, denn die
 # Liste zaehlt schon.
-KACHEL = '''          <li class="kachel kachel--%(ton)s">
-            <a class="kachel__ruf" href="%(ziel)s">
-              <span class="kachel__flaeche">
-                <picture class="kachel__bild" aria-hidden="true">
-                  <source srcset="img/textur-%(textur)s.webp" type="image/webp">
-                  <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
-                </picture>
-                <span class="kachel__schleier" aria-hidden="true"></span>
-                <span class="kachel__inhalt">
-                  <span class="kachel__zahl" aria-hidden="true">%(nr)s%(marke)s</span>
-                  <span class="kachel__wort">
-                    <strong class="kachel__titel">%(titel)s</strong>
-                    <span class="kachel__zeile">%(zeile)s</span>
+KACHEL = '''            <li class="kachel kachel--%(ton)s">
+              <a class="kachel__ruf" href="%(ziel)s">
+                <span class="kachel__flaeche">
+                  <picture class="kachel__bild" aria-hidden="true">
+                    <source srcset="img/textur-%(textur)s.webp" type="image/webp">
+                    <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
+                  </picture>
+                  <span class="kachel__schleier" aria-hidden="true"></span>
+                  <span class="kachel__inhalt">
+                    <span class="kachel__zahl" aria-hidden="true">%(nr)s%(marke)s</span>
+                    <span class="kachel__wort">
+                      <strong class="kachel__titel">%(titel)s</strong>
+                      <span class="kachel__zeile">%(zeile)s</span>
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span class="kachel__pfeil" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
-              </span>
-            </a>
-          </li>'''
+                <span class="kachel__pfeil" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+                </span>
+              </a>
+            </li>'''
 
 MARKE = ' <span aria-hidden="true">&middot;</span> %s'
 
@@ -196,16 +196,34 @@ def kachel(nr, ton, textur, titel, ziel, zeile, marke):
                          zeile=zeile, marke=(MARKE % marke) if marke else '')
 
 
+# Die Buehne. Ohne js/buehne.js sind .buehne und .buehne__fenster zwei
+# gewoehnliche Kaesten ohne eigene Masse, und das Raster steht darin wie
+# bisher. Stand und Spur zeigen nur, wo man auf der Buehne ist - sie
+# tragen aria-hidden, denn die Liste zaehlt schon, und ohne Buehne sind
+# sie ausgeblendet.
 ABSCHNITT = '''<section class="abschnitt abschnitt--tint abschnitt--kacheln" id="expertise" aria-labelledby="t-expertise">
     <div class="bahn">
       <div class="kopfzeile">
         <span class="augenbraue">Expertise</span>
         <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
       </div>
+    </div>
 
-      <ol class="kachelwand">
+    <div class="buehne">
+      <div class="buehne__fenster">
+        <div class="bahn">
+          <ol class="kachelwand">
 %(kacheln)s
-      </ol>
+          </ol>
+        </div>
+
+        <p class="buehne__stand" aria-hidden="true">
+          <span class="buehne__nr">01</span> / %(anzahl)s
+        </p>
+        <div class="buehne__spur" aria-hidden="true">
+          <span class="buehne__balken"></span>
+        </div>
+      </div>
     </div>
   </section>'''
 
@@ -213,7 +231,8 @@ ABSCHNITT = '''<section class="abschnitt abschnitt--tint abschnitt--kacheln" id=
 p = 'index.html'
 s = io.open(p, encoding='utf-8').read()
 
-neu = ABSCHNITT % dict(kacheln='\n'.join(kachel(*k) for k in KACHELN))
+neu = ABSCHNITT % dict(kacheln='\n'.join(kachel(*k) for k in KACHELN),
+                       anzahl='%02d' % len(KACHELN))
 alt = re.search(r'<section class="abschnitt[^"]*" id="expertise".*?\n  </section>',
                 s, re.S).group(0)
 s = s.replace(alt, neu)
@@ -242,6 +261,10 @@ if 'js/fragen.js' not in s:
     s = s.replace('<script src="js/leiste.js" defer></script>',
                   '<script src="js/leiste.js" defer></script>\n'
                   '<script src="js/fragen.js" defer></script>', 1)
+if 'js/buehne.js' not in s:
+    s = s.replace('<script src="js/leiste.js" defer></script>',
+                  '<script src="js/leiste.js" defer></script>\n'
+                  '<script src="js/buehne.js" defer></script>', 1)
 
 s = re.sub(r'<footer>.*?</footer>', lambda m: fuss(''), s, count=1, flags=re.S)
 io.open(p, 'w', encoding='utf-8').write(s)

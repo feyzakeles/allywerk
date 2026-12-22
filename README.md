@@ -28,6 +28,7 @@ https://allywerk.de
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
     js/auftritt.js      Texte tauchen auf, wenn sie ins Bild kommen
+    js/buehne.js        die Leistungen als Bühne (nur Startseite, ab 64 rem)
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -292,6 +293,72 @@ nichts mehr.
 wieder zu verwenden; `img/linienmuster.svg` und `bauskripte/muster.py`
 sind gelöscht. Wer es wiederhaben will, holt es aus der Geschichte –
 und fragt vorher nach.
+
+## Die Leistungen als Bühne
+
+Ab 64 rem bleibt der Abschnitt stehen und die sechs Kacheln ziehen
+durch: eine füllt das Fenster, die nächste steigt von unten herein, die
+vorige geht nach oben weg. Darunter ein Zähler `03 / 06` und eine
+Spur, die mitwächst.
+
+**Das Raster ist der Ruhezustand, die Bühne der Sonderfall.** Jede Regel
+hängt an `.js-buehne` auf `<html>`, das nur `js/buehne.js` setzt. Ohne
+Skript, bei `prefers-reduced-motion`, unter 64 rem und bei
+eingeschalteter Ruhe steht das 3×2-Raster – nachgemessen in allen vier
+Fällen: **6 von 6** Kacheln sichtbar, Zähler und Spur abgemeldet.
+
+Umgekehrt – Bühne als Grundregel, Raster als Ausnahme – stünde ohne
+Skript eine Kachel über der anderen, und fünf von sechs Leistungen
+wären unleserlich.
+
+**Unter 64 rem gar nicht erst.** Sechs festgeklebte Bildschirme auf
+375 px Breite sind kein Erzählen, sondern ein Hindernis: kein
+Überfliegen, kein Zurückspringen, viermal scrollen für das, was vorher
+ein Blick war.
+
+**Es zählt die Lage, nicht ein Ereignis** – dieselbe Technik wie bei
+`js/auftritt.js`. Ein `IntersectionObserver` meldet nur
+Zustandswechsel und kann bei einem Schwung am Rad eine ganze Kachel
+überspringen.
+
+**Die Tastatur bestimmt mit.** Fünf der sechs Verweise sind unsichtbar,
+bleiben aber im Tabulatorlauf – `pointer-events:none` hält nur die Maus
+ab. Wandert der Fokus auf eine verdeckte Kachel, springt die Seite an
+deren Stelle, damit Bild und Scrollstand nicht auseinanderlaufen.
+Nachgemessen: sechsmal Tab, sechs verschiedene Ziele, jedes Mal wird
+die zugehörige Kachel sichtbar und der Zähler zieht mit.
+
+**Die Höhe:** ein Fenster, das stehen bleibt, plus fünf Schritte à
+70 dvh – zusammen 4,5 Bildschirme für sechs Kacheln. Die Seite wächst
+dadurch von 5293 auf 7622 px. Weniger, und die Kacheln wechseln
+schneller, als man lesen kann; mehr, und der Abschnitt wird zur
+Sackgasse.
+
+Gemessen bei 1440×900, weißer Text auf der Kachel:
+
+| Kachel | Titel | Zeile |
+|---|---|---|
+| Webdesign | 17,13:1 | 17,66:1 |
+| Barrierefreiheit | 15,39:1 | 16,59:1 |
+| App-Entwicklung | 17,11:1 | 17,44:1 |
+| KI & Automatisierung | 14,77:1 | 15,52:1 |
+| Social Media | 17,09:1 | 17,59:1 |
+| Kurzcheck | 15,41:1 | 16,59:1 |
+
+Der Leseschleier wird auf der Bühne mitgestreckt – die Kachel ist 530
+statt 377 px hoch –, und das macht den Kontrast besser, nicht
+schlechter.
+
+Zähler **7,24:1** (dunkel) und **5,79:1** (hell), Ziffer 13,78:1 und
+12,85:1. Die Spur trägt `aria-hidden` und sagt dasselbe wie der Zähler
+in Worten, ist also schmückend; sie liegt trotzdem über 3:1
+(ungefüllt 3,08:1 dunkel, 4,33:1 hell).
+
+**Nicht in `ch` messen, was eine andere Schriftgröße trägt.** Eine
+`max-width:34ch` auf `.kachel__wort` waren rund 290 px, weil `ch` an
+der Schriftgröße des Elements selbst misst und `.kachel__wort` die
+kleine trägt – „App-Entwicklung" brach nach der ersten Silbe. Die
+Schranke gehört an die Zeile, wo sie gemeint ist.
 
 ## Die Fragen
 

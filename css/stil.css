@@ -1827,6 +1827,131 @@ footer strong{color:var(--ink)}
    seiner Pille steht "06 - kostenlos", und die steht in Mint. */
 
 
+/* ------------------------------------- Leistungen als Buehne
+   Der Abschnitt bleibt stehen, die sechs Kacheln ziehen durch. Was im
+   Raster nebeneinander steht, kommt hier nacheinander - eine Kachel
+   fuellt das Fenster, die naechste steigt von unten herein, die
+   vorige geht nach oben weg.
+
+   **Das Raster ist der Ruhezustand, die Buehne der Sonderfall.** Jede
+   Regel hier haengt an `.js-buehne` auf <html>, das nur js/buehne.js
+   setzt - und nur ueber 64 rem und nur ohne eingeschaltete Ruhe. Ohne
+   Skript, bei prefers-reduced-motion, auf dem Telefon und bei Ruhe
+   steht das 3x2-Raster von oben, unveraendert. Umgekehrt - Buehne als
+   Grundregel, Raster als Ausnahme - stuende ohne Skript eine Kachel
+   ueber der anderen, und fuenf von sechs Leistungen waeren
+   unleserlich.
+
+   **Unter 64 rem gar nicht erst.** Sechs festgeklebte Bildschirme auf
+   375 px Breite sind kein Erzaehlen, sondern ein Hindernis: kein
+   Ueberfliegen, kein Zuruecksspringen, viermal scrollen fuer das, was
+   vorher ein Blick war.
+
+   Die Hoehe: ein Fenster, das stehen bleibt, plus fuenf Schritte à
+   70vh, die darunter wegwandern - zusammen 4,5 Bildschirme fuer sechs
+   Kacheln. Weniger und die Kacheln wechseln schneller, als man lesen
+   kann; mehr und der Abschnitt wird zur Sackgasse. Die 5 ist die Zahl
+   der Kacheln minus eins: Die erste steht am Anfang, die sechste am
+   Ende. */
+.js-buehne:not(.ruhe) .buehne{
+  height:calc(100dvh + 5 * 70dvh);
+}
+.js-buehne:not(.ruhe) .buehne__fenster{
+  position:sticky;top:0;height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;
+}
+
+/* Im Fenster liegen die sechs uebereinander. Die Hoehe steht am
+   Stapel, nicht an der Kachel: Alle sechs sind aus dem Fluss
+   genommen, ein Raster mit lauter abgemeldeten Kindern haette die
+   Hoehe null. */
+.js-buehne:not(.ruhe) .kachelwand{
+  display:block;position:relative;
+  /* Schmaler als die Bahn und hoeher als im Raster: ueber die volle
+     Breite waere die Kachel ein Briefschlitz von 2,2:1, in dem der
+     Text links unten in einer leeren Flaeche haengt. 62 rem auf
+     70dvh sind knapp 1,9:1 - immer noch ein Querformat, aber eines
+     mit Mitte. */
+  width:min(100%, 62rem);margin-inline:auto;
+  height:min(70dvh, 38rem);
+  grid-template-columns:none;gap:0;
+}
+.js-buehne:not(.ruhe) .kachel{
+  position:absolute;inset:0;
+  /* Grundstellung: unter dem Fenster, noch nicht da. */
+  opacity:0;translate:0 42px;scale:.97;
+  pointer-events:none;
+  transition:opacity .5s ease-out,
+             translate .65s cubic-bezier(.22,1,.36,1),
+             scale .65s cubic-bezier(.22,1,.36,1);
+}
+/* Die, die dran ist. */
+.js-buehne:not(.ruhe) .kachel--da{
+  opacity:1;translate:0 0;scale:1;pointer-events:auto;
+}
+/* Die davor - sie geht nach oben weg, nicht nach unten zurueck. Sonst
+   liefe der Stapel beim Zurueckscrollen in die falsche Richtung. */
+.js-buehne:not(.ruhe) .kachel--weg{
+  opacity:0;translate:0 -42px;scale:.97;
+}
+
+/* Auf der Buehne ist die Kachel so gross wie das Fenster - Ziffer,
+   Titel, Zeile und Pfeil wachsen mit. Dieselbe Kachel, nur in gross:
+   Dasselbe Eckenverhaeltnis, derselbe Ring um den Pfeil. */
+.js-buehne:not(.ruhe) .kachel__ruf{
+  height:100%;min-height:0;aspect-ratio:auto;
+}
+.js-buehne:not(.ruhe) .kachel__inhalt{
+  padding:clamp(1.5rem,3vw,2.75rem);
+  padding-right:clamp(6rem,9vw,8.5rem);
+}
+.js-buehne:not(.ruhe) .kachel__zahl{font-size:.82rem;padding:.3rem .75rem}
+/* Keine Breite in ch an dieser Stelle: ch misst an der Schriftgroesse
+   des Elements selbst, und .kachel__wort traegt die kleine. 34ch waren
+   damit rund 290 px breit, und "App-Entwicklung" brach nach der ersten
+   Silbe. Die Schranke gehoert an die Zeile, wo sie gemeint ist. */
+.js-buehne:not(.ruhe) .kachel__wort{gap:.65rem;max-width:min(100%,38rem)}
+.js-buehne:not(.ruhe) .kachel__zeile{max-width:44ch}
+.js-buehne:not(.ruhe) .kachel__titel{
+  font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.04;
+}
+.js-buehne:not(.ruhe) .kachel__zeile{
+  font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.45;
+}
+.js-buehne:not(.ruhe) .kachel__pfeil{
+  width:76px;height:76px;right:-12px;bottom:-8px;border-width:7px;
+}
+.js-buehne:not(.ruhe) .kachel__pfeil svg{width:1.7rem;height:1.7rem}
+.js-buehne:not(.ruhe) .kachel__flaeche{border-radius:16px 16px 60px 16px}
+.js-buehne:not(.ruhe) .kachel__ruf:focus-visible{border-radius:16px 16px 60px 16px}
+
+/* Stand und Spur. Beide sagen dasselbe wie die Liste und tragen
+   deshalb aria-hidden; ohne Buehne sind sie ueberfluessig und
+   abgemeldet. Die Spur waechst ueber scale statt ueber width - das
+   laeuft auf der Grafikkarte und nicht ueber das Layout. */
+.buehne__stand,.buehne__spur{display:none}
+.js-buehne:not(.ruhe) .buehne__stand{
+  display:block;margin:1.75rem auto 0;
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;
+  color:var(--ink-soft);text-align:center;
+}
+.js-buehne:not(.ruhe) .buehne__nr{color:var(--ink);font-weight:600}
+/* Die ungefuellte Spur eigens eingefaerbt statt var(--rahmen-stark):
+   der Rahmenton lag im dunklen Thema bei 2,87:1 zum Untergrund. Sie
+   ist zwar schmueckend - der Zaehler daneben sagt dasselbe in Worten,
+   und sie traegt aria-hidden -, aber 3:1 sind hier zwei Zeilen Arbeit. */
+.js-buehne:not(.ruhe) .buehne__spur{
+  display:block;width:min(22rem,60%);height:2px;margin:.75rem auto 0;
+  background:rgba(26,16,48,.58);border-radius:999px;overflow:hidden;
+}
+:root[data-theme="dark"] .buehne__spur{background:rgba(255,255,255,.34)}
+.buehne__balken{
+  display:block;width:100%;height:100%;
+  background:var(--teal);border-radius:999px;
+  transform-origin:left center;scale:0 1;
+}
+
 /* ------------------------------------------------------------ Fragen
    Acht Fragen neben der klebenden Leiste, dritte Verwendung desselben
    Musters (siehe .leiste weiter oben).
