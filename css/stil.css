@@ -1321,7 +1321,35 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   border-top-color:var(--rahmen);
 }
 
+/* Das Zeichen gross und blass in der Ecke unten rechts. Es haengt
+   ueber den Rand hinaus - overflow:hidden an .fuss schneidet es ab,
+   und zu sehen ist nur der Ausschnitt.
+
+   url() im Stylesheet loest sich gegen das Stylesheet auf, nicht gegen
+   die Seite: "../img/favicon.svg" trifft aus /css/stil.css heraus auf
+   jeder Seite, egal wie tief sie liegt. Deshalb hier und nicht als
+   zweites <img> im Markup - und so wird auch nichts vorgelesen.
+
+   pointer-events:none, sonst fingen die 34 rem Flaeche Klicks ab, die
+   den Rechtsverweisen darunter gelten. */
+.fuss::before{
+  content:"";
+  position:absolute;
+  right:-6rem;
+  bottom:-7rem;
+  width:clamp(20rem,34vw,34rem);
+  aspect-ratio:1;
+  background:url("../img/favicon.svg") center/contain no-repeat;
+  opacity:.08;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Der Inhalt liegt darueber. Ohne diese beiden Zeilen stuende das
+   Zeichen vor dem Text, nicht hinter ihm. */
 .fuss__innen{
+  position:relative;
+  z-index:1;
   width:100%;
   max-width:var(--breite);
   margin-inline:auto;

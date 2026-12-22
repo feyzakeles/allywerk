@@ -907,6 +907,26 @@ Gemessen auf `/app/`:
 `padding-block:.15rem` auf 24,8 px. Kein waagerechter Überlauf bei
 390 px; dort steht alles in einer Spalte.
 
+**Das Zeichen gross und blass in der Ecke unten rechts**
+(`.fuss::before`). Es hängt über den Rand hinaus; `overflow:hidden` an
+`.fuss` schneidet es ab, zu sehen ist nur der Ausschnitt.
+`pointer-events:none`, sonst fingen die 34 rem Fläche Klicks ab, die
+den Rechtsverweisen darunter gelten.
+
+`url()` im Stylesheet löst sich **gegen das Stylesheet** auf, nicht
+gegen die Seite: `"../img/favicon.svg"` trifft aus `/css/stil.css`
+heraus auf jeder Seite, egal wie tief sie liegt. Deshalb im CSS und
+nicht als zweites `<img>` im Markup – so wird auch nichts vorgelesen.
+
+Bei `opacity:.08` bleibt der Kontrast überall darüber: schlechtester
+Wert **5,13:1** hell und **7,35:1** dunkel, gemessen genau in der Ecke,
+wo das Zeichen hinter dem Text liegt.
+
+Im dunklen Thema verschwindet das violette Quadrat im Untergrund und
+nur das weiße Zeichen steht da. Im hellen ist das Quadrat deckend, und
+seine Kante ist sichtbar – das App-Symbol ist eben ein Symbol mit
+Hintergrund, kein freigestelltes Zeichen.
+
 **LinkedIn steht unter dem Satz** (`.fuss__anderswo`), als Zeichen mit
 Text daneben – das Zeichen trägt `aria-hidden`, weil der Text dasselbe
 sagt. 164×32 px, Kontrast 5,79:1 hell und 8,09:1 dunkel.
