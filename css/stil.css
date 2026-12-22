@@ -1019,45 +1019,46 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 
 /* ---------- Texte werden beim Scrollen scharf ----------
-   Dieselbe Regel wie bei den Karten, nur dass hier zusaetzlich die
-   Unschaerfe weicht. Gestaffelt ueber versetzte animation-range, nicht
-   ueber animation-delay: Eine Verzoegerung in Millisekunden hat an
-   einer Scroll-Zeitleiste keine Bedeutung.
+   Ueberschriften, Augenbrauen, Einleitungen, der Text auf den Kacheln
+   und die Fragen kommen unscharf ins Bild und werden scharf.
 
-   Wie ueberall auf dieser Seite steht der Endzustand in der
-   Grundregel und die Verschiebung nur im from{}. Faellt die Animation
-   weg - bei prefers-reduced-motion, bei :root.ruhe oder in Browsern
-   ohne animation-timeline, wo die Dauer auf 0s faellt - steht der Text
-   scharf und lesbar da. Ein Text, der verschwommen haengenbleibt,
-   waere der schlimmste denkbare Fehler an dieser Stelle. */
-@keyframes text-scharf{ from{opacity:0;filter:blur(10px);translate:0 10px} }
+   Gesteuert wird das von js/scharf.js ueber einen
+   IntersectionObserver, nicht ueber animation-timeline:view(). Die
+   Scroll-Zeitleiste waere die elegantere Loesung, aber sie gibt es
+   erst ab Chrome 115, Safari 26 und Firefox 144 - wer sie nicht hat,
+   sieht gar keinen Effekt, und genau das ist am 22.12.2026 passiert.
+   Ein Beobachter laeuft ueberall.
 
-.kopfzeile .augenbraue,
-.kopfzeile h2,
-.kopfzeile p,
-.kachel__wort,
-.frage__kopf{
-  animation:text-scharf linear both;
-  animation-timeline:view();
-  animation-range:cover 8% cover 30%;
+   Der Ruhezustand ist der fertige: scharf und sichtbar. Erst das
+   Skript setzt `js-scharf` auf <html> und `scharf` auf die Elemente,
+   und erst dann werden sie unsichtbar. Ohne Skript, ohne Beobachter
+   und bei prefers-reduced-motion steht der Text einfach da. Ein Text,
+   der verschwommen haengenbleibt, waere der schlimmste denkbare
+   Fehler an dieser Stelle. */
+.js-scharf .scharf{
+  opacity:0;filter:blur(14px);translate:0 16px;
+  transition:opacity .75s ease,filter .75s ease,translate .75s ease;
 }
-/* Augenbraue, Ueberschrift und Einleitung kommen nacheinander. */
-.kopfzeile h2{animation-range:cover 11% cover 33%}
-.kopfzeile p{animation-range:cover 14% cover 36%}
+.js-scharf .scharf--da{opacity:1;filter:blur(0);translate:0 0}
 
-/* Der Kopfbereich steht hier nicht in der Liste: Sein Text sitzt nicht
-   in einer .kopfzeile, sondern in .hero__mitte, und faehrt schon beim
-   Laden herein - mit derselben Unschaerfe, nur zeitgesteuert. */
+/* Augenbraue, Ueberschrift und Einleitung kommen nacheinander, ebenso
+   die sechs Kacheln. Hier darf es eine Verzoegerung in Millisekunden
+   sein - anders als an einer Scroll-Zeitleiste, wo sie nichts
+   bedeutet. */
+.js-scharf .kopfzeile h2.scharf{transition-delay:.09s}
+.js-scharf .kopfzeile p.scharf{transition-delay:.18s}
+.js-scharf .kachel:nth-child(2) .scharf{transition-delay:.06s}
+.js-scharf .kachel:nth-child(3) .scharf{transition-delay:.12s}
+.js-scharf .kachel:nth-child(4) .scharf{transition-delay:.18s}
+.js-scharf .kachel:nth-child(5) .scharf{transition-delay:.24s}
+.js-scharf .kachel:nth-child(6) .scharf{transition-delay:.3s}
 
+/* Guertel zum Hosentraeger: Wer die Bewegung mitten im Besuch
+   abbestellt, soll nicht mit unsichtbarem Text dastehen. */
 @media (prefers-reduced-motion:reduce){
-  .kopfzeile .augenbraue,.kopfzeile h2,.kopfzeile p,
-  .kachel__wort,.frage__kopf{animation:none;filter:none}
+  .js-scharf .scharf{opacity:1;filter:none;translate:none;transition:none}
 }
-:root.ruhe .kopfzeile .augenbraue,
-:root.ruhe .kopfzeile h2,
-:root.ruhe .kopfzeile p,
-:root.ruhe .kachel__wort,
-:root.ruhe .frage__kopf{animation:none;filter:none}
+:root.ruhe .scharf{opacity:1;filter:none;translate:none;transition:none}
 :is(.leistung,.paket,.halbe):nth-child(2){ animation-range:cover 10% cover 30% }
 :is(.leistung,.paket,.halbe):nth-child(3){ animation-range:cover 14% cover 34% }
 :is(.leistung,.paket,.halbe):nth-child(4){ animation-range:cover 18% cover 38% }

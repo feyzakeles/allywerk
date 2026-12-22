@@ -27,6 +27,7 @@ https://allywerk.de
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
+    js/scharf.js        Texte werden scharf, wenn sie ins Bild kommen
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -397,42 +398,56 @@ Zeile in hellem Flieder **12,43:1**, Untertitel **12,76:1**, Augenbraue
 ## Texte werden beim Scrollen scharf
 
 Überschriften, Augenbrauen, Einleitungen, der Text auf den Kacheln und
-die Fragen kommen unscharf ins Bild und werden scharf, während man an
-ihnen vorbeiscrollt. Gerechnet über dieselbe Scroll-Zeitleiste wie die
-Karten darunter:
+die Fragen kommen unscharf ins Bild und werden scharf. Gesteuert von
+`js/scharf.js`.
 
-    @keyframes text-scharf{ from{opacity:0;filter:blur(10px);translate:0 10px} }
+**Der Ruhezustand ist der fertige.** Im Stylesheet steht der Text
+scharf und sichtbar; erst das Skript setzt `js-scharf` auf `<html>` und
+`scharf` auf die Elemente. Ohne Skript und bei
+`prefers-reduced-motion` steht einfach alles da – nachgemessen:
+`js-scharf=false`, `opacity: 1`, `filter: none`.
 
-**Die Unschärfe steht nur im `from{}`.** Stünde sie in der Grundregel,
-bliebe der Text bei `prefers-reduced-motion` für immer verschwommen –
-und ein Text, der unscharf hängenbleibt, wäre der schlimmste denkbare
-Fehler an dieser Stelle. Nachgemessen mit erzwungenem
-`prefers-reduced-motion`: Überschrift, Kacheltext, Frage und
-Hero-Zeile alle `filter: none`, `opacity: 1`.
+**Zwei Anläufe am 22.12.2026 sind gescheitert, beide mit unsichtbarem
+Text.** Das ist hier der einzige Fehler, der wirklich weh tut, deshalb
+stehen beide Gründe hier:
 
-**Jeder Text erreicht sein Ende, bevor die Seite zu Ende ist.** Das ist
-die zweite Falle: Ein Element kurz über dem Seitenende kommt nie durch
-seinen vollen `cover`-Bereich, wenn nicht genug Scrollweg übrig ist –
-es bliebe unscharf stehen. Nachgerechnet für jedes animierte Element
-bei 1080, 900, 700 und 600 px Fensterhöhe:
+`animation-timeline: view()` wäre die eleganteste Lösung und käme ohne
+Skript aus. Es gibt sie aber erst ab Chrome 115, Safari 26 und Firefox
+144 – wer sie nicht hat, sieht gar keinen Effekt. Genau das ist
+passiert: Die Regel stand live und zeigte nichts.
 
-    oben − vh + 0,36 × (vh + h)  ≤  docH − vh
+Ein `IntersectionObserver` meldet nur Zustandswechsel. Springt ein
+Element zwischen zwei Bildern vollständig vorbei – ein Schwung am Rad,
+ein Sprung auf eine Sprungmarke –, bleibt sein Zustand von „nicht im
+Bild" auf „nicht im Bild", und der Beobachter feuert nie. Gemessen:
+Bei zügigem Scrollen blieben so 5 bis 17 von 22 Texten für immer
+unsichtbar.
 
-Ergebnis überall: nichts bleibt unscharf. 22 Elemente auf der
-Startseite, 6 bis 8 auf den Unterseiten.
+**Jetzt zählt die Lage, nicht ein Ereignis** – dasselbe Verfahren wie
+beim Zähler der fünf Schritte. Und zwar auf drei Wegen, damit kein
+einzelner stimmen muss:
 
-Gestaffelt wird über versetzte `animation-range`, nicht über
-`animation-delay` – eine Verzögerung in Millisekunden hat an einer
-Scroll-Zeitleiste keine Bedeutung. Augenbraue, Überschrift und
-Einleitung kommen dadurch nacheinander.
+| Weg | wann | wogegen |
+|---|---|---|
+| `requestAnimationFrame` bei `scroll` | jedes Bild | der Normalfall, flüssig |
+| `setInterval` | alle 500 ms | ausgebremster Bildtakt, Hintergrund-Tab |
+| harte Freigabe | nach 12 s | alles, was sonst noch übersehen wird |
+
+Alle drei hören auf, sobald die Liste leer ist. Nachgemessen: nach dem
+Scrollen über den Timer-Weg innerhalb von 1,2 s **0 von 22** unsichtbar
+(bei 900 und 600 px Fensterhöhe), und ohne jedes Scrollen nach 13 s
+ebenfalls **0 von 22**. Lieber ein Text, der ohne Effekt auftaucht, als
+einer, den niemand je zu sehen bekommt.
+
+Gestaffelt wird über `transition-delay`: Augenbraue, Überschrift und
+Einleitung kommen nacheinander, ebenso die sechs Kacheln.
 
 Im Kopfbereich läuft dieselbe Unschärfe, aber zeitgesteuert: Der Text
 fährt beim Laden herein (`zeile-herein`, `text-auf`) und wird dabei
-scharf. Er steht nicht in einer `.kopfzeile`, sondern in
-`.hero__mitte`, und ist von der Scroll-Regel deshalb gar nicht erst
-betroffen.
+scharf. Er sitzt nicht in einer `.kopfzeile` und ist von der
+Scroll-Regel deshalb gar nicht erst betroffen.
 
-`:root.ruhe` schaltet beides ab – die Animation und den Filter.
+`:root.ruhe` schaltet beides ab – Übergang und Filter.
 
 ## Kopf, Kapsel und Menü
 
