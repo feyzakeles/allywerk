@@ -27,6 +27,7 @@ https://allywerk.de
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
+    js/spur.js          der Fortschrittsbalken unter der Leistungsspur
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
@@ -168,210 +169,97 @@ und die beiden Rechtsseiten – ein Verkaufsaufruf unter Impressum und
 Datenschutzerklärung ist fehl am Platz. Gesteuert über `OHNE_TAFEL` in
 `bauskripte/bauen2.py`.
 
-## Das Kachelraster der Leistungen
+## Die Leistungsspur
 
-Sechs Kacheln, drei Spalten mal zwei Reihen, über die ganze Bahn.
-Überschrift und Einstieg stehen darüber, nicht daneben. Vorbild:
-dribbble.com/shots/27773906.
+Sechs Kacheln, waagerecht. Auf dem Schreibtisch sind vier ganze zu
+sehen und ein gutes Stück der fünften – so sieht man, dass es
+weitergeht. Vorbild ist dribbble.com/shots/23564415 und ein Entwurf,
+den Feyza am 22.12.2026 mitgebracht hat.
 
-**Die klebende Spalte links ist am 18.12.2026 gefallen.** Sie kostete
-ein Drittel der Breite; die Kacheln daneben wurden dadurch so schmal,
-dass auf einem 1366er Laptop die zweite Reihe nicht mehr ins Bild
-passte. Dazu kam, dass der Weg, den sie klebte, ohnehin kurz war: Seit
-der Kurzcheck als sechste Kachel im Raster steht statt als Kasten
-links, waren es gemessene 403 px. Der Ablauf weiter unten behält seine
-Leiste (`.leiste` / `.leiste__fest`, 544 px Weg) – dort läuft eine
-Liste durch, kein Raster, und der Zähler daneben braucht den Platz.
+**Der Aufruf zum Kurzcheck steht oben im Kopf der Sektion.** Die
+sechste Kachel *ist* der Kurzcheck, und sie liegt auf dem Schreibtisch
+hinter dem Rand. Das kostenlose Angebot darf nicht erst nach dem
+Blättern auftauchen.
 
-**Hochformat, nicht flache Streifen.** `aspect-ratio: 3/4`, ab 80 rem
-Breite `7/9`; `min-height: 21.25rem` fängt den Fall ab, dass eine
-Kachel sehr schmal wird – dann wäre sie sonst auch sehr niedrig.
-Gemessen: 343×441 bei 1440×900 und 1920×1080, 470×627 bei 1024×768,
-368×491 bei 820×1180. Alle Kacheln einer Reihe sind auf den Pixel
-gleich hoch, weil das Raster die Zeilen angleicht
-(`grid-auto-rows:1fr`) und sie sich darin strecken.
+**Die Spur ist mit der Tastatur bedienbar.** `role="region"`,
+`aria-label` und `tabindex="0"` stehen im HTML, der Fokusrahmen im
+Stylesheet. Ohne das käme man mit der Tastatur nicht an die Kacheln
+hinter dem Rand. `scroll-snap-type` steht auf `proximity`, nicht
+`mandatory`: `mandatory` kämpft mit dem Browser, wenn der eine
+fokussierte Kachel ins Bild holt.
 
-Kein `height:100%` auf der Kachel – das hätte das Seitenverhältnis
-überstimmt. Drei Spalten ab 68 rem, zwei ab 46 rem, darunter eine. In
-einer Spalte fällt das Verhältnis weg: Die Kachel ist dann so breit wie
-die Bahn, und 4:5 davon wäre über 60 rem hoch – man scrollte an einer
-einzigen vorbei. Dort steht stattdessen `min-height: 22rem`. (Eine
-`max-height` wäre falsch gewesen: Das Verhältnis zieht dann die Breite
-mit herunter, und die Kachel steht schmal in der Bahn. Gemessen, dann
-geändert.)
+**Jede Kachel ist ein `<a>`**, kein Kasten mit einem Link darin – der
+Verweis umfasst damit von selbst die ganze Fläche (WCAG 2.5.8). Innen:
+Ziffernpille, Titel, eine kurze Zeile, rechts daneben ein weißer
+Pfeil-Knopf. Der Pfeil trägt `aria-hidden`, er sagt dasselbe wie der
+Titel daneben.
 
-**Zwei Reihen passen auf einem 1366×768-Laptop nicht mehr in ein
-Fenster** – 846 px Raster gegen 681 px Fensterhöhe. Eine frühere
-Fassung machte die Kacheln auf flachen Fenstern quadratisch, damit es
-aufgeht. Mit dem Hochformat ist das nicht zu haben; die Form geht vor,
-gescrollt wird ohnehin.
-
-`#expertise` trägt `scroll-margin-top:1.5rem`. Das kommt zu den 5,5 rem
-`scroll-padding-top` hinzu – **zusammen 7 rem**, und das ist der Wert,
-der zählt. Die beiden addieren sich; schriebe man hier noch einmal
-7 rem hin, wären es 12,5 und die Überschrift stünde in der Luft. Dazu 2,5 rem mehr
-Polsterung oben als in den übrigen Abschnitten
-(`.abschnitt--kacheln`), damit die schwebende Kapsel nicht auf der
-Überschrift liegt. Nachgemessen beim Sprung auf den Anker: Überschrift
-bei 320 px, Kapsel endet bei 59 px.
-
-**Die Ziffer ist eine Glas-Pille**, oben links, daneben rechts ein
-Pfeil nach außen. Beide tragen `aria-hidden`: Das `<ol>` zählt schon,
-und zweimal „Webdesign, Link" wäre nur Lärm. Der `backdrop-filter`
-zeichnet den Grund hinter der Pille weich; wer ihn nicht kann, behält
-die deckende Fläche – der Kontrast hängt an ihr, nicht an der
-Unschärfe.
-
-**Die Kacheln.** Zwei Fotos, sechs Flächen. Feyza hat am 18.12.2026
-zwei Texturen mitgebracht – ein körniges Flieder (A) und einen weichen
-grauen Wirbel (B) – und wollte sie statt der gerechneten Wellen sehen.
-Die Wellen und ihr Generator sind damit gelöscht; sie liegen in der
-Git-Geschichte.
-Beide liegen in `img/` als WebP und als JPEG:
-
-| | Datei | WebP | JPEG |
+| | Breite je Kachel | sichtbar | Balken |
 |---|---|---|---|
-| A | `textur-a` | 20 KB | 61 KB |
-| B | `textur-b` | 4 KB | 13 KB |
+| 1920 / 1440 | 232 px | 4,4 | 73 % |
+| 1024 | 206 px | 4,4 | 73 % |
+| 820 / 600 | 248 px | – | 48 / 35 % |
 
-**Herkunft und Lizenz sind ungeklärt.** Die Dateien kamen als ZIP mit
-EPS und JPG und SEO-Ordnernamen – das Format einer Stockseite. Eine
-Lizenzdatei lag nicht dabei. Für die drei selbst gerechneten Flächen
-(Sternenhimmel, Bandverlauf, früher das Linienmuster) war genau das der
-Grund, sie zu rechnen: Was aus einem Stockpaket kommt, hängt an einer
-Lizenz, und niemand kann später nachsehen, an welcher. Wer diese beiden
-Bilder behalten will, sollte den Lizenznachweis zu den Dateien legen.
+Erst waren es fünf ganze Kacheln. Bei 189 px je Kachel trennte der
+Browser dann „Barrierefrei-heit" und „Automati-sierung" – lesbar, aber
+unschön. Mit 4,4 Spalten sind es 232 px und die Titel stehen in einer
+Zeile.
 
-**Getönt wird mit `multiply`, und die Textur wird vorher gespreizt.**
-Beide Bilder liegen fast bei Weiß: Ihr Helligkeitsunterschied beträgt
-kaum ein Achtel. Multipliziert man sie so, wie sie sind, in eine dunkle
-Tönung, bleibt von der Struktur nichts übrig – die Kachel sieht aus wie
-ein Verlauf, und genau das sollte sie nicht. In der ersten Fassung mit
-drei Spalten war das deutlich zu sehen.
+**Zwei Fallen beim Bauen**, beide gemessen und behoben:
 
-Deshalb zwei Lagen statt einer: Die Tönung trägt `.kachel__bild`, die
-Textur liegt in deren `::after` und multipliziert sich hinein. Nur so
-liegt der Filter auf der Textur allein – läge er auf der fertigen Lage,
-spreizte er das Ergebnis mitsamt der Tönung.
+`aspect-ratio` ohne `width:100%` leitet die Breite aus der Höhe ab. Die
+Kachel wurde dadurch 246 statt 189 px breit, und der Pfeil rutschte
+über den rechten Rand hinaus.
 
-    filter: brightness(.61) contrast(5) brightness(.95);
+Und die Titel brauchen `hyphens:auto` samt `overflow-wrap:break-word`:
+„Automatisierung" ist länger als die halbe Kachel und schob sich sonst
+unter den Pfeil. Die Seite trägt `lang="de"`, die Silbentrennung weiß
+also, wo sie trennen darf.
 
-Die drei sind zusammen eine Gerade: Sie bilden 0,88 bis 1,0 auf 0,65
-bis 0,95 ab. Ein bloßes `contrast()` kann das nicht, weil es um 0,5
-dreht und alles Helle sofort auf Weiß klemmt; erst das Abdunkeln davor
-holt die Werte in die Mitte, und das Aufhellen danach schiebt sie
-zurück. Aus einem Achtel Unterschied werden so knapp drei Zehntel.
+**Der Fortschrittsbalken** unter der Spur ist reine Anzeige und trägt
+`aria-hidden`. Ohne `js/spur.js` bleibt er auf voller Breite stehen –
+das ist der richtige Ruhezustand: ein Strich, keine Behauptung. Ein
+Balken, der ohne Skript bei 35 % stünde, würde etwas Falsches zeigen.
 
-**Zwei Schleier, nicht einer.** Der große hängt an der Kachel und
-dunkelt von unten ab. Wie hoch der Text darin reicht, weiß er nicht –
-beim Kurzcheck mit drei Textblöcken stand Weiß dadurch bei 2,9:1 und
-die mintfarbene Beschriftung bei 2,2:1. Der zweite hängt am Textblock
-selbst (`.kachel__fuss::before`), greift über dessen Kanten hinaus und
-verläuft erst im Überhang ins Nichts:
+**Die Texturen** liegen als `<picture>` in der Kachel: Der Browser
+wählt WebP oder JPEG selbst (`type` am `<source>`), und alle sechs
+Bilder laden `lazy`. Beide Dateien sind fast weiß – gemessen 216 und
+239 von 255 im Mittel. Deshalb wird die Struktur vor dem Multiplizieren
+gespreizt (`brightness(.61) contrast(5) brightness(.95)`, zusammen eine
+Gerade von 0,88–1,0 auf 0,65–0,95); ohne das sähe die Kachel aus wie
+ein Verlauf.
 
-    background: linear-gradient(to top,
-      rgba(9,6,15,.78) 0,
-      rgba(9,6,15,.76) calc(100% - 3rem),
-      rgba(9,6,15,0) 100%);
+**Herkunft und Lizenz der beiden Texturen sind ungeklärt.** Die Dateien
+kamen als ZIP mit EPS und JPG und SEO-Ordnernamen – das Format einer
+Stockseite, ohne Lizenzdatei. Wer sie behalten will, sollte den
+Nachweis dazulegen.
 
-`calc()` und nicht 78 %: Ein Prozentwert hängt an der Höhe des Blocks,
-und die ist bei zwei Zeilen eine andere als bei fünf. So bleibt die
-Textur oben sichtbar, und unter dem Text ist es dunkel genug – egal,
-wie viele Zeilen jemand später dazuschreibt.
+Gemessen mit verstecktem Text, jede Pixelzeile:
 
-Die Abwechslung kommt aus drei Stellschrauben, nicht aus sechs Dateien:
-
-| | Kachel | Textur | Kniff | Schleier |
-|---|---|---|---|---|
-| 01 | Webdesign | A | – | unten |
-| 02 | Barrierefreiheit | B | `scaleX(-1)` | unten |
-| 03 | App-Entwicklung | A | `rotate(180deg)` | unten, dazu feiner Mintrand |
-| 04 | KI & Automatisierung | B | Ausschnitt | von links |
-| 05 | Social Media | A | `scaleX(-1)` | unten |
-| 06 | Kurzcheck | B | `rotate(180deg)` | unten, Akzentrahmen |
-
-Das Bild liegt als eigene Lage unter dem Schleier – läge beides auf
-derselben, würde der Schleier mitgedreht. Beide tragen `aria-hidden`:
-Sie sind Fläche, kein Inhalt. Die Ziffer steht im Fluss, nicht absolut;
-`justify-content: space-between` schiebt sie und den Textblock
-auseinander, und die Polsterung gilt für beide gleich.
-
-**WebP mit echtem Rückfall.** Seit dem 22.12.2026 liegen die Texturen
-als `<picture>` in der Kachel, nicht mehr als `background-image`: Der
-Browser wählt WebP oder JPEG selbst (`type` am `<source>`), und alle
-sechs Bilder laden `lazy` – sie stehen unter dem Kopfbereich und werden
-beim ersten Blick nicht gebraucht. Nachgemessen: 6 Bilder, 6× `lazy`,
-6× WebP ausgeliefert.
+| | Ziffer | Titel | Zeile |
+|---|---|---|---|
+| 01 Webdesign | 19,24:1 | 17,74:1 | 17,90:1 |
+| 02 Barrierefreiheit | 18,53:1 | 16,18:1 | 16,86:1 |
+| 03 App-Entwicklung | 19,24:1 | 17,52:1 | 17,59:1 |
+| 04 KI & Automatisierung | 19,17:1 | 15,24:1 | 15,47:1 |
+| 05 Social Media | 19,03:1 | 16,04:1 | 16,04:1 |
+| 06 Kurzcheck | 13,87:1 (mint) | 16,19:1 | 16,72:1 |
 
 **Nichts folgt hier dem Zeiger.** Am 22.12.2026 standen nacheinander
 zwei Fassungen da: erst ein weicher heller Kreis, dann eine echte
-Negativmaske (`mix-blend-mode: difference`), die die Fläche darunter
-umkehrte – nach einer Bildschirmaufnahme von agentur-pacemaker.de.
-Feyza wollte beide nicht; die erste war ihr zu wenig, die zweite gefiel
-ihr nicht. Beide sind draußen, `js/kacheln.js` ist gelöscht. In der
-Git-Geschichte liegen sie (`b52220b` und `6866df2`).
+Negativmaske (`mix-blend-mode: difference`). Feyza wollte beide nicht.
+In der Git-Geschichte liegen sie (`b52220b` und `6866df2`).
 
-**Der Aufbau der Kachel folgt dribbble.com/shots/23564415:** Ziffer
-oben links, Titel unten links, ein runder Pfeil unten rechts daneben.
-**Auf der Kachel steht nur der Titel.** Die Beschreibungszeilen, die
-dort bis zum 22.12.2026 standen, liessen die Kacheln gedrungen wirken –
-in der Vorlage trägt jede Kachel ein Wort und sonst nichts. Was eine
-Leistung ist, sagen die Untertitel im Menü (`bauskripte/nav.py`) und
-die Seite dahinter.
-Der Pfeil trägt `aria-hidden` – er sagt dasselbe wie der Verweis
-daneben, und zweimal „Webdesign, Link" wäre nur Lärm. Beim Zeigen und
-beim Fokus füllt er sich mint.
-
-Eine Falle dabei: `.kachel` ist `display:flex` mit
-`justify-content`. Solange Ziffer *und* Textblock im Fluss standen, war
-`space-between` richtig. Seit die Ziffer absolut oben links liegt, ist
-der Textblock das einzige Kind – und `space-between` schob ihn nach
-*oben*. `flex-end` ist hier das Richtige.
-
-
-Textur A trägt starkes Filmkorn. Das überlebt die Verkleinerung auf
-Kachelgröße ohnehin nicht, kostete beim Komprimieren aber das Siebenfache
-– 150 KB statt 20. Deshalb wird sie vor dem Speichern um 0,6 px
-weichgezeichnet; das Korn kommt im CSS als 180-px-Kachel zurück, wo es
-nichts kostet. Unter 48 rem fällt diese Lage weg.
-
-Gemessen mit verstecktem Text, jede Pixelzeile einzeln, die Pille der
-Ziffer dabei ausgespart (ihr heller Rand ist keine Schrift):
-
-| | Titel | Ziffer | Beschriftung |
-|---|---|---|---|
-| 01 Webdesign | 19,57:1 | 18,60:1 | – |
-| 02 Barrierefreiheit | 19,25:1 | 10,19:1 | – |
-| 03 App-Entwicklung | 19,61:1 | 15,61:1 | – |
-| 04 KI & Automatisierung | 19,12:1 | 19,43:1 | – |
-| 05 Social Media | 19,47:1 | 14,05:1 | – |
-| 06 Kurzcheck | 19,39:1 | 11,56:1 | 14,32:1 |
-
-Der Verweis überzieht die ganze Kachel (WCAG 2.5.8), der Fokusrahmen
-legt sich um die Kachel, nicht um das Wort. Bewegt wird nichts außer
-einem Anheben beim Zeigen, und das fällt bei `prefers-reduced-motion`
-ganz weg – nicht nur sein Übergang, sonst wäre es ein Sprung.
-
-**Keine Markierung der sichtbaren Kachel.** Bis zum 18.12.2026 trug
-`js/leiste.js` auch das Raster: Die Kachel an der Mittellinie bekam
-eine mintfarbene Ziffer. Mit drei Kacheln nebeneinander liegen dort
-immer drei gleichzeitig, und markiert würde die letzte davon – also
-immer die rechte. Eine Markierung, die etwas Beliebiges behauptet, ist
-schlechter als keine; sie ist raus. Beim Ablauf, wo die Schritte
-untereinander stehen, bleibt sie.
-
-Vorher standen an dieser Stelle acht Zeilen zum Aufklappen, davor ein
-anderes Kachelraster. Das Auf- und Zuklappen änderte die Höhe der Seite unter
-dem Finger – genau darüber kam die Beschwerde. Mit den Karten klappt
-nichts mehr. Dabei sind rund 150 Zeilen totes CSS weggefallen, darunter
-die letzte Verwendung des Linienmusters.
+Vorher standen an dieser Stelle ein Raster aus sechs Kacheln, davor
+acht Zeilen zum Aufklappen, davor ein anderes Kachelraster. Das Auf-
+und Zuklappen änderte die Höhe der Seite unter dem Finger – genau
+darüber kam die Beschwerde. Seither klappt hier nichts mehr.
 
 **Das Linienmuster ist weg, und zwar für immer.** Feyza hat es am
-17.12.2026 aus dem Kopfbereich genommen, mit der Ansage, es nicht wieder
-zu verwenden. Mit der Kachelwand ist am 18.12. die letzte Verwendung
-gefallen; `img/linienmuster.svg` (86 KB) und `bauskripte/muster.py` sind
-gelöscht. Wer es wiederhaben will, holt es aus der Geschichte – und
-fragt vorher nach.
+17.12.2026 aus dem Kopfbereich genommen, mit der Ansage, es nicht
+wieder zu verwenden; `img/linienmuster.svg` und `bauskripte/muster.py`
+sind gelöscht. Wer es wiederhaben will, holt es aus der Geschichte –
+und fragt vorher nach.
 
 ## Die Fragen
 

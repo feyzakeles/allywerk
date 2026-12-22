@@ -137,69 +137,87 @@ FRAGEN_ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="fragen" ari
   </section>'''
 
 
-# (Nummer, Kuerzel, Textur a/b, Titel, Ziel, Beschriftung oder None)
+# (Nummer, Kuerzel, Textur a/b, Titel, Ziel, Zeile, Beschriftung oder None)
 #
-# Auf der Kachel steht seit dem 22.12.2026 nur noch der Titel - so wie
-# in der Vorlage (dribbble.com/shots/23564415). Die Beschreibungszeilen,
-# die hier bis dahin standen, liessen die Kacheln gedrungen wirken. Was
-# eine Leistung ist, sagen die Untertitel im Menue (bauskripte/nav.py)
-# und die Seite dahinter.
+# Seit dem 22.12.2026 laufen die Kacheln waagerecht in einer Spur, nach
+# dribbble.com/shots/23564415 und einem Entwurf, den Feyza mitgebracht
+# hat. Auf dem Schreibtisch sind fuenf zu sehen, die sechste schaut
+# hervor - so sieht man, dass es weitergeht. Deshalb steht der Aufruf
+# zum Kurzcheck oben im Kopf der Sektion: Die sechste Kachel ist der
+# Kurzcheck, und das kostenlose Angebot darf nicht hinter dem Rand
+# liegen.
+#
+# Die kurze Zeile ist zurueck, aber knapper als vorher - zwei bis vier
+# Woerter, kein Satz. In der schmalen Kachel traegt sie, was der Titel
+# allein nicht sagt.
 KACHELN = [
- ('01', 'webdesign', 'a', 'Webdesign', 'webdesign/', None),
- ('02', 'barriere', 'b', 'Barrierefreiheit', 'barrierefreiheit/', None),
- ('03', 'app', 'a', 'App-Entwicklung', 'app/', None),
- ('04', 'ki', 'b', 'KI &amp; Automatisierung', 'ki-automatisierung/', None),
- ('05', 'social', 'a', 'Social Media', 'social-media/', None),
+ ('01', 'webdesign', 'a', 'Webdesign', 'webdesign/',
+  'CMS, UX/UI, Hosting &amp; SEO', None),
+ ('02', 'barriere', 'b', 'Barrierefreiheit', 'barrierefreiheit/',
+  'WCAG 2.2 AA &amp; BFSG', None),
+ ('03', 'app', 'a', 'App-Entwicklung', 'app/',
+  'Wenn eine Website nicht reicht', None),
+ ('04', 'ki', 'b', 'KI &amp; Automatisierung', 'ki-automatisierung/',
+  'Pr&uuml;fungen &amp; Abl&auml;ufe', None),
+ ('05', 'social', 'a', 'Social Media', 'social-media/',
+  'Alternativtext &amp; Untertitel', None),
  ('06', 'check', 'b', 'Kurzcheck', 'barrierefreiheit/#kurzcheck',
-  'Sonder-Service <span aria-hidden="true">&middot;</span> kostenlos'),
+  'Wichtigste Barrieren pr&uuml;fen', 'kostenlos'),
 ]
 
-# Zwei Lagen vor dem Text: die Textur, die je Kachel gedreht oder
-# gespiegelt wird, und darueber der Leseschleier, der das nie wird.
-# Beide tragen aria-hidden - sie sind Flaeche, kein Inhalt.
-# Die Ziffer traegt es ebenfalls: Das <ol> zaehlt bereits, und
-# "null eins eins Webdesign" waere die Zahl zweimal.
+# Die ganze Kachel ist der Verweis - ein <a>, kein Kasten mit einem Link
+# darin. Textur und Schleier tragen aria-hidden, sie sind Flaeche. Die
+# Ziffer ebenfalls: Die Spur ist eine Liste, und "null eins eins
+# Webdesign" waere die Zahl zweimal.
 KACHEL = '''          <li class="kachel kachel--%(ton)s">
-            <picture class="kachel__bild" aria-hidden="true">
-              <source srcset="img/textur-%(textur)s.webp" type="image/webp">
-              <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
-            </picture>
-            <span class="kachel__schleier" aria-hidden="true"></span>
-            <span class="kachel__zahl" aria-hidden="true">%(nr)s</span>
-            <div class="kachel__fuss">
-              <div class="kachel__wort">
-%(marke)s                <h3 class="kachel__titel"><a href="%(ziel)s">%(titel)s</a></h3>
-              </div>
+            <a class="kachel__ruf" href="%(ziel)s">
+              <picture class="kachel__bild" aria-hidden="true">
+                <source srcset="img/textur-%(textur)s.webp" type="image/webp">
+                <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
+              </picture>
+              <span class="kachel__schleier" aria-hidden="true"></span>
+              <span class="kachel__wort">
+                <span class="kachel__zahl" aria-hidden="true">%(nr)s%(marke)s</span>
+                <strong class="kachel__titel">%(titel)s</strong>
+                <span class="kachel__zeile">%(zeile)s</span>
+              </span>
               <span class="kachel__pfeil" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
               </span>
-            </div>
+            </a>
           </li>'''
 
-MARKE = '                <p class="kachel__marke">%s</p>\n'
+MARKE = ' <span aria-hidden="true">&middot;</span> %s'
 
 
-def kachel(nr, ton, textur, titel, ziel, marke):
+def kachel(nr, ton, textur, titel, ziel, zeile, marke):
     return KACHEL % dict(nr=nr, ton=ton, textur=textur, titel=titel, ziel=ziel,
-                         marke=(MARKE % marke) if marke else '')
+                         zeile=zeile, marke=(MARKE % marke) if marke else '')
 
 
+# role und tabindex an der Spur: Ein waagerecht scrollender Bereich muss
+# mit der Tastatur erreichbar sein, sonst kommt man an die Kacheln
+# dahinter nicht heran. Mit dem Namen weiss man auch, was man da
+# erreicht hat. Der Fokusrahmen steht im Stylesheet.
 ABSCHNITT = '''<section class="abschnitt abschnitt--tint abschnitt--kacheln" id="expertise" aria-labelledby="t-expertise">
     <div class="bahn">
-      <!-- Ueberschrift ueber der ganzen Breite, darunter das Raster:
-           drei Spalten ab 68 rem, zwei ab 46 rem, darunter eine. Alle
-           Kacheln einer Reihe sind gleich hoch (grid-auto-rows), und
-           jede ist hoeher als breit (aspect-ratio). Nichts hier klappt
-           auf oder zu - eine fruehere Fassung tat das und liess beim
-           Scrollen den Boden wandern. -->
-      <div class="kopfzeile">
-        <span class="augenbraue">Expertise</span>
-        <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
+      <div class="kachelkopf">
+        <div class="kopfzeile">
+          <span class="augenbraue">Expertise</span>
+          <h2 id="t-expertise">Was wir f&uuml;r Sie machen</h2>
+        </div>
+        <p class="knopfzeile">
+          <a class="knopf knopf--rand" href="barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
+        </p>
       </div>
 
-      <ol class="kachelwand">
+      <ol class="kachelwand" tabindex="0" role="region" aria-label="Leistungen, waagerecht zu bl&auml;ttern">
 %(kacheln)s
       </ol>
+
+      <div class="kachelbalken" aria-hidden="true">
+        <span class="kachelbalken__fuellung" id="kachelbalken"></span>
+      </div>
     </div>
   </section>'''
 
@@ -228,6 +246,10 @@ else:
 
 # Ohne dieses Skript bleibt alles lesbar - deshalb steht es unten und
 # traegt defer, wie die uebrigen.
+if 'js/spur.js' not in s:
+    s = s.replace('<script src="js/leiste.js" defer></script>',
+                  '<script src="js/leiste.js" defer></script>\n'
+                  '<script src="js/spur.js" defer></script>', 1)
 if 'js/fragen.js' not in s:
     s = s.replace('<script src="js/leiste.js" defer></script>',
                   '<script src="js/leiste.js" defer></script>\n'
