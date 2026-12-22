@@ -941,9 +941,11 @@ Das Seitenverhältnis ist das des Zeichens (332 zu 172), nicht 1:1 –
 sonst ließe `contain` oben und unten Luft, und das Zeichen wäre
 kleiner als die angegebene Breite.
 
-**Nur so weit über den Rand, dass es angeschnitten wirkt** – rund ein
-Zehntel der Breite, ein Siebtel der Höhe. Mit `-6rem`/`-5rem` blieben
-von „aw" zwei Schwünge übrig, die nichts mehr sagten.
+**Nur rechts über den Rand**, rund ein Zehntel der Breite: Es soll
+angeschnitten wirken und nicht wie eine verirrte Grafik mitten in der
+Fläche. Mit `-6rem`/`-5rem` blieben von „aw" zwei Schwünge übrig, die
+nichts mehr sagten. Unten steht es seit dem 22.12.2026 ein Stück
+**über** der Kante (`bottom:1rem`) statt darunter.
 
 **LinkedIn steht unter dem Satz** (`.fuss__anderswo`), als Zeichen mit
 Text daneben – das Zeichen trägt `aria-hidden`, weil der Text dasselbe

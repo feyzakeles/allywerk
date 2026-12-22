@@ -1354,12 +1354,13 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .fuss::before{
   content:"";
   position:absolute;
-  /* Nur so weit ueber den Rand, dass es angeschnitten wirkt und nicht
-     wie eine verirrte Grafik mitten in der Flaeche - rund ein Zehntel
-     der Breite und ein Siebtel der Hoehe. Mit -6rem/-5rem blieben von
-     "aw" nur zwei Schwuenge uebrig, die nichts mehr sagten. */
+  /* Nur rechts ueber den Rand, rund ein Zehntel der Breite: Es soll
+     angeschnitten wirken und nicht wie eine verirrte Grafik mitten in
+     der Flaeche. Mit -6rem/-5rem blieben von "aw" nur zwei Schwuenge
+     uebrig, die nichts mehr sagten. Unten steht es seit dem
+     22.12.2026 ein Stueck ueber der Kante statt darunter. */
   right:-3rem;
-  bottom:-2rem;
+  bottom:1rem;
   width:clamp(18rem,30vw,30rem);
   aspect-ratio:332 / 172;
   background:var(--ink);
