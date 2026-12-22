@@ -696,6 +696,9 @@ Fehler.
 
 ## Noch offen
 
+- **Freepik-Lizenzstufe klären.** Bei einem kostenlosen Download muss im
+  Bildnachweis der Name der Urheberin oder des Urhebers stehen, nicht
+  nur „Freepik". Siehe „Das Kachelraster der Leistungen".
 - LinkedIn-Profil verlinken
 - Steuerliche Behandlung der Preise mit der Steuerberatung klären
 - Die Gestaltungs-Punktzahl in dieser Liste stand auf 19, im Prüfwerkzeug
