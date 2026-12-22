@@ -183,11 +183,11 @@ links, waren es gemessene 403 px. Der Ablauf weiter unten behält seine
 Leiste (`.leiste` / `.leiste__fest`, 544 px Weg) – dort läuft eine
 Liste durch, kein Raster, und der Zähler daneben braucht den Platz.
 
-**Hochformat, nicht flache Streifen.** `aspect-ratio: 4/5`, ab 80 rem
-Breite `5/6`; `min-height: 21.25rem` fängt den Fall ab, dass eine
+**Hochformat, nicht flache Streifen.** `aspect-ratio: 3/4`, ab 80 rem
+Breite `7/9`; `min-height: 21.25rem` fängt den Fall ab, dass eine
 Kachel sehr schmal wird – dann wäre sie sonst auch sehr niedrig.
-Gemessen: 343×411 bei 1366×768, 1440×900, 1600×1000 und 1920×1080;
-470×588 bei 1024×768. Alle Kacheln einer Reihe sind auf den Pixel
+Gemessen: 343×441 bei 1440×900 und 1920×1080, 470×627 bei 1024×768,
+368×491 bei 820×1180. Alle Kacheln einer Reihe sind auf den Pixel
 gleich hoch, weil das Raster die Zeilen angleicht
 (`grid-auto-rows:1fr`) und sie sich darin strecken.
 
@@ -303,19 +303,25 @@ sechs Bilder laden `lazy` – sie stehen unter dem Kopfbereich und werden
 beim ersten Blick nicht gebraucht. Nachgemessen: 6 Bilder, 6× `lazy`,
 6× WebP ausgeliefert.
 
-**Kein wanderndes Licht über den Kacheln.** Am 22.12.2026 standen hier
-nacheinander zwei Fassungen: erst ein weicher heller Kreis, der dem
-Zeiger folgte, dann eine echte Negativmaske
-(`mix-blend-mode: difference`), die die Fläche darunter umkehrte.
-Vorbild war eine Bildschirmaufnahme von agentur-pacemaker.de, wo sich
-die Kachel unter dem Zeiger einfärbt.
+**Nichts folgt hier dem Zeiger.** Am 22.12.2026 standen nacheinander
+zwei Fassungen da: erst ein weicher heller Kreis, dann eine echte
+Negativmaske (`mix-blend-mode: difference`), die die Fläche darunter
+umkehrte – nach einer Bildschirmaufnahme von agentur-pacemaker.de.
+Feyza wollte beide nicht; die erste war ihr zu wenig, die zweite gefiel
+ihr nicht. Beide sind draußen, `js/kacheln.js` ist gelöscht. In der
+Git-Geschichte liegen sie (`b52220b` und `6866df2`).
 
-Feyza wollte beide nicht – die erste war ihr zu wenig („kein einfacher
-weißer Lichtkreis"), die zweite gefiel ihr nicht. Beide sind wieder
-draußen, `js/kacheln.js` ist gelöscht. In der Git-Geschichte liegen sie
-(`b52220b` und `6866df2`), samt der Messungen: Der Kontrast hielt in
-beiden Fassungen, die Maske lag unter dem Leseschleier und kehrte
-deshalb die Fläche um, nicht die Schrift.
+**Der Aufbau der Kachel folgt dribbble.com/shots/23564415:** Ziffer
+oben links, Titel unten links, ein runder Pfeil unten rechts daneben.
+Der Pfeil trägt `aria-hidden` – er sagt dasselbe wie der Verweis
+daneben, und zweimal „Webdesign, Link" wäre nur Lärm. Beim Zeigen und
+beim Fokus füllt er sich mint.
+
+Eine Falle dabei: `.kachel` ist `display:flex` mit
+`justify-content`. Solange Ziffer *und* Textblock im Fluss standen, war
+`space-between` richtig. Seit die Ziffer absolut oben links liegt, ist
+der Textblock das einzige Kind – und `space-between` schob ihn nach
+*oben*. `flex-end` ist hier das Richtige.
 
 
 Textur A trägt starkes Filmkorn. Das überlebt die Verkleinerung auf
@@ -329,12 +335,12 @@ Ziffer dabei ausgespart (ihr heller Rand ist keine Schrift):
 
 | | Titel | Zeile | Ziffer | Beschriftung |
 |---|---|---|---|---|
-| 01 Webdesign | 19,43:1 | 19,48:1 | 18,48:1 | – |
-| 02 Barrierefreiheit | 19,03:1 | 19,18:1 | 10,21:1 | – |
-| 03 App-Entwicklung | 19,49:1 | 19,61:1 | 15,72:1 | – |
-| 04 KI & Automatisierung | 18,87:1 | 19,02:1 | 19,45:1 | – |
-| 05 Social Media | 19,46:1 | 19,45:1 | 14,05:1 | – |
-| 06 Kurzcheck | 19,17:1 | 19,28:1 | 11,70:1 | 14,14:1 |
+| 01 Webdesign | 19,46:1 | 19,52:1 | 18,60:1 | – |
+| 02 Barrierefreiheit | 19,03:1 | 19,27:1 | 10,19:1 | – |
+| 03 App-Entwicklung | 19,59:1 | 19,61:1 | 15,61:1 | – |
+| 04 KI & Automatisierung | 19,02:1 | 19,12:1 | 19,43:1 | – |
+| 05 Social Media | 19,47:1 | 19,47:1 | 14,05:1 | – |
+| 06 Kurzcheck | 19,14:1 | 19,28:1 | 11,56:1 | 13,97:1 |
 
 Der Verweis überzieht die ganze Kachel (WCAG 2.5.8), der Fokusrahmen
 legt sich um die Kachel, nicht um das Wort. Bewegt wird nichts außer

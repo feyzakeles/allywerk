@@ -1618,14 +1618,20 @@ footer strong{color:var(--ink)}
 .kachel{
   position:relative;isolation:isolate;overflow:hidden;
   border:1px solid rgba(255,255,255,.12);border-radius:1.5rem;
-  aspect-ratio:4 / 5;min-height:21.25rem;
-  display:flex;flex-direction:column;justify-content:space-between;
+  aspect-ratio:3 / 4;min-height:21.25rem;
+  /* Nur noch ein Kind im Fluss (der Textblock); die Ziffer liegt
+     absolut oben links. Mit space-between saesse der Text deshalb oben
+     statt unten - flex-end ist hier das Richtige. */
+  display:flex;flex-direction:column;justify-content:flex-end;
   padding:1.5rem;
   color:#fff;
   transition:translate .3s ease,box-shadow .3s ease;
 }
-@media (min-width:68rem){ .kachel{padding:1.75rem} }
-@media (min-width:80rem){ .kachel{aspect-ratio:5 / 6} }
+@media (min-width:68rem){
+  .kachel{padding:1.75rem}
+  .kachel__zahl{top:1.75rem;left:1.75rem}
+}
+@media (min-width:80rem){ .kachel{aspect-ratio:7 / 9} }
 /* Eine Spalte - Telefon und Tablet im Hochformat. Hier faellt das
    Seitenverhaeltnis weg: Die Kachel ist so breit wie die Bahn, und
    4:5 davon waere ueber 60 rem hoch - man scrollte an einer einzigen
@@ -1698,23 +1704,24 @@ footer strong{color:var(--ink)}
 }
 @media (max-width:47.99rem){ .kachel__schleier::after{display:none} }
 
-/* Ziffer links, Pfeil rechts, beide im Fluss: justify-content schiebt
-   diese Zeile und den Textblock auseinander, und die Polsterung gilt
-   fuer alle gleich. Vorher stand die Ziffer mit eigenen Werten
-   obendrauf und musste bei jeder Aenderung der Polsterung nachgezogen
-   werden. */
-.kachel__kopf{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-/* Der Pfeil sagt dasselbe wie der Verweis darunter und traegt deshalb
-   aria-hidden - zweimal "Webdesign, Link" waere nur Laerm. */
+/* Die Ziffer oben links, der Pfeil unten rechts neben dem Titel -
+   nach einer Vorlage von dribbble.com/shots/23564415, die Feyza am
+   22.12.2026 geschickt hat. Der Pfeil sagt dasselbe wie der Verweis
+   daneben und traegt deshalb aria-hidden; zweimal "Webdesign, Link"
+   waere nur Laerm. */
 .kachel__pfeil{
-  display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;
-  border:1px solid rgba(255,255,255,.34);background:rgba(9,6,15,.42);
-  transition:background-color .3s ease,border-color .3s ease;
+  flex:none;display:grid;place-items:center;
+  width:2.6rem;height:2.6rem;border-radius:50%;
+  border:1px solid rgba(255,255,255,.42);background:rgba(9,6,15,.46);color:#fff;
+  transition:background-color .3s ease,border-color .3s ease,color .3s ease;
 }
-.kachel__pfeil svg{width:1rem;height:1rem;stroke:#fff;fill:none;
+.kachel__pfeil svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;
   stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.kachel:hover .kachel__pfeil{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}
+.kachel:hover .kachel__pfeil,
+.kachel:focus-within .kachel__pfeil{
+  background:#6ee0c0;border-color:#6ee0c0;color:#0d2b24}
 .kachel__zahl{
+  position:absolute;top:1.5rem;left:1.5rem;
   font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.08em;
   color:#fff;padding:.3rem .7rem;border-radius:999px;
   border:1px solid rgba(255,255,255,.52);background:rgba(9,6,15,.52);
@@ -1737,7 +1744,11 @@ footer strong{color:var(--ink)}
    hinaus und verlaeuft nach oben ins Nichts. Dadurch bleibt die Textur
    oben sichtbar, und unter dem Text ist es dunkel genug - egal, wie
    viele Zeilen jemand spaeter dazuschreibt. */
-.kachel__fuss{position:relative}
+.kachel__fuss{
+  position:relative;display:flex;align-items:flex-end;justify-content:space-between;
+  gap:1rem;
+}
+.kachel__wort{min-width:0}
 .kachel__fuss::before{
   content:"";position:absolute;z-index:-1;pointer-events:none;
   inset:-3rem -2rem -2.5rem -2rem;

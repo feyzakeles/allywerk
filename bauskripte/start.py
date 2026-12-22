@@ -170,19 +170,19 @@ KACHEL = '''          <li class="kachel kachel--%(ton)s">
               <img src="img/textur-%(textur)s.jpg" alt="" loading="lazy" decoding="async">
             </picture>
             <span class="kachel__schleier" aria-hidden="true"></span>
-            <div class="kachel__kopf">
-              <span class="kachel__zahl" aria-hidden="true">%(nr)s</span>
+            <span class="kachel__zahl" aria-hidden="true">%(nr)s</span>
+            <div class="kachel__fuss">
+              <div class="kachel__wort">
+%(marke)s                <h3 class="kachel__titel"><a href="%(ziel)s">%(titel)s</a></h3>
+                <p class="kachel__zeile">%(zeile)s</p>
+              </div>
               <span class="kachel__pfeil" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
               </span>
             </div>
-            <div class="kachel__fuss">
-%(marke)s              <h3 class="kachel__titel"><a href="%(ziel)s">%(titel)s</a></h3>
-              <p class="kachel__zeile">%(zeile)s</p>
-            </div>
           </li>'''
 
-MARKE = '              <p class="kachel__marke">%s</p>\n'
+MARKE = '                <p class="kachel__marke">%s</p>\n'
 
 
 def kachel(nr, ton, textur, titel, ziel, zeile, marke):
