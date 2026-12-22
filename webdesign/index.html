@@ -274,12 +274,6 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         <p class="fuss__claim">
           Barrierefreies Webdesign, Pr&uuml;fung nach WCAG 2.2 AA und Auffindbarkeit aus K&ouml;ln.
         </p>
-        <p class="fuss__anderswo">
-          <a href="https://www.linkedin.com/company/allywerk">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
-            <span>Allywerk bei LinkedIn</span>
-          </a>
-        </p>
       </div>
 
       <nav class="fuss__spalte" aria-labelledby="f-seite">
@@ -303,11 +297,18 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         </ul>
       </nav>
 
-      <div class="fuss__cta" aria-labelledby="f-cta">
-        <h2 id="f-cta">Kurzcheck starten</h2>
-        <p>Bestehende Website kostenlos auf die wichtigsten Barrieren pr&uuml;fen lassen.</p>
-        <a class="knopf knopf--voll" href="../barrierefreiheit/#kurzcheck">Zum Kurzcheck <span aria-hidden="true">&rarr;</span></a>
-      </div>
+      <nav class="fuss__spalte" aria-labelledby="f-recht">
+        <h2 id="f-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="../">Startseite</a></li>
+          <li><a href="../impressum.html">Impressum</a></li>
+          <li><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a></li>
+        </ul>
+        <!-- Steht ausserhalb der Liste: Der Knopf traegt hidden, bis
+             js/statistik.js ihn zeigt. Als Listenpunkt bliebe solange
+             ein leerer Punkt samt Abstand stehen. -->
+        <button type="button" id="statistik-aendern" class="fuss__knopf" hidden>Statistik-Einstellung</button>
+      </nav>
     </div>
 
     <div class="fuss__unten">
@@ -315,12 +316,12 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         &copy; 2026 Allywerk <span aria-hidden="true">&middot;</span> K&ouml;ln
         <span aria-hidden="true">&middot;</span> Keine Rechts- oder Steuerberatung.
       </p>
-      <nav class="fuss__recht" aria-label="Rechtliches">
-        <a href="../">Startseite</a>
-        <a href="../impressum.html">Impressum</a>
-        <a href="../datenschutz.html">Datenschutz</a>
-        <button type="button" id="statistik-aendern" hidden>Statistik-Einstellung</button>
-      </nav>
+      <p class="fuss__anderswo">
+        <a href="https://www.linkedin.com/company/allywerk">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
+          <span>Allywerk bei LinkedIn</span>
+        </a>
+      </p>
     </div>
   </div>
 </footer>

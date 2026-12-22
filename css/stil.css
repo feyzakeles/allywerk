@@ -1396,7 +1396,10 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 
 @media (min-width:64rem){
   .fuss__raster{
-    grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.25fr);
+    /* Die Marke breiter, dann drei Verweisspalten. Seit dem 22.12.2026
+       ist die vierte keine Aufruftafel mehr, sondern eine Spalte wie
+       die anderen - deshalb nicht mehr die breiteste. */
+    grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1fr);
     align-items:start;
   }
 }
@@ -1430,10 +1433,11 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   color:var(--ink-soft);
 }
 
-/* LinkedIn unter dem Satz. Das Zeichen traegt keine eigene Bedeutung -
-   der Text daneben sagt dasselbe -, deshalb aria-hidden. Polster oben
-   und unten, damit das Ziel ueber 24 px kommt (2.5.8). */
-.fuss__anderswo{margin-top:.9rem;font-size:.92rem}
+/* LinkedIn in der untersten Zeile, rechts neben dem Jahr. Das Zeichen
+   traegt keine eigene Bedeutung - der Text daneben sagt dasselbe -,
+   deshalb aria-hidden. Polster oben und unten, damit das Ziel ueber
+   24 px kommt (2.5.8). */
+.fuss__anderswo{margin:0;font-size:.88rem}
 .fuss__anderswo a{
   display:inline-flex;align-items:center;gap:.45rem;
   padding-block:.25rem;
@@ -1445,8 +1449,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   stroke:currentColor;fill:none;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round}
 
-.fuss__spalte h2,
-.fuss__cta h2{
+.fuss__spalte h2{
   font-family:var(--mono);
   font-size:.82rem;
   font-weight:600;
@@ -1478,13 +1481,24 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   text-underline-offset:3px;
 }
 
-.fuss__cta p{
-  font-size:.92rem;
-  line-height:1.5;
+/* Der Knopf fuer die Statistik-Einstellung sieht aus wie ein Verweis in
+   derselben Spalte. display:inline-block darf hier stehen, obwohl er
+   hidden traegt: [hidden]{display:none!important} weiter oben schlaegt
+   es. Ohne jene Regel waere der Knopf ab sofort immer sichtbar. */
+.fuss__knopf{
+  display:inline-block;
+  margin-top:.85rem;
+  padding:.25rem 0;
+  background:none;
+  border:0;
+  font:inherit;
+  font-size:.95rem;
   color:var(--ink-soft);
-  margin-bottom:1.1rem;
-  max-width:30ch;
+  text-align:left;
+  cursor:pointer;
 }
+.fuss__knopf:hover{color:var(--ink);text-decoration:underline;
+  text-underline-offset:3px}
 
 .fuss__unten{
   display:flex;
@@ -1503,30 +1517,18 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   color:var(--ink-soft);
 }
 
-.fuss__recht{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:1.25rem;
-  font-size:.88rem;
+/* Der Nach-oben-Knopf steht fest unten rechts im Fenster. Unterhalb von
+   rund 1304 px reicht er in die Bahn hinein und legt sich ueber das,
+   was rechts in der untersten Zeile steht - bei 1024 und 768 px lag er
+   genau auf dem LinkedIn-Verweis, nachgemessen am 22.12.2026. Deshalb
+   hier eine Gasse. Breiter als 81,5 rem schafft die zentrierte Bahn den
+   Abstand von selbst. */
+@media (max-width:81.5rem){
+  .fuss__unten{padding-right:9.5rem}
 }
-
-.fuss__recht a,
-.fuss__recht button{
-  color:var(--ink-soft);
-  text-decoration:none;
-  background:none;
-  border:0;
-  padding:.25rem 0;
-  font:inherit;
-  cursor:pointer;
-}
-
-.fuss__recht a:hover,
-.fuss__recht button:hover{
-  color:var(--ink);
-  text-decoration:underline;
-  text-underline-offset:3px;
+@media (max-width:30rem){
+  /* Dort schrumpft der Knopf auf sein Symbol, die Gasse mit ihm. */
+  .fuss__unten{padding-right:4rem}
 }
 
 

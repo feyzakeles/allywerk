@@ -80,22 +80,20 @@ OBEN = """  <div class="nach-oben">
 
 
 def fuss(pre):
+    # Auf der Startseite waere href="" ein Verweis auf die Seite selbst,
+    # samt Abfragezeichenfolge. Der Kopf macht es schon so: Dort springt
+    # die Marke an den Anfang statt die Seite neu zu laden.
+    wurzel = pre if pre else '#seitenanfang'
     return '''<footer class="fuss">
   <div class="fuss__innen">
     <div class="fuss__raster">
       <div class="fuss__marke">
-        <a class="fuss__emblem-link" href="%(p)s">
+        <a class="fuss__emblem-link" href="%(wurzel)s">
           <img class="fuss__emblem" src="%(p)simg/favicon.svg" alt="" width="44" height="44" aria-hidden="true">
           <strong>Allywerk</strong>
         </a>
         <p class="fuss__claim">
           Barrierefreies Webdesign, Pr&uuml;fung nach WCAG 2.2 AA und Auffindbarkeit aus K&ouml;ln.
-        </p>
-        <p class="fuss__anderswo">
-          <a href="https://www.linkedin.com/company/allywerk">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
-            <span>Allywerk bei LinkedIn</span>
-          </a>
         </p>
       </div>
 
@@ -120,11 +118,18 @@ def fuss(pre):
         </ul>
       </nav>
 
-      <div class="fuss__cta" aria-labelledby="f-cta">
-        <h2 id="f-cta">Kurzcheck starten</h2>
-        <p>Bestehende Website kostenlos auf die wichtigsten Barrieren pr&uuml;fen lassen.</p>
-        <a class="knopf knopf--voll" href="%(p)sbarrierefreiheit/#kurzcheck">Zum Kurzcheck <span aria-hidden="true">&rarr;</span></a>
-      </div>
+      <nav class="fuss__spalte" aria-labelledby="f-recht">
+        <h2 id="f-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="%(wurzel)s">Startseite</a></li>
+          <li><a href="%(p)simpressum.html">Impressum</a></li>
+          <li><a href="%(p)sdatenschutz.html">Datenschutzerkl&auml;rung</a></li>
+        </ul>
+        <!-- Steht ausserhalb der Liste: Der Knopf traegt hidden, bis
+             js/statistik.js ihn zeigt. Als Listenpunkt bliebe solange
+             ein leerer Punkt samt Abstand stehen. -->
+        <button type="button" id="statistik-aendern" class="fuss__knopf" hidden>Statistik-Einstellung</button>
+      </nav>
     </div>
 
     <div class="fuss__unten">
@@ -132,15 +137,15 @@ def fuss(pre):
         &copy; 2026 Allywerk <span aria-hidden="true">&middot;</span> K&ouml;ln
         <span aria-hidden="true">&middot;</span> Keine Rechts- oder Steuerberatung.
       </p>
-      <nav class="fuss__recht" aria-label="Rechtliches">
-        <a href="%(p)s">Startseite</a>
-        <a href="%(p)simpressum.html">Impressum</a>
-        <a href="%(p)sdatenschutz.html">Datenschutz</a>
-        <button type="button" id="statistik-aendern" hidden>Statistik-Einstellung</button>
-      </nav>
+      <p class="fuss__anderswo">
+        <a href="https://www.linkedin.com/company/allywerk">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
+          <span>Allywerk bei LinkedIn</span>
+        </a>
+      </p>
     </div>
   </div>
-</footer>''' % dict(p=pre)
+</footer>''' % dict(p=pre, wurzel=wurzel)
 
 
 def entity_frei(t):

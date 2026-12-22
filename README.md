@@ -898,10 +898,12 @@ Gemessen auf `/app/`:
 | | hell | dunkel |
 |---|---|---|
 | Marke / Spaltenüberschrift | 12,85:1 | 15,49:1 |
-| Spaltenlinks / Rechtslinks / Claim | 5,79:1 | 8,14:1 |
-| Jahr | 5,78:1 | 8,09:1 |
-| Aufruftext | 5,15:1 | 7,37:1 |
-| Schrift auf dem Knopf | 5,13:1 | 8,27:1 |
+| Statistik-Knopf | 11,95:1 | 14,58:1 |
+| Spaltenlinks / Claim / LinkedIn / Jahr | 5,79:1 | 8,14:1 |
+| Links unter „Rechtliches" | 4,98:1 | 7,08:1 |
+
+Die Spalte „Rechtliches" liegt über dem Zeichen in der Ecke, deshalb
+dort 4,98 statt 5,79 – immer noch über 4,5.
 
 **15 von 15** Zielen über 24 px (2.5.8) – die Spaltenlinks kommen mit
 `padding-block:.15rem` auf 24,8 px. Kein waagerechter Überlauf bei
@@ -947,9 +949,33 @@ Fläche. Mit `-6rem`/`-5rem` blieben von „aw" zwei Schwünge übrig, die
 nichts mehr sagten. Unten steht es seit dem 22.12.2026 ein Stück
 **über** der Kante (`bottom:1rem`) statt darunter.
 
-**LinkedIn steht unter dem Satz** (`.fuss__anderswo`), als Zeichen mit
-Text daneben – das Zeichen trägt `aria-hidden`, weil der Text dasselbe
-sagt. 164×32 px, Kontrast 5,79:1 hell und 8,09:1 dunkel.
+**Vier gleichartige Spalten.** Die vierte hieß bis zum 22.12.2026
+„Kurzcheck starten" und war eine Aufruftafel mit Knopf; jetzt heißt sie
+**Rechtliches** und trägt, was vorher in der untersten Zeile stand:
+Startseite, Impressum, Datenschutzerklärung und den Knopf für die
+Statistik-Einstellung.
+
+Der Knopf steht **außerhalb** der Liste. Er trägt `hidden`, bis
+`js/statistik.js` ihn zeigt – als Listenpunkt bliebe solange ein leerer
+Punkt samt Abstand stehen. Dass er trotz `display:inline-block`
+versteckt bleibt, liegt an `[hidden]{display:none!important}` weiter
+oben im Stylesheet; ohne jene Regel wäre er ab sofort immer sichtbar.
+
+**LinkedIn steht jetzt unten rechts** (`.fuss__anderswo`), neben dem
+Jahr, als Zeichen mit Text daneben – das Zeichen trägt `aria-hidden`,
+weil der Text dasselbe sagt. Kontrast 5,79:1 hell und 8,14:1 dunkel.
+
+**Der Nach-oben-Knopf lag darüber.** Er steht `position:fixed` unten
+rechts im Fenster; unterhalb von rund 1304 px reicht er in die Bahn
+hinein. Gemessen bei 1024 und 768 px lag er genau auf dem
+LinkedIn-Verweis – anklickbar war dort der Knopf, nicht der Link. Eine
+Gasse von 9,5 rem in der untersten Zeile räumt ihn weg (4 rem unter
+30 rem, wo der Knopf auf sein Symbol schrumpft). Nachgemessen bei 1440,
+1304, 1100, 1024, 768, 560 und 390 px: **keine Überschneidung mehr**.
+
+**Keinen Verweis mit `href=""`.** Auf der Startseite wäre `%(p)s` ein
+leerer Verweis auf die Seite selbst. Der Fuß macht es wie der Kopf: Dort
+steht dann `#seitenanfang`.
 
 **Das Portfolio ist von der ganzen Website verschwunden**, auf Feyzas
 Wunsch vom 22.12.2026: aus dem Fuß, aus der Kontaktliste auf
