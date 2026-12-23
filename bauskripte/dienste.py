@@ -442,6 +442,24 @@ WD_BAUSTEINE['dazu'] = (
 WD_BAUSTEINE['kurzcheck'] = WD_BAUSTEINE_KURZCHECK
 
 
+# /barrierefreiheit/#umsetzung: Text links, Ueberschrift rechts, und der
+# Text ohne Kasten. Aus den vier Stichpunkten sind Absaetze geworden -
+# es waren nie vier gleichartige Dinge, sondern vier Saetze darueber,
+# wie gearbeitet wird. Nichts davon ist unterwegs verlorengegangen.
+WD_BAUSTEINE['umsetzung'] = '''      <div class="wortpaar">
+        <div class="wortpaar__kopf">
+          <span class="augenbraue">Beheben lassen</span>
+          <h2 id="t2-umsetzung">Umsetzung</h2>
+        </div>
+        <div class="wortpaar__text">
+          <p>Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach.</p>
+          <p>Ob im Code oder im Redaktionssystem, h&auml;ngt davon ab, wo das Problem sitzt. Wir arbeiten an der bestehenden Seite weiter, statt sie zu ersetzen. Was dabei ohnehin offen liegt, richten wir gleich mit ein: Titel, &Uuml;berschriften, Ladezeit, Google Analytics und die Search Console.</p>
+          <p>Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht. Die Nachpr&uuml;fung geh&ouml;rt dazu, sie kostet nicht extra.</p>
+          <p>Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht ausgeben kann &ndash;, sagen wir das. Dann bauen wir lieber neu, statt teuer um etwas herumzuarbeiten, das nicht tragen kann.</p>
+        </div>
+      </div>'''
+
+
 # ------------------------------------------------------------ Prozess
 # Drei Abläufe für zehn Seiten, nicht zehn erfundene. Was wir bauen,
 # was wir prüfen und was wir in Gang bringen, läuft jeweils gleich ab –
