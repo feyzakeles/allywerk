@@ -49,6 +49,41 @@ doppelklicken reicht zum Anschauen. Zum Veröffentlichen den ganzen
 Ordner auf den Webspace laden – oder einfach pushen, GitHub Pages
 veröffentlicht `main` von selbst.
 
+## Was Allywerk ist
+
+**Eine Werbeagentur aus Köln, die barrierefrei arbeitet.** Barrierefreiheit
+ist das Markenzeichen, nicht das ganze Geschäft: Sie zieht sich durch
+Marke, Website und Inhalte, statt als einzelne Leistung danebenzustehen.
+
+Am 23.12.2026 entschieden. Bis dahin verkaufte die Website eine
+Barrierefreiheits-Spezialistin, die auch Websites baut. Geändert wurden
+dafür vier Stellen:
+
+| | vorher | jetzt |
+|---|---|---|
+| Hero | Erreichbar für alle. Und auffindbar. | Werbung, die ankommt. Bei allen. |
+| Augenbraue | Zugänglichkeit · Auffindbarkeit · Köln | Werbeagentur · Barrierefreiheit · Köln |
+| `<title>` | Websites zugänglich und auffindbar machen | Werbeagentur aus Köln, barrierefrei gedacht |
+| Fuß (15×) | Barrierefreies Webdesign, Prüfung nach WCAG 2.2 AA … | Werbeagentur aus Köln. Marke, Website und Inhalte … |
+
+**Branding & Design kommt als Leistung dazu**, Anzeigen nicht. Die
+FAQ-Antwort „Was bekommen wir bei euch nicht?" nannte beides; „Branding-
+Workshops" ist daraus gestrichen, „Google-Anzeigen" bleibt stehen, weil
+es weiter stimmt. Derselbe Absatz sagte „Wir prüfen, bauen und betreuen
+**Websites**" – jetzt „Wir **entwerfen**, bauen und betreuen".
+
+**Noch offen nach dem Schwenk:**
+
+- `img/vorschaubild.png` trägt den alten Anspruch eingebrannt
+  („Zugänglichkeit und Auffindbarkeit"). Der `alt`-Text ist neu, das
+  Bild selbst muss neu gebaut werden.
+- Eine Seite `/branding/` gibt es noch nicht – weder im Menü noch als
+  Kachel noch in der Sitemap.
+- „Fünf Schritte" auf der Startseite ist weiterhin der Ablauf einer
+  *Prüfung* (Gespräch → Angebot → Prüfung → Bericht → Nachprüfung) und
+  passt nicht zu Branding und Websites.
+- `/ueber/` beschreibt eine Prüferin, keine Agentur.
+
 ## Die Adressen
 
 In der Adressleiste soll `allywerk.de/` stehen, nicht

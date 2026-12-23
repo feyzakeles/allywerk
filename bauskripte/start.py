@@ -70,9 +70,9 @@ FRAGEN = [
   'Bedienung mit dem Finger. Das kann kein Werkzeug, das macht ein Mensch.</p>'),
 
  ('Was bekommen wir bei euch <em>nicht</em>?',
-  '<p>Branding-Workshops, Google-Anzeigen und Overlay-Kn&ouml;pfe, die Barrierefreiheit nur '
+  '<p>Google-Anzeigen und Overlay-Kn&ouml;pfe, die Barrierefreiheit nur '
   'behaupten. Auch keine Versprechen auf Platz eins bei Google und keine gekauften Verlinkungen.</p>'
-  '<p>Wir pr&uuml;fen, bauen und betreuen Websites &ndash; von Leuten, die den Code selbst '
+  '<p>Wir entwerfen, bauen und betreuen &ndash; von Leuten, die den Code selbst '
   'schreiben. Was wir nicht k&ouml;nnen, sagen wir, statt es zu verkaufen.</p>'),
 
  ('K&ouml;nnt ihr an unserer bestehenden Seite arbeiten?',

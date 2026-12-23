@@ -56,17 +56,17 @@ HERO = '''<section class="hero">
         <div class="hero__leuchten" aria-hidden="true"></div>
 
         <div class="hero__mitte">
-          <p class="hero__augen">Zug&auml;nglichkeit &middot; Auffindbarkeit &middot; K&ouml;ln</p>
+          <p class="hero__augen">Werbeagentur &middot; Barrierefreiheit &middot; K&ouml;ln</p>
           <!-- Zwei Zeilen, jede in einem eigenen Fenster: Beim Laden
                faehrt der Text von unten herein. Die Zeilen stehen fest
                im Markup, damit der Umbruch nicht vom Zufall der Breite
                abhaengt - ein halber Satz hinter der Kante saehe kaputt aus. -->
           <h1>
-            <span class="hero__zeile"><span>Erreichbar f&uuml;r alle.</span></span>
-            <span class="hero__zeile hero__zeile--soft"><span>Und auffindbar.</span></span>
+            <span class="hero__zeile"><span>Werbung, die ankommt.</span></span>
+            <span class="hero__zeile hero__zeile--soft"><span>Bei allen.</span></span>
           </h1>
-          <p class="hero__unter">Websites, die sich mit Tastatur, Screenreader und Finger
-             bedienen lassen &ndash; gepr&uuml;ft nach WCAG&nbsp;2.2&nbsp;AA, gebaut in K&ouml;ln.</p>
+          <p class="hero__unter">Werbeagentur aus K&ouml;ln. Marke, Website und Inhalte
+             &ndash; barrierefrei von der ersten Zeile an.</p>
           <div class="hero__knoepfe">
             <a class="knopf knopf--voll" href="kontakt/">Jetzt starten <span aria-hidden="true">&rarr;</span></a>
             <a class="knopf knopf--hell" href="barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
