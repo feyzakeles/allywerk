@@ -1522,17 +1522,14 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   color:var(--ink-soft);
 }
 
-/* Die beiden schwebenden Knoepfe stehen fest unten rechts im Fenster.
-   Unterhalb von rund 1304 px reichen sie in die Bahn hinein und legen
+/* Der schwebende Nach-oben-Knopf steht fest unten rechts im Fenster.
+   Unterhalb von rund 1304 px reicht er in die Bahn hinein und legt
    sich ueber das, was rechts in der untersten Zeile steht - bei 1024
-   und 768 px lagen sie genau auf dem LinkedIn-Verweis, der dort einmal
-   stand. Die Gasse bleibt: Jetzt schuetzt sie die Jahreszeile. */
+   und 768 px lag er genau auf dem LinkedIn-Verweis. 4,5 rem Gasse
+   halten ihn davon ab; seit er rund ist, sind es 48 statt 130 px, die
+   er braucht. */
 @media (max-width:81.5rem){
-  .fuss__unten{padding-right:9.5rem}
-}
-@media (max-width:30rem){
-  /* Dort schrumpft der Knopf auf sein Symbol, die Gasse mit ihm. */
-  .fuss__unten{padding-right:4rem}
+  .fuss__unten{padding-right:4.5rem}
 }
 
 
@@ -1563,23 +1560,32 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   transition:opacity .22s ease,visibility 0s linear .22s;
 }
 .nach-oben--da{opacity:1;visibility:visible;transition:opacity .22s ease,visibility 0s}
+/* Ein Kreis mit dem Pfeil darin, ohne sichtbare Beschriftung - nach
+   dem Referenzbild (agentur-pacemaker.de). 3 rem sind 48 px und damit
+   deutlich ueber den 24 aus 2.5.8; ein Knopf, der nur aus einem
+   Zeichen besteht, darf nicht klein sein.
+
+   Das Wort bleibt im Markup und wird nur vom Bildschirm genommen:
+   Ohne es hiesse der Knopf fuer eine Vorlesesoftware gar nichts. */
 .nach-oben a{
-  display:inline-flex;align-items:center;gap:.5rem;
-  font:700 .88rem/1 var(--schrift);text-decoration:none;
+  position:relative;
+  display:grid;place-items:center;
+  width:3rem;height:3rem;
+  text-decoration:none;
   background:var(--karte);color:var(--ink);
-  border:1px solid var(--rahmen-stark);border-radius:999px;
-  padding:.7rem 1.1rem;box-shadow:var(--schatten-hoch);
+  border:1px solid var(--rahmen-stark);border-radius:50%;
+  box-shadow:var(--schatten-hoch);
   transition:transform .15s ease,background-color .15s ease;
 }
+.nach-oben a span{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);
+  white-space:nowrap;border:0;
+}
 .nach-oben a:hover{background:var(--lila);transform:translateY(-2px)}
-.nach-oben svg{width:.95rem;height:.95rem;stroke:currentColor;fill:none;
+.nach-oben svg{width:1.2rem;height:1.2rem;stroke:currentColor;fill:none;
   stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-@media (max-width:30rem){
-  .nach-oben a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .nach-oben a{width:3rem;height:3rem;padding:0;border-radius:50%;justify-content:center}
-  .nach-oben svg{width:1.15rem;height:1.15rem}
-}
 @media (prefers-reduced-motion:reduce){.nach-oben a:hover{transform:none}}
 
 /* ---------- Rechtstexte (Impressum, Datenschutz) ---------- */

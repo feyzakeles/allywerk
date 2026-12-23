@@ -1064,13 +1064,23 @@ Ergänzen-wenn-fehlt fällt genau dann auf die Nase, wenn sich der Block
 hintereinander gebaut und nachgezählt: 15 Seiten, je ein Block, keine
 Reste.
 
-**Der Nach-oben-Knopf lag darüber.** Er steht `position:fixed` unten
+**Der Nach-oben-Knopf ist ein Kreis**, 48 × 48 px, nur mit dem Pfeil –
+nach dem Referenzbild. Das Wort „Nach oben" steht weiter im Markup und
+wird nur vom Bildschirm genommen; ohne es hieße der Knopf für eine
+Vorlesesoftware gar nichts. Rand **3,10:1** hell und **3,22:1** dunkel
+(1.4.11 verlangt 3:1 für Bedienelemente), Pfeil 14,56:1 und 14,20:1.
+
+Die Sonderregel für schmale Fenster ist damit weg: Sie machte den
+Knopf unter 30 rem rund und nahm ihm das Wort – genau das, was jetzt
+überall gilt.
+
+**Er lag über dem LinkedIn-Verweis.** Er steht `position:fixed` unten
 rechts im Fenster; unterhalb von rund 1304 px reicht er in die Bahn
-hinein. Gemessen bei 1024 und 768 px lag er genau auf dem
-LinkedIn-Verweis – anklickbar war dort der Knopf, nicht der Link. Eine
-Gasse von 9,5 rem in der untersten Zeile räumt ihn weg (4 rem unter
-30 rem, wo der Knopf auf sein Symbol schrumpft). Nachgemessen bei 1440,
-1304, 1100, 1024, 768, 560 und 390 px: **keine Überschneidung mehr**.
+hinein. Gemessen bei 1024 und 768 px lag er genau darauf – anklickbar
+war dort der Knopf, nicht der Link. Eine Gasse von 4,5 rem in der
+untersten Zeile räumt ihn weg (vorher 9,5, solange er eine 130 px
+breite Pille war). Nachgemessen bei 1440, 1304, 1100, 1024, 768, 560
+und 390 px: **keine Überschneidung mehr**.
 
 **Keinen Verweis mit `href=""`.** Auf der Startseite wäre `%(p)s` ein
 leerer Verweis auf die Seite selbst. Der Fuß macht es wie der Kopf: Dort
