@@ -2495,6 +2495,85 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .spurweg--5{--halte:5}
 }
 
+/* ------------------------------------------------ Der Bogen (Pruefung)
+   Nach einem Referenzbild vom 23.12.2026: links Ueberschrift und
+   Berichtsfenster, rechts ein Bogen, auf dem die Ziffern sitzen.
+
+   Die Kurve ist eine quadratische Bezier von (0,0) ueber (200,50) nach
+   (0,100) im viewBox 0..100, mit preserveAspectRatio="none" auf die
+   Hoehe der Liste gestreckt. Fuer sie gilt
+
+       x(t) = 400 * t * (1 - t)        t = Hoehenanteil 0..1
+
+   also 0 oben und unten, 100 in der Mitte. Alle Halte sind gleich hoch
+   (grid-auto-rows:1fr), der Halt i von n sitzt deshalb bei
+   t = (i + 0,5) / n. Die Werte unten sind genau diese Formel,
+   ausgerechnet - deshalb liegen die Kreise auf der Linie und nicht
+   daneben. Wer die Zahl der Halte aendert, rechnet sie neu aus.
+
+   Verschoben wird die ganze Zeile, nicht nur der Kreis: Im
+   Referenzbild wandert der Text mit. Vom Versatz geht der halbe
+   Kreisdurchmesser ab, damit die Mitte des Kreises auf der Kurve
+   liegt und nicht sein linker Rand. */
+.bogen{position:relative;--bogen-w:9rem;--kreis:3.1rem}
+.bogen__linie{position:absolute;left:0;top:0;
+  width:var(--bogen-w);height:100%;display:none;z-index:0}
+.bogen__linie path{fill:none;stroke:var(--rahmen);stroke-width:2;
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--fortschritt,1))}
+/* Grundstellung ist die fertige Linie. Ohne Skript, bei
+   prefers-reduced-motion und bei Ruhe bleibt --fortschritt ungesetzt,
+   der Vorgabewert 1 greift, und der Bogen steht voll da. */
+.bogen__halte{list-style:none;margin:0;padding:0;display:grid;gap:1.9rem;
+  position:relative;z-index:1}
+
+@media (min-width:56rem){
+  .bogen__linie{display:block}
+  .bogen__halte{gap:0;grid-auto-rows:minmax(5.5rem,1fr);align-content:stretch}
+  /* Die Regeln der waagerechten Spur greifen ab 56rem auf jedes .halt.
+     Hier wird zurueckgestellt, was der Bogen anders braucht - mit
+     .bogen__halte davor, damit nichts an der Prozessspur kippt. */
+  .bogen__halte .halt{
+    grid-template-columns:var(--kreis) minmax(0,1fr);
+    grid-template-rows:auto;column-gap:1.3rem;row-gap:.35rem;
+    justify-items:start;align-items:center;align-content:center;
+    margin-left:calc(var(--x) * var(--bogen-w) / 100 - var(--kreis) / 2);
+  }
+  .bogen__halte .halt__zahl{grid-row:1 / 3;align-self:center;margin:0}
+  .bogen__halte .halt__wort{grid-row:auto;grid-column:2;align-self:center;
+    padding:0;position:static}
+  .bogen__halte .halt__wort::before{display:none}
+  .bogen__halte .halt::before{display:none}
+
+  /* x(t) = 400 t (1-t) bei t = (i + 0,5) / n */
+  .bogen--5 .halt:nth-child(1),.bogen--5 .halt:nth-child(5){--x:36}
+  .bogen--5 .halt:nth-child(2),.bogen--5 .halt:nth-child(4){--x:84}
+  .bogen--5 .halt:nth-child(3){--x:100}
+  .bogen--4 .halt:nth-child(1),.bogen--4 .halt:nth-child(4){--x:43.75}
+  .bogen--4 .halt:nth-child(2),.bogen--4 .halt:nth-child(3){--x:93.75}
+  .bogen--3 .halt:nth-child(1),.bogen--3 .halt:nth-child(3){--x:55.56}
+  .bogen--3 .halt:nth-child(2){--x:100}
+}
+
+/* Links Wort und Fenster, rechts der Bogen. Dieselbe Ordnung wie beim
+   Kurzcheck: im Markup steht das Wort zuerst, es liegt auf dem Telefon
+   also oben. */
+.pruefpaar{display:grid;gap:clamp(1.8rem,4vw,3rem)}
+@media (min-width:56rem){
+  .pruefpaar{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+    gap:clamp(2rem,5vw,4rem);align-items:center}
+}
+.pruefpaar__wort h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;
+  letter-spacing:-.025em;margin:0 0 1.1rem}
+.pruefpaar__vor{color:var(--ink-soft);font-size:1.12rem;line-height:1.6;margin:0 0 1.8rem}
+.pruefpaar .fenster{margin:0}
+/* Das Argument gegen die Automatik steht links unter dem Fenster, nicht
+   als Halt auf dem Bogen: Es ist kein Schritt in einem Ablauf, und eine
+   Ziffer davor behauptete eine Reihenfolge, die es nicht gibt. */
+.pruefpaar__nach{color:var(--ink-soft);font-size:.95rem;line-height:1.6;
+  margin:1.4rem 0 0}
+.pruefpaar__nach strong{color:var(--ink)}
+
 /* ------------------------------- Die Prozessspur als klebende Buehne
    Ab 64 rem bleibt der Abschnitt stehen, und die Halte kommen
    nacheinander - einer je Scrollstueck. Was einmal da ist, bleibt da.

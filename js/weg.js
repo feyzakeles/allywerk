@@ -28,16 +28,31 @@
   if (!window.matchMedia) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var buehne = document.querySelector('.wegbuehne');
-  var spur = document.querySelector('.spurweg');
-  if (!buehne || !spur) return;
+  var wurzel = document.documentElement;
+  var gross = matchMedia('(min-width: 64rem)');
+  var buehnen = [].slice.call(document.querySelectorAll('.wegbuehne'));
+  if (!buehnen.length) return;
+
+  /* Seit dem 23.12.2026 kann eine Seite mehr als eine Buehne haben:
+     /barrierefreiheit/ hat den Bogen bei der Pruefung und die Spur
+     beim Prozess. Jede bekommt ihre eigene Rechnung; `js-weg` auf
+     <html> setzt die erste, die anspringt, und die letzte nimmt es
+     wieder weg. */
+  var laufende = 0;
+  buehnen.forEach(einrichten);
+
+  function einrichten(buehne) {
+  /* Der Fortschritt wird als Eigenschaft gesetzt und vererbt sich nach
+     unten. Beim Bogen liest ihn der Pfad im <svg>, und das ist ein
+     Geschwister der Liste - deshalb muss er auf .bogen sitzen, dem
+     gemeinsamen Vorfahren, nicht auf der Liste. */
+  var spur = buehne.querySelector('.spurweg, .bogen');
+  if (!spur) return;
 
   var halte = [].slice.call(spur.querySelectorAll('.halt'));
   var n = halte.length;
   if (n < 2) return;
 
-  var wurzel = document.documentElement;
-  var gross = matchMedia('(min-width: 64rem)');
   var wartet = false, laeuft = false, stand = -1, notbremse = null;
 
   // Wie weit die Buehne wandert, bis der letzte Halt steht: ihre Hoehe
@@ -82,7 +97,7 @@
   function an() {
     if (laeuft) return;
     laeuft = true;
-    wurzel.classList.add('js-weg');
+    if (laufende++ === 0) wurzel.classList.add('js-weg');
     addEventListener('scroll', anstossen, { passive: true });
     addEventListener('resize', anstossen, { passive: true });
     stand = -1;
@@ -101,7 +116,7 @@
     removeEventListener('scroll', anstossen);
     removeEventListener('resize', anstossen);
     if (notbremse) { clearTimeout(notbremse); notbremse = null; }
-    wurzel.classList.remove('js-weg');
+    if (--laufende === 0) wurzel.classList.remove('js-weg');
     for (var k = 0; k < n; k++) halte[k].classList.remove('halt--da');
     spur.style.removeProperty('--fortschritt');
     stand = -1;
@@ -123,4 +138,5 @@
   }
 
   pruefen();
+  }
 })();
