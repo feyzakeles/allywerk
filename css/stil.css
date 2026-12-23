@@ -1733,6 +1733,10 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Variable. */
 .paar__hell{color:var(--teal);display:block}
 .paar__vor{color:var(--ink-soft);font-size:1.12rem;line-height:1.6;margin:0 0 1.4rem}
+/* Flie&szlig;text statt Kasten, wie bei der Umsetzung: Was gepr&uuml;ft wird und
+   was dabei herauskommt, waren nie Eintraege in einem Katalog. */
+.paar__wort > p + p{color:var(--ink-soft);font-size:1.02rem;line-height:1.65;margin:0 0 1.1rem}
+.paar__wort > p:last-child{margin-bottom:0}
 .paar__tat .pruefform{max-width:none;margin-bottom:1rem}
 .paar__tat .pruefstand{margin-bottom:0}
 /* Auf breiten Schirmen bleibt das Feld stehen, waehrend die drei
