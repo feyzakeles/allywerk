@@ -218,18 +218,61 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
             <p class="ergebnis__adresse" id="ergebnis-adresse"></p>
           </div>
         </div>
+        <!-- Das Ergebnis in Zahlen. Der Ring ist Schmuck: Die Zahl steht
+             mitten darin als Text, jeder Balken tr&auml;gt seinen Wert als
+             Ziffer daneben. Wer den Ring nicht sieht, verliert nichts. -->
+        <div class="bilanz">
+          <div class="bilanz__ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="bilanz__bahn" cx="60" cy="60" r="52"></circle>
+              <circle class="bilanz__bogen" id="bilanz-bogen" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <p class="bilanz__zahl">
+              <strong id="bilanz-zahl">0&#8239;%</strong>
+              <span id="bilanz-bezug">erf&uuml;llt</span>
+            </p>
+          </div>
+          <div class="bilanz__seite">
+            <ul class="bilanz__gruppen" id="bilanz-gruppen"></ul>
+            <p class="bilanz__fussnote">Gelb z&auml;hlt halb.</p>
+          </div>
+        </div>
+
+        <div class="dringend" id="dringend" hidden>
+          <h4 class="dringend__titel" id="dringend-titel">Die dringendsten Punkte</h4>
+          <ol class="dringend__liste" id="dringend-liste"></ol>
+        </div>
+
+        <h4 class="befunde__titel">Alle acht Kernpunkte</h4>
         <ul class="befunde" id="befunde"></ul>
         <div class="ergebnis__knoepfe">
           <button class="knopf knopf--rand" id="pdfknopf" type="button">Als PDF speichern</button>
         </div>
       </section>
 
+      <!-- Zwei Wege, und zwar immer beide: Der eine sagt, was wirklich
+           los ist, der andere r&auml;umt es weg. Auch wenn alles gr&uuml;n ist,
+           bleibt der Satz stehen, dass ein Werkzeug nur die H&auml;lfte sieht
+           - gerade dann. -->
       <section class="weiter" id="weiter" hidden aria-labelledby="weiter-titel">
         <h3 id="weiter-titel">Und wie wird das behoben?</h3>
-        <p>Der Kurzcheck sagt Ihnen, <strong>was</strong> auff&auml;llt. Er kann aber nur lesen, was im Quelltext steht. Ob sich Ihre Seite mit der Tastatur bedienen l&auml;sst, ob ein Screenreader sie versteht, ob die Kontraste reichen &ndash; daf&uuml;r muss ein Mensch die Seite wirklich benutzen.</p>
-        <p>Das ist der <strong>Detail-Check</strong>: rund 100 Einzelpr&uuml;fungen auf sechs Seiten, automatisch und von Hand, mit einem L&ouml;sungsweg zu jedem Befund, einem Ma&szlig;nahmenplan nach Wirkung und Aufwand, einem halbst&uuml;ndigen Gespr&auml;ch und einer Nachkontrolle nach vier Wochen.</p>
-        <p class="weiter__preis"><strong>149&nbsp;&euro;</strong> <span>einmalig, bis 6 Seiten</span></p>
-        <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Detail-Check%20anfragen">Detail-Check anfragen</a>
+        <p class="weiter__vor" id="weiter-vor">Der Kurzcheck sagt Ihnen, <strong>was</strong> auff&auml;llt. Er kann aber nur lesen, was im Quelltext steht. Ob sich Ihre Seite mit der Tastatur bedienen l&auml;sst, ob ein Screenreader sie versteht, ob die Kontraste reichen &ndash; daf&uuml;r muss ein Mensch die Seite wirklich benutzen.</p>
+        <div class="weiter__wege">
+          <article class="weiter__weg">
+            <p class="weiter__augen">Erst verstehen</p>
+            <h4>Detail-Check</h4>
+            <p>Rund 100 Einzelpr&uuml;fungen auf sechs Seiten, automatisch und von Hand, mit einem L&ouml;sungsweg zu jedem Befund, einem Ma&szlig;nahmenplan nach Wirkung und Aufwand, einem halbst&uuml;ndigen Gespr&auml;ch und einer Nachkontrolle nach vier Wochen.</p>
+            <p class="weiter__preis"><strong>149&nbsp;&euro;</strong> <span>einmalig, bis 6 Seiten</span></p>
+            <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Detail-Check%20anfragen">Detail-Check anfragen</a>
+          </article>
+          <article class="weiter__weg">
+            <p class="weiter__augen">Oder gleich beheben</p>
+            <h4>Umsetzung</h4>
+            <p>Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach. Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht.</p>
+            <p class="weiter__preis"><strong>Nach Aufwand</strong> <span>fester Preis im Angebot</span></p>
+            <a class="knopf knopf--rand" href="#umsetzung">Was dazugeh&ouml;rt</a>
+          </article>
+        </div>
       </section>
 
       <p class="stand">Der Kurzcheck ersetzt keine vollst&auml;ndige Pr&uuml;fung nach BFSG und ist keine Rechtsberatung.</p>

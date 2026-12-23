@@ -25,6 +25,24 @@
   var WORTE = { gruen: 'In Ordnung', gelb: 'Könnte besser sein', rot: 'Hier ist etwas zu tun' };
   var ZEICHEN = { gruen: '✓', gelb: '!', rot: '✗' };
 
+  /* Die acht Kernpunkte in drei Gruppen. Die Kennungen kommen aus dem
+     Worker; was er spaeter dazulegt und hier noch nicht steht, landet
+     unter "Weiteres" statt unter den Tisch zu fallen. */
+  var GRUPPEN = [
+    { name: 'Barrierefreiheit', ids: ['lang', 'alt', 'ueberschriften', 'labels'] },
+    { name: 'Auffindbarkeit',   ids: ['titel', 'beschreibung'] },
+    { name: 'Pflichtangaben',   ids: ['recht', 'https'] }
+  ];
+  /* Gelb zaehlt halb. Das steht so auch unter der Auswertung - eine
+     Zahl, deren Rechenweg man nicht nachlesen kann, ist geraten. */
+  var GEWICHT = { gruen: 1, gelb: 0.5, rot: 0 };
+  var DRANG = { rot: 'Dringend', gelb: 'Lohnt sich' };
+  var UMFANG = 2 * Math.PI * 52;      // Ring in der Vorlage: r = 52
+
+  function ziffer(n) {
+    return (Math.round(n * 10) / 10).toString().replace('.', ',');
+  }
+
   function melde(text, art) {
     stand.textContent = text;
     stand.className = 'pruefstand' + (art ? ' pruefstand--' + art : '');
@@ -67,6 +85,9 @@
     document.getElementById('ergebnis-titel').textContent =
       WORTE[d.note] + ' – ' + d.rote + ' rot, ' + d.gelbe + ' gelb, ' + (d.punkte.length - d.rote - d.gelbe) + ' grün';
 
+    bilanz(d);
+    dringendste(d);
+
     liste.textContent = '';
     d.punkte.forEach(function (p) {
       var li = document.createElement('li');
@@ -90,9 +111,111 @@
       liste.appendChild(li);
     });
 
+    /* Der Weg nach vorn steht immer da, auch wenn alles gruen ist -
+       dann erst recht, denn dann hat ein Werkzeug acht Punkte geprueft
+       und alles andere nicht gesehen. Nur die Ueberschrift passt sich an. */
+    var sauber = !d.rote && !d.gelbe;
+    document.getElementById('weiter-titel').textContent =
+      sauber ? 'Sieht sauber aus. Ein Werkzeug sieht aber nur die Hälfte.'
+             : 'Und wie wird das behoben?';
     ergebnis.hidden = false;
     weiter.hidden = false;
     document.getElementById('ergebnis-titel').focus();
+  }
+
+  /* Das Ergebnis in Zahlen: ein Anteil im Ring, je Gruppe ein Balken.
+     Jeder Wert steht als Text daneben; der Ring und die Balken zeigen
+     nur noch einmal, was die Ziffern sagen. */
+  function bilanz(d) {
+    var bogen = document.getElementById('bilanz-bogen');
+    var zahl = document.getElementById('bilanz-zahl');
+    var bezug = document.getElementById('bilanz-bezug');
+    var wand = document.getElementById('bilanz-gruppen');
+    if (!bogen || !wand) return;
+
+    var offen = d.punkte.slice();
+    var zeilen = [];
+    GRUPPEN.forEach(function (g) {
+      var meine = offen.filter(function (p) { return g.ids.indexOf(p.id) >= 0; });
+      offen = offen.filter(function (p) { return g.ids.indexOf(p.id) < 0; });
+      if (meine.length) zeilen.push({ name: g.name, punkte: meine });
+    });
+    if (offen.length) zeilen.push({ name: 'Weiteres', punkte: offen });
+
+    var gesamt = 0;
+    d.punkte.forEach(function (p) { gesamt += GEWICHT[p.ampel] || 0; });
+    var anteil = d.punkte.length ? gesamt / d.punkte.length : 0;
+    zahl.textContent = Math.round(anteil * 100) + '\u202F%';
+    bezug.textContent = 'von ' + d.punkte.length + ' Kernpunkten';
+    bogen.style.strokeDashoffset = String(UMFANG * (1 - anteil));
+
+    wand.textContent = '';
+    zeilen.forEach(function (z) {
+      var wert = 0, ton = 'gruen';
+      z.punkte.forEach(function (p) {
+        wert += GEWICHT[p.ampel] || 0;
+        if (p.ampel === 'rot') ton = 'rot';
+        else if (p.ampel === 'gelb' && ton !== 'rot') ton = 'gelb';
+      });
+      var li = document.createElement('li');
+      li.className = 'bilanz__gruppe bilanz__gruppe--' + ton;
+      var n = document.createElement('span');
+      n.className = 'bilanz__name'; n.textContent = z.name;
+      var w = document.createElement('span');
+      w.className = 'bilanz__wert';
+      w.textContent = ziffer(wert) + ' von ' + z.punkte.length;
+      var bal = document.createElement('span');
+      bal.className = 'bilanz__balken';
+      var f = document.createElement('span');
+      f.className = 'bilanz__fuell';
+      // Erst im naechsten Bild setzen, sonst springt der Balken ohne Weg.
+      requestAnimationFrame(function () {
+        f.style.width = Math.round(wert / z.punkte.length * 100) + '%';
+      });
+      bal.appendChild(f);
+      li.appendChild(n); li.appendChild(w); li.appendChild(bal);
+      wand.appendChild(li);
+    });
+  }
+
+  /* Hoechstens drei Punkte, rot vor gelb. Ist alles gruen, bleibt der
+     Block weg - eine Liste mit der Ueberschrift "dringend" und nichts
+     darin waere nur Laerm. */
+  function dringendste(d) {
+    var kasten = document.getElementById('dringend');
+    var liste2 = document.getElementById('dringend-liste');
+    if (!kasten || !liste2) return;
+
+    var reihe = d.punkte.filter(function (p) { return p.ampel === 'rot'; })
+      .concat(d.punkte.filter(function (p) { return p.ampel === 'gelb'; }))
+      .slice(0, 3);
+
+    liste2.textContent = '';
+    if (!reihe.length) { kasten.hidden = true; return; }
+    document.getElementById('dringend-titel').textContent =
+      d.rote ? (reihe.length === 1 ? 'Der dringendste Punkt' : 'Die ' +
+                (reihe.length === 2 ? 'zwei' : 'drei') + ' dringendsten Punkte')
+             : 'Was sich noch lohnt';
+
+    reihe.forEach(function (p, i) {
+      var li = document.createElement('li');
+      li.className = 'dringend__punkt dringend__punkt--' + p.ampel;
+      var nr = document.createElement('span');
+      nr.className = 'dringend__nr'; nr.setAttribute('aria-hidden', 'true');
+      nr.textContent = String(i + 1);
+      var kopf = document.createElement('div');
+      kopf.className = 'dringend__kopf';
+      var t = document.createElement('p');
+      t.className = 'dringend__wort'; t.textContent = p.titel;
+      var m = document.createElement('span');
+      m.className = 'dringend__marke'; m.textContent = DRANG[p.ampel];
+      kopf.appendChild(t); kopf.appendChild(m);
+      var i2 = document.createElement('p');
+      i2.className = 'dringend__info'; i2.textContent = p.info;
+      li.appendChild(nr); li.appendChild(kopf); li.appendChild(i2);
+      liste2.appendChild(li);
+    });
+    kasten.hidden = false;
   }
 
   /* jsPDF wird erst beim Klick geladen – 420 KB will niemand umsonst holen. */
@@ -133,7 +256,10 @@
     doc.setFillColor(farbe[0], farbe[1], farbe[2]);
     doc.roundedRect(R, y - 5, B, 12, 2, 2, 'F');
     doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-    doc.text(WORTE[d.note] + ':  ' + d.rote + ' rot, ' + d.gelbe + ' gelb, ' +
+    var gesamt = 0;
+    d.punkte.forEach(function (p) { gesamt += GEWICHT[p.ampel] || 0; });
+    var prozent = d.punkte.length ? Math.round(gesamt / d.punkte.length * 100) : 0;
+    doc.text(prozent + ' % erfüllt:  ' + d.rote + ' rot, ' + d.gelbe + ' gelb, ' +
              (d.punkte.length - d.rote - d.gelbe) + ' grün', R + 4, y + 2.5);
     y += 16;
 
