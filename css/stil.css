@@ -267,18 +267,32 @@ body:has(.hero) .kopf--fest .kopf__ruf{border-color:transparent}
    deshalb nie im Weg, weil sie auf den Unterseiten mit wegscrollte.
    Jetzt klebt der ganze Kopf, und drei schwebende Formen sind immer
    noch kein Balken. */
-.kopf--fest .kopf__marke{
+/* Die Kapsel hinter der Marke: auf der Startseite ab dem Scrollen,
+   auf den Unterseiten von Anfang an. Damit sieht der Kopf dort aus wie
+   ueber dem Hero - weisser Schriftzug, hell-flieder das Zeichen - und
+   das geht nur auf einer eigenen Flaeche. Ohne sie waere die weisse
+   Schrift im hellen Thema auf hellem Grund unsichtbar. */
+.kopf--fest .kopf__marke,
+body:not(:has(.hero)) .kopf__marke{
   background:#3a2e4d;border:1px solid #3a2e4d;border-radius:999px;
   padding:.3rem .95rem .3rem .75rem;box-shadow:var(--schatten);
 }
-.kopf--fest .logo .lw{fill:#fff}
-.kopf--fest .logo .lm{fill:#c6b8de}
+.kopf--fest .logo .lw,
+body:not(:has(.hero)) .logo .lw{fill:#fff}
+.kopf--fest .logo .lm,
+body:not(:has(.hero)) .logo .lm{fill:#c6b8de}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .kopf--fest .kopf__marke{
+  :root:not([data-theme="light"]) .kopf--fest .kopf__marke,
+  :root:not([data-theme="light"]) body:not(:has(.hero)) .kopf__marke{
     background:#3c2f55;border-color:var(--rahmen-stark)}
 }
-:root[data-theme="dark"] .kopf--fest .kopf__marke{
+:root[data-theme="dark"] .kopf--fest .kopf__marke,
+:root[data-theme="dark"] body:not(:has(.hero)) .kopf__marke{
   background:#3c2f55;border-color:var(--rahmen-stark)}
+
+/* Derselbe helle Umriss am Aufruf wie ueber dem Hero. Er liegt dank
+   border-box innen und verschiebt nichts. */
+body:not(:has(.hero)) .kopf__ruf{border:1px solid rgba(255,255,255,.7)}
 
 body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 @media (prefers-color-scheme:dark){
@@ -310,7 +324,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .pille{grid-column:2}
 .kopf__ruf{grid-column:3}
 .kopf__marke{display:inline-flex;align-items:center;justify-self:start;
-  border-radius:6px;text-decoration:none;padding-block:.35rem}
+  border-radius:999px;text-decoration:none;padding-block:.35rem}
 .logo{display:block;width:clamp(112px,13vw,148px);height:auto;transition:opacity .15s ease}
 .kopf__marke:hover .logo{opacity:.72}
 .logo .lw{fill:var(--ink)}

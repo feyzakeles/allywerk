@@ -696,15 +696,31 @@ Scroll-Regel deshalb gar nicht erst betroffen.
 23.12.2026 galt das nur für die Startseite; auf den Unterseiten klebte
 allein die Kapsel, und Marke und Aufruf scrollten weg.
 
-**Kein Balken, auch jetzt nicht.** Der Kopf bleibt durchsichtig. Was
-sich ändert, ist die Marke: Sobald Inhalt unter ihr durchläuft
-(`kopf--fest`, gesetzt ab `scrollY > 8`), bekommt sie dieselbe Kapsel
-wie der Menüknopf daneben. Ohne sie stand sie im Text – nachgesehen
-auf `/app/`, wo das „Allywerk" quer durch einen Kartentext lief.
-Kapsel und Aufruf brauchen das nicht, die bringen ihre eigene Fläche
-mit. Drei schwebende Formen sind immer noch kein Balken.
+**Kein Balken, auch jetzt nicht.** Der Kopf bleibt durchsichtig. Die
+Marke bekommt stattdessen eine eigene Kapsel – auf der Startseite ab
+dem Scrollen (`kopf--fest`, gesetzt ab `scrollY > 8`), auf den
+Unterseiten von Anfang an. Drei schwebende Formen sind immer noch kein
+Balken.
 
-Schrift auf der Kapsel: **12,52:1** hell, **17,96:1** dunkel.
+Zwei Gründe für die Kapsel:
+
+**Sonst steht die Marke im Text.** Kapsel und Aufruf bringen ihre
+eigene Fläche mit, die Marke nicht – auf `/app/` lief das „Allywerk"
+quer durch einen Kartentext.
+
+**Und ohne sie sähe der Kopf anders aus als über dem Hero.** Dort ist
+der Schriftzug weiß und das Zeichen hell-flieder; auf hellem Grund
+wäre beides unsichtbar. Auf der Kapsel geht es. Seit dem 23.12.2026
+tragen die Unterseiten deshalb dieselben Farben wie die Startseite,
+samt dem hellen Umriss am Aufruf.
+
+Gemessen auf `/app/`:
+
+| | hell | dunkel |
+|---|---|---|
+| Schriftzug auf der Kapsel | 12,52:1 | 19,20:1 |
+| Kapselkante gegen den Grund | 12,04:1 | 3,29:1 |
+| Aufruf gegen den Grund | 4,93:1 | 10,04:1 |
 
 `body:not(:has(.hero)) main{padding-top:5.5rem}` schafft den Platz –
 derselbe Wert wie `scroll-padding-top` an `<html>`, damit ein Sprung
