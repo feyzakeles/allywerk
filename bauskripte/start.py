@@ -126,7 +126,7 @@ FRAGEN_ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="fragen" ari
       <div class="leiste">
         <div class="leiste__fest">
           <div class="kopfzeile">
-            <span class="augenbraue">Fragen</span>
+            <span class="augenbraue">FAQ</span>
             <h2 id="t-fragen">Was uns oft gefragt wird</h2>
             <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
                wenn am Ende kein Auftrag daraus wird.</p>

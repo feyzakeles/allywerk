@@ -1898,6 +1898,13 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 /* -------------------------------------------------------- Expertise */
 /* Acht Kacheln in vier Spalten, Layout nach der Vorlage. Darüber eine
    zweispaltige Überschriftzeile: Titel links, Einordnung rechts. */
+/* Mittig: die Kopfzeile der FAQ auf den Leistungsseiten. Nur der Kopf
+   wird zentriert, die Fragen darunter bleiben linksbuendig - eine
+   zentrierte Frage ist jedes Mal woanders, und das Auge sucht bei jeder
+   Zeile neu den Anfang. */
+.kopfzeile--mitte{margin-inline:auto;text-align:center}
+.kopfzeile--mitte + .fragen--breit{margin-inline:auto}
+
 .kopfzeile--breit{max-width:none}
 @media (min-width:56rem){
   .kopfzeile--breit{
