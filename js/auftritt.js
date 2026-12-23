@@ -58,6 +58,12 @@
     warten.push(e);
   });
 
+  /* Den Versteckt-Zustand verbindlich machen, bevor irgendetwas
+     aufdeckt. Ohne diesen erzwungenen Umbruch rechnet der Browser
+     Verstecken und Auftritt in einem Rutsch durch, kennt den
+     Anfangswert also nie - und blendet nicht ueber, sondern springt. */
+  void document.documentElement.offsetHeight;
+
   var wartet = false, takt = null, notbremse = null;
 
   function fertig() {
@@ -107,7 +113,22 @@
     fertig();
   }, 12000);
 
-  // Was beim Laden schon im Bild steht, taucht sofort auf - sonst
-  // blitzte die halbe Seite einmal auf.
-  nachsehen();
+  /* Was beim Laden schon im Bild steht, braucht ein Bild Vorlauf.
+     Synchron aufgerufen bekaeme es `auftritt` und `auftritt--da` im
+     selben Bild - der Browser malt den Anfangszustand dann nie, und
+     die oberste Ueberschrift erschiene ohne jeden Effekt. Gemessen am
+     23.12.2026: Sie stand ab dem ersten Bild auf voller Deckkraft.
+
+     Aufblitzen kann dabei nichts: Dieses Skript traegt `defer`, laeuft
+     also vor dem ersten Anstrich. Nachgemessen - der erste Anstrich
+     kam 100 ms nach dem ersten Bild, und da stand `auftritt` schon.
+     Zwei Bilder, nicht eines: Der Rueckruf von requestAnimationFrame
+     laeuft noch *vor* dem Anstrich desselben Bildes. Nach einem Bild
+     haette der Browser den Anfangszustand also immer noch nie gemalt
+     und bliebe beim Sprung. Erst das zweite Bild ist eines, das den
+     Anfangszustand hinter sich hat.
+
+     Bleibt requestAnimationFrame aus, etwa in einem Hintergrund-Tab,
+     holt der Takt alle 500 ms das Gleiche nach. */
+  requestAnimationFrame(function () { requestAnimationFrame(nachsehen); });
 })();

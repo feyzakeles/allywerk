@@ -1052,36 +1052,51 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    prefers-reduced-motion steht der Text einfach da. Ein Text, der
    unsichtbar haengenbleibt, waere der schlimmste denkbare Fehler an
    dieser Stelle. */
-.js-auftritt .auftritt{
-  opacity:0;translate:0 22px;
+/* Die Ueberblendung steht auf dem Ankommen, nicht auf dem Verstecken.
+   Stand sie hier oben, blendete der Text beim Laden erst von sichtbar
+   nach unsichtbar - und bekam zwei Bilder spaeter, noch innerhalb der
+   Verzoegerung unten, schon wieder `sichtbar` gesagt. Er bewegte sich
+   nie. Gemessen am 23.12.2026 an der obersten Ueberschrift: Deckkraft
+   durchgehend 1, keine laufende Ueberblendung.
+
+   So herum springt das Verstecken ohne Uebergang - richtig, es soll
+   niemand sehen - und nur der Auftritt laeuft weich. */
+.js-auftritt .auftritt{opacity:0;translate:0 22px}
+.js-auftritt .auftritt--da{
+  opacity:1;translate:0 0;
   transition:opacity .6s ease-out,translate .7s cubic-bezier(.22,1,.36,1);
 }
-.js-auftritt .auftritt--da{opacity:1;translate:0 0}
 
 /* Augenbraue, Ueberschrift und Einleitung kommen nacheinander, ebenso
    die sechs Kacheln. Hier darf es eine Verzoegerung in Millisekunden
    sein - anders als an einer Scroll-Zeitleiste, wo sie nichts
    bedeutet. */
-.js-auftritt .kopfzeile h2.auftritt{transition-delay:.09s}
-.js-auftritt .kopfzeile p.auftritt{transition-delay:.18s}
-.js-auftritt .kachel:nth-child(2) .auftritt{transition-delay:.06s}
-.js-auftritt .kachel:nth-child(3) .auftritt{transition-delay:.12s}
-.js-auftritt .kachel:nth-child(4) .auftritt{transition-delay:.18s}
-.js-auftritt .kachel:nth-child(5) .auftritt{transition-delay:.24s}
-.js-auftritt .kachel:nth-child(6) .auftritt{transition-delay:.3s}
+/* Die Verzoegerung gehoert auf `--da`, nicht auf `auftritt`. Stand sie
+   dort, galt sie auch fuers Verstecken: Der Uebergang hatte dann Dauer
+   null und 90 ms Vorlauf, die Ueberschrift blieb also 90 ms sichtbar -
+   und in der Zeit kam schon `--da`. Sie bewegte sich nie. Gemessen am
+   23.12.2026 an der obersten Ueberschrift: zwei laufende Uebergaenge,
+   Dauer 0, Verzoegerung 90, Deckkraft durchgehend 1. */
+.js-auftritt .kopfzeile h2.auftritt--da{transition-delay:.09s}
+.js-auftritt .kopfzeile p.auftritt--da{transition-delay:.18s}
+.js-auftritt .kachel:nth-child(2) .auftritt--da{transition-delay:.06s}
+.js-auftritt .kachel:nth-child(3) .auftritt--da{transition-delay:.12s}
+.js-auftritt .kachel:nth-child(4) .auftritt--da{transition-delay:.18s}
+.js-auftritt .kachel:nth-child(5) .auftritt--da{transition-delay:.24s}
+.js-auftritt .kachel:nth-child(6) .auftritt--da{transition-delay:.3s}
 /* Dieselbe Staffelung fuer die Bloecke ohne .kopfzeile: Augenbraue,
    dann Ueberschrift, dann Text. Neunzig Millisekunden Abstand, wie
    oben - eine Zeile nach der anderen, nicht alles auf einmal. */
-.js-auftritt .dienstkopf__titel.auftritt{transition-delay:.09s}
-.js-auftritt .dienstkopf__lead.auftritt{transition-delay:.18s}
-.js-auftritt .paar__wort h2.auftritt,
-.js-auftritt .pruefpaar__wort h2.auftritt,
-.js-auftritt .wortpaar__kopf h2.auftritt{transition-delay:.09s}
-.js-auftritt .paar__wort > p.auftritt,
-.js-auftritt .pruefpaar__wort > p.auftritt{transition-delay:.18s}
-.js-auftritt .wortpaar__text > p.auftritt:nth-child(2){transition-delay:.09s}
-.js-auftritt .wortpaar__text > p.auftritt:nth-child(3){transition-delay:.18s}
-.js-auftritt .wortpaar__text > p.auftritt:nth-child(4){transition-delay:.27s}
+.js-auftritt .dienstkopf__titel.auftritt--da{transition-delay:.09s}
+.js-auftritt .dienstkopf__lead.auftritt--da{transition-delay:.18s}
+.js-auftritt .paar__wort h2.auftritt--da,
+.js-auftritt .pruefpaar__wort h2.auftritt--da,
+.js-auftritt .wortpaar__kopf h2.auftritt--da{transition-delay:.09s}
+.js-auftritt .paar__wort > p.auftritt--da,
+.js-auftritt .pruefpaar__wort > p.auftritt--da{transition-delay:.18s}
+.js-auftritt .wortpaar__text > p.auftritt--da:nth-child(2){transition-delay:.09s}
+.js-auftritt .wortpaar__text > p.auftritt--da:nth-child(3){transition-delay:.18s}
+.js-auftritt .wortpaar__text > p.auftritt--da:nth-child(4){transition-delay:.27s}
 
 /* Guertel zum Hosentraeger: Wer die Bewegung mitten im Besuch
    abbestellt, soll nicht mit unsichtbarem Text dastehen. */
