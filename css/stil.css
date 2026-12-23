@@ -1767,24 +1767,6 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   :root:not([data-theme="light"]) .ampel--rot{background:#3d1d16}
 }
 
-.befunde{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:.1rem;
-  background:var(--karte);border:1px solid var(--rahmen);border-radius:var(--radius);
-  padding:.4rem clamp(1rem,3vw,1.5rem)}
-.befund{display:flex;gap:.9rem;padding:.9rem 0;border-top:1px solid var(--rahmen)}
-.befunde > .befund:first-child{border-top:0}
-.befund__zeichen{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;
-  display:grid;place-items:center;font-weight:700;font-size:.9rem}
-.befund--gruen .befund__zeichen{background:var(--mint);color:var(--teal)}
-.befund--gelb .befund__zeichen{background:#fdf0dc;color:#8a4b00}
-.befund--rot .befund__zeichen{background:#fbe6e3;color:#b02a2a}
-:root[data-theme="dark"] .befund--gelb .befund__zeichen{background:#3d2d16;color:#f0b86e}
-:root[data-theme="dark"] .befund--rot .befund__zeichen{background:#3d1d16;color:#ff9b82}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .befund--gelb .befund__zeichen{background:#3d2d16;color:#f0b86e}
-  :root:not([data-theme="light"]) .befund--rot .befund__zeichen{background:#3d1d16;color:#ff9b82}
-}
-.befund__titel{font-weight:700;margin:0 0 .2rem;font-size:.98rem}
-.befund__info{color:var(--ink-soft);font-size:.9rem;margin:0}
 
 .weiter{background:var(--lila);border-radius:var(--radius);
   padding:clamp(1.3rem,3.5vw,2rem);max-width:72ch;margin-bottom:2rem}
@@ -1911,8 +1893,6 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   border-radius:999px;padding:.12rem .55rem;white-space:nowrap}
 .dringend__info{color:var(--ink-soft);font-size:.9rem;margin:0;grid-column:2}
 
-.befunde__titel{font-size:.95rem;margin:0 0 .7rem;color:var(--ink-soft);
-  font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 
 /* -------------------------------------------------------- Expertise */
 /* Acht Kacheln in vier Spalten, Layout nach der Vorlage. Darüber eine

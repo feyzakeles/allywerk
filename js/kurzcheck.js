@@ -18,7 +18,6 @@
   var weiter = document.getElementById('weiter');
   var ampel = document.getElementById('ampel');
   var adresseAus = document.getElementById('ergebnis-adresse');
-  var liste = document.getElementById('befunde');
   var pdfknopf = document.getElementById('pdfknopf');
   var letztes = null;
 
@@ -88,28 +87,9 @@
     bilanz(d);
     dringendste(d);
 
-    liste.textContent = '';
-    d.punkte.forEach(function (p) {
-      var li = document.createElement('li');
-      li.className = 'befund befund--' + p.ampel;
-      var z = document.createElement('span');
-      z.className = 'befund__zeichen'; z.setAttribute('aria-hidden', 'true');
-      z.textContent = ZEICHEN[p.ampel];
-      var txt = document.createElement('div');
-      var t = document.createElement('p');
-      t.className = 'befund__titel';
-      // Die Farbe allein darf die Bewertung nicht tragen – WCAG 1.4.1.
-      t.textContent = p.titel;
-      var sr = document.createElement('span');
-      sr.className = 'nur-sr'; sr.textContent = ' – ' + WORTE[p.ampel];
-      t.appendChild(sr);
-      var i = document.createElement('p');
-      i.className = 'befund__info';
-      i.textContent = (p.wcag ? 'WCAG ' + p.wcag + ' · ' : '') + p.info;
-      txt.appendChild(t); txt.appendChild(i);
-      li.appendChild(z); li.appendChild(txt);
-      liste.appendChild(li);
-    });
+    /* Die acht Befunde stehen seit dem 23.12.2026 nur noch im PDF.
+       Auf der Seite bleiben die Zahlen und die dringendsten Punkte -
+       alles Weitere nimmt man mit, statt es zu scrollen. */
 
     /* Der Weg nach vorn steht immer da, auch wenn alles gruen ist -
        dann erst recht, denn dann hat ein Werkzeug acht Punkte geprueft

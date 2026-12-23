@@ -230,8 +230,6 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
           <ol class="dringend__liste" id="dringend-liste"></ol>
         </div>
 
-        <h4 class="befunde__titel">Alle acht Kernpunkte</h4>
-        <ul class="befunde" id="befunde"></ul>
         <div class="ergebnis__knoepfe">
           <button class="knopf knopf--rand" id="pdfknopf" type="button">Als PDF speichern</button>
         </div>
