@@ -351,7 +351,7 @@ def seite(ordner, titel, besch, inhalt, pre='../', skripte=()):
 <meta property="og:image" content="https://allywerk.de/img/vorschaubild.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Allywerk. Erreichbar für alle, und auffindbar. Zugänglichkeit und Auffindbarkeit, Köln. Geprüft nach BFSG, EN 301 549 und WCAG 2.2 AA.">
+<meta property="og:image:alt" content="Allywerk. Werbung, die ankommt. Bei allen. Werbeagentur · Barrierefreiheit · Köln. allywerk.de, geprüft nach BFSG, EN 301 549 und WCAG 2.2 AA.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="%(p)scss/stil.css">
 <!-- Das gewählte Thema steht vor dem ersten Bild fest. Läuft es erst

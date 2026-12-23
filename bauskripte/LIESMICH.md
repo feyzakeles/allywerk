@@ -90,3 +90,17 @@ gewichen und geloescht. In der Git-Geschichte liegen sie noch.
 
 Ebenso `muster.py` und `img/linienmuster.svg` - das Linienmuster soll
 auf dieser Seite nicht wieder vorkommen.
+
+## vorschaubild.html
+
+Die Vorlage f&uuml;r `img/vorschaubild.png`, das Bild beim Teilen auf LinkedIn
+und im Messenger. Eine gew&ouml;hnliche HTML-Datei: 1200 x 630, die Schriften
+und der Verlauf kommen aus `css/stil.css`, das Logo steht als SVG darin.
+
+Neu bauen: die Datei ins Wurzelverzeichnis legen, mit einem lokalen Server
+&ouml;ffnen (`python3 -m http.server`, sonst findet sie die Schriften nicht),
+den Browser auf genau 1200 x 630 stellen und abfotografieren. Danach die
+Datei im Wurzelverzeichnis wieder l&ouml;schen.
+
+Wer den Text &auml;ndert, &auml;ndert auch `og:image:alt` in `bauen.py` und auf
+der Startseite &ndash; der Alt-Text beschreibt, was auf dem Bild steht.
