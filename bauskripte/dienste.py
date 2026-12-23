@@ -149,7 +149,7 @@ BARRIERE = [
    ('Dazu: gefunden werden', 'Titel und Beschreibungen, Seitenstruktur, Verlinkung, Indexierung, Pflichtangaben.'),
    ('Was Sie bekommen', 'Einen Bericht als PDF. Jeder Befund mit Priorit&auml;t, Screenshot und einem konkreten Vorschlag &ndash; keine kryptische Technikliste, sondern etwas, das ein Team abarbeiten kann.'),
    ('Automatik allein reicht nicht', 'Es gibt Anbieter, die eine Zeile Code verkaufen und versprechen, eine Website sei damit barrierefrei. Ein Programm kann messen, ob ein Kontrast 4,5:1 erreicht. Es kann nicht beurteilen, ob ein Alternativtext das Bild beschreibt.')],
-  ('../kontakt/', 'Pr&uuml;fung anfragen')),
+  None),
 
  ('umsetzung', 'Umsetzung',
   'Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach.',
@@ -157,7 +157,7 @@ BARRIERE = [
    ('Gleich mitgemacht', 'Titel, &Uuml;berschriften, Ladezeit, Google Analytics und die Search Console &ndash; was ohnehin offen liegt, richten wir dabei ein.'),
    ('Nachpr&uuml;fung inklusive', 'Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht.'),
    ('Wo wir abraten', 'Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht ausgeben kann &ndash;, sagen wir das und bauen lieber neu, statt teuer um etwas herumzuarbeiten, das nicht tragen kann.')],
-  ('../kontakt/', 'Umsetzung anfragen')),
+  None),
 ]
 
 # Der Kurzcheck ist seit dem 18.12.2026 kein eigener Ordner mehr.

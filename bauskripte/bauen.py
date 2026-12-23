@@ -65,11 +65,16 @@ OBEN = """  <div class="schwebe">
   </div>"""
 
 # Die Kontakttafel "Reden wir ueber Ihre Website" stand bis zum
-# 22.12.2026 zwischen dem letzten Abschnitt und dem Fuss. Sie ist auf
-# Feyzas Wunsch weg: Der Fuss traegt den Aufruf jetzt selbst
-# ("Kurzcheck starten"), und zwei Aufrufe direkt untereinander sind
-# einer zu viel. bauen2.py nimmt sie auch aus den Seiten heraus, die
-# nicht neu gebaut werden.
+# 22.12.2026 zwischen dem letzten Abschnitt und dem Fuss. Sie fiel weg,
+# weil der Fuss damals selbst zum Kurzcheck aufrief und zwei Aufrufe
+# direkt untereinander einer zu viel sind. bauen2.py nimmt sie auch aus
+# den Seiten heraus, die nicht neu gebaut werden.
+#
+# Seit dem Umbau des Fusses am 22./23.12.2026 ruft der Fuss zu nichts
+# mehr auf - er traegt Klaim, drei Spalten und die Rechtsverweise. Die
+# Leistungsseiten endeten damit ohne jeden naechsten Schritt. Deshalb
+# steht seit dem 23.12.2026 hinter den Fragen wieder ein Schluss, siehe
+# schluss() weiter unten. Ein Aufruf, nicht zwei.
 
 
 # Der Fuss, nach einer Vorlage von Feyza vom 22.12.2026: ueber die
@@ -317,6 +322,34 @@ FRAGEN_V = '''  <section class="abschnitt abschnitt--tint" id="fragen" aria-labe
   </section>'''
 
 
+SCHLUSS_V = '''  <section class="abschnitt schluss" aria-labelledby="t-schluss">
+    <div class="bahn">
+      <div class="kopfzeile kopfzeile--mitte">
+        <span class="augenbraue">Kontakt</span>
+        <h2 id="t-schluss">Reden wir &uuml;ber Ihr Vorhaben</h2>
+        <p>Erz&auml;hlen Sie kurz, worum es geht. Sie bekommen eine ehrliche
+           Einsch&auml;tzung: was zu tun ist, was es kostet und ob sich der
+           Aufwand lohnt.</p>
+      </div>
+      <p class="knopfzeile knopfzeile--mitte">
+        <a class="knopf knopf--voll" href="../kontakt/">Kontakt aufnehmen</a>
+        <a class="knopf knopf--rand" href="%(check)s">Kurzcheck starten</a>
+      </p>
+    </div>
+  </section>'''
+
+
+def schluss(ordner):
+    """Der letzte Abschnitt jeder Leistungsseite: ein Aufruf, nachdem die
+       Fragen beantwortet sind. Seit die Anfrage-Knoepfe unter den
+       einzelnen Abschnitten weg sind, ist das der einzige Ort auf der
+       Seite, an dem jemand Kontakt aufnimmt - der Fuss ruft zu nichts
+       mehr auf."""
+    check = ('#kurzcheck' if ordner == 'barrierefreiheit'
+             else '../barrierefreiheit/#kurzcheck')
+    return SCHLUSS_V % dict(check=check)
+
+
 def seitenfragen(ordner):
     """Drei Fragen je Seite, dasselbe Akkordeon wie auf der Startseite.
        Ohne js/fragen.js steht jede Antwort offen da - deshalb steht im
@@ -426,6 +459,7 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
     f = seitenfragen(ordner)
     if f:
         teile.append(f)
+    teile.append(schluss(ordner))
     seite(ordner, '%s – Allywerk, Köln' % entity_frei(titel),
           BESCHREIBUNG[ordner], '\n\n'.join(teile),
           skripte=('fragen.js',) if f else ())
@@ -481,6 +515,7 @@ def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,
     f = seitenfragen(ordner)
     if f:
         teile.append(f)
+    teile.append(schluss(ordner))
     seite(ordner, titel_tag, BESCHREIBUNG[ordner], "\n\n".join(teile),
           skripte=skripte + (('fragen.js',) if f else ()))
     print('gebaut: /%s/ mit %d Abschnitten' % (ordner, len(teile)))
