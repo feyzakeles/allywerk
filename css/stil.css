@@ -1778,7 +1778,12 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 /* Brotkrume auf den Leistungsseiten: eine Zeile, die sagt, wo man ist. */
 .brotkrumen{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);
   margin:0 0 1.2rem}
-.brotkrumen a{color:var(--ink-soft)}
+/* Polster oben und unten: Ohne es ist der Verweis 16 px hoch, 2.5.8
+   will 24. Die Ausnahme fuer Verweise in einem Satz koennte hier
+   greifen - eine Brotkrume ist aber kein Satz, und zwei Zeilen Stil
+   sind billiger als die Diskussion. inline-block, sonst bleibt das
+   Polster am Kasten wirkungslos. */
+.brotkrumen a{color:var(--ink-soft);display:inline-block;padding-block:.25rem}
 .brotkrumen span{padding-inline:.4rem;opacity:.6}
 /* Karte ohne Symbol: die Pille steht dann allein und links. */
 .leistung__zahl--allein{margin-left:0;align-self:flex-start}
