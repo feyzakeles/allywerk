@@ -42,8 +42,11 @@ FRAGEN = [
   'fester Seitenzahl. Keine &Uuml;berraschungen auf der Rechnung.</p>'),
 
  ('Wie lange dauert das?',
-  '<p>Von der Anfrage bis zur Nachpr&uuml;fung in der Regel <strong>zwei bis drei Wochen</strong>. '
-  'Das Ergebnis des Kurzchecks steht in Sekunden auf dem Bildschirm.</p>'),
+  '<p>Das h&auml;ngt davon ab, was es ist. Eine Pr&uuml;fung dauert von der Anfrage bis '
+  'zur Nachpr&uuml;fung in der Regel <strong>zwei bis drei Wochen</strong>; eine neue '
+  'Website oder ein Erscheinungsbild l&auml;nger. Wir sagen Ihnen die Spanne im Angebot, '
+  'nicht erst hinterher.</p>'
+  '<p>Das Ergebnis des Kurzchecks steht in Sekunden auf dem Bildschirm.</p>'),
 
  ('Muss meine Website barrierefrei sein?',
   '<p>Das Barrierefreiheitsst&auml;rkungsgesetz (BFSG) gilt seit dem <strong>28. Juni 2025</strong>. '

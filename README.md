@@ -79,10 +79,38 @@ es weiter stimmt. Derselbe Absatz sagte „Wir prüfen, bauen und betreuen
   Bild selbst muss neu gebaut werden.
 - Eine Seite `/branding/` gibt es noch nicht – weder im Menü noch als
   Kachel noch in der Sitemap.
-- „Fünf Schritte" auf der Startseite ist weiterhin der Ablauf einer
-  *Prüfung* (Gespräch → Angebot → Prüfung → Bericht → Nachprüfung) und
-  passt nicht zu Branding und Websites.
 - `/ueber/` beschreibt eine Prüferin, keine Agentur.
+
+### Die fünf Schritte auf der Startseite
+
+Seit dem 23.12.2026 beschreiben sie den Weg durch **jeden** Auftrag,
+nicht mehr nur den durch eine Prüfung:
+
+| | vorher | jetzt |
+|---|---|---|
+| 01 | Gespräch | Gespräch |
+| 02 | Angebot *(feste Seitenzahl)* | Angebot |
+| 03 | **Prüfung** | **Entwurf** |
+| 04 | **Bericht** | **Umsetzung** |
+| 05 | **Nachprüfung** | **Übergabe** |
+
+Die Startseite verkauft sechs Dinge; drei der fünf Schritte galten nur
+für eines davon. Wer eine App bauen lassen wollte, bekam dort „Bericht"
+und „Nachprüfung" versprochen.
+
+**Verloren geht nichts.** „Feste Seitenzahl", der PDF-Bericht und die
+Nachprüfung stehen weiter auf `/barrierefreiheit/` – diese Seite hat
+ihre eigenen fünf Schritte (`PROZESS['pruefen']` in `dienste.py`), und
+die sind unverändert.
+
+Der Untertitel nannte „zwei bis drei Wochen" als allgemeine Dauer. Die
+Zahl stimmt für eine Prüfung und steht weiter da, jetzt aber mit dem
+Zusatz, dass größere Vorhaben gemeinsam geplant werden. Dieselbe
+Korrektur in der FAQ-Antwort „Wie lange dauert das?".
+
+Der Zähler links (`js/leiste.js`) zählt weiter mit – nachgemessen 01,
+02, 03, 05 beim Durchscrollen; die fünf Schritte stehen unverändert als
+`<li class="schritt">` im Markup, nur ihre Texte sind andere.
 
 ## Die Adressen
 
