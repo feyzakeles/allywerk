@@ -235,6 +235,17 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
         <div class="ergebnis__knoepfe">
           <button class="knopf knopf--rand" id="pdfknopf" type="button">Als PDF speichern</button>
         </div>
+
+        <!-- Steht im Ergebnisblock und ist damit erst nach einer
+             gelaufenen Pr&uuml;fung da. Der Pfeil wippt, um den Blick nach
+             unten zu ziehen; bei prefers-reduced-motion und bei Ruhe
+             steht er still und bleibt ein gew&ouml;hnlicher Verweis. -->
+        <p class="hinunter">
+          <a href="#detailcheck">
+            <span>Weiter zum Detail-Check</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
+          </a>
+        </p>
       </section>
 
       <!-- Zwei Wege, und zwar immer beide: Der eine sagt, was wirklich
@@ -245,7 +256,7 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
         <h3 id="weiter-titel">Und wie wird das behoben?</h3>
         <p class="weiter__vor" id="weiter-vor">Der Kurzcheck sagt Ihnen, <strong>was</strong> auff&auml;llt. Er kann aber nur lesen, was im Quelltext steht. Ob sich Ihre Seite mit der Tastatur bedienen l&auml;sst, ob ein Screenreader sie versteht, ob die Kontraste reichen &ndash; daf&uuml;r muss ein Mensch die Seite wirklich benutzen.</p>
         <div class="weiter__wege">
-          <article class="weiter__weg">
+          <article class="weiter__weg" id="detailcheck">
             <p class="weiter__augen">Erst verstehen</p>
             <h4>Detail-Check</h4>
             <p>Rund 100 Einzelpr&uuml;fungen auf sechs Seiten, automatisch und von Hand, mit einem L&ouml;sungsweg zu jedem Befund, einem Ma&szlig;nahmenplan nach Wirkung und Aufwand, einem halbst&uuml;ndigen Gespr&auml;ch und einer Nachkontrolle nach vier Wochen.</p>
