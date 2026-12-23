@@ -36,9 +36,18 @@
   if (!window.matchMedia) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  /* Seit dem 23.12.2026 auch die Bloecke, die nicht in einer
+     .kopfzeile stehen: der Kopf der Leistungsseiten und die drei
+     Zweispalter auf /barrierefreiheit/. Nicht dabei sind das
+     Berichtsfenster (es hat seine eigene Bewegung) und die Halte auf
+     Bogen und Spur (die steuert js/weg.js). */
   var ziele = document.querySelectorAll(
     '.kopfzeile .augenbraue, .kopfzeile h2, .kopfzeile p,' +
-    '.kachel__wort, .frage__kopf');
+    '.kachel__wort, .frage__kopf,' +
+    '.dienstkopf .augenbraue, .dienstkopf__titel, .dienstkopf__lead,' +
+    '.paar__wort .augenbraue, .paar__wort h2, .paar__wort > p,' +
+    '.pruefpaar__wort .augenbraue, .pruefpaar__wort h2, .pruefpaar__wort > p,' +
+    '.wortpaar__kopf .augenbraue, .wortpaar__kopf h2, .wortpaar__text > p');
   if (!ziele.length) return;
 
   document.documentElement.classList.add('js-auftritt');

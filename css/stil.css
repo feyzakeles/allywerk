@@ -814,6 +814,11 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    läuft und steht, fällt nicht darunter. Eine Schleife wäre der zweite
    Graubereich auf dieser Seite gewesen – einer reicht. */
 .fenster__inhalt > *{animation:zeile-auf .45s ease-out both}
+/* Bei eingeschalteter Ruhe stehen die Zeilen sofort da. Die Keyframes
+   setzen nur ein `from` - ohne Animation gilt also der normale Zustand,
+   und das ist der sichtbare. Bei prefers-reduced-motion erledigt das
+   schon die globale Regel weiter oben. */
+:root.ruhe .fenster__inhalt > *{animation:none}
 .fenster__inhalt > :nth-child(1){animation-delay:.5s}
 .fenster__inhalt > :nth-child(2){animation-delay:1.1s}
 .fenster__inhalt > :nth-child(3){animation-delay:1.7s}
@@ -1064,6 +1069,19 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .js-auftritt .kachel:nth-child(4) .auftritt{transition-delay:.18s}
 .js-auftritt .kachel:nth-child(5) .auftritt{transition-delay:.24s}
 .js-auftritt .kachel:nth-child(6) .auftritt{transition-delay:.3s}
+/* Dieselbe Staffelung fuer die Bloecke ohne .kopfzeile: Augenbraue,
+   dann Ueberschrift, dann Text. Neunzig Millisekunden Abstand, wie
+   oben - eine Zeile nach der anderen, nicht alles auf einmal. */
+.js-auftritt .dienstkopf__titel.auftritt{transition-delay:.09s}
+.js-auftritt .dienstkopf__lead.auftritt{transition-delay:.18s}
+.js-auftritt .paar__wort h2.auftritt,
+.js-auftritt .pruefpaar__wort h2.auftritt,
+.js-auftritt .wortpaar__kopf h2.auftritt{transition-delay:.09s}
+.js-auftritt .paar__wort > p.auftritt,
+.js-auftritt .pruefpaar__wort > p.auftritt{transition-delay:.18s}
+.js-auftritt .wortpaar__text > p.auftritt:nth-child(2){transition-delay:.09s}
+.js-auftritt .wortpaar__text > p.auftritt:nth-child(3){transition-delay:.18s}
+.js-auftritt .wortpaar__text > p.auftritt:nth-child(4){transition-delay:.27s}
 
 /* Guertel zum Hosentraeger: Wer die Bewegung mitten im Besuch
    abbestellt, soll nicht mit unsichtbarem Text dastehen. */
