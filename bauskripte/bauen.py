@@ -241,10 +241,18 @@ def bieten(einleitung, punkte):
     return BIETEN_V % dict(ein=einleitung, karten=karten)
 
 
+# Titel und Text in einer gemeinsamen Huelle: Ab 56 rem liegen die
+# Halte abwechselnd ueber und unter der Linie, und die beiden muessen
+# dabei zusammenbleiben. Darunter aendert die Huelle nichts.
+#
+# Ein <div>, kein <span>: Eine <h3> ist Flussinhalt und darf in einem
+# <span> gar nicht stehen.
 HALT_V = '''            <li class="halt">
               <span class="halt__zahl" aria-hidden="true">%(nr)02d</span>
-              <h3 class="halt__titel">%(k)s</h3>
-              <p class="halt__text">%(v)s</p>
+              <div class="halt__wort">
+                <h3 class="halt__titel">%(k)s</h3>
+                <p class="halt__text">%(v)s</p>
+              </div>
             </li>'''
 
 # Die Buehne um die Spur. Ohne js/weg.js sind .wegbuehne und

@@ -254,6 +254,24 @@ danach bleibt ein Stück Weg übrig, bevor die Sektion wieder freigegeben
 wird. Ohne diesen Rest würde die Spur im selben Augenblick fertig, in
 dem die Seite weiterscrollt.
 
+**Abwechselnd über und unter der Linie**, ab 56 rem – nach einem
+Referenzbild, das Feyza am 23.12.2026 mitgebracht hat. Jeder Halt ist
+dafür ein Raster aus drei Zeilen: oben, die Ziffer, unten. Die Ziffer
+sitzt immer in der mittleren, der Text bei ungeraden Halten darunter
+und bei geraden darüber, verbunden durch einen kurzen gestrichelten
+Faden.
+
+Titel und Text stecken dafür in einer gemeinsamen Hülle
+(`.halt__wort`) – sie müssen zusammen die Seite wechseln. Ein `<div>`,
+kein `<span>`: Eine `<h3>` ist Flussinhalt und darf in einem `<span>`
+gar nicht stehen.
+
+Die Linie liegt jetzt bei 50 % der Höhe statt auf Ziffernhöhe. Alle
+Halte sind gleich hoch (die Liste streckt sie), und mit
+`1fr auto 1fr` landet die mittlere Zeile bei jedem in der Mitte –
+nachgemessen bei vier und fünf Halten: Ziffernmitte und Linie liegen
+beide bei y = 132 beziehungsweise 156.
+
 **Die Höhe:** ein Fenster, das stehen bleibt, plus ein halber
 Bildschirm je Halt außer dem ersten. Vier Halte sind 2,5 Bildschirme,
 fünf sind 3.

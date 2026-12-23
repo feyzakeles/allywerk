@@ -2312,17 +2312,43 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .halt:last-child::before{display:none}
 
 @media (min-width:56rem){
+  /* Waagerecht, und die Halte liegen abwechselnd ueber und unter der
+     Linie - nach einem Referenzbild, das Feyza am 23.12.2026
+     mitgebracht hat. Jeder Halt ist dafuer ein Raster aus drei Zeilen:
+     oben, die Ziffer, unten. Die Ziffer sitzt immer in der mittleren,
+     der Text bei ungeraden Halten darunter und bei geraden darueber.
+
+     Die Linie liegt bei 50 % der Hoehe und damit genau auf den
+     Ziffern: Alle Halte sind gleich hoch (die Liste streckt sie), und
+     mit 1fr auto 1fr landet die mittlere Zeile bei jedem in der
+     Mitte. */
   .spurweg{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
-    gap:1.5rem;text-align:center}
-  .halt{grid-template-columns:minmax(0,1fr);column-gap:0;
-    justify-items:center;gap:.6rem}
-  .halt__zahl{grid-row:auto;margin-bottom:.35rem}
+    gap:1.5rem;text-align:center;align-items:stretch}
+  .halt{grid-template-columns:minmax(0,1fr);column-gap:0;row-gap:0;
+    grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);
+    justify-items:center}
+  .halt__zahl{grid-row:2;margin:0}
+  .halt__wort{grid-row:3;align-self:start;padding-top:.9rem}
+  .halt:nth-child(even) .halt__wort{grid-row:1;align-self:end;
+    padding-top:0;padding-bottom:.9rem}
   .halt::before{display:none}
-  /* Die waagerechte Linie sitzt auf halber Hoehe der Ziffern. Sie
-     beginnt und endet in der Mitte der ersten und letzten Spalte -
-     deshalb die Einrueckung um eine halbe Spaltenbreite. */
+
+  /* Der gestrichelte Faden zwischen Ziffer und Text, wie im
+     Referenzbild. Er traegt nichts bei, was der Abstand nicht auch
+     sagt - deshalb nur ein Strich und kein Element im Markup. */
+  .halt__wort::before{
+    content:"";position:absolute;left:50%;width:0;height:.9rem;
+    border-left:1px dashed var(--rahmen-stark);
+  }
+  .halt__wort{position:relative}
+  .halt:nth-child(odd) .halt__wort::before{top:0}
+  .halt:nth-child(even) .halt__wort::before{bottom:0}
+  /* Die waagerechte Linie sitzt auf halber Hoehe der Liste und damit
+     genau auf den Ziffern. Sie beginnt und endet in der Mitte der
+     ersten und letzten Spalte - deshalb die Einrueckung um eine halbe
+     Spaltenbreite. */
   .spurweg::before{
-    content:"";position:absolute;top:calc(1.55rem - 1px);height:2px;
+    content:"";position:absolute;top:calc(50% - 1px);height:2px;
     left:calc(50% / var(--halte));right:calc(50% / var(--halte));
     background:var(--rahmen);z-index:0;
   }
@@ -2380,7 +2406,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 @media (min-width:56rem){
   .spurweg{--fortschritt:1}
   .spurweg::after{
-    content:"";position:absolute;top:calc(1.55rem - 1px);height:2px;
+    content:"";position:absolute;top:calc(50% - 1px);height:2px;
     left:calc(50% / var(--halte));right:calc(50% / var(--halte));
     background:var(--teal);z-index:0;
     transform-origin:left center;
