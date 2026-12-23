@@ -142,15 +142,119 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
         </div>
         <p>Eine Zeile reicht: die Adresse Ihrer Website und was Sie besch&auml;ftigt. Wir sehen kurz nach und melden uns mit einer ehrlichen Einsch&auml;tzung &ndash; auch dann, wenn eine Pr&uuml;fung bei Ihnen gerade nichts bringt.</p>
       </div>
-      <p class="knopfzeile">
-        <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Anfrage%20%C3%BCber%20allywerk.de">Jetzt anfragen</a>
-        <a class="knopf knopf--rand" href="../barrierefreiheit/#kurzcheck">Erst den Kurzcheck</a>
-      </p>
-      <ul class="grenzen">
-        <li><strong>E-Mail</strong> <a href="mailto:info@allywerk.de">info@allywerk.de</a> &ndash; der direkteste Weg.</li>
-        <li><strong>LinkedIn</strong> <a href="https://www.linkedin.com/company/allywerk">linkedin.com/company/allywerk</a></li>
-        <li><strong>Sitz</strong> K&ouml;ln. Die Anschrift steht im <a href="../impressum.html">Impressum</a>.</li>
-      </ul>
+
+      <!-- Links die Wege, rechts die Felder. Im Markup stehen die Wege
+           zuerst: Auf dem Telefon soll die Adresse oben stehen, damit
+           niemand erst an einem Formular vorbeiscrollt, der lieber
+           schreibt. Ab 56rem schiebt das Raster sie nach links. -->
+      <div class="kontaktpaar">
+        <div class="kontaktpaar__wege">
+          <h2 class="wege__titel">So erreichen Sie uns</h2>
+          <ul class="wege">
+            <li class="weg">
+              <span class="weg__zeichen" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+              </span>
+              <span class="weg__wort">
+                <strong>E-Mail</strong>
+                <a href="mailto:info@allywerk.de">info@allywerk.de</a>
+              </span>
+            </li>
+            <li class="weg">
+              <span class="weg__zeichen" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a5 5 0 0 1 10 0v2"/><path d="M7 12h3M7 15.5h6"/></svg>
+              </span>
+              <span class="weg__wort">
+                <strong>LinkedIn</strong>
+                <a href="https://www.linkedin.com/company/allywerk">linkedin.com/company/allywerk</a>
+              </span>
+            </li>
+            <li class="weg">
+              <span class="weg__zeichen" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              </span>
+              <span class="weg__wort">
+                <strong>Sitz</strong>
+                <span>K&ouml;ln. Die Anschrift steht im <a href="../impressum.html">Impressum</a>.</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="anfrage" id="anfrage" novalidate>
+          <h2 class="nur-sr">Anfrage senden</h2>
+
+          <!-- Die Sammelmeldung steht vor den Feldern und bekommt den
+               Fokus, wenn etwas fehlt. Ohne sie muesste jemand mit
+               Screenreader das Formular absuchen, um zu erfahren, was
+               los ist (WCAG 3.3.1). Leer und `hidden`, bis es etwas zu
+               melden gibt. -->
+          <div class="anfrage__sammel" id="anfrage-sammel" role="alert" tabindex="-1" hidden></div>
+
+          <div class="anfrage__reihe">
+            <p class="feld">
+              <label class="feld__wort" for="vorname">Vorname</label>
+              <input class="feld__eingabe" id="vorname" name="vorname" type="text"
+                     autocomplete="given-name" placeholder="Max">
+            </p>
+            <p class="feld">
+              <label class="feld__wort" for="nachname">Nachname</label>
+              <input class="feld__eingabe" id="nachname" name="nachname" type="text"
+                     autocomplete="family-name" placeholder="Mustermann">
+            </p>
+          </div>
+
+          <p class="feld">
+            <label class="feld__wort" for="epost">E-Mail <span class="feld__muss">Pflichtfeld</span></label>
+            <input class="feld__eingabe" id="epost" name="epost" type="email"
+                   autocomplete="email" placeholder="max@muster.de"
+                   aria-describedby="epost-fehler" required>
+            <span class="feld__fehler" id="epost-fehler"></span>
+          </p>
+
+          <p class="feld">
+            <label class="feld__wort" for="firma">Unternehmen</label>
+            <input class="feld__eingabe" id="firma" name="firma" type="text"
+                   autocomplete="organization" placeholder="Muster GmbH">
+          </p>
+
+          <p class="feld">
+            <label class="feld__wort" for="thema">Ich interessiere mich f&uuml;r</label>
+            <select class="feld__eingabe feld__wahl" id="thema" name="thema">
+              <option value="">Bitte w&auml;hlen</option>
+              <option>Webdesign</option>
+              <option>Barrierefreiheit &ndash; Detail-Check</option>
+              <option>Barrierefreiheit &ndash; Umsetzung</option>
+              <option>Social Media</option>
+              <option>Texte und Bilder</option>
+              <option>SEO</option>
+              <option>App-Entwicklung</option>
+              <option>KI &amp; Automatisierung</option>
+              <option>Etwas anderes</option>
+            </select>
+          </p>
+
+          <p class="feld">
+            <label class="feld__wort" for="nachricht">Ihre Nachricht <span class="feld__muss">Pflichtfeld</span></label>
+            <textarea class="feld__eingabe feld__flaeche" id="nachricht" name="nachricht" rows="6"
+                      placeholder="Beschreiben Sie kurz Ihr Vorhaben oder Ihre Frage."
+                      aria-describedby="nachricht-fehler" required></textarea>
+            <span class="feld__fehler" id="nachricht-fehler"></span>
+          </p>
+
+          <p class="feld feld--haken">
+            <input class="feld__haken" id="einwilligung" name="einwilligung" type="checkbox"
+                   aria-describedby="einwilligung-fehler" required>
+            <label for="einwilligung">Ich habe die <a href="../datenschutz.html">Datenschutzerkl&auml;rung</a>
+              gelesen und bin damit einverstanden, dass meine Angaben zur Beantwortung
+              meiner Anfrage verarbeitet werden. <span class="feld__muss">Pflichtfeld</span></label>
+            <span class="feld__fehler" id="einwilligung-fehler"></span>
+          </p>
+
+          <button class="knopf knopf--voll" id="sendeknopf" type="submit">Anfrage senden</button>
+          <p class="anfrage__stand" id="anfrage-stand" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -159,7 +263,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
       <div class="kopfzeile kopfzeile--breit">
         <div>
           <span class="augenbraue">Was dann passiert</span>
-          <h2 id="t-k-was">Kein Formulartrichter, kein Verkaufsgespr&auml;ch</h2>
+          <h2 id="t-k-was">Kein Trichter, kein Verkaufsgespr&auml;ch</h2>
         </div>
         <p>Wir sehen uns Ihre Seite an und sagen offen, was zu erwarten ist. Das kostet nichts und verpflichtet zu nichts.</p>
       </div>
@@ -248,6 +352,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 </footer>
 
 <script src="../js/navigation.js" defer></script>
+<script src="../js/formular.js" defer></script>
 <script src="../js/statistik.js" defer></script>
 </body>
 </html>

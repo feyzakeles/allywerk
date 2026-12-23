@@ -1934,6 +1934,104 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 /* -------------------------------------------------------- Expertise */
 /* Acht Kacheln in vier Spalten, Layout nach der Vorlage. Darüber eine
    zweispaltige Überschriftzeile: Titel links, Einordnung rechts. */
+/* ------------------------------------------- Anfrageformular /kontakt/
+   Links die Wege, rechts die Felder, nach einer Vorlage vom
+   23.12.2026. Im Markup stehen die Wege zuerst; erst ab 56rem schiebt
+   das Raster sie nach links. */
+.kontaktpaar{display:grid;gap:clamp(2rem,4vw,3rem);margin-top:clamp(1rem,2vw,1.5rem)}
+@media (min-width:56rem){
+  .kontaktpaar{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    gap:clamp(2.5rem,6vw,5rem);align-items:start}
+  .kontaktpaar__wege{position:sticky;top:6rem}
+}
+.wege__titel{font-size:clamp(1.3rem,2.6vw,1.7rem);margin:0 0 1.4rem;letter-spacing:-.02em}
+.wege{list-style:none;margin:0;padding:0;display:grid;gap:1.3rem}
+.weg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;align-items:start}
+.weg__zeichen{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;
+  display:grid;place-items:center;background:var(--mint);color:var(--teal)}
+.weg__zeichen svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.weg__wort{display:block;min-width:0}
+.weg__wort strong{display:block;font-size:.95rem;margin-bottom:.15rem}
+.weg__wort a,.weg__wort span{color:var(--ink-soft);font-size:.96rem;line-height:1.5;
+  word-break:break-word}
+.weg__wort a{display:inline-block;padding-block:.15rem}
+
+/* Die Felder. Rahmen und Flaeche wie beim Kurzcheck-Feld, damit die
+   Seite eine Handschrift hat. */
+.anfrage{display:grid;gap:1.15rem;background:var(--karte);
+  border:1px solid var(--rahmen);border-radius:var(--radius);
+  padding:clamp(1.2rem,3vw,1.8rem);box-shadow:var(--schatten)}
+.anfrage__reihe{display:grid;gap:1.15rem}
+@media (min-width:34rem){.anfrage__reihe{grid-template-columns:1fr 1fr}}
+.feld{margin:0;display:grid;gap:.4rem}
+.feld__wort{font-weight:700;font-size:.95rem}
+/* Pflicht steht als Wort da, nicht als Sternchen: Ein Zeichen, dessen
+   Bedeutung anderswo erklaert wird, hilft niemandem beim Ausfuellen. */
+.feld__muss{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);margin-left:.5rem;font-weight:500}
+.feld__eingabe{
+  width:100%;box-sizing:border-box;
+  font:400 1rem var(--schrift);color:var(--ink);background:var(--grund);
+  border:1px solid var(--rahmen-stark);border-radius:var(--radius-klein);
+  padding:.8rem .9rem;min-height:3rem;
+}
+.feld__eingabe:focus-visible{border-color:var(--teal)}
+/* Wie beim Kurzcheck-Feld: Auf --karte kommt --rahmen-stark im dunklen
+   Thema nur auf 2,96:1, 1.4.11 will 3:1 fuer die Grenze eines
+   Bedienelements. Der helle Wert derselben Variable schafft 3,43:1. */
+:root[data-theme="dark"] .feld__eingabe{border-color:#786c93}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .feld__eingabe{border-color:#786c93}
+}
+.feld__flaeche{min-height:9rem;resize:vertical;line-height:1.6}
+.feld__wahl{appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),
+                   linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 1.25rem) 1.35rem,calc(100% - .95rem) 1.35rem;
+  background-size:.35rem .35rem,.35rem .35rem;background-repeat:no-repeat;
+  padding-right:2.6rem}
+.feld--haken{grid-template-columns:auto minmax(0,1fr);align-items:start;
+  gap:.2rem .7rem;margin-top:.3rem}
+/* 1,5rem = 24px: das Mindestmass aus 2.5.8. Die Beschriftung schaltet
+   mit, das Ziel ist also groesser - aber das Kaestchen allein soll es
+   schon erfuellen. */
+.feld__haken{width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--teal);flex:none}
+.feld--haken label{font-size:.93rem;line-height:1.55;color:var(--ink-soft)}
+.feld--haken label a{color:var(--ink)}
+.feld--haken .feld__fehler{grid-column:2}
+/* Nicht nur rot: Die Meldung steht im Klartext unter dem Feld, und der
+   Rahmen traegt mit (WCAG 1.4.1). */
+.feld__fehler{font-size:.88rem;color:#9a2b16;line-height:1.45}
+.feld__fehler:empty{display:none}
+.feld--falsch .feld__eingabe{border-color:#9a2b16;border-width:2px}
+:root[data-theme="dark"] .feld__fehler{color:#ff9b82}
+:root[data-theme="dark"] .feld--falsch .feld__eingabe{border-color:#ff9b82}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .feld__fehler{color:#ff9b82}
+  :root:not([data-theme="light"]) .feld--falsch .feld__eingabe{border-color:#ff9b82}
+}
+.anfrage .knopf{justify-self:start;margin-top:.3rem}
+.anfrage__sammel{background:var(--lila);border-left:4px solid #9a2b16;
+  border-radius:0 var(--radius-klein) var(--radius-klein) 0;padding:.9rem 1.1rem}
+.anfrage__sammel:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.anfrage__sammel-titel{margin:0 0 .5rem;font-weight:700;font-size:.95rem}
+.anfrage__sammel ul{margin:0;padding-left:1.1rem;display:grid;gap:.3rem}
+.anfrage__sammel li{font-size:.9rem;line-height:1.45}
+.anfrage__sammel a{color:var(--ink)}
+:root[data-theme="dark"] .anfrage__sammel{border-left-color:#ff9b82}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .anfrage__sammel{border-left-color:#ff9b82}
+}
+.anfrage__stand{margin:0;font-size:.95rem;color:var(--ink-soft);min-height:1.4rem}
+.anfrage__stand:empty{min-height:0}
+.anfrage__stand--fehler{color:var(--ink);background:var(--lila);
+  border-left:4px solid #9a2b16;padding:.8rem 1rem;
+  border-radius:0 var(--radius-klein) var(--radius-klein) 0}
+.anfrage__stand--gut{color:var(--ink);background:var(--mint);
+  border-left:4px solid var(--teal);padding:.8rem 1rem;
+  border-radius:0 var(--radius-klein) var(--radius-klein) 0}
+
 /* Mittig: die Kopfzeile der FAQ auf den Leistungsseiten. Nur der Kopf
    wird zentriert, die Fragen darunter bleiben linksbuendig - eine
    zentrierte Frage ist jedes Mal woanders, und das Auge sucht bei jeder
