@@ -2370,13 +2370,21 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .dienstkopf .brotkrumen{margin-bottom:1.6rem}
 .dienstkopf__titel{
   margin:.35rem 0 0;
-  font-size:clamp(2.5rem,6.4vw,4.6rem);line-height:1;letter-spacing:-.032em;
+  /* Gross wie im Referenzbild vom 23.12.2026. Die laengste Ueberschrift
+     ist "KI & Automatisierung" mit 20 Zeichen - bei 5,6rem passt sie
+     bei 1440px in eine Zeile, nachgemessen. hyphens und
+     overflow-wrap bleiben als Netz fuer schmale Fenster. */
+  font-size:clamp(2.6rem,7.4vw,5.6rem);line-height:.98;letter-spacing:-.034em;
   hyphens:auto;overflow-wrap:break-word;
 }
 .dienstkopf__lead{
-  margin:1.25rem 0 0;max-width:44ch;
+  /* Seit dem 23.12.2026 steht hier auch, was die Leistung ist - drei
+     Schritte in einem Satz statt als eigener Block. 52ch statt 44,
+     sonst wird daraus eine schmale Saeule. */
+  margin:1.25rem 0 0;max-width:52ch;
   font-size:clamp(1.08rem,1.6vw,1.35rem);line-height:1.5;color:var(--ink-soft);
 }
+.dienstkopf__lead strong{color:var(--ink);font-weight:700}
 .dienstkopf .knopfzeile{margin-top:2.1rem}
 
 /* ---- 2. Die Karten ----------------------------------------------
@@ -2434,6 +2442,14 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   position:relative;z-index:1;
 }
 .abschnitt--tint .halt__zahl{background:var(--lila)}
+/* Auf --lila kommt --rahmen-stark im dunklen Thema nur auf 2,87:1;
+   1.4.11 will 3:1. Derselbe Fall wie beim Rand der Marke im Kurzcheck:
+   der helle Wert derselben Variable schafft 4,27:1 und bringt keine
+   neue Farbe ins Spiel. */
+:root[data-theme="dark"] .abschnitt--tint .halt__zahl{border-color:#8d82a3}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .abschnitt--tint .halt__zahl{border-color:#8d82a3}
+}
 .halt__titel{margin:0;align-self:center;font-size:1.08rem;letter-spacing:-.01em}
 .halt__text{margin:0;color:var(--ink-soft);line-height:1.6;font-size:.95rem}
 

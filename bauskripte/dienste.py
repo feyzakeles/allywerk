@@ -128,12 +128,22 @@ WEBDESIGN = [
 # danach kommt. Dieselbe Reihenfolge, in der ein Auftrag entsteht.
 BARRIERE_EINLEITUNG = (
   'Barrierefreiheit ist keine Zeile Code, die man zukauft. Sie entsteht aus Pr&uuml;fen, '
-  'Beheben und Nachpr&uuml;fen &ndash; in dieser Reihenfolge. Hier steht, wie wir das machen: '
-  'vom kostenlosen Kurzcheck in Sekunden &uuml;ber die Pr&uuml;fung nach WCAG 2.2 AA bis zur '
-  'Umsetzung in Ihrem System.')
+  'Beheben und Nachpr&uuml;fen &ndash; in dieser Reihenfolge. Daf&uuml;r gibt es hier drei '
+  'Schritte: den <strong>Kurzcheck</strong>, der in Sekunden acht Kernpunkte ansieht und '
+  'nichts kostet; den <strong>Detail-Check</strong> mit 45 Pr&uuml;fpunkten nach WCAG 2.2 AA '
+  'an bis zu sechs Seiten, gemessen und von Hand, mit Bericht als PDF; und die '
+  '<strong>Umsetzung</strong>, die die Befunde in Ihrem System behebt und am Ende '
+  'nachpr&uuml;ft.')
 
 BARRIERE = [
- ('barrierefreiheit', 'Die Pr&uuml;fung',
+ ('kurzcheck', 'Kurzcheck',
+  'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden, kostenlos und ohne Anmeldung. Der schnellste Weg herauszufinden, ob sich mehr lohnt.',
+  [('Was gepr&uuml;ft wird', 'Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.'),
+   ('Was Sie bekommen', 'Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.'),
+   ('Was er nicht ist', 'Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.')],
+  None),
+
+ ('barrierefreiheit', 'Der Detail-Check',
   '45 Pr&uuml;fpunkte nach WCAG 2.2 AA an bis zu sechs Seiten. Automatisch da, wo Maschinen zuverl&auml;ssig messen &ndash; von Hand da, wo nur ein Mensch merkt, dass etwas nicht funktioniert.',
   [('Von Hand', 'Bedienung nur mit der Tastatur, Reihenfolge des Fokus, Screenreader, Formulare und Fehlermeldungen, Bedienung auf dem Handy und mit dem Finger.'),
    ('Gemessen', 'Kontraste, &Uuml;berschriftenstruktur, Alternativtexte, Beschriftungen, Sprachauszeichnung, Ladezeit.'),
@@ -141,13 +151,6 @@ BARRIERE = [
    ('Was Sie bekommen', 'Einen Bericht als PDF. Jeder Befund mit Priorit&auml;t, Screenshot und einem konkreten Vorschlag &ndash; keine kryptische Technikliste, sondern etwas, das ein Team abarbeiten kann.'),
    ('Automatik allein reicht nicht', 'Es gibt Anbieter, die eine Zeile Code verkaufen und versprechen, eine Website sei damit barrierefrei. Ein Programm kann messen, ob ein Kontrast 4,5:1 erreicht. Es kann nicht beurteilen, ob ein Alternativtext das Bild beschreibt.')],
   ('../kontakt/', 'Pr&uuml;fung anfragen')),
-
- ('kurzcheck', 'Kurzcheck',
-  'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden, kostenlos und ohne Anmeldung. Der schnellste Weg herauszufinden, ob sich mehr lohnt.',
-  [('Was gepr&uuml;ft wird', 'Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.'),
-   ('Was Sie bekommen', 'Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.'),
-   ('Was er nicht ist', 'Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.')],
-  None),
 
  ('umsetzung', 'Umsetzung',
   'Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach.',
@@ -359,7 +362,7 @@ WD_BAUSTEINE = {
           <div class="pruefpaar">
             <div class="pruefpaar__wort">
               <span class="augenbraue">Was wir ansehen</span>
-              <h2 id="t2-barrierefreiheit">Die Pr&uuml;fung</h2>
+              <h2 id="t2-barrierefreiheit">Der Detail-Check</h2>
               <p class="pruefpaar__vor">45 Pr&uuml;fpunkte nach WCAG 2.2 AA an bis zu sechs Seiten. Automatisch da, wo Maschinen zuverl&auml;ssig messen &ndash; von Hand da, wo nur ein Mensch merkt, dass etwas nicht funktioniert.</p>
     <div class="fenster" role="img" aria-label="Auszug aus einem Pr&uuml;fbericht, Seite 3 von 6: Fokus auf allen Links sichtbar, erf&uuml;llt nach Kriterium 2.4.7. Eine &Uuml;berschriftenstufe &uuml;bersprungen, nicht erf&uuml;llt nach 1.3.1. Formular meldet Fehler im Klartext, erf&uuml;llt nach 3.3.1. Kontrast des Nebentexts 3,8 zu 1, nicht erf&uuml;llt, n&ouml;tig sind 4,5 zu 1. Bedienung mit der Tastatur von Hand gepr&uuml;ft und erf&uuml;llt.">
       <div class="fenster__leiste" aria-hidden="true">
