@@ -49,13 +49,12 @@ def kopf_ersetzen(s, pre):
         s = s[:m.end()] + THEMA + s[m.end():]
     return s
 
-# Die beiden schwebenden Knoepfe unten rechts: "Nach oben" und darunter
-# LinkedIn. Sie gehoeren zusammen und kommen zusammen - js/navigation.js
-# setzt nach-oben--da, und das Stylesheet blendet ueber den
-# Geschwisterwaehler auch LinkedIn ein. Kein Skript musste dafuer
-# angefasst werden.
-#
-# Vor dem 22.12.2026 stand LinkedIn in der untersten Zeile des Fusses.
+# Der Nach-oben-Knopf, schwebend unten rechts. Er stand am 22.12.2026
+# kurz zusammen mit LinkedIn in einer Gruppe; LinkedIn gehoert aber in
+# die unterste Zeile des Fusses, gleich neben ihn - so wie im
+# Referenzbild (agentur-pacemaker.de). Die Gruppe bleibt trotzdem: Sie
+# traegt die Lage, und ein zweiter Knopf koennte spaeter dazukommen,
+# ohne dass wieder alles umgebaut werden muss.
 OBEN = """  <div class="schwebe">
     <div class="nach-oben">
       <a href="#seitenanfang">
@@ -63,10 +62,6 @@ OBEN = """  <div class="schwebe">
         <span>Nach oben</span>
       </a>
     </div>
-    <a class="schwebe__linked" href="https://www.linkedin.com/company/allywerk">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
-      <span>LinkedIn</span>
-    </a>
   </div>"""
 
 # Die Kontakttafel "Reden wir ueber Ihre Website" stand bis zum
@@ -149,6 +144,12 @@ def fuss(pre):
       <p class="fuss__hinweis">
         &copy; 2026 Allywerk <span aria-hidden="true">&middot;</span> K&ouml;ln
         <span aria-hidden="true">&middot;</span> Keine Rechts- oder Steuerberatung.
+      </p>
+      <p class="fuss__anderswo">
+        <a href="https://www.linkedin.com/company/allywerk">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 10v7.6M6.3 6.6v.1M10.5 17.6V10M10.5 13.4c0-2.1 1.2-3.3 2.8-3.3s2.8 1.2 2.8 3.3v4.2"/></svg>
+          <span>LinkedIn</span>
+        </a>
       </p>
     </div>
   </div>

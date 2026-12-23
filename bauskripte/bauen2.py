@@ -31,16 +31,17 @@ def nachruesten(s):
     if 'id="seitenanfang"' not in s:
         s = s.replace('<header class="kopf">',
                       '<div id="seitenanfang" tabindex="-1"></div>\n\n<header class="kopf">', 1)
-    # Seit dem 22.12.2026 stecken die beiden Knoepfe in einer
-    # gemeinsamen .schwebe. Wo noch die alte, nackte .nach-oben steht,
-    # wird sie ersetzt - sonst haetten die nicht neu gebauten Seiten
-    # weiter nur den einen Knopf.
-    if 'class="schwebe"' not in s:
-        alt = re.search(r'  <div class="nach-oben">.*?\n  </div>', s, re.S)
-        if alt:
-            s = s.replace(alt.group(0), OBEN, 1)
-        else:
-            s = s.replace('\n</main>', '\n\n' + OBEN + '\n\n</main>', 1)
+    # Der schwebende Knopf wird immer ersetzt, nicht nur ergaenzt.
+    # Am 22.12.2026 steckte dort kurz auch LinkedIn; die fuenf nicht
+    # neu gebauten Seiten (index, /ueber/, /kontakt/ und die beiden
+    # Rechtsseiten) behielten ihn deshalb, waehrend die zehn erzeugten
+    # schon den neuen hatten. Ein Ergaenzen-wenn-fehlt faellt genau
+    # dann auf die Nase, wenn sich der Block aendert.
+    alt = re.search(r'  <div class="(?:schwebe|nach-oben)">.*?\n  </div>', s, re.S)
+    if alt:
+        s = s.replace(alt.group(0), OBEN, 1)
+    else:
+        s = s.replace('\n</main>', '\n\n' + OBEN + '\n\n</main>', 1)
     return s
 
 

@@ -1433,10 +1433,15 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   color:var(--ink-soft);
 }
 
-/* LinkedIn in der untersten Zeile, rechts neben dem Jahr. Das Zeichen
-   traegt keine eigene Bedeutung - der Text daneben sagt dasselbe -,
-   deshalb aria-hidden. Polster oben und unten, damit das Ziel ueber
-   24 px kommt (2.5.8). */
+/* LinkedIn in der untersten Zeile, rechts neben dem Jahr und gleich
+   neben dem schwebenden Nach-oben-Knopf - so wie im Referenzbild
+   (agentur-pacemaker.de), das Feyza am 23.12.2026 mitgebracht hat.
+   Zwischendurch war es selbst ein schwebender Knopf; das war nicht
+   gemeint.
+
+   Das Zeichen traegt keine eigene Bedeutung - der Text daneben sagt
+   dasselbe -, deshalb aria-hidden. Polster oben und unten, damit das
+   Ziel ueber 24 px kommt (2.5.8). */
 .fuss__anderswo{margin:0;font-size:.88rem}
 .fuss__anderswo a{
   display:inline-flex;align-items:center;gap:.45rem;
@@ -1541,10 +1546,9 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    waere ein Knopf nach oben sinnlos. visibility statt nur opacity:
    unsichtbar gehoert er auch nicht in den Tabulatorlauf.
    js/navigation.js setzt dafuer `nach-oben--da`. */
-/* Die beiden schwebenden Knoepfe unten rechts, "Nach oben" und darunter
-   LinkedIn. Die Lage sitzt an der Gruppe, nicht mehr am einzelnen
-   Knopf; die Gruppe ist unten verankert, deshalb springt nichts, wenn
-   "Nach oben" kommt und geht. */
+/* Der schwebende Nach-oben-Knopf. Die Lage sitzt an der Gruppe, nicht
+   am Knopf selbst - so kann spaeter ein zweiter dazukommen, ohne dass
+   wieder alles umgebaut werden muss. */
 .schwebe{
   position:fixed;right:clamp(1rem,4vw,2rem);bottom:1.5rem;z-index:30;
   display:flex;flex-direction:column;align-items:flex-end;gap:.55rem;
@@ -1571,31 +1575,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .nach-oben svg{width:.95rem;height:.95rem;stroke:currentColor;fill:none;
   stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* LinkedIn kommt und geht mit "Nach oben". Der Geschwisterwaehler
-   genuegt dafuer - js/navigation.js setzt nach-oben--da, und hier
-   haengt der zweite Knopf daran. Kein Skript musste angefasst werden,
-   und ohne JavaScript steht keiner der beiden im Weg. */
-.schwebe__linked{
-  display:inline-flex;align-items:center;gap:.5rem;
-  font:700 .88rem/1 var(--schrift);text-decoration:none;
-  background:var(--karte);color:var(--ink);
-  border:1px solid var(--rahmen-stark);border-radius:999px;
-  padding:.7rem 1.1rem;box-shadow:var(--schatten-hoch);
-  opacity:0;visibility:hidden;
-  transition:opacity .22s ease,visibility 0s linear .22s,
-             transform .15s ease,background-color .15s ease;
-}
-.nach-oben--da ~ .schwebe__linked{
-  opacity:1;visibility:visible;
-  transition:opacity .22s ease,visibility 0s,
-             transform .15s ease,background-color .15s ease;
-}
-.schwebe__linked:hover{background:var(--lila);transform:translateY(-2px)}
-.schwebe__linked svg{width:1.05rem;height:1.05rem;stroke:currentColor;fill:none;
-  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:30rem){
-  .schwebe__linked span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .schwebe__linked{padding:.7rem}
   .nach-oben a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .nach-oben a{width:3rem;height:3rem;padding:0;border-radius:50%;justify-content:center}
   .nach-oben svg{width:1.15rem;height:1.15rem}

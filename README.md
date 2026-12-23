@@ -1044,9 +1044,25 @@ Punkt samt Abstand stehen. Dass er trotz `display:inline-block`
 versteckt bleibt, liegt an `[hidden]{display:none!important}` weiter
 oben im Stylesheet; ohne jene Regel wäre er ab sofort immer sichtbar.
 
-**LinkedIn steht jetzt unten rechts** (`.fuss__anderswo`), neben dem
-Jahr, als Zeichen mit Text daneben – das Zeichen trägt `aria-hidden`,
-weil der Text dasselbe sagt. Kontrast 5,79:1 hell und 8,14:1 dunkel.
+**LinkedIn steht unten rechts** (`.fuss__anderswo`), neben dem Jahr
+und gleich neben dem schwebenden Nach-oben-Knopf – so wie im
+Referenzbild (`agentur-pacemaker.de`), das Feyza am 23.12.2026
+mitgebracht hat. Als Zeichen mit Text daneben; das Zeichen trägt
+`aria-hidden`, weil der Text dasselbe sagt. Kontrast 5,79:1 hell und
+8,14:1 dunkel.
+
+Am 22.12.2026 war es dazwischen ein eigener schwebender Knopf unter
+„Nach oben". Das war nicht gemeint.
+
+**Der schwebende Block wird immer ersetzt, nicht nur ergänzt.** Beim
+Zurückbauen behielten fünf Seiten – `index.html`, `/ueber/`,
+`/kontakt/` und die beiden Rechtsseiten – den alten Knopf samt
+LinkedIn, während die zehn erzeugten schon den neuen hatten:
+`bauen2.py` fügte ihn nur ein, *wenn er fehlte*. Ein
+Ergänzen-wenn-fehlt fällt genau dann auf die Nase, wenn sich der Block
+ändert. Jetzt ersetzt der Ausdruck ihn bei jedem Lauf; zweimal
+hintereinander gebaut und nachgezählt: 15 Seiten, je ein Block, keine
+Reste.
 
 **Der Nach-oben-Knopf lag darüber.** Er steht `position:fixed` unten
 rechts im Fenster; unterhalb von rund 1304 px reicht er in die Bahn
