@@ -44,7 +44,7 @@ FRAGEN = [
  ('Wie lange dauert das?',
   '<p>Das h&auml;ngt davon ab, was es ist. Eine Pr&uuml;fung dauert von der Anfrage bis '
   'zur Nachpr&uuml;fung in der Regel <strong>zwei bis drei Wochen</strong>; eine neue '
-  'Website oder ein Erscheinungsbild l&auml;nger. Wir sagen Ihnen die Spanne im Angebot, '
+  'Website je nach Umfang l&auml;nger. Wir sagen Ihnen die Spanne im Angebot, '
   'nicht erst hinterher.</p>'
   '<p>Das Ergebnis des Kurzchecks steht in Sekunden auf dem Bildschirm.</p>'),
 
@@ -75,6 +75,10 @@ FRAGEN = [
  ('Was bekommen wir bei euch <em>nicht</em>?',
   '<p>Google-Anzeigen und Overlay-Kn&ouml;pfe, die Barrierefreiheit nur '
   'behaupten. Auch keine Versprechen auf Platz eins bei Google und keine gekauften Verlinkungen.</p>'
+  '<p>Und <strong>kein Logo und kein Erscheinungsbild von Grund auf</strong>. Wir gestalten '
+  'Websites, keine Marken. Haben Sie schon eine, arbeiten wir mit Ihren Farben, Ihren Bildern '
+  'und Ihrer Sprache; haben Sie noch keine, legen wir Farben und Schrift f&uuml;r die Website '
+  'gemeinsam fest &ndash; auf Kontrast gepr&uuml;ft, bevor sie irgendwo landen.</p>'
   '<p>Wir entwerfen, bauen und betreuen &ndash; von Leuten, die den Code selbst '
   'schreiben. Was wir nicht k&ouml;nnen, sagen wir, statt es zu verkaufen.</p>'),
 

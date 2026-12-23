@@ -65,7 +65,7 @@ HERO = '''<section class="hero">
             <span class="hero__zeile"><span>Werbung, die ankommt.</span></span>
             <span class="hero__zeile hero__zeile--soft"><span>Bei allen.</span></span>
           </h1>
-          <p class="hero__unter">Werbeagentur aus K&ouml;ln. Marke, Website und Inhalte
+          <p class="hero__unter">Werbeagentur aus K&ouml;ln. Websites, Inhalte und Social&nbsp;Media
              &ndash; barrierefrei von der ersten Zeile an.</p>
           <div class="hero__knoepfe">
             <a class="knopf knopf--voll" href="kontakt/">Jetzt starten <span aria-hidden="true">&rarr;</span></a>

@@ -101,7 +101,7 @@ def fuss(pre):
           <strong>Allywerk</strong>
         </a>
         <p class="fuss__claim">
-          Werbeagentur aus K&ouml;ln. Marke, Website und Inhalte &ndash; barrierefrei gebaut
+          Werbeagentur aus K&ouml;ln. Websites, Inhalte und Social Media &ndash; barrierefrei gebaut
           und gepr&uuml;ft nach WCAG 2.2 AA.
         </p>
       </div>
