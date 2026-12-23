@@ -450,14 +450,19 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
             '      </div>' % (anker, titel, einleitung))
     rumpf = WD_BAUSTEINE.get(
         anker, '      <ul class="grenzen">\n%s\n      </ul>' % lis)
+    # Der Kurzcheck bringt seine eigene Ueberschrift mit, weil sie neben
+    # dem Formular steht und nicht darueber. Zwei h2 mit derselben
+    # Kennung waeren ein doppeltes id-Attribut - und aria-labelledby
+    # zeigte auf die falsche.
+    if 'id="t2-%s"' % anker in rumpf:
+        kopf = None
     return (
         '  <section class="abschnitt%s" id="%s" aria-labelledby="t2-%s">\n'
         '    <div class="bahn">\n'
-        '%s\n'
-        '%s%s\n'
+        '%s%s%s\n'
         '    </div>\n'
         '  </section>' % (' abschnitt--tint' if i % 2 else '', anker, anker,
-                          kopf, rumpf, cta))
+                          kopf + '\n' if kopf else '', rumpf, cta))
 
 
 def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,

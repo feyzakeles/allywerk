@@ -1703,9 +1703,43 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   padding:.8rem .9rem;min-height:3rem;
 }
 .pruefform__feld:focus-visible{border-color:var(--teal)}
+/* Der Rahmen des Felds steht auf --karte, nicht auf --grund. Dort kommt
+   --rahmen-stark im dunklen Thema nur auf 2,96:1 - 1.4.11 will 3:1 fuer
+   die Grenze eines Bedienelements. Gemessen, knapp daneben, hier
+   angehoben: 3,42:1. */
+:root[data-theme="dark"] .pruefform__feld{border-color:#786c93}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .pruefform__feld{border-color:#786c93}
+}
 .pruefform__hinweis{font-size:.85rem;color:var(--ink-soft);margin:.5rem 0 0}
 .pruefform__hinweis code{font-family:var(--mono);font-size:.9em}
 .pruefform .knopf{justify-self:start}
+
+/* Zweispalter nach der Vorlage: links das Feld, rechts der Text.
+   Im Markup steht der Text zuerst - auf dem Handy liegt er dann oben,
+   und das Raster schiebt ihn ab 56rem nach rechts. Fokusreihenfolge
+   aendert sich dadurch nicht: bedienbar ist nur, was links steht. */
+.paar{display:grid;gap:clamp(1.5rem,4vw,2.5rem);margin-bottom:clamp(2rem,4vw,3rem)}
+@media (min-width:56rem){
+  .paar{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+    gap:clamp(2rem,5vw,4rem);align-items:start}
+  .paar__tat{grid-column:1;grid-row:1}
+  .paar__wort{grid-column:2;grid-row:1}
+}
+.paar__wort h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;
+  letter-spacing:-.025em;margin:0 0 1.1rem}
+/* Die zweite Zeile im Akzent, wie im Hero. --teal traegt 5,1:1 im
+   hellen und 10,0:1 im dunklen Thema - gemessen, steht oben bei der
+   Variable. */
+.paar__hell{color:var(--teal);display:block}
+.paar__vor{color:var(--ink-soft);font-size:1.12rem;line-height:1.6;margin:0 0 1.4rem}
+.paar__tat .pruefform{max-width:none;margin-bottom:1rem}
+.paar__tat .pruefstand{margin-bottom:0}
+/* Auf breiten Schirmen bleibt das Feld stehen, waehrend die drei
+   Stichpunkte rechts weiterlaufen. Nur dort, wo genug Hoehe da ist. */
+@media (min-width:64rem){
+  .paar__tat{position:sticky;top:6rem}
+}
 
 .pruefstand{min-height:1.5rem;font-size:.95rem;color:var(--ink-soft);margin:0 0 1.5rem}
 /* Nicht nur rot: das Wort „Fehler“ steht im Text, und der Rahmen trägt mit. */

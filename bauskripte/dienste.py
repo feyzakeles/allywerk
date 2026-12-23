@@ -164,23 +164,36 @@ BARRIERE = [
 # Die drei Stichpunkte oben erklären, was es tut, der Block hier tut es.
 # Die Kennungen sind dieselben wie vorher unter /check/, weil
 # js/kurzcheck.js sie beim Namen sucht.
-WD_BAUSTEINE_KURZCHECK = '''      <ul class="grenzen">
-        <li><strong>Was gepr&uuml;ft wird</strong> Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.</li>
-        <li><strong>Was Sie bekommen</strong> Eine Ampel auf der Seite, die Fehler im Klartext und ein PDF zum Mitnehmen.</li>
-        <li><strong>Was er nicht ist</strong> Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.</li>
-      </ul>
-
-      <form class="pruefform" id="pruefform" novalidate>
-        <div class="pruefform__zeile">
-          <label class="pruefform__label" for="adresse">Adresse Ihrer Website</label>
-          <input class="pruefform__feld" id="adresse" name="adresse" type="url" inputmode="url"
-                 placeholder="beispiel.de" autocomplete="url" aria-describedby="adresse-hinweis">
-          <p class="pruefform__hinweis" id="adresse-hinweis">Gepr&uuml;ft wird nur die Startseite. Ohne <code>https://</code> geht auch.</p>
+WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Markup steht der Text
+           zuerst: Auf dem Handy liegt er dann oben, und wer mit der
+           Tastatur kommt, hat gelesen, was passiert, bevor er im Feld
+           landet. Die Spalten tauscht erst das Raster ab 56rem. -->
+      <div class="paar">
+        <div class="paar__wort">
+          <span class="augenbraue">Kostenlos &middot; ohne Anmeldung</span>
+          <h2 id="t2-kurzcheck">Kurzcheck <span class="paar__hell">in 1,7 Sekunden.</span></h2>
+          <p class="paar__vor">Acht Kernpunkte an Ihrer Startseite. Der schnellste Weg herauszufinden, ob sich eine Pr&uuml;fung lohnt.</p>
+          <ul class="grenzen">
+            <li><strong>Was gepr&uuml;ft wird</strong> Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Formularfelder, Impressum und Datenschutzerkl&auml;rung.</li>
+            <li><strong>Was Sie bekommen</strong> Eine Auswertung in Zahlen, die Fehler im Klartext und ein PDF zum Mitnehmen.</li>
+            <li><strong>Was er nicht ist</strong> Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.</li>
+          </ul>
         </div>
-        <button class="knopf knopf--voll" id="losknopf" type="submit">Kostenlos pr&uuml;fen</button>
-      </form>
 
-      <p class="pruefstand" id="pruefstand" role="status" aria-live="polite"></p>
+        <div class="paar__tat">
+          <form class="pruefform" id="pruefform" novalidate>
+            <div class="pruefform__zeile">
+              <label class="pruefform__label" for="adresse">Adresse Ihrer Website</label>
+              <input class="pruefform__feld" id="adresse" name="adresse" type="url" inputmode="url"
+                     placeholder="beispiel.de" autocomplete="url" aria-describedby="adresse-hinweis">
+              <p class="pruefform__hinweis" id="adresse-hinweis">Gepr&uuml;ft wird nur die Startseite. Ohne <code>https://</code> geht auch.</p>
+            </div>
+            <button class="knopf knopf--voll" id="losknopf" type="submit">Kostenlos pr&uuml;fen</button>
+          </form>
+
+          <p class="pruefstand" id="pruefstand" role="status" aria-live="polite"></p>
+        </div>
+      </div>
 
       <section class="ergebnis" id="ergebnis" hidden aria-labelledby="ergebnis-titel">
         <div class="ergebnis__kopf">
