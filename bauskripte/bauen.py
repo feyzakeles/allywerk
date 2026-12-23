@@ -466,12 +466,18 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
 
 
 def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,
-                knopf=None, skripte=()):
+                knopf=None, skripte=(), mit_prozess=True):
     """Derselbe Aufbau wie bei den acht einfachen Seiten: Kopf, dann der
-       eigene Inhalt, dann Prozess und Fragen."""
+       eigene Inhalt, dann Prozess und Fragen.
+
+       mit_prozess=False fuer /barrierefreiheit/: Die Seite erklaert
+       ihren Ablauf schon im Kopf - Kurzcheck, Detail-Check, Umsetzung -
+       und hat mit dem Bogen bereits eine klebende Buehne. Eine zweite
+       mit fuenf Halten machte aus der Seite einen Gang."""
     teile = [dienstkopf(augenbraue, h1, seiten_ein, knopf, ordner=ordner)]
     teile += [lang_abschnitt(i, *a) for i, a in enumerate(tabelle)]
-    teile.append(prozess(ordner))
+    if mit_prozess:
+        teile.append(prozess(ordner))
     f = seitenfragen(ordner)
     if f:
         teile.append(f)
@@ -486,4 +492,5 @@ lange_seite('webdesign', 'Webdesign', 'Web &amp; App', WEBDESIGN_EINLEITUNG,
 # als einzige js/kurzcheck.js.
 lange_seite('barrierefreiheit', 'Barrierefreiheit', 'Pr&uuml;fen und beheben',
             BARRIERE_EINLEITUNG, BARRIERE, 'Barrierefreiheit – Allywerk, Köln',
-            knopf='Pr&uuml;fung anfragen', skripte=('kurzcheck.js',))
+            knopf='Pr&uuml;fung anfragen', skripte=('kurzcheck.js',),
+            mit_prozess=False)
