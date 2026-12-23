@@ -128,12 +128,11 @@ WEBDESIGN = [
 # danach kommt. Dieselbe Reihenfolge, in der ein Auftrag entsteht.
 BARRIERE_EINLEITUNG = (
   'Barrierefreiheit ist keine Zeile Code, die man zukauft. Sie entsteht aus Pr&uuml;fen, '
-  'Beheben und Nachpr&uuml;fen &ndash; in dieser Reihenfolge. Daf&uuml;r gibt es hier drei '
-  'Schritte: den <strong>Kurzcheck</strong>, der in Sekunden acht Kernpunkte ansieht und '
-  'nichts kostet; den <strong>Detail-Check</strong> mit 45 Pr&uuml;fpunkten nach WCAG 2.2 AA '
-  'an bis zu sechs Seiten, gemessen und von Hand, mit Bericht als PDF; und die '
-  '<strong>Umsetzung</strong>, die die Befunde in Ihrem System behebt und am Ende '
-  'nachpr&uuml;ft.')
+  'Beheben und Nachpr&uuml;fen &ndash; in dieser Reihenfolge. Der <strong>Kurzcheck</strong> '
+  'nennt Ihnen in Sekunden die Fehler, die sich messen lassen, und kostet nichts. Der '
+  '<strong>Detail-Check</strong> sieht genauer hin &ndash; 45 Pr&uuml;fpunkte an bis zu sechs '
+  'Seiten, gemessen und von Hand &ndash; und sagt zu jedem Befund, wie er sich beheben '
+  'l&auml;sst. Die <strong>Umsetzung</strong> &uuml;bernehmen wir, wenn Sie m&ouml;chten.')
 
 BARRIERE = [
  ('kurzcheck', 'Kurzcheck',
