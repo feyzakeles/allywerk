@@ -215,7 +215,20 @@ img,svg{max-width:100%}
    position:relative mit z-index bleibt: Das Menü ist ein Kind des
    Kopfes und braucht dessen Stapelkontext (siehe `kopf--menue`). */
 .kopf{background:transparent;border-bottom:0}
-.js-menue .kopf{position:relative;z-index:40}
+
+/* Auf den Unterseiten klebt der Kopf oben fest, sobald man scrollt -
+   so wie auf der Startseite. `sticky` und nicht `fixed`: Der Kopf
+   bleibt damit im Fluss, nichts rutscht beim Laden um seine Hoehe
+   nach oben, und es braucht kein Polster an `main`, das man bei jeder
+   Schriftaenderung nachziehen muesste. Am Aussehen aendert sich
+   nichts - er steht an derselben Stelle wie vorher, er faehrt nur
+   nicht mehr weg.
+
+   Die Startseite braucht `fixed`: Dort faengt die dunkle Tafel bei
+   null an und laeuft hinter dem Kopf durch. Mit `sticky` stuende er
+   darueber statt darauf. */
+.kopf{position:sticky;top:0;z-index:40}
+.js-menue .kopf{z-index:40}
 
 /* ---------- Startseite: der Kopf schwebt über der Tafel ----------
    Dort liegt ein dunkler Kopfbereich darunter (`:has(.hero)`). Der Kopf
@@ -305,27 +318,23 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 :root[data-theme="dark"] .pille{background:#3c2f55;border-color:var(--rahmen-stark)}
 
-/* Auf den Unterseiten klebt nur die Kapsel, nicht der ganze Kopf.
-   Marke und Aufruf scrollen mit weg; der Menueknopf bleibt stehen, wo
-   er ist. So gibt es weiter keinen Balken, und man kommt von jeder
-   Stelle einer langen Seite ins Menue.
+/* Die Kapsel bleibt aus dem Fluss genommen, obwohl der Kopf jetzt
+   klebt. Das ist kein Rest, sondern Absicht: Sie ist 5 px hoeher als
+   Marke und Aufruf, und zurueck im Raster machte sie den Kopf um
+   diese 5 px hoeher - der ganze Seiteninhalt rutschte nach unten.
+   Gemessen auf /app/: h1 bei 287 statt 292.
 
-   Warum nur die Kapsel: Marke und Aufruf sind Text ohne eigene Flaeche.
-   Klebten sie mit, laegen sie beim Scrollen auf fremden Zeilen. Die
-   Kapsel bringt ihre eigene dunkle Flaeche mit und deckt, was unter ihr
-   durchlaeuft.
+   Reihenfolge beachten: js-menue sitzt auf <html>, nicht in <body>.
+   `body ... .js-menue .pille` fand deshalb nichts.
 
-   Bewusst ohne z-index: Die Kapsel liegt damit im Stapel des Kopfes an
-   derselben Stelle wie vorher - ueber dem Seiteninhalt (der Kopf traegt
-   z-index 40), aber unter der Menueflaeche (z-index 1 im selben
-   Kontext, schlaegt auto). Mit eigenem z-index stuende sie sonst auf
-   dem offenen Menue.
+   Bewusst ohne z-index: Die Kapsel liegt damit im Stapel des Kopfes
+   an derselben Stelle wie vorher - ueber dem Seiteninhalt (der Kopf
+   traegt z-index 40), aber unter der Menueflaeche (z-index 1 im
+   selben Kontext, schlaegt auto).
 
-   top passt zur Polsterung des Kopfes, damit beim Laden nichts springt.
-
-   Die Startseite braucht die Regel nicht: Dort ist der ganze Kopf fest. */
-/* Reihenfolge beachten: js-menue sitzt auf <html>, nicht in <body>.
-   `body … .js-menue .pille` fand deshalb nichts. */
+   top passt zur Polsterung des Kopfes, damit beim Laden nichts
+   springt. Die Startseite braucht die Regel nicht: Dort ist der ganze
+   Kopf fest, und die Tafel darunter faengt bei null an. */
 .js-menue body:not(:has(.hero)) .pille{
   position:fixed;top:.65rem;left:50%;translate:-50% 0;
 }

@@ -692,24 +692,37 @@ Scroll-Regel deshalb gar nicht erst betroffen.
 
 ## Kopf, Kapsel und Menü
 
-**Auf den Unterseiten klebt nur die Kapsel, nicht der ganze Kopf.**
-Marke und Aufruf scrollen mit weg; der Menüknopf bleibt stehen, wo er
-ist. So gibt es weiter keinen Balken, und man kommt von jeder Stelle
-einer langen Seite ins Menü. Die Startseite braucht die Regel nicht –
-dort ist der ganze Kopf fest, weil die dunkle Tafel darunter liegt.
+**Der Kopf klebt auf jeder Seite oben fest**, sobald man scrollt – auf
+der Startseite mit `position:fixed`, auf den Unterseiten mit
+`position:sticky`.
 
-**Am 23.12.2026 war das für ein paar Minuten anders.** Der ganze Kopf
-stand fest, auf jeder Seite. Das zwang eine zweite Änderung nach sich:
-Kapsel und Aufruf bringen ihre eigene Fläche mit, die Marke nicht –
-sie stand beim Scrollen mitten im Text, also bekam sie eine Kapsel.
-Feyza wollte beides nicht. Beide Dateien sind auf den Stand davor
-zurückgesetzt (`git checkout 8c88705 -- css/stil.css js/navigation.js`).
+**Warum sticky und nicht fixed.** `sticky` lässt den Kopf im Fluss.
+Nichts rutscht beim Laden um seine Höhe nach oben, und es braucht kein
+Polster an `main`, das man bei jeder Schriftänderung nachziehen müsste.
+Nachgemessen auf `/app/`, `/kontakt/` und `/impressum.html`: `h1`,
+Brotkrume, Kapselposition und Seitenhöhe sind **auf das Pixel
+dieselben** wie vorher – nur der Kopf fährt nicht mehr weg.
 
-**Was dabei zu lernen war:** Die alte Lösung – `position:fixed` nur an
-`.pille` – ist kein Notbehelf, sondern die Antwort auf genau diese
-Frage. Ein durchsichtiger Kopf darf nur das festhalten, was seine
-eigene Fläche mitbringt. Alles andere braucht entweder einen Balken
-oder eine Kapsel, und beides war nicht gewollt.
+Die Startseite braucht `fixed`: Dort fängt die dunkle Tafel bei null an
+und läuft hinter dem Kopf durch. Mit `sticky` stünde er darüber statt
+darauf.
+
+**Die Kapsel bleibt aus dem Fluss genommen** (`position:fixed`),
+obwohl der Kopf jetzt klebt. Das ist kein Rest, sondern Absicht: Sie
+ist 5 px höher als Marke und Aufruf, und zurück im Raster machte sie
+den Kopf um diese 5 px höher – der ganze Seiteninhalt rutschte nach
+unten (`h1` bei 292 statt 287).
+
+**Kein Balken, keine Kapsel hinter der Marke.** Der Kopf bleibt
+durchsichtig; beim Scrollen läuft Inhalt darunter durch, und die Marke
+steht dann auf dem Text. Genau so macht es die Startseite seit jeher –
+dort steht das Logo über den Leistungskacheln. Am 23.12.2026 hatte ich
+der Marke dafür eine Kapsel gegeben; Feyza wollte das nicht, und das
+ist stimmig: Entweder ein Balken, oder man nimmt es in Kauf.
+
+Ohne JavaScript klebt der Kopf ebenfalls – vorher tat er das auf den
+Unterseiten gar nicht, weil die Kapsel das allein über `js-menue`
+erledigte.
 
 Der Kopf hat drei Plätze: die Marke links, eine schwebende Kapsel in der
 Mitte, der Aufruf „Website prüfen lassen" rechts. In der Kapsel stehen
