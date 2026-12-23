@@ -259,8 +259,7 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
           </article>
         </div>
       </section>
-
-      <p class="stand">Der Kurzcheck ersetzt keine vollst&auml;ndige Pr&uuml;fung nach BFSG und ist keine Rechtsberatung.</p>'''
+'''
 
 # Karten der Übersicht /leistungen/, die zu keiner eigenen Seite gehören:
 # (Ziel relativ zur Wurzel, Gruppe, Titel, Zeile, Pille)
