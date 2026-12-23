@@ -100,7 +100,37 @@
              : 'Und wie wird das behoben?';
     ergebnis.hidden = false;
     weiter.hidden = false;
-    document.getElementById('ergebnis-titel').focus();
+
+    /* Der Fokus geht auf die Ueberschrift des Ergebnisses - ein
+       Screenreader liest damit vor, was herausgekommen ist. Gescrollt
+       wird aber zum Pfeil darunter: Er zeigt weiter, und weil die acht
+       Befunde nur noch im PDF stehen, steht das ganze Ergebnis darueber
+       mit im Bild. preventScroll, damit das Scrollen des Fokus dem
+       Sprung nicht zuvorkommt.
+
+       Erst im zweiten Bild messen: Vorher ist der Block gerade erst
+       sichtbar geworden und seine Hoehe steht noch nicht fest. */
+    var kopf = document.getElementById('ergebnis-titel');
+    try { kopf.focus({ preventScroll: true }); } catch (e) { kopf.focus(); }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        var pfeil = document.querySelector('.hinunter');
+        var zahl = document.querySelector('.bilanz');
+        if (!pfeil) return;
+        var y = window.pageYOffset;
+        // So weit, dass der Pfeil unten im Bild steht - plus etwas Luft.
+        var zumPfeil = y + pfeil.getBoundingClientRect().bottom - window.innerHeight + 16;
+        /* Aber nie weiter, als dass die Auswertung oben anstoesst. Auf
+           dem Telefon ist der Block hoeher als das Fenster; ohne diese
+           Grenze landete man beim Pfeil, und die Zahl, nach der man
+           gefragt hat, stuende ausserhalb. Dann steht eben der Pfeil
+           knapp unter dem Rand - eine Fingerbewegung entfernt.
+           88px ist, was scroll-padding-top fuer die klebende Kopfzeile
+           freihaelt. */
+        var grenze = zahl ? y + zahl.getBoundingClientRect().top - 88 : zumPfeil;
+        window.scrollTo({ top: Math.max(0, Math.min(zumPfeil, grenze)) });
+      });
+    });
   }
 
   /* Das Ergebnis in Zahlen: ein Anteil im Ring, je Gruppe ein Balken.
