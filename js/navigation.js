@@ -254,20 +254,28 @@
   pruefen();
 })();
 
-/* ------------------------------------ Nach oben auf den Unterseiten */
+/* ------------- Nach oben und fester Kopf auf den Unterseiten */
 /* Dort gibt es keinen Kopfbereich, an dem sich der Knopf ausrichten
    könnte – er kommt, sobald man eine gute Fensterhöhe weit gescrollt
    hat. Der Block darüber kümmert sich um die Startseite; dieser steigt
-   dann aus, damit nicht zwei Regeln denselben Knopf schalten. */
+   dann aus, damit nicht zwei Regeln denselben Knopf schalten.
+
+   `kopf--fest` kommt früher, nämlich sobald überhaupt etwas unter dem
+   festen Kopf durchläuft: Dann bekommt die Marke ihre Kapsel, sonst
+   stünde sie auf dem Text. Kapsel und Aufruf brauchen das nicht, die
+   bringen ihre eigene Fläche mit. */
 (function () {
   var oben = document.querySelector('.nach-oben');
-  if (!oben || document.querySelector('.hero__tafel')) return;
+  var kopf = document.querySelector('.kopf');
+  if (document.querySelector('.hero__tafel')) return;
+  if (!oben && !kopf) return;
 
   var wartet = false;
 
   function pruefen() {
     wartet = false;
-    oben.classList.toggle('nach-oben--da', window.scrollY > window.innerHeight * 0.7);
+    if (oben) oben.classList.toggle('nach-oben--da', window.scrollY > window.innerHeight * 0.7);
+    if (kopf) kopf.classList.toggle('kopf--fest', window.scrollY > 8);
   }
 
   function anstossen() {

@@ -692,6 +692,33 @@ Scroll-Regel deshalb gar nicht erst betroffen.
 
 ## Kopf, Kapsel und Menü
 
+**Der Kopf steht fest im Fenster – auf jeder Seite.** Bis zum
+23.12.2026 galt das nur für die Startseite; auf den Unterseiten klebte
+allein die Kapsel, und Marke und Aufruf scrollten weg.
+
+**Kein Balken, auch jetzt nicht.** Der Kopf bleibt durchsichtig. Was
+sich ändert, ist die Marke: Sobald Inhalt unter ihr durchläuft
+(`kopf--fest`, gesetzt ab `scrollY > 8`), bekommt sie dieselbe Kapsel
+wie der Menüknopf daneben. Ohne sie stand sie im Text – nachgesehen
+auf `/app/`, wo das „Allywerk" quer durch einen Kartentext lief.
+Kapsel und Aufruf brauchen das nicht, die bringen ihre eigene Fläche
+mit. Drei schwebende Formen sind immer noch kein Balken.
+
+Schrift auf der Kapsel: **12,52:1** hell, **17,96:1** dunkel.
+
+`body:not(:has(.hero)) main{padding-top:5.5rem}` schafft den Platz –
+derselbe Wert wie `scroll-padding-top` an `<html>`, damit ein Sprung
+auf eine Marke genauso tief landet wie das Scrollen von Hand.
+Nachgemessen: `#prozess`, `#fragen`, `#kurzcheck` landen 18 bis 19 px
+unter der Kopfkante, `#expertise` 43 px.
+
+**Nicht die Kapsel allein kleben lassen.** Die alte Lösung
+(`position:fixed` nur an `.pille`) war ein Umweg um genau dieses
+Problem: Was keine eigene Fläche hat, darf nicht über fremdem Text
+stehen. Mit der Kapsel hinter der Marke ist der Umweg überflüssig.
+
+
+
 Der Kopf hat drei Plätze: die Marke links, eine schwebende Kapsel in der
 Mitte, der Aufruf „Website prüfen lassen" rechts. In der Kapsel stehen
 der Menüknopf, ein Umschalter für hell und dunkel und der Scrollstand in
