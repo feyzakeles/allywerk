@@ -692,48 +692,24 @@ Scroll-Regel deshalb gar nicht erst betroffen.
 
 ## Kopf, Kapsel und Menü
 
-**Der Kopf steht fest im Fenster – auf jeder Seite.** Bis zum
-23.12.2026 galt das nur für die Startseite; auf den Unterseiten klebte
-allein die Kapsel, und Marke und Aufruf scrollten weg.
+**Auf den Unterseiten klebt nur die Kapsel, nicht der ganze Kopf.**
+Marke und Aufruf scrollen mit weg; der Menüknopf bleibt stehen, wo er
+ist. So gibt es weiter keinen Balken, und man kommt von jeder Stelle
+einer langen Seite ins Menü. Die Startseite braucht die Regel nicht –
+dort ist der ganze Kopf fest, weil die dunkle Tafel darunter liegt.
 
-**Kein Balken, auch jetzt nicht.** Der Kopf bleibt durchsichtig. Die
-Marke bekommt stattdessen eine eigene Kapsel – auf der Startseite ab
-dem Scrollen (`kopf--fest`, gesetzt ab `scrollY > 8`), auf den
-Unterseiten von Anfang an. Drei schwebende Formen sind immer noch kein
-Balken.
+**Am 23.12.2026 war das für ein paar Minuten anders.** Der ganze Kopf
+stand fest, auf jeder Seite. Das zwang eine zweite Änderung nach sich:
+Kapsel und Aufruf bringen ihre eigene Fläche mit, die Marke nicht –
+sie stand beim Scrollen mitten im Text, also bekam sie eine Kapsel.
+Feyza wollte beides nicht. Beide Dateien sind auf den Stand davor
+zurückgesetzt (`git checkout 8c88705 -- css/stil.css js/navigation.js`).
 
-Zwei Gründe für die Kapsel:
-
-**Sonst steht die Marke im Text.** Kapsel und Aufruf bringen ihre
-eigene Fläche mit, die Marke nicht – auf `/app/` lief das „Allywerk"
-quer durch einen Kartentext.
-
-**Und ohne sie sähe der Kopf anders aus als über dem Hero.** Dort ist
-der Schriftzug weiß und das Zeichen hell-flieder; auf hellem Grund
-wäre beides unsichtbar. Auf der Kapsel geht es. Seit dem 23.12.2026
-tragen die Unterseiten deshalb dieselben Farben wie die Startseite,
-samt dem hellen Umriss am Aufruf.
-
-Gemessen auf `/app/`:
-
-| | hell | dunkel |
-|---|---|---|
-| Schriftzug auf der Kapsel | 12,52:1 | 19,20:1 |
-| Kapselkante gegen den Grund | 12,04:1 | 3,29:1 |
-| Aufruf gegen den Grund | 4,93:1 | 10,04:1 |
-
-`body:not(:has(.hero)) main{padding-top:5.5rem}` schafft den Platz –
-derselbe Wert wie `scroll-padding-top` an `<html>`, damit ein Sprung
-auf eine Marke genauso tief landet wie das Scrollen von Hand.
-Nachgemessen: `#prozess`, `#fragen`, `#kurzcheck` landen 18 bis 19 px
-unter der Kopfkante, `#expertise` 43 px.
-
-**Nicht die Kapsel allein kleben lassen.** Die alte Lösung
-(`position:fixed` nur an `.pille`) war ein Umweg um genau dieses
-Problem: Was keine eigene Fläche hat, darf nicht über fremdem Text
-stehen. Mit der Kapsel hinter der Marke ist der Umweg überflüssig.
-
-
+**Was dabei zu lernen war:** Die alte Lösung – `position:fixed` nur an
+`.pille` – ist kein Notbehelf, sondern die Antwort auf genau diese
+Frage. Ein durchsichtiger Kopf darf nur das festhalten, was seine
+eigene Fläche mitbringt. Alles andere braucht entweder einen Balken
+oder eine Kapsel, und beides war nicht gewollt.
 
 Der Kopf hat drei Plätze: die Marke links, eine schwebende Kapsel in der
 Mitte, der Aufruf „Website prüfen lassen" rechts. In der Kapsel stehen

@@ -214,32 +214,21 @@ img,svg{max-width:100%}
 
    position:relative mit z-index bleibt: Das Menü ist ein Kind des
    Kopfes und braucht dessen Stapelkontext (siehe `kopf--menue`). */
-/* Der Kopf steht fest im Fenster - auf jeder Seite. Bis zum
-   23.12.2026 galt das nur fuer die Startseite; auf den Unterseiten
-   klebte allein die Kapsel, und Marke und Aufruf scrollten weg.
-
-   z-index 40 bleibt: Das Menue ist ein Kind des Kopfes und braucht
-   dessen Stapelkontext (siehe `kopf--menue`). */
-.kopf{
-  position:fixed;top:0;left:0;right:0;z-index:40;
-  background:transparent;border-bottom:0;
-}
-
-/* Ohne Kopfbereich schiebt der feste Kopf nichts beiseite - der
-   Inhalt liefe darunter durch. 5,5 rem sind seine Hoehe plus Luft und
-   derselbe Wert wie scroll-padding-top an <html>, damit ein Sprung auf
-   eine Marke genauso tief landet wie das Scrollen von Hand. */
-body:not(:has(.hero)) main{padding-top:5.5rem}
+.kopf{background:transparent;border-bottom:0}
+.js-menue .kopf{position:relative;z-index:40}
 
 /* ---------- Startseite: der Kopf schwebt über der Tafel ----------
-   Dort liegt ein dunkler Kopfbereich darunter (`:has(.hero)`). Die
-   Tafel fängt oben an und läuft hinter dem Kopf durch; ihre obere
-   Polsterung wächst um die Kopfhöhe, damit die Augenbraue nicht
-   darunter verschwindet.
+   Dort liegt ein dunkler Kopfbereich darunter (`:has(.hero)`). Der Kopf
+   wird fest positioniert, die Tafel fängt oben an und läuft hinter ihm
+   durch; ihre obere Polsterung wächst um die Kopfhöhe, damit die
+   Augenbraue nicht darunter verschwindet.
 
    Umgeschaltet werden nur die Farben: `kopf--fest` setzt
    js/navigation.js, sobald man am Kopfbereich vorbei ist – ohne das
    wäre die Marke ab dem zweiten Bildschirm weiß auf Weiß. */
+body:has(.hero) .kopf{
+  position:fixed;top:0;left:0;right:0;
+}
 body:has(.hero) .hero__tafel{
   /* 7 bis 8,5 rem oben: Die schwebende Kapsel steht fest im Fenster
      und laege sonst bei grosser Schrift auf der ersten Zeile. */
@@ -258,42 +247,12 @@ body:has(.hero) .pille{background:rgba(16,10,34,.55);border-color:rgba(255,255,2
 body:has(.hero) .kopf__ruf{border:1px solid rgba(255,255,255,.7)}
 body:has(.hero) .kopf--fest .kopf__ruf{border-color:transparent}
 
-/* Beim Scrollen bleibt der Kopf durchsichtig - kein Balken, nirgends.
-   Was sich aendert, ist die Marke: Sobald Inhalt unter dem festen Kopf
-   durchlaeuft, bekommt sie dieselbe Kapsel wie der Menueknopf daneben.
-
-   Ohne sie stand sie im Text. Kapsel und Aufruf bringen ihre eigene
-   Flaeche mit, die Marke nicht - sie war bis zum 23.12.2026 nur
-   deshalb nie im Weg, weil sie auf den Unterseiten mit wegscrollte.
-   Jetzt klebt der ganze Kopf, und drei schwebende Formen sind immer
-   noch kein Balken. */
-/* Die Kapsel hinter der Marke: auf der Startseite ab dem Scrollen,
-   auf den Unterseiten von Anfang an. Damit sieht der Kopf dort aus wie
-   ueber dem Hero - weisser Schriftzug, hell-flieder das Zeichen - und
-   das geht nur auf einer eigenen Flaeche. Ohne sie waere die weisse
-   Schrift im hellen Thema auf hellem Grund unsichtbar. */
-.kopf--fest .kopf__marke,
-body:not(:has(.hero)) .kopf__marke{
-  background:#3a2e4d;border:1px solid #3a2e4d;border-radius:999px;
-  padding:.3rem .95rem .3rem .75rem;box-shadow:var(--schatten);
-}
-.kopf--fest .logo .lw,
-body:not(:has(.hero)) .logo .lw{fill:#fff}
-.kopf--fest .logo .lm,
-body:not(:has(.hero)) .logo .lm{fill:#c6b8de}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .kopf--fest .kopf__marke,
-  :root:not([data-theme="light"]) body:not(:has(.hero)) .kopf__marke{
-    background:#3c2f55;border-color:var(--rahmen-stark)}
-}
-:root[data-theme="dark"] .kopf--fest .kopf__marke,
-:root[data-theme="dark"] body:not(:has(.hero)) .kopf__marke{
-  background:#3c2f55;border-color:var(--rahmen-stark)}
-
-/* Derselbe helle Umriss am Aufruf wie ueber dem Hero. Er liegt dank
-   border-box innen und verschiebt nichts. */
-body:not(:has(.hero)) .kopf__ruf{border:1px solid rgba(255,255,255,.7)}
-
+/* Beim Scrollen bleibt der Kopf ebenfalls durchsichtig - kein Balken,
+   nirgends. Umgeschaltet werden nur die Farben: Ueber der hellen Seite
+   waere die weisse Marke unsichtbar, und Kapsel und Aufruf brauchen
+   ihren hellen Umriss nicht mehr. */
+body:has(.hero) .kopf--fest .logo .lw{fill:var(--ink)}
+body:has(.hero) .kopf--fest .logo .lm{fill:var(--violett-hell)}
 body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) body:has(.hero) .kopf--fest .pille{
@@ -324,7 +283,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .pille{grid-column:2}
 .kopf__ruf{grid-column:3}
 .kopf__marke{display:inline-flex;align-items:center;justify-self:start;
-  border-radius:999px;text-decoration:none;padding-block:.35rem}
+  border-radius:6px;text-decoration:none;padding-block:.35rem}
 .logo{display:block;width:clamp(112px,13vw,148px);height:auto;transition:opacity .15s ease}
 .kopf__marke:hover .logo{opacity:.72}
 .logo .lw{fill:var(--ink)}
@@ -345,6 +304,31 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   :root:not([data-theme="light"]) .pille{background:#3c2f55;border-color:var(--rahmen-stark)}
 }
 :root[data-theme="dark"] .pille{background:#3c2f55;border-color:var(--rahmen-stark)}
+
+/* Auf den Unterseiten klebt nur die Kapsel, nicht der ganze Kopf.
+   Marke und Aufruf scrollen mit weg; der Menueknopf bleibt stehen, wo
+   er ist. So gibt es weiter keinen Balken, und man kommt von jeder
+   Stelle einer langen Seite ins Menue.
+
+   Warum nur die Kapsel: Marke und Aufruf sind Text ohne eigene Flaeche.
+   Klebten sie mit, laegen sie beim Scrollen auf fremden Zeilen. Die
+   Kapsel bringt ihre eigene dunkle Flaeche mit und deckt, was unter ihr
+   durchlaeuft.
+
+   Bewusst ohne z-index: Die Kapsel liegt damit im Stapel des Kopfes an
+   derselben Stelle wie vorher - ueber dem Seiteninhalt (der Kopf traegt
+   z-index 40), aber unter der Menueflaeche (z-index 1 im selben
+   Kontext, schlaegt auto). Mit eigenem z-index stuende sie sonst auf
+   dem offenen Menue.
+
+   top passt zur Polsterung des Kopfes, damit beim Laden nichts springt.
+
+   Die Startseite braucht die Regel nicht: Dort ist der ganze Kopf fest. */
+/* Reihenfolge beachten: js-menue sitzt auf <html>, nicht in <body>.
+   `body … .js-menue .pille` fand deshalb nichts. */
+.js-menue body:not(:has(.hero)) .pille{
+  position:fixed;top:.65rem;left:50%;translate:-50% 0;
+}
 
 .pille__menue,.pille__thema{
   display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;
