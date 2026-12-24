@@ -129,7 +129,36 @@ WEBDESIGN = [
   'und weiterpflegen.',
   [],
   ('../kontakt/', 'Projekt anfragen')),
+
+ # Nach Feyzas Vorlage vom 24.12.2026: Ueberschrift mittig, darunter
+ # das Bild ueber die ganze Breite. Siehe BREITBILD weiter unten.
+ ('redaktion', 'Inhalte pflegen, ohne jemanden zu fragen.',
+  'Wenn ein Baukasten nicht passt, schreiben wir den Bereich hinter Ihrer Website '
+  'selbst &ndash; mit genau den f&uuml;nf Einstellungen, die Sie jede Woche brauchen, an '
+  'erster Stelle, und ohne die hundert, die niemand anfasst. Ein Bild ohne '
+  'Alternativtext l&auml;sst sich darin gar nicht erst speichern: Sie k&ouml;nnen nichts '
+  'kaputt machen, auch wenn Sie es eilig haben.',
+  [],
+  ('../cms/', 'Mehr zum Redaktionssystem')),
 ]
+
+# Abschnitte mit einem breiten Bild unter der mittigen Ueberschrift.
+# Der Eintrag ist (Dateiname ohne Endung, Augenbraue, Alternativtext,
+# Bildunterschrift).
+#
+# Die Unterschrift sagt ausdruecklich, dass die Zahlen erfunden sind.
+# Ein Bildschirmfoto auf der Seite einer Agentur liest sich sonst als
+# ein System, das so bei einem Kunden laeuft.
+BREITBILD = {
+ 'redaktion': (
+   'redaktion', 'Ihr eigener Redaktionsbereich',
+   'Ein Redaktionsbereich im Browser: links die Navigation von den Artikeln bis zu '
+   'den Statistiken, oben eine Suche und ein Knopf f&uuml;r einen neuen Artikel, '
+   'darunter vier Kennzahlen, ein Balkendiagramm der Ver&ouml;ffentlichungen und der '
+   'Stand aller Artikel.',
+   'Ein Beispiel. Wie der Bereich aussieht, richtet sich nach Ihren Abl&auml;ufen &ndash; '
+   'die Zahlen und Beitr&auml;ge im Bild sind erfunden.'),
+}
 
 # Abschnitte, die statt der Absatzspalte ein Bild tragen. Der Eintrag
 # ist (Dateiname ohne Endung, Augenbraue). Es gibt die Datei zweimal,

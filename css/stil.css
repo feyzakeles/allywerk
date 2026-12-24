@@ -1103,6 +1103,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .js-auftritt .anfrage.auftritt--da{transition-delay:.12s}
 .js-auftritt .paar__wort h2.auftritt--da,
 .js-auftritt .pruefpaar__wort h2.auftritt--da,
+.js-auftritt .breitbild.auftritt--da{transition-delay:.27s}
 .js-auftritt .wortpaar__kopf h2.auftritt--da,
 .js-auftritt .bildpaar__wort h2.auftritt--da{transition-delay:.09s}
 .js-auftritt .bildpaar__wort > p.auftritt--da{transition-delay:.18s}
@@ -2714,6 +2715,26 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   letter-spacing:-.026em}
 .bildpaar__wort > p{color:var(--ink-soft);max-width:46ch;line-height:1.6}
 .bildpaar__wort .knopfzeile{margin-top:.55rem}
+
+/* ---- 2c. Breites Bild unter mittiger Ueberschrift ---------------
+   Nur "Inhalte pflegen" auf /webdesign/, nach Feyzas Vorlage vom
+   24.12.2026.
+
+   Das Bild ist ein Bildschirmfoto mit feiner Schrift. Es steht
+   deshalb ueber die volle Bahnbreite und bekommt einen Rahmen statt
+   eines Schattens allein: Sein Grund ist fast so hell wie der der
+   Seite, ohne Rahmen schwaemme es aus. */
+.breitbild{margin:clamp(2.2rem,4.5vw,3.4rem) 0 0;display:grid;gap:.9rem}
+.breitbild picture{display:block}
+.breitbild img{
+  display:block;width:100%;height:auto;
+  border:1px solid var(--rahmen);border-radius:var(--radius);
+  box-shadow:var(--schatten-hoch);
+}
+.breitbild figcaption{
+  margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.6;
+  text-align:center;max-width:62ch;justify-self:center;
+}
 
 /* ---- 3. Der Spurweg ---------------------------------------------
    Ab 56 rem eine waagerechte Spur mit vier oder fuenf Halten, darunter

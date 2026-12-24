@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
-                     BARRIERE_RASTER, SINNBILDER, BILDER,
+                     BARRIERE_RASTER, SINNBILDER, BILDER, BREITBILD,
                      BAUSTEINE, WD_BAUSTEINE,
                      FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
 
@@ -603,6 +603,39 @@ def png_masse(pfad):
     return struct.unpack('>II', kopf[16:24])
 
 
+def jpg_masse(pfad):
+    """Breite und Hoehe eines JPEG, ohne Bibliothek: Die Masse stehen
+       im SOF-Abschnitt, dem ersten Marker zwischen C0 und CF ausser
+       C4, C8 und CC. Abgelesen statt eingetragen, aus demselben Grund
+       wie bei png_masse()."""
+    with open(pfad, 'rb') as f:
+        d = f.read()
+    i = 2
+    while i < len(d):
+        assert d[i] == 0xFF, '%s ist kein JPEG' % pfad
+        marke = d[i+1]
+        if 0xC0 <= marke <= 0xCF and marke not in (0xC4, 0xC8, 0xCC):
+            hoehe, breite = struct.unpack('>HH', d[i+5:i+9])
+            return breite, hoehe
+        i += 2 + struct.unpack('>H', d[i+2:i+4])[0]
+    raise AssertionError('keine Masse in %s' % pfad)
+
+
+BREITBILD_V = '''      <div class="kopfzeile kopfzeile--mitte">
+        <span class="augenbraue">%(marke)s</span>
+        <h2 id="t2-%(anker)s">%(titel)s</h2>
+        <p>%(ein)s</p>%(cta)s
+      </div>
+
+      <figure class="breitbild">
+        <picture>
+          <source srcset="../img/%(datei)s.webp" type="image/webp">
+          <img src="../img/%(datei)s.jpg" alt="%(alt)s" width="%(bw)d" height="%(bh)d"
+               loading="lazy" decoding="async">
+        </picture>
+        <figcaption>%(unter)s</figcaption>
+      </figure>'''
+
 BILDPAAR_V = '''      <div class="bildpaar">
         <div class="bildpaar__wort">
           <span class="augenbraue">%(marke)s</span>
@@ -635,7 +668,16 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
     # bleibt dabei die des Abschnitts, oben in der kopfzeile. Sonst:
     # Text links, Ueberschrift rechts, als Absaetze statt als Liste im
     # Rahmen.
-    if anker in BILDER:
+    if anker in BREITBILD:
+        datei, marke, alt, unter = BREITBILD[anker]
+        bw, bh = jpg_masse('img/%s.jpg' % datei)
+        vorgabe = BREITBILD_V % dict(
+            anker=anker, titel=titel, ein=einleitung, datei=datei, marke=marke,
+            alt=alt, unter=unter, bw=bw, bh=bh,
+            cta=cta.replace('class="knopfzeile"', 'class="knopfzeile knopfzeile--mitte"')
+                   .replace('\n      ', '\n        '))
+        cta = ''
+    elif anker in BILDER:
         # Links das Bild, rechts das Wort. Im Markup steht das Wort
         # zuerst: Auf dem Handy liegt es dann oben, und wer die Seite
         # vorgelesen bekommt, hoert erst, worum es geht. Die Spalten
