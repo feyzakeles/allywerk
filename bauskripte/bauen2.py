@@ -46,12 +46,25 @@ def nachruesten(s):
 
 
 # ---------------- /ueber/ und /kontakt/: Kopf neu, Schlussblock anhängen ----
+# Seit dem 24.12.2026 auch der Auftritt. Die beiden Seiten werden von
+# Hand gepflegt und hatten ihn als einzige Inhaltsseiten nie - die zehn
+# Leistungsseiten bekommen ihn aus bauen.py, die Startseite aus
+# start.py. Impressum und Datenschutz bleiben aussen vor: Dort steht
+# langer Fliesstext, der beim Lesen nicht einblenden soll.
+def auftritt_dazu(s):
+    marke = '<script src="../js/navigation.js" defer></script>'
+    if 'js/auftritt.js' in s or marke not in s:
+        return s
+    return s.replace(marke, marke + '\n<script src="../js/auftritt.js" defer></script>', 1)
+
+
 for ordner in ['ueber', 'kontakt']:
     p = ordner + '/index.html'
     s = io.open(p, encoding='utf-8').read()
     s = kopf_ersetzen(s, '../')
     s = nachruesten(s)
     s = ohne_tafel(s)
+    s = auftritt_dazu(s)
     s = re.sub(r'<footer[^>]*>.*?</footer>', lambda m: fuss('../'), s, count=1, flags=re.S)
     io.open(p, 'w', encoding='utf-8').write(s)
     print('aktualisiert: /%s/' % ordner)

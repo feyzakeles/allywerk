@@ -48,7 +48,8 @@
     '.paar__wort .augenbraue, .paar__wort h2, .paar__wort > p,' +
     '.pruefpaar__wort .augenbraue, .pruefpaar__wort h2, .pruefpaar__wort > p,' +
     '.wortpaar__kopf .augenbraue, .wortpaar__kopf h2, .wortpaar__text > p,' +
-    '.kontaktpaar__wege .augenbraue, .kontaktpaar__wege h1, .wege__vor');
+    '.kontaktpaar__wege .augenbraue, .kontaktpaar__wege h1, .wege__vor,' +
+    '.wege__titel, .weg, .anfrage');
   if (!ziele.length) return;
 
   document.documentElement.classList.add('js-auftritt');

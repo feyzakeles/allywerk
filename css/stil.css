@@ -1091,6 +1091,11 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .js-auftritt .dienstkopf__lead.auftritt--da{transition-delay:.18s}
 .js-auftritt .kontaktpaar__wege h1.auftritt--da{transition-delay:.09s}
 .js-auftritt .wege__vor.auftritt--da{transition-delay:.18s}
+.js-auftritt .wege__titel.auftritt--da{transition-delay:.27s}
+.js-auftritt .weg.auftritt--da{transition-delay:.33s}
+.js-auftritt .weg:nth-child(2).auftritt--da{transition-delay:.39s}
+.js-auftritt .weg:nth-child(3).auftritt--da{transition-delay:.45s}
+.js-auftritt .anfrage.auftritt--da{transition-delay:.12s}
 .js-auftritt .paar__wort h2.auftritt--da,
 .js-auftritt .pruefpaar__wort h2.auftritt--da,
 .js-auftritt .wortpaar__kopf h2.auftritt--da{transition-delay:.09s}
@@ -1964,7 +1969,19 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .weg__wort strong{display:block;font-size:.95rem;margin-bottom:.15rem}
 .weg__wort a,.weg__wort span{color:var(--ink-soft);font-size:.96rem;line-height:1.5;
   word-break:break-word}
-.weg__wort a{display:inline-block;padding-block:.15rem}
+/* Ohne Unterstrich, dafuer beim Zeigen. Das gilt nur fuer die Verweise,
+   die allein in ihrer Zeile stehen - E-Mail und LinkedIn. Sie sind
+   nicht von umgebendem Text zu unterscheiden, weil es keinen gibt;
+   1.4.1 greift hier also nicht.
+
+   Der Verweis auf das Impressum steht mitten in einem Satz und behaelt
+   seinen Unterstrich. Nur die Farbe zu aendern reichte dort nicht: Wer
+   Farben schlecht unterscheidet, saehe keinen Verweis mehr. */
+.weg__wort > a{display:inline-block;padding-block:.15rem;
+  text-decoration:none;transition:color .15s ease}
+.weg__wort > a:hover{color:var(--ink);text-decoration:underline;
+  text-decoration-thickness:2px;text-underline-offset:.22em}
+.weg__wort span a{text-underline-offset:.18em}
 
 /* Die Felder. Rahmen und Flaeche wie beim Kurzcheck-Feld, damit die
    Seite eine Handschrift hat. */
