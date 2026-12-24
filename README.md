@@ -656,37 +656,36 @@ klappte jede für sich, und das hatte einen Grund: Schließt sich beim
 Öffnen die vorige, wandert der Boden unter dem Finger – genau darüber
 kam damals eine Beschwerde.
 
-Der Grund ist nicht weg, also wird er behandelt. Zwei Dinge zusammen:
+**Der erste Versuch, das aufzufangen, war falsch.** Er hielt die
+angeklickte Überschrift fest, indem er die Seite um dieselbe Strecke
+mitscrollte: Die vorige fiel ohne Animation zu (`frage--sofort`,
+`transition:none`), das Skript maß die Differenz und glich sie mit
+`scrollBy` aus – `behavior:'instant'`, weil `html`
+`scroll-behavior:smooth` trägt. Gemessen stand die Überschrift danach auf
+**0,1 px** genau still, wo sie ohne Ausgleich um 202 beziehungsweise
+105 px weggesprungen wäre.
 
-1. **Die vorige fällt ohne Bewegung zu.** `js/fragen.js` setzt dafür
-   `frage--sofort` (`transition:none`) und nimmt die Klasse im nächsten
-   Bild wieder ab. Liefe das Zuklappen animiert, wanderte der Boden über
-   die ganze Animation, und ein einzelner Ausgleich träfe nichts.
-2. **Der Sprung wird im selben Schritt weggerechnet.** Das Skript misst
-   die angeklickte Überschrift vorher, erzwingt mit einer Messung den
-   Umbruch und scrollt um genau die Differenz nach. `behavior:'instant'`
-   ist dabei Pflicht: `html` trägt `scroll-behavior:smooth`, sonst würde
-   der Ausgleich selbst animiert und man sähe genau den Sprung, den er
-   verhindern soll.
+Nur fühlte es sich in der Hand an, als scrolle die Seite von allein
+(gemeldet am 24.12.2026, noch am selben Tag zurückgebaut) – denn alles
+oberhalb wandert dabei sichtbar nach unten. Die Zahl war gut, die
+Bedienung nicht.
 
-Nachgemessen mit echten Scrollgesten, erst eine Frage oben öffnen, dann
-eine weiter unten anklicken:
-
-| | angeklickte Überschrift | Versatz |
-|---|---|---|
-| Startseite, Frage 4 | 197,9 → 198,0 px | **0,1 px** |
-| Startseite, Frage 7 | 214,6 → 214,8 px | **0,2 px** |
-| /webdesign/, Frage 3 | 215,1 → 215,2 px | **0,1 px** |
-
-Ohne Ausgleich wären es 202 beziehungsweise 105 px gewesen – die
-Überschrift wäre unter dem Finger weggesprungen.
+**Beides zugleich geht nicht.** Schrumpft oberhalb der angeklickten Frage
+etwas, muss sich entweder der Inhalt verschieben oder der Scrollstand.
+Die Wahl fiel auf den Inhalt: Eine Bewegung, die man selbst ausgelöst
+hat, überrascht weniger als eine, die die Seite ohne Zutun macht. Die
+vorige klappt deshalb *animiert* zu, mit derselben Bewegung wie beim
+Öffnen – der Boden gleitet, er springt nicht. Nachgemessen auf vier
+Seiten, in beide Richtungen (Frage darüber wie darunter): Der Scrollstand
+ändert sich beim Klick um **0 px**.
 
 Zwei Messfallen dabei, beide schon einmal dagewesen: Ein `scrollTo` aus
 der Fernsteuerung löst **keine** Scroll-Ereignisse aus, `auftritt.js`
 blendet die Überschrift dann erst später ein und täuscht 22 px Versatz
-vor (genau der Wert von `translate:0 22px`). Und ohne
+vor (genau der Wert von `translate:0 22px`) – deshalb oben echte Gesten
+über `Input.synthesizeScrollGesture`. Und ohne
 `Network.setCacheDisabled` lief das **alte** `fragen.js` aus dem
-Zwischenspeicher – der erste Messdurchgang zeigte brav zwei offene
+Zwischenspeicher: Der erste Messdurchgang zeigte brav zwei offene
 Fragen.
 
 Zugeklappt misst das Fach **0 px**. Erst stand die Polsterung am Inhalt
