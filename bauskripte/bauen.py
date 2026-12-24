@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
+                     BARRIERE_RASTER,
                      BAUSTEINE, WD_BAUSTEINE,
                      FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
 
@@ -246,6 +247,72 @@ def bieten(einleitung, punkte):
        sagt, worum es geht, ohne dass ein Rahmen darum noetig waere."""
     saetze = '\n'.join(SATZ_V % dict(k=k, v=v) for k, v in punkte)
     return BIETEN_V % dict(ein=einleitung, saetze=saetze)
+
+
+# ------------------------------------------------- "Was dazugehoert"
+# als Raster. Sieben der zehn Leistungsseiten tragen den Abschnitt als
+# Fliesstext (siehe bieten()); /cms/ und /webdesign/ sagen dasselbe in
+# eigenen Abschnitten. /barrierefreiheit/ hatte ihn gar nicht - sie
+# wird ueber lange_seite() gebaut, und dort gab es ihn nie.
+#
+# Hier steht er seit dem 24.12.2026 als Raster nach Feyzas Vorlage:
+# sechs Felder, nur durch Haarlinien getrennt. Die Sinnbilder sind
+# Schmuck und tragen aria-hidden - jedes Feld sagt im Titel selbst,
+# worum es geht.
+SINNBILD = {
+ 'blitz':    '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
+ 'liste':    ('<rect x="8.5" y="2.5" width="7" height="4" rx="1.2"/>'
+              '<path d="M15.5 4.5H18a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2'
+              'V6.5a2 2 0 0 1 2-2h2.5"/>'
+              '<path d="m9 14 2 2 4.2-4.4"/>'),
+ 'tastatur': ('<rect x="2" y="6" width="20" height="12" rx="2"/>'
+              '<path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14h8"/>'),
+ 'bericht':  ('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>'
+              '<path d="M14 3v5h5M9 13h6M9 17h4"/>'),
+ # Ein Schraubenschluessel war als Strichzeichnung bei 24 px nicht zu
+ # erkennen - der Bogen um das Maul wurde zum Klecks. Zwei Regler
+ # sagen dasselbe und bleiben klar: an einem bestehenden System wird
+ # geschraubt, nicht neu gebaut.
+ 'werkzeug': ('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/>'
+              '<circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
+ 'haken':    '<circle cx="12" cy="12" r="9"/><path d="M8.3 12.2 11 14.9l4.8-5.4"/>',
+}
+
+RASTERFELD_V = '''        <article class="rasterfeld">
+          <span class="rasterfeld__zeichen" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">%(ikon)s</svg>
+          </span>
+          <h3 class="rasterfeld__titel">%(k)s</h3>
+          <p class="rasterfeld__text">%(v)s</p>
+        </article>'''
+
+RASTER_V = '''  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
+    <div class="bahn">
+      <div class="kopfzeile">
+        <span class="augenbraue">Was wir bieten</span>
+        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
+        <p>%(ein)s</p>
+      </div>
+
+      <div class="raster">
+%(felder)s
+      </div>
+    </div>
+  </section>'''
+
+
+def raster(einleitung, felder):
+    """Sechs Felder in einem Raster. Drei Spalten ab 56 rem, zwei ab
+       44 rem, darunter eines - sechs geht in allen dreien glatt auf,
+       es bleibt nie ein einzelnes Feld allein in der letzten Zeile.
+
+       Die Linien entstehen nicht aus Raendern an den Feldern, sondern
+       aus einer Luecke von 1 px, durch die der Grund des Rasters
+       durchscheint. So trifft jede Linie genau einmal, egal wie viele
+       Spalten die Breite gerade hergibt."""
+    k = '\n'.join(RASTERFELD_V % dict(ikon=SINNBILD[i], k=t, v=v)
+                  for i, t, v in felder)
+    return RASTER_V % dict(ein=einleitung, felder=k)
 
 
 # Titel und Text in einer gemeinsamen Huelle: Ab 56 rem liegen die
@@ -509,7 +576,7 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
 
 
 def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,
-                knopf=None, skripte=(), mit_prozess=True):
+                knopf=None, skripte=(), mit_prozess=True, dazu=None):
     """Derselbe Aufbau wie bei den acht einfachen Seiten: Kopf, dann der
        eigene Inhalt, dann Prozess und Fragen.
 
@@ -518,6 +585,11 @@ def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,
        und hat mit dem Bogen bereits eine klebende Buehne. Eine zweite
        mit fuenf Halten machte aus der Seite einen Gang."""
     teile = [dienstkopf(augenbraue, h1, seiten_ein, knopf, ordner=ordner)]
+    # "Was dazugehoert" steht hier an derselben Stelle wie auf den
+    # sieben Seiten, die ihn aus bieten() bekommen: gleich hinter dem
+    # Kopf, vor den eigenen Abschnitten.
+    if dazu:
+        teile.append(raster(*dazu))
     teile += [lang_abschnitt(i, *a) for i, a in enumerate(tabelle)]
     if mit_prozess:
         teile.append(prozess(ordner))
@@ -537,4 +609,6 @@ lange_seite('webdesign', 'Webdesign', 'Web &amp; App', WEBDESIGN_EINLEITUNG,
 lange_seite('barrierefreiheit', 'Barrierefreiheit', 'Pr&uuml;fen und beheben',
             BARRIERE_EINLEITUNG, BARRIERE, 'Barrierefreiheit – Allywerk, Köln',
             knopf='Pr&uuml;fung anfragen', skripte=('kurzcheck.js',),
-            mit_prozess=False)
+            mit_prozess=False,
+            dazu=('Was Sie bekommen, wenn Sie uns Ihre Website geben &ndash; von der '
+                  'kostenlosen Stichprobe bis zur Nachpr&uuml;fung.', BARRIERE_RASTER))

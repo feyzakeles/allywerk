@@ -1084,6 +1084,11 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .js-auftritt .kachel:nth-child(4) .auftritt--da{transition-delay:.18s}
 .js-auftritt .kachel:nth-child(5) .auftritt--da{transition-delay:.24s}
 .js-auftritt .kachel:nth-child(6) .auftritt--da{transition-delay:.3s}
+.js-auftritt .rasterfeld:nth-child(2) .auftritt--da{transition-delay:.06s}
+.js-auftritt .rasterfeld:nth-child(3) .auftritt--da{transition-delay:.12s}
+.js-auftritt .rasterfeld:nth-child(4) .auftritt--da{transition-delay:.18s}
+.js-auftritt .rasterfeld:nth-child(5) .auftritt--da{transition-delay:.24s}
+.js-auftritt .rasterfeld:nth-child(6) .auftritt--da{transition-delay:.3s}
 /* Dieselbe Staffelung fuer die Bloecke ohne .kopfzeile: Augenbraue,
    dann Ueberschrift, dann Text. Neunzig Millisekunden Abstand, wie
    oben - eine Zeile nach der anderen, nicht alles auf einmal. */
@@ -2560,6 +2565,54 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 .dienstkopf__lead strong{color:var(--ink);font-weight:700}
 .dienstkopf .knopfzeile{margin-top:2.1rem}
+
+/* ---- 2. Das Raster "Was dazugehoert" ----------------------------
+   Nur auf /barrierefreiheit/. Die sieben Seiten, die den Abschnitt aus
+   bieten() bekommen, tragen ihn als Fliesstext (.wortpaar); hier steht
+   er als Raster nach Feyzas Vorlage vom 24.12.2026.
+
+   Die Haarlinien kommen nicht von Raendern an den Feldern - dort
+   muesste man je nach Spaltenzahl andere Seiten abschalten, damit
+   keine doppelt liegt. Stattdessen ist der Grund des Rasters die
+   Linienfarbe, und eine Luecke von genau 1 px laesst ihn durch. Der
+   Rahmen aussen schliesst die Flaeche ab. */
+.raster{
+  margin-top:clamp(2rem,4vw,2.9rem);
+  display:grid;grid-template-columns:minmax(0,1fr);
+  gap:1px;background:var(--rahmen);
+  border:1px solid var(--rahmen);border-radius:var(--radius);
+  overflow:hidden;
+}
+@media (min-width:44rem){.raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:56rem){.raster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rasterfeld{
+  background:var(--karte);
+  padding:clamp(1.6rem,3.2vw,2.3rem);
+  display:flex;flex-direction:column;gap:.85rem;
+}
+.rasterfeld__zeichen{
+  flex:none;width:2.9rem;height:2.9rem;border-radius:var(--radius-klein);
+  display:grid;place-items:center;
+  background:var(--lila);color:var(--violett-hell);
+}
+.rasterfeld:nth-child(3n+2) .rasterfeld__zeichen{background:var(--mint);color:var(--teal)}
+/* Im dunklen Thema ist --violett-hell eine Flaeche, kein Vordergrund:
+   Auf --lila kommt es nur auf 2,04:1, und das Sinnbild verschwindet
+   fast. --auf-violett-soft ist genau der Gegenwert, der dafuer schon
+   im Satz steht - helles Violett auf dunklem Violett -, und bringt
+   keine neue Farbe ins Spiel. Nachgemessen: 11,8:1. */
+:root[data-theme="dark"] .rasterfeld__zeichen{color:var(--auf-violett-soft)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .rasterfeld__zeichen{color:var(--auf-violett-soft)}
+  :root:not([data-theme="light"]) .rasterfeld:nth-child(3n+2) .rasterfeld__zeichen{color:var(--teal)}
+}
+:root[data-theme="dark"] .rasterfeld:nth-child(3n+2) .rasterfeld__zeichen{color:var(--teal)}
+.rasterfeld__zeichen svg{
+  width:1.5rem;height:1.5rem;stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.rasterfeld__titel{margin:.15rem 0 0;font-size:1.12rem;letter-spacing:-.012em}
+.rasterfeld__text{margin:0;color:var(--ink-soft);font-size:.96rem;line-height:1.6}
 
 /* ---- 3. Der Spurweg ---------------------------------------------
    Ab 56 rem eine waagerechte Spur mit vier oder fuenf Halten, darunter
