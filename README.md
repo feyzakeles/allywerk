@@ -480,10 +480,24 @@ ist die Folge der eigenen Neukodierung. In Git liegen von Anfang an nur
 diese kodierten Fassungen (`8efb51b`), und das ZIP von Freepik ist auf
 dem Rechner nicht mehr auffindbar.
 
-Es gibt dafür genau eine verlässliche Quelle: **die Downloadliste im
-Freepik-Konto.** Sie führt jede heruntergeladene Datei mit Vorschaubild
-und Urheber. Wer das nachträgt, ändert den Absatz „Bildnachweis" in
-`impressum.html`.
+**Die Titel der beiden Vorlagen sind wiedergefunden** (24.12.2026, aus
+den Ordnernamen des entpackten ZIPs im Sitzungsprotokoll vom
+18.12.2026):
+
+| Datei | Titel bei Freepik |
+|---|---|
+| `img/textur-a.jpg` | Soft pastel purple abstract grainy gradient background modern minimal aesthetic texture |
+| `img/textur-b.jpg` | White gray abstract gradient background |
+
+Die Dateien im ZIP hießen `1f5398ba-…` und `1dc908eb-…`, also UUIDs und
+keine Freepik-Nummern; aus dem Dateinamen führt deshalb kein Weg zur
+Seite der Vorlage. Ein automatischer Abruf bei Freepik geht auch nicht,
+die Suche antwortet auf Anfragen ohne Browser mit 403.
+
+Bleibt **die Downloadliste im Freepik-Konto.** Sie führt jede
+heruntergeladene Datei mit Vorschaubild und Urheber; mit den Titeln oben
+ist der Eintrag in einem Schritt zu finden. Wer das nachträgt, ändert
+den Absatz „Bildnachweis" in `impressum.html`.
 
 Der Nachweis steht seit dem 24.12.2026 in der von Freepik verlangten
 Form „Bild von Freepik" mit Link, statt der vorherigen Umschreibung
@@ -1278,8 +1292,10 @@ Fehler.
   deren Name dort stehen (bei bezahltem Zugang gar nichts). Die Dateien
   selbst geben nichts her – kein EXIF, kein XMP, kein IPTC, und das ZIP
   ist weg. Bleibt die Downloadliste im Freepik-Konto, die jede Datei mit
-  Vorschaubild und Urheber führt. Siehe „Das Kachelraster der
-  Leistungen".
+  Vorschaubild und Urheber führt; die beiden Titel, nach denen dort zu
+  suchen ist, stehen unter „Das Kachelraster der Leistungen". Feyza hat
+  am 24.12.2026 gesagt, dass der Zugang **nicht** bezahlt ist – die
+  Nennung ist also Pflicht.
 - **Schriftlizenzen erledigt (24.12.2026).** Atkinson Hyperlegible und
   IBM Plex Mono stehen unter der SIL Open Font License 1.1, die
   verlangt, dass jede Kopie den Lizenztext mitführt. Er liegt jetzt in
