@@ -200,7 +200,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
           </div>
 
           <p class="feld">
-            <label class="feld__wort" for="epost">E-Mail <span class="feld__muss">Pflichtfeld</span></label>
+            <label class="feld__wort" for="epost">E-Mail<span class="feld__stern" aria-hidden="true">*</span></label>
             <input class="feld__eingabe" id="epost" name="epost" type="email"
                    autocomplete="email" placeholder="max@muster.de"
                    aria-describedby="epost-fehler" required>
@@ -230,7 +230,7 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
           </p>
 
           <p class="feld">
-            <label class="feld__wort" for="nachricht">Ihre Nachricht <span class="feld__muss">Pflichtfeld</span></label>
+            <label class="feld__wort" for="nachricht">Ihre Nachricht<span class="feld__stern" aria-hidden="true">*</span></label>
             <textarea class="feld__eingabe feld__flaeche" id="nachricht" name="nachricht" rows="6"
                       placeholder="Beschreiben Sie kurz Ihr Vorhaben oder Ihre Frage."
                       aria-describedby="nachricht-fehler" required></textarea>
@@ -241,32 +241,15 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
             <input class="feld__haken" id="einwilligung" name="einwilligung" type="checkbox"
                    aria-describedby="einwilligung-fehler" required>
             <label for="einwilligung">Ich habe die <a href="../datenschutz.html">Datenschutzerkl&auml;rung</a>
-              gelesen und bin damit einverstanden, dass meine Angaben zur Beantwortung
-              meiner Anfrage verarbeitet werden. <span class="feld__muss">Pflichtfeld</span></label>
+              gelesen und stimme der Verarbeitung meiner Daten zu.<span class="feld__stern" aria-hidden="true">*</span></label>
             <span class="feld__fehler" id="einwilligung-fehler"></span>
           </p>
 
+          <p class="anfrage__pflicht"><span aria-hidden="true">*</span> Pflichtfeld. Alles andere k&ouml;nnen Sie leer lassen.</p>
           <button class="knopf knopf--voll" id="sendeknopf" type="submit">Anfrage senden</button>
           <p class="anfrage__stand" id="anfrage-stand" role="status" aria-live="polite"></p>
         </form>
       </div>
-    </div>
-  </section>
-
-  <section class="abschnitt abschnitt--tint" aria-labelledby="t-k-was">
-    <div class="bahn">
-      <div class="kopfzeile kopfzeile--breit">
-        <div>
-          <span class="augenbraue">Was dann passiert</span>
-          <h2 id="t-k-was">Kein Trichter, kein Verkaufsgespr&auml;ch</h2>
-        </div>
-        <p>Wir sehen uns Ihre Seite an und sagen offen, was zu erwarten ist. Das kostet nichts und verpflichtet zu nichts.</p>
-      </div>
-      <ul class="grenzen">
-        <li><strong>Erst ein Blick</strong> Wir schauen selbst nach, bevor wir antworten &ndash; nicht erst im Termin.</li>
-        <li><strong>Dann ein Angebot</strong> Fester Preis, fester Umfang, feste Seitenzahl. Keine &Uuml;berraschungen auf der Rechnung.</li>
-        <li><strong>Und wenn es nichts bringt</strong> sagen wir das. Eine Pr&uuml;fung, die nichts findet, verkaufen wir Ihnen nicht.</li>
-      </ul>
     </div>
   </section>
 

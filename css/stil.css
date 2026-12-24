@@ -1977,8 +1977,13 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .feld__wort{font-weight:700;font-size:.95rem}
 /* Pflicht steht als Wort da, nicht als Sternchen: Ein Zeichen, dessen
    Bedeutung anderswo erklaert wird, hilft niemandem beim Ausfuellen. */
-.feld__muss{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--ink-soft);margin-left:.5rem;font-weight:500}
+/* Das Sternchen traegt aria-hidden: Ein Screenreader wuerde sonst
+   "Stern" vorlesen, was nichts erklaert. Dass das Feld gebraucht wird,
+   sagt ihm das required-Attribut, und darunter steht die Erklaerung
+   fuer alle anderen (WCAG 3.3.2). */
+.feld__stern{color:var(--teal);font-weight:700;margin-left:.15rem}
+.anfrage__pflicht{margin:.2rem 0 0;font-size:.85rem;color:var(--ink-soft)}
+.anfrage__pflicht span{color:var(--teal);font-weight:700}
 .feld__eingabe{
   width:100%;box-sizing:border-box;
   font:400 1rem var(--schrift);color:var(--ink);background:var(--grund);
