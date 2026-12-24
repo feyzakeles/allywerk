@@ -641,79 +641,91 @@ als Spur erkennt und dass es eine Höhe `--3` gibt. Eine Linie hat diese
 Spur nicht; `--fortschritt` läuft dort ins Leere, und das ist billiger
 als ein Sonderfall im Skript.
 
-**Die beiden Geräte kommen nacheinander.** Mit dem ersten Satz die
-Eingabe, mit dem zweiten das Ergebnis – gebunden an dieselben Schritte
-wie der Text, über `:has()` auf `.halt--da`. Dafür liegen sie als zwei
-Dateien vor, nicht als eine; nebenbei lädt ein Besucher auf dem Telefon
-nur, was er sieht.
+**Die beiden Geräte sind kein Foto.** Seit dem 24.12.2026 bestehen sie
+aus Markup: `bauskripte/appschirm.py` baut Gerät, Bildschirm, Zeichen
+und Stadtplan aus Text und Formen.
 
-Vorlage war ein Dribbble-Video, das Feyza am 24.12.2026 geschickt hat.
-**Was darin passiert, geht so nicht:** Dort bewegt sich die Oberfläche
-*im* Bildschirm – Karten erscheinen, Zahlen zählen hoch. Das ist ein
-Foto; darin bewegt sich nichts. Dafür müssten die Bildschirme als HTML
-nachgebaut und über die Geräterahmen gelegt werden – dieselbe Arbeit,
-die auch die Auflösungsgrenze aufheben würde.
+Der Weg dahin war eine Sackgasse wert. Zuerst lag ein Bild dort, von
+Feyza aus einem Bildmodell geholt. Dann kamen zwei Wünsche, die mit
+einem Foto beide nicht zu erfüllen sind:
 
-Sie wandern dabei nicht quer über die Seite: Ein wanderndes Bild war
+- **„Quali verbessern".** Ein Foto hat so viele Bildpunkte, wie es hat
+  – gemessen 337 je Gerät. Oberhalb von rund 200 px Darstellung wird
+  es weich, und kein Filter ändert daran etwas.
+- **„So könnte es animiert sein"**, dazu ein Dribbble-Video, in dem
+  sich die Oberfläche *im* Bildschirm aufbaut. In einem Foto bewegt
+  sich nichts.
+
+Beides zusammen gibt es nur, wenn die Oberfläche aus Elementen
+besteht. Seitdem ist sie in jeder Größe scharf, und jedes Stück darin
+lässt sich einzeln ansprechen.
+
+**Alles hängt an einer Zahl: `--gb`, der Gerätebreite.** Die
+Schriftgröße des Geräts wird daraus gerechnet, jedes Maß im Inneren
+steht in `em`. Das Gerät lässt sich damit beliebig groß ziehen, ohne
+dass etwas verrutscht.
+
+**Feste Farben, keine Marken.** Die Geräte zeigen ein Bild einer App –
+das folgt dem hellen oder dunklen Thema der Seite so wenig, wie ein
+Foto es täte. Der erste Versuch benutzte `var(--karte)` und `var(--ink)`
+und stand im dunklen Thema als violetter Bildschirm mit heller Schrift
+da; von einer App war nichts mehr zu erkennen. Nachgemessen in beiden
+Themen: Grund `rgb(244,245,248)`, Schrift `rgb(46,36,64)` – identisch.
+Nur `--gb` und die Hausschrift bleiben Marken.
+
+Die Farben sind auch nicht die der Vorlage: Deren Grün und Orange sind
+durch Allywerks Teal und einen warmen Ton ersetzt, so wie beim
+Redaktions-Dashboard. Eine fremde Palette mitten auf der Seite sähe aus
+wie ein Fremdkörper.
+
+**Was sich bewegt**, hängt an denselben Schritten wie der Text links:
+
+| Schritt | links | rechts |
+|---|---|---|
+| 1 | „Offline weiterarbeiten" | „Fahrt erfassen" erscheint |
+| 2 | „Kamera, Standort, Mitteilungen" | „Ergebnis" erscheint, darin bauen sich die Zeilen gestaffelt auf, die CO₂-Zahl zählt hoch |
+| 3 | „Nach den Regeln des Systems" | alles steht |
+
+**Die Zahl zählt mit zwei Zählern hoch**, nicht mit einem. CSS kann
+Zähler nur ganzzahlig, und eine Restrechnung gäbe es erst mit
+`round()`. Also laufen `--ganz` von 0 auf 5 und `--zehntel` von 0 auf 8
+gleich lang; zu sehen ist 0,0 → 1,2 → … → 5,8. Das liest sich wie eine
+Zahl, die hochzählt. Grundstellung ist der Endwert: Ohne `@property`,
+ohne Skript und bei abbestellter Bewegung steht 5,8 da.
+
+**Die Klasse heißt `app-stufe`, nicht `halt`.** `halt` gehört der
+Prozessspur: Alles damit wird unter `js-weg` global unsichtbar und
+wartet auf `halt--da`, das `js/weg.js` nur *innerhalb einer Spur*
+setzt. Im Gerät wäre es unsichtbar hängengeblieben. Beim ersten Versuch
+stand genau das im Markup.
+
+Die Geräte wandern nicht quer über die Seite: Ein wanderndes Bild war
 beim Dashboard auf `/webdesign/` ausdrücklich nicht gewollt.
 
-Die Bühne fängt deshalb **nicht** mehr bei null an (`--ab-null` ist
-weg): Sonst stünde der erste halbe Bildschirm der Bühne vollständig
-leer da – kein Satz, kein Gerät.
+Die Bühne fängt **nicht** bei null an (`--ab-null` ist weg): Sonst
+stünde der erste halbe Bildschirm der Bühne vollständig leer da – kein
+Satz, kein Gerät.
 
-**Wo das Bild hängt.** Nicht in der Textspalte, sondern absolut am
+**Wo die Geräte hängen.** Nicht in der Textspalte, sondern absolut am
 rechten Rand der Bühne, mittig in der Höhe, mit etwas Abstand zur
 Fensterkante.
 
-**Ohne Verlauf und ohne Anschnitt.** Die erste Fassung war näher an der
-Vorlage: Das Handy lief rechts 2,5 rem über den Rand hinaus und unten
-über eine Maske aus (`mask-image`, 58 % bis 96 %). Feyza wollte am
-24.12.2026 beides nicht – jetzt steht das Gerät ganz da.
+**Ohne Verlauf und ohne Anschnitt.** Die erste Fassung war näher an
+Feyzas Vorlage: Das Bild lief rechts 2,5 rem über den Rand hinaus und
+unten über eine Maske aus (`mask-image`, 58 % bis 96 %). Sie wollte am
+24.12.2026 beides nicht – jetzt stehen die Geräte ganz da.
 
-Aus der ersten Fassung bleibt eine Lehre: Abgeschnitten werden musste
-es von `.appschau`, nicht vom Fenster des Browsers. `overflow` auf
-einem *Vorfahren* der klebenden Bühne würde das Kleben abschalten, und
-ohne Schnitt gäbe es einen Balken zum Querscrollen. `.appschau` liegt
-**in** dem klebenden Fenster, nicht darum – deshalb ging es dort.
+Eine Lehre bleibt: Abgeschnitten werden musste damals `.appschau`, nicht
+das Fenster des Browsers. `overflow` auf einem *Vorfahren* der klebenden
+Bühne würde das Kleben abschalten, und ohne Schnitt gäbe es einen Balken
+zum Querscrollen. `.appschau` liegt **in** dem klebenden Fenster, nicht
+darum – deshalb ging es dort.
 
-**Das Maß gibt die Höhe vor, nicht die Breite** – sonst wäre das Bild
-auf einem flachen Fenster höher als die Bühne. Dazu ein harter Deckel
-bei 783 px: Mehr Bildpunkte, als in der Datei stecken, kann keine Regel
-herbeizaubern.
-
-Gemessen am 24.12.2026:
-
-| Fenster | Bild steht | Dichte |
-|---|---|---|
-| 1000 × 625 | 388 px breit | **2,02×** |
-| 1440 × 900 | 474 px breit | **1,65×** |
-
-Jedes Gerät steht damit 167 px breit bei 1000 × 625 und 204 px bei
-1440 × 900, bei einer Datei von 337 px – also 2,02× und 1,65×.
-
-**Das zweite Bild ist pro Gerät gröber als das erste.** Seit dem
-24.12.2026 zeigt es zwei Bildschirme nebeneinander statt einen. Die
-Datei ist zwar breiter (783 statt 579 px), aber jedes Gerät darin misst
-nur noch **337 px** statt 579. Nachgeschärft wurde nichts: Bei
-dreifacher Vergrößerung ohne Glättung steht die Schrift sauber da, die
-337 px sind also echtes Detail und kein weichgerechnetes
-Hochskalieren – da ließe sich mit einem Filter nur Schaden anrichten.
-Wer mehr will, muss die Bildschirme neu rendern, nicht das Bild
-hochrechnen.
-
-**Die Kodierung ist gemessen, nicht geschätzt.** Über die *sichtbaren*
-Punkte gerechnet – über das ganze Bild gemessen kommt Unsinn heraus,
-weil die Kodierer die Farbe unsichtbarer Punkte beliebig verwerfen:
-
-| | Größe | PSNR |
-|---|---|---|
-| WebP q88 | 59 KB | 36,8 dB |
-| **WebP q92** | **69 KB** | **37,1 dB** |
-| WebP q96 | 89 KB | 37,4 dB |
-| WebP verlustfrei | 381 KB | – |
-| PNG 256 Farben | 50 KB | 33,2 dB |
-
-q92 ist der Knick: q96 kostet 19 KB mehr für 0,3 dB.
+**Das Maß gibt die Höhe vor, nicht die Breite** – sonst wären die
+Geräte auf einem flachen Fenster höher als die Bühne. Gemessen steht
+jedes Gerät 196 px breit bei 1000 × 625 und 251 px bei 1440 × 900.
+Eine Auflösungsgrenze gibt es nicht mehr; sie dürfen beliebig größer
+werden.
 
 **Die Höhenschranke von `weg.js` ist von 40 rem auf 38 rem gefallen.**
 640 px lagen knapp **über** Feyzas Fenster von rund 625 px – auf ihrem
@@ -744,26 +756,24 @@ schlagen die eine der späteren Regel, die Reihenfolge im Stylesheet
 spielt also keine Rolle. Beim ersten Versuch stand die Überschrift
 dadurch zusammengequetscht in der schmalen Ziffernspalte.
 
-**Das Bild.** `bauskripte/appbild.py` macht aus Feyzas Freisteller die
-beiden Dateien. Viel ist nicht zu tun – der Grund ist schon weg. Zwei
-Dinge doch:
+**Das Foto ist weg, die Vorlage bleibt.** `bauskripte/app-fahrt-roh.png`
+ist das Bild, nach dem die beiden Bildschirme gebaut sind – es wird von
+der Seite nicht mehr geladen und liegt nur noch als Entwurfsvorlage da.
+Das Skript, das daraus WebP und PNG gemacht hat (`appbild.py`), ist mit
+den vier Dateien in `img/` gelöscht; wer es braucht, findet es in der
+Geschichte.
 
-- **Zuschneiden.** Die Rohdatei ist 756 × 1344, das Handy darin nur
-  579 × 1182. Der Zuschnitt braucht eine Schwelle von 8: Über die ganze
-  Datei liegen einzelne Punkte mit Alpha 1 bis 8 verstreut, mit
-  Schwelle 0 umfasst der Kasten deshalb das ganze Bild.
-- **Die Farbe nach außen fortschreiben.** Wo Alpha 0 ist, steht in der
-  Rohdatei noch Grau. Sichtbar ist das nie, aber Skalieren und WebP
-  rechnen damit weiter und ziehen es als grauen Saum in die Kante.
+**Die App gibt es nicht.** Sie ist eine Darstellung, kein
+Kundenprojekt; die Strecke und alle Zahlen sind erfunden – die
+CO₂-Werte ausdrücklich eingeschlossen. Das steht im `aria-label` jedes
+Geräts und im Bildnachweis im Impressum. Sichtbar auf der Seite steht es
+nicht – eine Bildunterschrift „Beispiel" war am 24.12.2026 ausdrücklich
+nicht gewollt.
 
-Das PNG ist auf 256 Farben gezählt und damit **49 KB** statt 673 –
-kleiner als das WebP mit 60 KB. Es ist ohnehin nur die Rückfallebene.
-
-**Die App im Bild gibt es nicht.** Sie ist eine Darstellung, kein
-Kundenprojekt; die Strecke und alle Zahlen sind erfunden. Das steht im
-Alternativtext und im Bildnachweis im Impressum. Sichtbar auf der Seite
-steht es nicht – eine Bildunterschrift „Beispiel" war am 24.12.2026
-ausdrücklich nicht gewollt.
+**Jedes Gerät ist ein `role="img"` mit einer Beschreibung**, und der
+Inhalt darin trägt `aria-hidden`. Sechzig vorgelesene Bruchstücke –
+„09:41", „PKW", „Benzin", „Diesel", „Standort" … – wären dort kein
+Gewinn; ein Satz, der sagt, was zu sehen ist, ist einer.
 
 **Die Texte sind ein Entwurf und von Feyza nicht geprüft.**
 

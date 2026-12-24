@@ -2,6 +2,7 @@
 import io, json, re, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
+from appschirm import schirme
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
                      BARRIERE_RASTER, SINNBILDER, BILDER, BREITBILD, GABEL,
@@ -631,12 +632,13 @@ BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(an
                erst lief das Bild rechts hinaus und unten ueber eine
                Maske aus, beides war am 24.12.2026 nicht gewollt.
 
-               Zwei Dateien, nicht eine: Beim Scrollen kommt erst die
-               Eingabe, dann das Ergebnis. Sie wandern dabei nicht quer
-               ueber die Seite - ein wanderndes Bild war beim Dashboard
-               auf /webdesign/ ausdruecklich nicht gewollt. -->
+               Beim Scrollen kommt erst die Eingabe, dann das
+               Ergebnis, und im Ergebnis bauen sich die Zeilen auf. Die
+               Geraete wandern dabei nicht quer ueber die Seite - ein
+               wanderndes Bild war beim Dashboard auf /webdesign/
+               ausdruecklich nicht gewollt. -->
           <div class="appschau__bild">
-%(bilder)s
+        %(bilder)s
           </div>
         </div>
       </div>
@@ -644,26 +646,16 @@ BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(an
   </section>"""
 
 
-BILDSCHAU_BILD = """            <picture class="appschau__geraet appschau__geraet--%(nr)d">
-              <source srcset="../img/%(datei)s.webp" type="image/webp">
-              <img src="../img/%(datei)s.png" alt="%(alt)s"
-                   width="%(bw)d" height="%(bh)d" loading="lazy" decoding="async">
-            </picture>"""
-
-
 def bildschau(ordner):
-    """Die klebende Buehne mit den Geraeten daneben. Die Masse liest sie
-       aus den PNG, damit sie nicht auseinanderlaufen, wenn die Bilder
-       neu gerechnet werden (bauskripte/appbild.py)."""
+    """Die klebende Buehne mit den beiden Geraeten daneben.
+
+       Die Geraete sind seit dem 24.12.2026 kein Foto mehr, sondern
+       Markup (bauskripte/appschirm.py): Nur so sind sie in jeder
+       Groesse scharf, und nur so kann sich darin etwas bewegen."""
     anker, augenbraue, titel, ein, bilder, halte = BILDBUEHNE[ordner]
-    teile = []
-    for nr, (datei, alt) in enumerate(bilder, 1):
-        bw, bh = png_masse('img/%s.png' % datei)
-        teile.append(BILDSCHAU_BILD % dict(nr=nr, datei=datei, alt=alt,
-                                           bw=bw, bh=bh))
     return BILDSCHAU_V % dict(
         anker=anker, augenbraue=augenbraue, titel=titel, ein=ein,
-        bilder='\n'.join(teile),
+        bilder=schirme(bilder[0][1], bilder[1][1]),
         halte='\n'.join(BILDSCHAU_HALT % dict(t=t, x=x) for t, x in halte))
 
 
