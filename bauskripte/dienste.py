@@ -116,7 +116,7 @@ WEBDESIGN = [
 
  # Die vier Punkte stehen weiter unten: Sie werden aus DIENSTE
  # abgeleitet, und das steht erst danach im Satz.
- ('dazu', 'Dazu geh&ouml;rt',
+ ('bieten', 'Was dazugeh&ouml;rt',
   'Eine Website ist nicht nur der Entwurf. Vier Dinge h&auml;ngen daran, und jedes davon '
   'machen wir selbst &ndash; hier steht, was sich dahinter verbirgt.',
   [],
@@ -209,8 +209,11 @@ SINNBILDER = {
  # Die beiden Abschnitte von /webdesign/ stehen hier mit ihrer
  # Sprungmarke, nicht mit einem Ordner: Die Seite wird ueber
  # lange_seite() gebaut, und dort heisst der Schluessel anker.
- 'webdesign':          ['haken', 'geraete', 'stift', 'code'],
- 'dazu':               ['weg', 'tastatur', 'lupe', 'server'],
+ # /webdesign/ steht hier mit der Sprungmarke seines Abschnitts, nicht
+ # mit einem Ordner: Die Seite wird ueber lange_seite() gebaut, und dort
+ # heisst der Schluessel anker. "Neu bauen" bleibt bewusst Fliesstext -
+ # eine Seite, zwei Raster waere zweimal dieselbe Geste.
+ 'bieten':             ['weg', 'tastatur', 'lupe', 'server'],
 }
 
 # Der Kurzcheck ist seit dem 18.12.2026 kein eigener Ordner mehr.
@@ -484,7 +487,7 @@ _zeile = dict((d[0], (d[2], d[3])) for d in DIENSTE)
 # Seit dem 24.12.2026 keine Liste in einem Rahmen mehr, sondern
 # dieselben Rasterfelder wie ueberall - der Titel ist der Verweis. Die
 # Punkte werden in die Tabelle nachgetragen; lang_abschnitt() baut
-# daraus das Raster, weil 'dazu' in SINNBILDER steht.
+# daraus das Raster, weil 'bieten' in SINNBILDER steht.
 WEBDESIGN[1] = WEBDESIGN[1][:3] + (
     [('<a href="../%s/">%s</a>' % (o, _zeile[o][0]), _zeile[o][1]) for o in WEGE],
     WEBDESIGN[1][4])
