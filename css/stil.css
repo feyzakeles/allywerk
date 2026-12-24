@@ -1089,6 +1089,8 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    oben - eine Zeile nach der anderen, nicht alles auf einmal. */
 .js-auftritt .dienstkopf__titel.auftritt--da{transition-delay:.09s}
 .js-auftritt .dienstkopf__lead.auftritt--da{transition-delay:.18s}
+.js-auftritt .kontaktpaar__wege h1.auftritt--da{transition-delay:.09s}
+.js-auftritt .wege__vor.auftritt--da{transition-delay:.18s}
 .js-auftritt .paar__wort h2.auftritt--da,
 .js-auftritt .pruefpaar__wort h2.auftritt--da,
 .js-auftritt .wortpaar__kopf h2.auftritt--da{transition-delay:.09s}
@@ -1944,7 +1946,14 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
     gap:clamp(2.5rem,6vw,5rem);align-items:start}
   .kontaktpaar__wege{position:sticky;top:6rem}
 }
-.wege__titel{font-size:clamp(1.3rem,2.6vw,1.7rem);margin:0 0 1.4rem;letter-spacing:-.02em}
+/* Seit dem 24.12.2026 steht der Seitenkopf in der linken Spalte, nicht
+   mehr darueber: Ueberschrift, Text, dann die Wege. Damit beginnt das
+   Formular rechts auf derselben Hoehe wie die Ueberschrift, statt erst
+   unter dem ganzen Kopf. */
+.kontaktpaar__wege h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;
+  letter-spacing:-.025em;margin:0 0 1.1rem}
+.wege__vor{color:var(--ink-soft);font-size:1.08rem;line-height:1.6;margin:0 0 2rem}
+.wege__titel{font-size:clamp(1.15rem,2.2vw,1.35rem);margin:0 0 1.2rem;letter-spacing:-.015em}
 .wege{list-style:none;margin:0;padding:0;display:grid;gap:1.3rem}
 .weg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;align-items:start}
 .weg__zeichen{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;
