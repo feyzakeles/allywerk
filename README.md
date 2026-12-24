@@ -468,11 +468,28 @@ Bildnachweis steht jetzt im Impressum.
 
 **Was dabei noch zu klären ist:** Freepik hat zwei Lizenzen. Mit einem
 bezahlten Zugang ist die Namensnennung freiwillig. Beim kostenlosen
-Download ist sie **Pflicht**, und zwar mit dem Namen der Urheberin oder
-des Urhebers – „von Freepik" allein reicht dann nicht, es muss
-„Bild von \<Name\> auf Freepik" heißen. Der Name steht auf der
-Downloadseite der Datei. Wer das nachträgt, ändert den Absatz
-„Bildnachweis" in `impressum.html`.
+Download ist sie **Pflicht**. Viele Hintergründe bei Freepik stammen
+vom Hausaccount „freepik"; dann ist „Bild von Freepik" genau die
+geforderte Angabe. Stammt die Textur von einer einzelnen Urheberin oder
+einem einzelnen Urheber, muss stattdessen deren Name dort stehen.
+
+Der Name lässt sich hier nicht mehr aus den Dateien holen – nachgesehen
+am 24.12.2026: `img/textur-a.jpg` und `img/textur-b.jpg` tragen nur
+JFIF, DQT, SOF2, DHT und SOS, also keinerlei EXIF, XMP oder IPTC; das
+ist die Folge der eigenen Neukodierung. In Git liegen von Anfang an nur
+diese kodierten Fassungen (`8efb51b`), und das ZIP von Freepik ist auf
+dem Rechner nicht mehr auffindbar.
+
+Es gibt dafür genau eine verlässliche Quelle: **die Downloadliste im
+Freepik-Konto.** Sie führt jede heruntergeladene Datei mit Vorschaubild
+und Urheber. Wer das nachträgt, ändert den Absatz „Bildnachweis" in
+`impressum.html`.
+
+Der Nachweis steht seit dem 24.12.2026 in der von Freepik verlangten
+Form „Bild von Freepik" mit Link, statt der vorherigen Umschreibung
+„stammen von Freepik". Das ist die richtige und vollständige Angabe,
+falls der Hausaccount dahintersteht, und bis zur Klärung in jedem Fall
+die bessere.
 
 Unabhängig von der Lizenzstufe gilt bei Freepik: Die Dateien dürfen
 nicht als Logo oder Marke eingetragen und nicht als Datei
@@ -1255,11 +1272,14 @@ Fehler.
 
 ## Noch offen
 
-- **Freepik-Lizenzstufe klären.** Bei einem kostenlosen Download muss im
-  Bildnachweis der Name der Urheberin oder des Urhebers stehen, nicht
-  nur „Freepik". Siehe „Das Kachelraster der Leistungen". Offen, weil
-  nur Feyza weiß, ob der Zugang bezahlt ist, und weil der Name auf der
-  Downloadseite der Datei steht.
+- **Freepik-Urheber klären.** Der Bildnachweis nennt „Bild von Freepik".
+  Das stimmt, wenn die beiden Texturen vom Hausaccount stammen; stammen
+  sie von einer einzelnen Urheberin oder einem einzelnen Urheber, muss
+  deren Name dort stehen (bei bezahltem Zugang gar nichts). Die Dateien
+  selbst geben nichts her – kein EXIF, kein XMP, kein IPTC, und das ZIP
+  ist weg. Bleibt die Downloadliste im Freepik-Konto, die jede Datei mit
+  Vorschaubild und Urheber führt. Siehe „Das Kachelraster der
+  Leistungen".
 - **Schriftlizenzen erledigt (24.12.2026).** Atkinson Hyperlegible und
   IBM Plex Mono stehen unter der SIL Open Font License 1.1, die
   verlangt, dass jede Kopie den Lizenztext mitführt. Er liegt jetzt in
