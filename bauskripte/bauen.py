@@ -647,9 +647,16 @@ BREITBILD_V = '''  <section class="abschnitt%(tint)s abschnitt--boden" id="%(ank
          Verlauf, siehe .bodenbild::after in stil.css. -->
     <div class="bodenbild">
       <div class="bodenbild__rahmen">
+        <!-- Zwei Groessen: Das Bild steht hoechstens 1376 px breit, auf
+             einem feinen Schirm braucht es dafuer die doppelte Zahl
+             Bildpunkte. Mit nur einer Datei ist entweder das halbe
+             Netz unnoetig belastet oder das Bild verwaschen. -->
         <picture>
-          <source srcset="../img/%(datei)s.webp" type="image/webp">
-          <img src="../img/%(datei)s.jpg" alt="%(alt)s" width="%(bw)d" height="%(bh)d"
+          <source type="image/webp" sizes="%(masse)s"
+                  srcset="../img/%(datei)s.webp %(bw)dw, ../img/%(datei)s-2x.webp %(bw2)dw">
+          <img src="../img/%(datei)s.jpg" sizes="%(masse)s"
+               srcset="../img/%(datei)s.jpg %(bw)dw, ../img/%(datei)s-2x.jpg %(bw2)dw"
+               alt="%(alt)s" width="%(bw)d" height="%(bh)d"
                loading="lazy" decoding="async">
         </picture>
 %(balken)s
@@ -695,10 +702,17 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
         # als der Text und unten anstossen kann.
         datei, marke, alt = BREITBILD[anker]
         bw, bh = jpg_masse('img/%s.jpg' % datei)
+        bw2 = jpg_masse('img/%s-2x.jpg' % datei)[0]
         return BREITBILD_V % dict(
             tint=' abschnitt--tint' if i % 2 else '',
             anker=anker, titel=titel, ein=einleitung, datei=datei, marke=marke,
-            alt=alt, bw=bw, bh=bh, balken=balken('balken'),
+            alt=alt, bw=bw, bh=bh, bw2=bw2, balken=balken('balken'),
+            # Wie breit das Bild wirklich steht - danach waehlt der
+            # Browser die Datei. Siehe .bodenbild in stil.css:
+            # hoechstens 90rem, abzueglich der Luft links und rechts,
+            # und unter 44rem ohne Luft.
+            masse=('(min-width:90rem) 1376px, '
+                   '(min-width:44rem) calc(100vw - 4rem), 100vw'),
             cta=cta.replace('class="knopfzeile"', 'class="knopfzeile knopfzeile--mitte"')
                    .replace('\n      ', '\n        '))
     if anker in BILDER:

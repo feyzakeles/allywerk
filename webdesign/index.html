@@ -218,9 +218,16 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
          Verlauf, siehe .bodenbild::after in stil.css. -->
     <div class="bodenbild">
       <div class="bodenbild__rahmen">
+        <!-- Zwei Groessen: Das Bild steht hoechstens 1376 px breit, auf
+             einem feinen Schirm braucht es dafuer die doppelte Zahl
+             Bildpunkte. Mit nur einer Datei ist entweder das halbe
+             Netz unnoetig belastet oder das Bild verwaschen. -->
         <picture>
-          <source srcset="../img/redaktion.webp" type="image/webp">
-          <img src="../img/redaktion.jpg" alt="Beispielhafte Darstellung eines Redaktionsbereichs mit erfundenen Zahlen: links die Navigation von den Artikeln bis zu den Statistiken, oben eine Suche und ein Knopf f&uuml;r einen neuen Artikel, darunter vier Kennzahlen, ein Balkendiagramm der Ver&ouml;ffentlichungen und der Stand aller Artikel." width="1240" height="1026"
+          <source type="image/webp" sizes="(min-width:90rem) 1376px, (min-width:44rem) calc(100vw - 4rem), 100vw"
+                  srcset="../img/redaktion.webp 1376w, ../img/redaktion-2x.webp 2752w">
+          <img src="../img/redaktion.jpg" sizes="(min-width:90rem) 1376px, (min-width:44rem) calc(100vw - 4rem), 100vw"
+               srcset="../img/redaktion.jpg 1376w, ../img/redaktion-2x.jpg 2752w"
+               alt="Beispielhafte Darstellung eines Redaktionsbereichs mit erfundenen Zahlen: links die Navigation von den Artikeln bis zu den Statistiken, oben eine Suche und ein Knopf f&uuml;r einen neuen Artikel, darunter vier Kennzahlen, ein Balkendiagramm der Ver&ouml;ffentlichungen und der Stand aller Artikel." width="1376" height="1139"
                loading="lazy" decoding="async">
         </picture>
         <!-- Die Balken des Diagramms liegen nicht im Bild, sondern
