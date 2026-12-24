@@ -2919,6 +2919,12 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Ohne sie - im kleinen Fenster, bei prefers-reduced-motion, auf dem
    Telefon - taucht die Karte auf wie jede andere .halbe auch. */
 .js-weg:not(.ruhe) .gabel .halt{animation:none}
+/* Ohne Buehne tauchen die beiden nacheinander auf statt fast
+   gleichzeitig: Sie stehen nebeneinander und kommen deshalb im selben
+   Augenblick ins Bild - die Vorgabe von .halbe (6 bis 26 Prozent und
+   10 bis 30) liegt dafuer zu dicht beieinander. */
+.gabel .halt:nth-child(1){animation-range:cover 8% cover 30%}
+.gabel .halt:nth-child(2){animation-range:cover 20% cover 42%}
 .gabel .halt::before{display:none}
 
 /* ---- 3. Der Spurweg ---------------------------------------------

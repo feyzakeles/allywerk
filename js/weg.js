@@ -67,6 +67,13 @@
   var n = halte.length;
   if (n < 2) return;
 
+  /* Normalerweise steht beim ersten Bild schon einer da: Eine Spur,
+     die leer anfaengt, sieht aus, als fehle etwas. Bei der Gabel auf
+     /webdesign/ ist es umgekehrt - dort sind es zwei Wege, und wenn
+     einer von Anfang an steht, taucht nur der andere auf. Diese
+     Buehne faengt deshalb bei null an. */
+  var abNull = buehne.classList.contains('wegbuehne--ab-null');
+
   var wartet = false, laeuft = false, stand = -1, notbremse = null;
 
   // Wie weit die Buehne wandert, bis der letzte Halt steht: ihre Hoehe
@@ -93,7 +100,11 @@
     // Beim ersten Bild steht einer da, am Ende alle - und der letzte
     // kommt ein Stueck vor der Freigabe, damit die Spur nicht im
     // selben Augenblick fertig wird und weiterscrollt.
-    zeigen(Math.min(n, Math.floor(teil * n) + 1), teil);
+    //
+    // Faengt die Buehne bei null an, wird die Strecke in n+1 Stuecke
+    // geteilt: erst nichts, dann einer nach dem anderen.
+    zeigen(abNull ? Math.min(n, Math.floor(teil * (n + 1)))
+                  : Math.min(n, Math.floor(teil * n) + 1), teil);
   }
 
   function anstossen() {

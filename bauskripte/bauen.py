@@ -624,7 +624,7 @@ def gabel(anker, titel, einleitung):
             '                <li>%s</li>' % x for x in punkte))
         for t, z, punkte in wege)
     return ('  <section class="band" aria-labelledby="t2-%(a)s">\n'
-            '    <div class="wegbuehne wegbuehne--2">\n'
+            '    <div class="wegbuehne wegbuehne--2 wegbuehne--ab-null">\n'
             '      <div class="wegbuehne__fenster">\n'
             '        <div class="bahn">\n'
             '      <div class="kopfzeile kopfzeile--mitte">\n'
