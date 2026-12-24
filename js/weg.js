@@ -60,16 +60,12 @@
      Geschwister der Liste - deshalb muss er auf .bogen sitzen, dem
      gemeinsamen Vorfahren, nicht auf der Liste. Bei der Gabel auf
      /webdesign/ ist es genauso. */
-  var spur = buehne.querySelector('.spurweg, .bogen, .gabel, .bodenbild');
+  var spur = buehne.querySelector('.spurweg, .bogen, .gabel');
   if (!spur) return;
 
   var halte = [].slice.call(spur.querySelectorAll('.halt'));
   var n = halte.length;
-  // Ohne Halte wird nur der Fortschritt gesetzt - das ist der Fall des
-  // Redaktionsbereichs auf /webdesign/, wo das Bild selbst herauffaehrt
-  // und die Balken daran haengen. Einer allein waere dagegen sinnlos:
-  // Er stuende vom ersten Bild an da, und die Buehne klebte umsonst.
-  if (n === 1) return;
+  if (n < 2) return;
 
   var wartet = false, laeuft = false, stand = -1, notbremse = null;
 
@@ -97,7 +93,7 @@
     // Beim ersten Bild steht einer da, am Ende alle - und der letzte
     // kommt ein Stueck vor der Freigabe, damit die Spur nicht im
     // selben Augenblick fertig wird und weiterscrollt.
-    zeigen(n ? Math.min(n, Math.floor(teil * n) + 1) : 0, teil);
+    zeigen(Math.min(n, Math.floor(teil * n) + 1), teil);
   }
 
   function anstossen() {
@@ -125,7 +121,6 @@
     if (notbremse) clearTimeout(notbremse);
     notbremse = setTimeout(function () {
       if (laeuft && stand < n) alleZeigen();
-      else if (laeuft && !n) spur.style.setProperty('--fortschritt', 1);
     }, 12000);
   }
 
