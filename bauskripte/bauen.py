@@ -218,34 +218,34 @@ def dienstkopf(gruppe, titel, lead, knopf, anker='t-d', ordner=None):
                          erst=knopf or 'Kontakt aufnehmen', anker=anker)
 
 
-KARTE_V = '''        <li class="lkarte">
-          <span class="lkarte__zahl" aria-hidden="true">%(nr)02d</span>
-          <h3 class="lkarte__titel">%(k)s</h3>
-          <p class="lkarte__text">%(v)s</p>
-        </li>'''
+SATZ_V = '        <p><strong>%(k)s</strong> %(v)s</p>'
 
 BIETEN_V = '''  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
     <div class="bahn">
-      <div class="kopfzeile">
-        <span class="augenbraue">Was wir bieten</span>
-        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
-        <p>%(ein)s</p>
+      <!-- Text links, Ueberschrift rechts - dasselbe Paar wie bei der
+           Umsetzung auf /barrierefreiheit/. Bis zum 24.12.2026 standen
+           hier vier nummerierte Karten; es waren nie vier gleichartige
+           Dinge, sondern vier Saetze darueber, was dazugehoert. -->
+      <div class="wortpaar">
+        <div class="wortpaar__kopf">
+          <span class="augenbraue">Was wir bieten</span>
+          <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
+        </div>
+        <div class="wortpaar__text">
+          <p>%(ein)s</p>
+%(saetze)s
+        </div>
       </div>
-
-      <ol class="leistungsraster">
-%(karten)s
-      </ol>
     </div>
   </section>'''
 
 
 def bieten(einleitung, punkte):
-    """Die Punkte der Seite als Karten. Die Ziffer traegt aria-hidden -
-       die Liste zaehlt schon, und "01 Erst die Frage" vorgelesen waere
-       nur Laerm."""
-    karten = '\n'.join(KARTE_V % dict(nr=i + 1, k=k, v=v)
-                       for i, (k, v) in enumerate(punkte))
-    return BIETEN_V % dict(ein=einleitung, karten=karten)
+    """Die Punkte der Seite als Flie&szlig;text, nicht als Karten. Der
+       Stichpunkt bleibt als fettes Wort am Satzanfang stehen - er
+       sagt, worum es geht, ohne dass ein Rahmen darum noetig waere."""
+    saetze = '\n'.join(SATZ_V % dict(k=k, v=v) for k, v in punkte)
+    return BIETEN_V % dict(ein=einleitung, saetze=saetze)
 
 
 # Titel und Text in einer gemeinsamen Huelle: Ab 56 rem liegen die
@@ -471,7 +471,7 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
 # traegt der Kopf die h1, nicht mehr der erste Abschnitt - jeder
 # Abschnitt ist jetzt eine h2 mit Sprungmarke, auch der erste.
 def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
-    lis = "\n".join('        <li><strong>%s</strong> %s</li>' % (k, v) for k, v in punkte)
+    lis = "\n".join('          <p><strong>%s</strong> %s</p>' % (k, v) for k, v in punkte)
     cta = ""
     if knopf:
         cta = ('\n      <p class="knopfzeile">\n        '
@@ -482,8 +482,17 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
             '        </div>\n'
             '        <p>%s</p>\n'
             '      </div>' % (anker, titel, einleitung))
-    rumpf = WD_BAUSTEINE.get(
-        anker, '      <ul class="grenzen">\n%s\n      </ul>' % lis)
+    # Ohne eigenen Baustein: Text links, Ueberschrift rechts, als
+    # Absaetze statt als Liste im Rahmen.
+    vorgabe = ('      <div class="wortpaar">\n'
+               '        <div class="wortpaar__kopf">\n'
+               '          <h2 id="t2-%s">%s</h2>\n'
+               '        </div>\n'
+               '        <div class="wortpaar__text">\n'
+               '          <p>%s</p>\n%s\n'
+               '        </div>\n'
+               '      </div>' % (anker, titel, einleitung, lis))
+    rumpf = WD_BAUSTEINE.get(anker, vorgabe)
     # Der Kurzcheck bringt seine eigene Ueberschrift mit, weil sie neben
     # dem Formular steht und nicht darueber. Zwei h2 mit derselben
     # Kennung waeren ein doppeltes id-Attribut - und aria-labelledby

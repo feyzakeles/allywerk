@@ -1104,6 +1104,8 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .js-auftritt .wortpaar__text > p.auftritt--da:nth-child(2){transition-delay:.09s}
 .js-auftritt .wortpaar__text > p.auftritt--da:nth-child(3){transition-delay:.18s}
 .js-auftritt .wortpaar__text > p.auftritt--da:nth-child(4){transition-delay:.27s}
+.js-auftritt .wortpaar__text > p.auftritt--da:nth-child(5){transition-delay:.36s}
+.js-auftritt .wortpaar__text > p.auftritt--da:nth-child(6){transition-delay:.45s}
 
 /* Guertel zum Hosentraeger: Wer die Bewegung mitten im Besuch
    abbestellt, soll nicht mit unsichtbarem Text dastehen. */
@@ -2558,36 +2560,6 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 .dienstkopf__lead strong{color:var(--ink);font-weight:700}
 .dienstkopf .knopfzeile{margin-top:2.1rem}
-
-/* ---- 2. Die Karten ----------------------------------------------
-   Drei Spalten, darunter zwei, darunter eine. Nicht `grid-auto-rows:1fr`:
-   Die Karten sind verschieden lang, und eine gemeinsame Hoehe liesse
-   bei der kuerzesten die halbe Flaeche leer. Die Ziffer zaehlt nur
-   mit - sie traegt aria-hidden, die Liste zaehlt schon. */
-.leistungsraster{
-  list-style:none;margin:2.6rem 0 0;padding:0;
-  display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);
-}
-@media (min-width:44rem){
-  .leistungsraster{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (min-width:64rem){
-  .leistungsraster{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-}
-.lkarte{
-  background:var(--karte);border:1px solid var(--rahmen);
-  border-radius:var(--radius);padding:1.5rem 1.45rem 1.6rem;
-  display:grid;align-content:start;gap:.5rem;
-}
-.lkarte__zahl{
-  display:grid;place-items:center;width:2.5rem;height:2.5rem;
-  margin-bottom:.45rem;border-radius:var(--radius-klein);
-  background:var(--lila);color:var(--ink);
-  font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.04em;
-}
-.lkarte__titel{margin:0;font-size:1.06rem;line-height:1.25;letter-spacing:-.01em;
-  hyphens:auto;overflow-wrap:break-word}
-.lkarte__text{margin:0;color:var(--ink-soft);line-height:1.6;font-size:.95rem}
 
 /* ---- 3. Der Spurweg ---------------------------------------------
    Ab 56 rem eine waagerechte Spur mit vier oder fuenf Halten, darunter
