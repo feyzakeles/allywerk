@@ -681,17 +681,29 @@ ersten Bild – das erste Gerät *stand* dann einfach da, statt zu
 erscheinen. Genau dieselbe Meldung kam vorher zum WordPress-Kasten auf
 `/webdesign/`, und es ist derselbe Schalter.
 
-Der Preis ist ein halber Bildschirm, auf dem noch nichts von beidem
-steht. Leer ist er trotzdem nicht: Augenbraue, Überschrift und
-Einleitung liegen in der `kopfzeile`, nicht in den Halten, und bleiben
-sichtbar. Gemessen bei 1000 × 625:
+**Auch die Überschrift kommt erst auf der Bühne** (24.12.2026).
+Vorher blendete `js/auftritt.js` sie schon beim Hereinscrollen ein, und
+wenn die Bühne anfing, *stand* sie da, statt zu erscheinen – dieselbe
+Meldung wie beim ersten Gerät, nur eine Stufe früher.
+
+Sie hängt nicht an einem Halt, sondern unmittelbar am Fortschritt: Die
+ersten zwölf Prozent der Bühne blenden sie ein, noch vor dem ersten
+Satz. Ein eigener Halt wäre falsch – dann stünde am Anfang ein völlig
+leerer Bildschirm. `--fortschritt` setzt `js/weg.js` auf `.appspur`,
+und die `kopfzeile` liegt darin.
+
+Gemessen bei 1000 × 625:
 
 | Bühne durchlaufen | Überschrift | Sätze | Gerät 1 | Gerät 2 |
 |---|---|---|---|---|
-| 4 % | da | – | – | – |
-| 33 % | da | 1 | **erscheint** | – |
-| 61 % | da | 2 | da | **erscheint** |
-| 90 % | da | 3 | da | da |
+| 4 % | **0,30** | – | – | – |
+| 23 % | 1 | – | – | – |
+| 42 % | 1 | 1 | **erscheint** | – |
+| 61 % | 1 | 2 | da | **erscheint** |
+| 81 % | 1 | 3 | da | da |
+
+Ohne Skript steht `--fortschritt` auf 1, die Überschrift ist also
+einfach da – nachgemessen `opacity:1`, `translate:none`.
 
 **Größer, seit dem 24.12.2026** („bisschen groß"). Was das kostet, ist
 gemessen, nicht geschätzt:

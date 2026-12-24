@@ -3275,6 +3275,25 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .appschau__bild img{width:auto;height:min(76dvh,34rem,46vw);
     max-width:none}
 
+  /* Auch die Ueberschrift kommt erst auf der Buehne. Vorher blendete
+     js/auftritt.js sie schon beim Hereinscrollen ein, und wenn die
+     Buehne anfing, *stand* sie da, statt zu erscheinen - dieselbe
+     Meldung wie beim ersten Geraet, nur eine Stufe frueher.
+
+     Sie haengt nicht an einem Halt, sondern unmittelbar am
+     Fortschritt: Die ersten zwoelf Prozent der Buehne blendet sie ein,
+     noch vor dem ersten Satz. Ein eigener Halt waere falsch - dann
+     staende am Anfang ein voellig leerer Bildschirm.
+
+     --fortschritt setzt js/weg.js auf .appspur, und die Kopfzeile
+     liegt darin. Ohne Skript steht hier 1, die Ueberschrift ist also
+     einfach da. */
+  .js-weg:not(.ruhe) .appschau .kopfzeile{
+    --auf:clamp(0,calc(var(--fortschritt,1) * 8),1);
+    opacity:var(--auf);
+    translate:0 calc((1 - var(--auf)) * 16px);
+  }
+
   /* Die beiden Geraete kommen nacheinander, gebunden an dieselben
      Schritte wie die Saetze links: mit dem ersten Satz die Eingabe,
      mit dem zweiten das Ergebnis. So erzaehlen Text und Bild dasselbe.
