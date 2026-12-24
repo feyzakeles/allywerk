@@ -2614,7 +2614,30 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   background:var(--karte);
   padding:clamp(1.6rem,3.2vw,2.3rem);
   display:flex;flex-direction:column;gap:.85rem;
+  /* Immer, nicht nur bei den Feldern mit Verweis: Der aufgespannte
+     Verweis unten braucht einen gesetzten Vorfahren. Steht er nur an
+     den Feldern mit Verweis, legt sich die Flaeche in Browsern, die
+     die Bedingung nicht kennen, ueber die ganze Seite. */
+  position:relative;
 }
+
+/* Felder, deren Titel ein Verweis ist - "Dazu gehoert" auf
+   /webdesign/. Der Verweis spannt sich ueber das ganze Feld, damit
+   nicht nur zwei Worte anklickbar sind. Ohne Unterstreichung; sie
+   kommt beim Darueberfahren. Genau das tat die Liste, die hier bis
+   zum 24.12.2026 stand (.grenzen--wege). */
+.rasterfeld__titel a{color:inherit;text-decoration:none}
+.rasterfeld__titel a::after{content:"";position:absolute;inset:0}
+.rasterfeld:hover .rasterfeld__titel a{
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* Der Rahmen um das ganze Feld, nicht um die zwei Worte: Fokussiert
+   wird der Verweis, und der ist das Feld. Kennt ein Browser :has()
+   nicht, faellt das Paar aus und der Verweis behaelt seinen eigenen
+   Rahmen aus der Grundregel - nie keiner. */
+.rasterfeld:has(.rasterfeld__titel a:focus-visible){
+  outline:3px solid var(--teal);outline-offset:-4px}
+.rasterfeld:has(.rasterfeld__titel a:focus-visible) .rasterfeld__titel a:focus-visible{
+  outline:none}
 .rasterfeld__zeichen{
   flex:none;width:2.9rem;height:2.9rem;border-radius:var(--radius-klein);
   display:grid;place-items:center;
@@ -2637,6 +2660,13 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   stroke-linecap:round;stroke-linejoin:round;
 }
 .rasterfeld__titel{margin:.15rem 0 0;font-size:1.12rem;letter-spacing:-.012em}
+/* Der Titel blendet nur auf, er rueckt nicht mit ein. Ein translate -
+   auch translate:0 0, das nach dem Auftritt stehen bleibt - macht das
+   Element zum Bezugsrahmen fuer alles, was darin absolut liegt. Die
+   Flaeche oben spannte sich dann nicht ueber das Feld, sondern nur
+   ueber die Ueberschrift: nachgemessen 463 x 21 statt 537 x 219, und
+   ein Klick in die Ecke des Feldes ging ins Leere. */
+.js-auftritt .rasterfeld__titel{translate:none}
 /* Bei zwei Spalten ist ein Feld auf 1440 px ueber 500 px breit - eine
    Zeile liefe sonst ueber 90 Zeichen. 44ch halten sie bei rund 70,
    dort, wo sich am leichtesten liest. Bei drei Spalten greift die

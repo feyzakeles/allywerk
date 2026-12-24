@@ -24,12 +24,11 @@ DIENSTE = [
  ('cms', 'Web &amp; App', 'Content-Management-System',
   'Der Bereich, in dem Sie Ihre Inhalte selbst pflegen &ndash; mit WordPress oder einem, das wir f&uuml;r Sie programmieren.',
   'zwei Wege',
-  'Ein Content-Management-System, kurz CMS, ist der Bereich hinter Ihrer Website, in dem Texte und Bilder gepflegt werden. Welches das richtige ist, h&auml;ngt davon ab, wie Sie arbeiten &ndash; nicht davon, was gerade in Mode ist.',
-  [('WordPress', 'Das verbreitetste System der Welt, sauber aufgesetzt. Sie finden daf&uuml;r &uuml;berall Hilfe und sind nicht an uns gebunden. Ohne Plugin-Stapel: Jedes Plugin ist Code von jemand anderem, der mitgepflegt werden muss. Wir nehmen so wenige wie m&ouml;glich und begr&uuml;nden jedes einzelne.'),
-   ('Ein eigenes, programmiert', 'Wenn Sie etwas Besonderes brauchen oder bewusst schlank bleiben wollen, schreiben wir den Redaktionsbereich selbst &ndash; genau auf Ihre Abl&auml;ufe zugeschnitten. Keine hundert Einstellungen, die niemand anfasst, daf&uuml;r die f&uuml;nf, die Sie jede Woche brauchen, an erster Stelle.'),
-   ('Barrieren von vornherein ausgeschlossen', 'In einem System, das wir selbst bauen, l&auml;sst sich ein Bild ohne Alternativtext gar nicht erst speichern. Sie k&ouml;nnen also nichts kaputt machen, auch wenn Sie es eilig haben.'),
-   ('Was f&uuml;r beide gilt', 'Sie bekommen eine Einweisung und eine kurze Anleitung in Ihrer Sprache &ndash; nicht in der von Entwicklern.')],
-  'Projekt anfragen'),
+  'Welches der beiden Systeme es wird, entscheiden wir gemeinsam &ndash; danach h&auml;ngt nichts mehr davon ab. Das hier bekommen Sie in jedem Fall.',
+  [('Eine Einweisung', 'Wir gehen gemeinsam durch, wo Sie was &auml;ndern. Danach k&ouml;nnen Sie es.'),
+   ('Eine Anleitung in Ihrer Sprache', 'Zwei Seiten, keine Entwicklerdokumentation &ndash; und sie liegt bei Ihnen, nicht bei uns.'),
+   ('Hosting und Domain auf Ihren Namen', 'Auch dann noch, wenn wir nicht mehr zusammenarbeiten. Sie nehmen beides mit.')],
+  None),
 
  ('ux-ui', 'Web &amp; App', 'UX / UI',
   'Erst der Weg, dann die Seite: wie jemand findet, wof&uuml;r er gekommen ist.',
@@ -49,6 +48,7 @@ DIENSTE = [
    ('Verschl&uuml;sselung und Sicherungen', 'HTTPS, regelm&auml;&szlig;ige Sicherungen und Aktualisierungen geh&ouml;ren dazu, nicht in ein Zusatzpaket.'),
    ('Umzug inbegriffen', 'Liegt Ihre Seite heute woanders, holen wir sie um &ndash; mit Weiterleitungen, damit bestehende Verweise und Google-Treffer nicht ins Leere laufen.')],
   None),
+
 
  ('seo', 'Marketing', 'SEO',
   'Technik und Inhalt so, dass Google versteht, worum es auf Ihrer Seite geht.',
@@ -114,6 +114,8 @@ WEBDESIGN = [
    ('Sauberer Code', 'Handgeschrieben, ohne Baukasten. Was darin steht, kann jemand anderes sp&auml;ter lesen und weiterpflegen.')],
   ('../kontakt/', 'Projekt anfragen')),
 
+ # Die vier Punkte stehen weiter unten: Sie werden aus DIENSTE
+ # abgeleitet, und das steht erst danach im Satz.
  ('dazu', 'Dazu geh&ouml;rt',
   'Eine Website ist nicht nur der Entwurf. Vier Dinge h&auml;ngen daran, und jedes davon '
   'machen wir selbst &ndash; hier steht, was sich dahinter verbirgt.',
@@ -203,6 +205,12 @@ SINNBILDER = {
  'social-media':       ['sprechblase', 'untertitel', 'kalender', 'kette'],
  'texte-und-bilder':   ['absatz', 'bild', 'sprechblase'],
  'ki-automatisierung': ['kreislauf', 'bild', 'uhr', 'werkzeug', 'verboten'],
+ 'cms':                ['sprechblase', 'bericht', 'schluessel'],
+ # Die beiden Abschnitte von /webdesign/ stehen hier mit ihrer
+ # Sprungmarke, nicht mit einem Ordner: Die Seite wird ueber
+ # lange_seite() gebaut, und dort heisst der Schluessel anker.
+ 'webdesign':          ['haken', 'geraete', 'stift', 'code'],
+ 'dazu':               ['weg', 'tastatur', 'lupe', 'server'],
 }
 
 # Der Kurzcheck ist seit dem 18.12.2026 kein eigener Ordner mehr.
@@ -353,10 +361,7 @@ BESCHREIBUNG = {
 # Band mit zwei Karten, die Schrittfolge, das Zahlenband, die Belege.
 # Was hier steht, ersetzt die <ul class="grenzen"> der jeweiligen Seite.
 BAUSTEINE = {
- 'cms': '''    </div>
-  </section>
-
-  <section class="band" aria-labelledby="t-wege">
+ 'cms': '''  <section class="band" aria-labelledby="t-wege">
     <div class="bahn">
       <div class="kopfzeile">
         <span class="augenbraue">Zwei Wege</span>
@@ -385,20 +390,7 @@ BAUSTEINE = {
       </div>
     </div>
   </section>
-
-  <section class="abschnitt abschnitt--tint" aria-labelledby="t-beide">
-    <div class="bahn">
-      <div class="wortpaar">
-        <div class="wortpaar__kopf">
-          <span class="augenbraue">Gilt f&uuml;r beide</span>
-          <h2 id="t-beide">Was Sie in jedem Fall bekommen</h2>
-        </div>
-        <div class="wortpaar__text">
-          <p><strong>Eine Einweisung</strong> Wir gehen gemeinsam durch, wo Sie was &auml;ndern. Danach k&ouml;nnen Sie es.</p>
-          <p><strong>Eine Anleitung in Ihrer Sprache</strong> Zwei Seiten, keine Entwicklerdokumentation.</p>
-          <p><strong>Hosting und Domain auf Ihren Namen</strong> Auch dann noch, wenn wir nicht mehr zusammenarbeiten.</p>
-        </div>
-      </div>''',
+''',
 }
 
 # Bausteine für die Abschnitte von /webdesign/, nach Sprungmarke. Was hier
@@ -489,12 +481,13 @@ WD_BAUSTEINE = {
 WEGE = ['ux-ui', 'cms', 'seo', 'hosting']
 _zeile = dict((d[0], (d[2], d[3])) for d in DIENSTE)
 
-WD_BAUSTEINE['dazu'] = (
-    '      <ul class="grenzen grenzen--wege">\n'
-    + '\n'.join(
-        '        <li><a href="../%s/"><strong>%s</strong></a> %s</li>'
-        % (o, _zeile[o][0], _zeile[o][1]) for o in WEGE)
-    + '\n      </ul>')
+# Seit dem 24.12.2026 keine Liste in einem Rahmen mehr, sondern
+# dieselben Rasterfelder wie ueberall - der Titel ist der Verweis. Die
+# Punkte werden in die Tabelle nachgetragen; lang_abschnitt() baut
+# daraus das Raster, weil 'dazu' in SINNBILDER steht.
+WEBDESIGN[1] = WEBDESIGN[1][:3] + (
+    [('<a href="../%s/">%s</a>' % (o, _zeile[o][0]), _zeile[o][1]) for o in WEGE],
+    WEBDESIGN[1][4])
 
 WD_BAUSTEINE['kurzcheck'] = WD_BAUSTEINE_KURZCHECK
 

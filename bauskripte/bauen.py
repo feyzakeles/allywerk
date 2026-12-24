@@ -299,6 +299,10 @@ SINNBILD = {
               '<path d="M3.5 12a8.5 8.5 0 0 0 8.5 8.5 9.2 9.2 0 0 0 6.3-2.6l2.2-2.1"/>'
               '<path d="M20.5 20.4v-4.6h-4.6"/>'),
  'verboten': '<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
+ 'lupe':     '<circle cx="11" cy="11" r="7"/><path d="m16.3 16.3 4.2 4.2"/>',
+ 'server':   ('<rect x="3" y="3.8" width="18" height="7" rx="2.2"/>'
+              '<rect x="3" y="13.2" width="18" height="7" rx="2.2"/>'
+              '<path d="M7 7.3h.01M7 16.7h.01"/>'),
 }
 
 RASTERFELD_V = '''        <article class="rasterfeld">
@@ -309,6 +313,10 @@ RASTERFELD_V = '''        <article class="rasterfeld">
           <p class="rasterfeld__text">%(v)s</p>
         </article>'''
 
+RASTERGITTER_V = '''      <div class="raster raster--%(n)d">
+%(felder)s
+      </div>'''
+
 RASTER_V = '''  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
     <div class="bahn">
       <div class="kopfzeile">
@@ -317,9 +325,7 @@ RASTER_V = '''  <section class="abschnitt abschnitt--tint" id="bieten" aria-labe
         <p>%(ein)s</p>
       </div>
 
-      <div class="raster raster--%(n)d">
-%(felder)s
-      </div>
+%(gitter)s
     </div>
   </section>'''
 
@@ -335,6 +341,14 @@ def raster(einleitung, felder):
        Feldern, sondern aus einer Luecke von 1 px, durch die der Grund
        des Rasters durchscheint. So trifft jede Linie genau einmal,
        egal wie viele Spalten die Breite gerade hergibt."""
+    return RASTER_V % dict(ein=einleitung, gitter=rastergitter(felder))
+
+
+def rastergitter(felder):
+    """Nur das Gitter, ohne Abschnitt und Ueberschrift. So gebaut,
+       weil es an zwei Stellen gebraucht wird: in raster() fuer "Was
+       dazugehoert" und in lang_abschnitt() fuer die eigenen
+       Abschnitte von /webdesign/."""
     n = len(felder)
     if not 3 <= n <= 6:
         print('  ACHTUNG: %d Felder - fuer diese Zahl gibt es keine '
@@ -342,7 +356,7 @@ def raster(einleitung, felder):
               'Siehe .raster--n in css/stil.css.' % n)
     k = '\n'.join(RASTERFELD_V % dict(ikon=SINNBILD[i], k=t, v=v)
                   for i, t, v in felder)
-    return RASTER_V % dict(ein=einleitung, felder=k, n=n)
+    return RASTERGITTER_V % dict(felder=k, n=n)
 
 
 def bieten(ordner, einleitung, punkte):
@@ -547,23 +561,21 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
     teile = [dienstkopf(gruppe, titel, kurz, knopf, ordner=ordner)]
     if ordner in BAUSTEINE:
-        # /cms/ bringt zwei eigene Abschnitte mit ("Zwei Wege" und "Was
-        # Sie in jedem Fall bekommen"), die dasselbe sagen wie die
-        # Karten - nur ausfuehrlicher. Die Karten fallen dort deshalb
-        # weg, und mit ihnen die Ueberschrift "Was dazugehoert": Eine
-        # Ueberschrift, unter der nichts steht, ist schlimmer als keine.
+        # /cms/ bringt einen eigenen Abschnitt mit: "Zwei Wege", die
+        # Gegenueberstellung von WordPress und einem selbst gebauten
+        # System. Sie steht vor "Was dazugehoert" - erst die Wahl,
+        # dann das, was in beiden Faellen gilt.
         #
-        # Der Baustein stammt aus der Zeit, als er als Rumpf *in* einen
-        # offenen Abschnitt gesetzt wurde - er beginnt deshalb damit,
-        # diesen zu schliessen. Hier steht er fuer sich, also muss der
-        # Anfang weg. Die Zusicherung faengt es ab, falls jemand den
-        # Baustein spaeter umschreibt.
-        kopf_zu = '    </div>\n  </section>\n\n'
-        roh = BAUSTEINE[ordner]
-        assert roh.startswith(kopf_zu), \
-            'BAUSTEINE[%r] faengt nicht mehr mit dem Schliesser an' % ordner
-        teile.append(roh[len(kopf_zu):].rstrip() + '\n    </div>\n  </section>')
-    else:
+        # Seit dem 24.12.2026 ein vollstaendiger Abschnitt. Vorher
+        # stammte der Baustein aus der Zeit, als er als Rumpf *in*
+        # einen offenen Abschnitt gesetzt wurde: Er begann damit,
+        # diesen zu schliessen, und am Ende musste der Aufrufer
+        # schliessen, was er geoeffnet hatte.
+        roh = BAUSTEINE[ordner].strip('\n')
+        assert roh.startswith('  <section') and roh.endswith('</section>'), \
+            'BAUSTEINE[%r] ist kein vollstaendiger Abschnitt' % ordner
+        teile.append(roh)
+    if ordner in SINNBILDER:
         teile.append(bieten(ordner, einleitung, punkte))
     teile.append(prozess(ordner))
     f = seitenfragen(ordner)
@@ -592,16 +604,26 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
             '        </div>\n'
             '        <p>%s</p>\n'
             '      </div>' % (anker, titel, einleitung))
-    # Ohne eigenen Baustein: Text links, Ueberschrift rechts, als
-    # Absaetze statt als Liste im Rahmen.
-    vorgabe = ('      <div class="wortpaar">\n'
-               '        <div class="wortpaar__kopf">\n'
-               '          <h2 id="t2-%s">%s</h2>\n'
-               '        </div>\n'
-               '        <div class="wortpaar__text">\n'
-               '          <p>%s</p>\n%s\n'
-               '        </div>\n'
-               '      </div>' % (anker, titel, einleitung, lis))
+    # Steht fuer die Sprungmarke eine Zeichenreihe bereit, wird daraus
+    # dasselbe Raster wie bei "Was dazugehoert" - die Ueberschrift
+    # bleibt dabei die des Abschnitts, oben in der kopfzeile. Sonst:
+    # Text links, Ueberschrift rechts, als Absaetze statt als Liste im
+    # Rahmen.
+    if anker in SINNBILDER:
+        vorgabe = rastergitter([(z, k, v) for z, (k, v)
+                                in zip(SINNBILDER[anker], punkte)])
+        assert len(SINNBILDER[anker]) == len(punkte), \
+            'SINNBILDER[%r]: %d Zeichen, aber %d Punkte' % (
+                anker, len(SINNBILDER[anker]), len(punkte))
+    else:
+        vorgabe = ('      <div class="wortpaar">\n'
+                   '        <div class="wortpaar__kopf">\n'
+                   '          <h2 id="t2-%s">%s</h2>\n'
+                   '        </div>\n'
+                   '        <div class="wortpaar__text">\n'
+                   '          <p>%s</p>\n%s\n'
+                   '        </div>\n'
+                   '      </div>' % (anker, titel, einleitung, lis))
     rumpf = WD_BAUSTEINE.get(anker, vorgabe)
     # Der Kurzcheck bringt seine eigene Ueberschrift mit, weil sie neben
     # dem Formular steht und nicht darueber. Zwei h2 mit derselben
