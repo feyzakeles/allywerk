@@ -2534,7 +2534,19 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Einleitung. Trennen ist erlaubt: "Content-Management-System" ist
    laenger als manche Zeile, und die Seite traegt lang="de", die
    Silbentrennung weiss also, wo sie trennen darf. */
-.dienstkopf{padding-bottom:calc(var(--luft) * .72)}
+/* Der Kopf fuellt den Schirm: Nichts vom naechsten Abschnitt lugt
+   unten hervor, und die Ueberschrift steht fuer sich.
+
+   min-height, nicht height - auf einem flachen Fenster oder bei sehr
+   grosser Schrift darf der Kopf wachsen, statt seinen Inhalt
+   abzuschneiden. Der Platz, den die schwebende Menuepille oben
+   braucht, steckt im eigenen Polster. */
+.dienstkopf{
+  min-height:100dvh;
+  padding-top:max(var(--luft), 7rem);
+  padding-bottom:calc(var(--luft) * .72);
+  display:flex;flex-direction:column;justify-content:center;
+}
 .dienstkopf .brotkrumen{margin-bottom:1.6rem}
 .dienstkopf__titel{
   margin:.35rem 0 0;
@@ -2896,14 +2908,17 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   display:grid;margin:0;gap:.7rem;
   grid-template-columns:minmax(0,1fr);grid-template-rows:none;
   justify-items:start;align-items:start;text-align:left;
-  /* .halbe bringt eine eigene Scroll-Animation mit (karte-auf an
-     einer view()-Zeitleiste). Auf einer klebenden Buehne bewegt sich
-     die Karte aber nicht durchs Bild, die Zeitleiste steht also
-     still - und eine Animation schlaegt die Deckkraft, die js/weg.js
-     setzt. Beides zusammen ergab zwei Karten, die nie auftauchten.
-     Hier fuehrt die Buehne Regie, also keine zweite Animation. */
-  animation:none;
 }
+/* .halbe bringt eine eigene Scroll-Animation mit (karte-auf an einer
+   view()-Zeitleiste). Auf einer klebenden Buehne bewegt sich die
+   Karte nicht durchs Bild, die Zeitleiste steht also still - und eine
+   Animation schlaegt die Deckkraft, die js/weg.js setzt. Beides
+   zusammen ergab zwei Karten, die nie auftauchten.
+
+   Deshalb nur dort abgeschaltet, wo die Buehne wirklich laeuft.
+   Ohne sie - im kleinen Fenster, bei prefers-reduced-motion, auf dem
+   Telefon - taucht die Karte auf wie jede andere .halbe auch. */
+.js-weg:not(.ruhe) .gabel .halt{animation:none}
 .gabel .halt::before{display:none}
 
 /* ---- 3. Der Spurweg ---------------------------------------------
