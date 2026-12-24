@@ -611,11 +611,13 @@ BILDBUEHNE = {
  'app': ('koennen', 'Wof&uuml;r sich eine App lohnt', 'Was der Browser nicht kann.',
   'F&uuml;r fast alles reicht eine Website, die man sich auf den Startbildschirm legt. '
   'Drei Dinge bleiben &uuml;brig &ndash; und genau daf&uuml;r gibt es eine App.',
-  'Beispielhafte Darstellung einer App zum Erfassen von Fahrten: oben die Wahl '
-  'zwischen PKW, Benzin und Diesel, darunter Start und Ziel mit einer Karte, '
-  '28 Kilometer bei 6,4 Litern auf 100 Kilometer, unten der Knopf '
-  '&bdquo;Aussto&szlig; berechnen&ldquo;. Kein Kundenprojekt &ndash; die App und die '
-  'Zahlen darin sind erfunden.',
+  'Beispielhafte Darstellung einer App zum Erfassen von Fahrten, zwei Bildschirme '
+  'nebeneinander. Links die Eingabe: PKW mit Benzin, Start und Ziel auf einer '
+  'Karte, 28 Kilometer bei 6,4 Litern auf 100 Kilometer, darunter der Knopf '
+  '&bdquo;Aussto&szlig; berechnen&ldquo;. Rechts das Ergebnis: 5,8 Kilogramm '
+  'Kohlendioxid f&uuml;r die Fahrt, darunter drei Vergleiche &ndash; Bus 1,4 Kilogramm, '
+  'Bahn 0,8 Kilogramm, Fahrrad null &ndash; und ein Angebot, den Ausstoss auszugleichen. '
+  'Kein Kundenprojekt: Die App, die Strecke und alle Zahlen darin sind erfunden.',
   [('Offline weiterarbeiten',
     'Im Keller, im Zug, auf der Baustelle: erfassen, auch wenn kein Netz da ist, '
     'und &uuml;bertragen, sobald wieder eins da ist.'),

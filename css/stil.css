@@ -3207,7 +3207,8 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    abbestellter Bewegung: Text, darunter das Bild, alles sichtbar. */
 .appschau__bild{margin-top:clamp(1.6rem,5vw,2.6rem);display:flex;
   justify-content:center}
-.appschau__bild img{display:block;width:min(16rem,62vw);height:auto}
+.appschau__bild img{display:block;width:min(30rem,88vw);height:auto;
+  max-width:783px}
 .appschau__liste{list-style:none;margin:clamp(1.3rem,4dvh,2.2rem) 0 0;padding:0;
   display:grid;gap:clamp(.7rem,2.2dvh,1.3rem)}
 /* .halt bringt das Raster der Prozessspur mit - Ziffer links in einer
@@ -3243,16 +3244,21 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .appschau__bild{position:absolute;right:clamp(.5rem,2vw,2.5rem);
     bottom:50%;translate:0 50%;
     margin:0;width:auto;pointer-events:none}
-  /* Kein Verlauf und kein Anschnitt (24.12.2026): Das Handy steht
-     ganz da. Erst lief es rechts 2,5 rem hinaus und unten ueber eine
-     Maske aus - beides war nicht gewollt.
+  /* Kein Verlauf und kein Anschnitt (24.12.2026): Die Geraete stehen
+     ganz da. Erst lief das Bild rechts 2,5 rem hinaus und unten ueber
+     eine Maske aus - beides war nicht gewollt.
 
-     Die Hoehe gibt das Mass vor, nicht die Breite: Sonst waere das
-     Handy auf einem flachen Fenster hoeher als die Buehne. Bei 625 px
-     Fensterhoehe steht es 437 px hoch und damit 214 px breit - die
-     Datei ist 579 px breit, also immer noch mehr als das Doppelte.
-     Verpixeln kann da nichts. */
-  .appschau__bild img{width:auto;height:min(70dvh,36rem);max-width:none}
+     Das Mass gibt die Hoehe vor, nicht die Breite: Sonst waere das
+     Bild auf einem flachen Fenster hoeher als die Buehne. Der dritte
+     Wert, 34vw, haelt es auf schmalen Fenstern von der Textspalte weg.
+
+     Darueber hinaus wird nie vergroessert: Die Datei ist 783 px breit,
+     und mehr Bildpunkte als darin stecken, kann keine Regel
+     herbeizaubern. Gemessen kommt das Bild damit auf 388 px Breite bei
+     1000 x 625 (also das Doppelte der Datei) und auf 474 px bei
+     1440 x 900 (das 1,65-fache). */
+  .appschau__bild img{width:auto;height:min(56dvh,26rem,34vw);
+    max-width:783px}
 }
 
 /* Auf der Buehne fuellt die Schau das stehende Fenster - und der Text

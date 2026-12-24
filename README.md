@@ -660,10 +660,41 @@ einem *Vorfahren* der klebenden Bühne würde das Kleben abschalten, und
 ohne Schnitt gäbe es einen Balken zum Querscrollen. `.appschau` liegt
 **in** dem klebenden Fenster, nicht darum – deshalb ging es dort.
 
-**Das Maß gibt die Höhe vor, nicht die Breite** – sonst wäre das Handy
-auf einem flachen Fenster höher als die Bühne. Bei 625 px Fensterhöhe
-steht es 438 px hoch und 214 px breit; die Datei ist 579 px breit, also
-immer noch mehr als das Doppelte. Verpixeln kann da nichts.
+**Das Maß gibt die Höhe vor, nicht die Breite** – sonst wäre das Bild
+auf einem flachen Fenster höher als die Bühne. Dazu ein harter Deckel
+bei 783 px: Mehr Bildpunkte, als in der Datei stecken, kann keine Regel
+herbeizaubern.
+
+Gemessen am 24.12.2026:
+
+| Fenster | Bild steht | Dichte |
+|---|---|---|
+| 1000 × 625 | 388 px breit | **2,02×** |
+| 1440 × 900 | 474 px breit | **1,65×** |
+
+**Das zweite Bild ist pro Gerät gröber als das erste.** Seit dem
+24.12.2026 zeigt es zwei Bildschirme nebeneinander statt einen. Die
+Datei ist zwar breiter (783 statt 579 px), aber jedes Gerät darin misst
+nur noch **337 px** statt 579. Nachgeschärft wurde nichts: Bei
+dreifacher Vergrößerung ohne Glättung steht die Schrift sauber da, die
+337 px sind also echtes Detail und kein weichgerechnetes
+Hochskalieren – da ließe sich mit einem Filter nur Schaden anrichten.
+Wer mehr will, muss die Bildschirme neu rendern, nicht das Bild
+hochrechnen.
+
+**Die Kodierung ist gemessen, nicht geschätzt.** Über die *sichtbaren*
+Punkte gerechnet – über das ganze Bild gemessen kommt Unsinn heraus,
+weil die Kodierer die Farbe unsichtbarer Punkte beliebig verwerfen:
+
+| | Größe | PSNR |
+|---|---|---|
+| WebP q88 | 59 KB | 36,8 dB |
+| **WebP q92** | **69 KB** | **37,1 dB** |
+| WebP q96 | 89 KB | 37,4 dB |
+| WebP verlustfrei | 381 KB | – |
+| PNG 256 Farben | 50 KB | 33,2 dB |
+
+q92 ist der Knick: q96 kostet 19 KB mehr für 0,3 dB.
 
 **Die Höhenschranke von `weg.js` ist von 40 rem auf 38 rem gefallen.**
 640 px lagen knapp **über** Feyzas Fenster von rund 625 px – auf ihrem
