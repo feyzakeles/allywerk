@@ -395,6 +395,15 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .menue{background:#1b1427;color:#fff}
 .js-menue .menue{position:fixed;inset:0;z-index:1;
   overflow-y:auto;overscroll-behavior:contain}
+
+/* Beim Laden blitzte die ganze Liste auf. Sie steht als offene Liste im
+   HTML, damit sie ohne JavaScript da ist, und navigation.js blendet sie
+   aus - nur laedt das Skript mit `defer` und kommt damit erst nach dem
+   Parsen, also eine Bildlaenge zu spaet. Diese Klasse setzt der
+   Schnipsel im <head>, vor dem ersten Bild; navigation.js nimmt sie
+   wieder weg, sobald `hidden` steht, und ein load-Zuhoerer holt sie
+   zurueck, falls das Skript gar nicht ankommt. */
+.js-menue-zu .menue{display:none}
 .menue__bahn{
   position:relative;width:100%;max-width:var(--breite);margin-inline:auto;
   padding:clamp(1.4rem,4vw,2rem) clamp(1rem,4vw,2rem) clamp(1.8rem,4vw,2.6rem);

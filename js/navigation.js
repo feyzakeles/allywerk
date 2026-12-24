@@ -89,6 +89,10 @@
   knopf.hidden = false;
   zu.hidden = false;
   kasten.hidden = true;
+  // Ab hier erledigt `hidden` das Ausblenden. Die Notklasse aus dem
+  // <head>, die die Liste bis hierher zugehalten hat, muss weg - sonst
+  // bliebe das Menue auch beim Oeffnen unsichtbar.
+  document.documentElement.classList.remove('js-menue-zu');
   kasten.setAttribute('role', 'dialog');
   kasten.setAttribute('aria-modal', 'true');
   kasten.setAttribute('aria-label', 'Menü');

@@ -899,6 +899,36 @@ Die Fläche darf trotzdem scrollen: Auf einem sehr flachen Fenster wäre
 sie sonst abgeschnitten statt nur eng. Keine Zeile trägt eine
 „neu“-Pille: Sie veralten still und machen die Typografie unruhig.
 
+**Beim Laden blitzte die Liste auf** (gemeldet und behoben am
+24.12.2026). Die Ursache steckt in genau der Entscheidung, die das Menü
+ohne JavaScript bedienbar macht: Es steht im HTML als offene Liste, und
+erst `js/navigation.js` blendet sie aus. Das Skript lädt mit `defer`,
+läuft also erst nach dem Parsen – und bis dahin stand die Liste da.
+
+Gemessen, indem die Anfrage für `navigation.js` angehalten und genau in
+diesem Fenster nachgesehen wurde:
+
+| | `.menue` | Höhe |
+|---|---|---|
+| vorher | `display:block` | 450 px |
+| nachher | `display:none` | 0 px |
+
+Behoben wie beim Thema, das aus demselben Grund schon immer im `<head>`
+steht: Der Schnipsel dort setzt `js-menue-zu` auf `<html>`, also vor dem
+ersten Bild, und eine einzige Regel (`.js-menue-zu .menue{display:none}`)
+hält die Liste zu. `navigation.js` nimmt die Klasse wieder ab, sobald es
+`hidden` gesetzt hat.
+
+**Dazu gehört zwingend ein Netz.** Käme `navigation.js` nicht an, bliebe
+sonst ein Menü ohne Knopf zum Öffnen übrig – unsichtbar und unerreichbar,
+der schlimmste denkbare Fehler. Darum hängt im `<head>` ein
+`load`-Zuhörer, der die Klasse zurücknimmt, falls `navigation.js` bis
+dahin nicht gelaufen ist; es setzt `js-menue`, daran ist das zu erkennen.
+Mit blockiertem Skript geprüft: Die Liste steht wieder da, alle sieben
+Punkte. Und ganz ohne JavaScript ändert sich gar nichts – der Schnipsel
+läuft dann selbst nicht, die Liste ist 450 px hoch und statisch, der
+Menüknopf bleibt verborgen.
+
 **Die Fläche ist ein Dialog.** Das sind die Stellen, an denen so etwas
 üblicherweise scheitert:
 

@@ -9,11 +9,29 @@
 <link rel="icon" href="img/favicon.svg">
 <link rel="canonical" href="https://allywerk.de/datenschutz.html">
 <link rel="stylesheet" href="css/stil.css">
-<!-- Das gewählte Thema steht vor dem ersten Bild fest. Läuft es erst
-     unten mit navigation.js, blitzt bei jedem Seitenwechsel kurz das
-     falsche auf. Vier Zeilen, kein Netzverkehr, kein Cookie. -->
-<script>(function(){try{var t=localStorage.getItem('allywerk-thema');
-if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t==='hell'?'light':'dark');}catch(e){}})();</script>
+<!-- Zwei Dinge müssen vor dem ersten Bild feststehen, sonst blitzt beim
+     Laden etwas Falsches auf.
+
+     1. Das gewählte Thema. Liefe es erst unten mit navigation.js, sähe
+        man bei jedem Seitenwechsel kurz das andere.
+
+     2. Das Menü. Es steht im HTML als offene Liste, damit ohne
+        JavaScript die ganze Navigation da ist; erst navigation.js macht
+        daraus die Vollbildfläche und blendet sie aus. Das Skript lädt
+        mit defer und läuft deshalb erst nach dem Parsen – bis dahin war
+        die bildschirmhohe Liste kurz zu sehen. `js-menue-zu` schließt
+        sie schon hier.
+
+     Dazu gehört das Netz darunter: Käme navigation.js nicht an, bliebe
+     das Menü ohne Knopf zum Öffnen unsichtbar. Darum nimmt der
+     load-Zuhörer die Klasse wieder weg, falls navigation.js bis dahin
+     nicht gelaufen ist (es setzt `js-menue`) – dann steht wieder die
+     Liste da. Kein Netzverkehr, kein Cookie. -->
+<script>(function(){var d=document.documentElement;
+try{var t=localStorage.getItem('allywerk-thema');
+if(t==='hell'||t==='dunkel')d.setAttribute('data-theme',t==='hell'?'light':'dark');}catch(e){}
+d.classList.add('js-menue-zu');
+addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classList.remove('js-menue-zu');});})();</script>
 <!-- Kein Tracking-Schnipsel hier einfügen. Der Tag Manager läuft über
      js/statistik.js und wird erst nach Einwilligung geladen (§ 25 TDDDG).
      Fest im <head> setzt er ungefragt Cookies. Siehe README. -->
