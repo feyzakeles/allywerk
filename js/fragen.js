@@ -10,10 +10,20 @@
    aus der Überschriftenliste, mit der Screenreader-Nutzer eine Seite
    überfliegen.
 
-   Jede Frage klappt für sich. Es wäre leicht, beim Öffnen die vorige zu
-   schließen – aber dann wandert der Boden unter dem Finger, und genau
-   darüber kam schon einmal eine Beschwerde. Hier bewegt sich nur, was
-   man selbst angefasst hat.
+   Es ist immer nur eine Frage offen (Wunsch vom 24.12.2026). Vorher
+   klappte jede für sich – aus gutem Grund: Schließt sich beim Öffnen die
+   vorige, wandert der Boden unter dem Finger, und genau darüber kam
+   damals eine Beschwerde.
+
+   Deshalb fällt die vorige hier *ohne Bewegung* zu, und der Sprung wird
+   im selben Schritt weggerechnet: Die angeklickte Überschrift steht
+   hinterher wieder auf demselben Pixel wie vorher. Mit Bewegung ginge
+   das nicht – dann wanderte der Boden über die ganze Animation, und ein
+   einzelner Ausgleich träfe nichts.
+
+   `behavior:'instant'` ist nötig, weil `html` im Stylesheet
+   `scroll-behavior:smooth` trägt: Ohne das würde der Ausgleich selbst
+   animiert und man sähe genau den Sprung, den er verhindern soll.
 
    Die Bewegung macht das Stylesheet über grid-template-rows: 0fr → 1fr.
    Bei prefers-reduced-motion fällt sie ganz weg (globale Regel in
@@ -24,6 +34,14 @@
   if (!fragen.length) return;
 
   document.documentElement.classList.add('js-fragen');
+
+  // Klasse und aria-expanded gehoeren zusammen: Faende sich irgendwo ein
+  // Weg, nur eines von beiden zu setzen, loege die Ansage.
+  function setzen(frage, offen) {
+    var knopf = frage.querySelector('.frage__knopf');
+    frage.classList.toggle('frage--auf', offen);
+    if (knopf) knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+  }
 
   fragen.forEach(function (frage) {
     var kopf = frage.querySelector('.frage__kopf');
@@ -57,8 +75,35 @@
     fach.setAttribute('aria-labelledby', kopf.id);
 
     knopf.addEventListener('click', function () {
-      var offen = frage.classList.toggle('frage--auf');
-      knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+      if (frage.classList.contains('frage--auf')) { setzen(frage, false); return; }
+
+      var vorher = kopf.getBoundingClientRect().top;
+
+      // Die offenen anderen fallen ohne Bewegung zu.
+      var zu = fragen.filter(function (f) {
+        return f !== frage && f.classList.contains('frage--auf');
+      });
+      zu.forEach(function (f) { f.classList.add('frage--sofort'); });
+      zu.forEach(function (f) { setzen(f, false); });
+
+      // Eine Messung erzwingt den Umbruch: Der Sprung muss jetzt
+      // passieren, nicht erst im naechsten Bild - sonst waere unten
+      // nichts auszugleichen.
+      void document.body.offsetHeight;
+
+      var weg = kopf.getBoundingClientRect().top - vorher;
+      if (weg) {
+        try { window.scrollBy({ top: weg, behavior: 'instant' }); }
+        catch (e) { window.scrollBy(0, weg); }
+      }
+
+      // Erst im naechsten Bild wieder freigeben, sonst animiert der
+      // Browser das Zuklappen doch noch nach.
+      requestAnimationFrame(function () {
+        zu.forEach(function (f) { f.classList.remove('frage--sofort'); });
+      });
+
+      setzen(frage, true);
     });
   });
 })();

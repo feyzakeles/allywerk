@@ -26,7 +26,7 @@ https://allywerk.de
     datenschutz.html    Datenschutzerklärung
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
-    js/fragen.js        das Akkordeon bei den Fragen (nur Startseite)
+    js/fragen.js        das Akkordeon bei den Fragen (alle Seiten)
     js/auftritt.js      Texte tauchen auf, wenn sie ins Bild kommen
     js/buehne.js        die Leistungen als Bühne (nur Startseite, ab 64 rem)
     js/weg.js           die Prozessspur als Bühne (Leistungsseiten, ab 64 rem)
@@ -625,8 +625,17 @@ Schranke gehört an die Zeile, wo sie gemeint ist.
 
 ## Die Fragen
 
-Acht Fragen am Ende der Startseite, neben derselben klebenden Leiste
-wie der Ablauf darüber – dritte Verwendung desselben Musters.
+Acht Fragen am Ende der Startseite, mittige Überschrift und darunter
+eine Spalte – **genau derselbe Abschnitt wie auf allen anderen Seiten**
+(Wunsch vom 24.12.2026). Vorher stand er hier neben derselben klebenden
+Leiste wie der Ablauf darüber, mit einem Knopf „Frage stellen" links;
+der Knopf ist damit weg, weil ihn die anderen Seiten auch nicht haben.
+Zum Schreiben ruft weiterhin der Satz unter der Überschrift auf, und der
+Schlussabschnitt darunter tut es mit Knopf.
+
+Nachgemessen bei 1000 px Fensterbreite, Startseite gegen drei
+Leistungsseiten: Fragenspalte **793 px breit, 103 px von links**,
+Überschrift auf 500 px zentriert – auf allen vier identisch.
 
 **Ohne JavaScript steht jede Antwort offen da:** eine Überschrift, ein
 Text, fertig lesbar. Erst `js/fragen.js` macht aus der Überschrift
@@ -642,11 +651,43 @@ eine Seite überfliegen. Erst das Skript setzt auch `role="region"` und
 `aria-labelledby` auf das Fach: Ohne Skript gibt es dort keinen
 aufklappbaren Bereich, sondern einen Absatz.
 
-**Jede Frage klappt für sich.** Es wäre leicht, beim Öffnen die vorige
-zu schließen – aber dann wandert der Boden unter dem Finger, und genau
-darüber kam schon einmal eine Beschwerde. Gemessen: Die Seite wächst
-von 5987 auf 6189 auf 6390 px und schrumpft beim Schließen wieder auf
-6189. Nur was man anfasst, bewegt sich.
+**Es ist immer nur eine Frage offen** (Wunsch vom 24.12.2026). Vorher
+klappte jede für sich, und das hatte einen Grund: Schließt sich beim
+Öffnen die vorige, wandert der Boden unter dem Finger – genau darüber
+kam damals eine Beschwerde.
+
+Der Grund ist nicht weg, also wird er behandelt. Zwei Dinge zusammen:
+
+1. **Die vorige fällt ohne Bewegung zu.** `js/fragen.js` setzt dafür
+   `frage--sofort` (`transition:none`) und nimmt die Klasse im nächsten
+   Bild wieder ab. Liefe das Zuklappen animiert, wanderte der Boden über
+   die ganze Animation, und ein einzelner Ausgleich träfe nichts.
+2. **Der Sprung wird im selben Schritt weggerechnet.** Das Skript misst
+   die angeklickte Überschrift vorher, erzwingt mit einer Messung den
+   Umbruch und scrollt um genau die Differenz nach. `behavior:'instant'`
+   ist dabei Pflicht: `html` trägt `scroll-behavior:smooth`, sonst würde
+   der Ausgleich selbst animiert und man sähe genau den Sprung, den er
+   verhindern soll.
+
+Nachgemessen mit echten Scrollgesten, erst eine Frage oben öffnen, dann
+eine weiter unten anklicken:
+
+| | angeklickte Überschrift | Versatz |
+|---|---|---|
+| Startseite, Frage 4 | 197,9 → 198,0 px | **0,1 px** |
+| Startseite, Frage 7 | 214,6 → 214,8 px | **0,2 px** |
+| /webdesign/, Frage 3 | 215,1 → 215,2 px | **0,1 px** |
+
+Ohne Ausgleich wären es 202 beziehungsweise 105 px gewesen – die
+Überschrift wäre unter dem Finger weggesprungen.
+
+Zwei Messfallen dabei, beide schon einmal dagewesen: Ein `scrollTo` aus
+der Fernsteuerung löst **keine** Scroll-Ereignisse aus, `auftritt.js`
+blendet die Überschrift dann erst später ein und täuscht 22 px Versatz
+vor (genau der Wert von `translate:0 22px`). Und ohne
+`Network.setCacheDisabled` lief das **alte** `fragen.js` aus dem
+Zwischenspeicher – der erste Messdurchgang zeigte brav zwei offene
+Fragen.
 
 Zugeklappt misst das Fach **0 px**. Erst stand die Polsterung am Inhalt
 – dann blieben 21 px unter jeder geschlossenen Zeile stehen, eine Lücke

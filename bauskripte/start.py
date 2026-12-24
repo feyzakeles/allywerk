@@ -99,14 +99,14 @@ FRAGEN = [
 # Text. Erst js/fragen.js macht aus der Ueberschrift einen Knopf und
 # klappt die Antworten zu. Ein Knopf, der ohne Skript nichts tut, waere
 # schlimmer als keiner - deshalb steht hier keiner im HTML.
-FRAGE = '''          <div class="frage">
-            <h3 class="frage__kopf" id="f-%(nr)d">%(titel)s</h3>
-            <div class="frage__fach" id="a-%(nr)d">
-              <div class="frage__inhalt">
+FRAGE = '''        <div class="frage">
+          <h3 class="frage__kopf" id="f-%(nr)d">%(titel)s</h3>
+          <div class="frage__fach" id="a-%(nr)d">
+            <div class="frage__inhalt">
 %(text)s
-              </div>
             </div>
-          </div>'''
+          </div>
+        </div>'''
 
 
 def frage(nr, titel, text):
@@ -114,31 +114,29 @@ def frage(nr, titel, text):
     # werden sie wieder auseinandergenommen, damit im HTML jeder auf
     # seiner eigenen Zeile steht - sonst waere der Quelltext der
     # Startseite eine einzige lange Zeile.
-    zeilen = "\n".join("                " + t + "</p>"
+    zeilen = "\n".join("              " + t + "</p>"
                        for t in text.split("</p>") if t.strip())
     return FRAGE % dict(nr=nr, titel=titel, text=zeilen)
 
 
+# Derselbe Aufbau wie der FAQ-Abschnitt auf allen anderen Seiten
+# (FRAGEN_V in bauen.py): Ueberschrift mittig, darunter eine Spalte.
+# Vorher stand hier die klebende Leiste wie beim Ablauf darueber - links
+# Ueberschrift und ein Knopf "Frage stellen", rechts die Fragen. Feyza
+# wollte am 24.12.2026 ueberall dasselbe; der Knopf ist damit weg, weil
+# ihn die anderen Seiten auch nicht haben. Der Satz darueber ruft
+# weiterhin zum Schreiben auf, und der Schlussabschnitt tut es mit Knopf.
 FRAGEN_ABSCHNITT = '''<section class="abschnitt abschnitt--tint" id="fragen" aria-labelledby="t-fragen">
     <div class="bahn">
-      <!-- Dieselbe klebende Leiste wie beim Ablauf darueber. Rechts
-           acht Fragen; ohne JavaScript stehen alle Antworten offen da. -->
-      <div class="leiste">
-        <div class="leiste__fest">
-          <div class="kopfzeile">
-            <span class="augenbraue">FAQ</span>
-            <h2 id="t-fragen">Was uns oft gefragt wird</h2>
-            <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
-               wenn am Ende kein Auftrag daraus wird.</p>
-          </div>
-          <p class="knopfzeile">
-            <a class="knopf knopf--rand" href="kontakt/">Frage stellen</a>
-          </p>
-        </div>
+      <div class="kopfzeile kopfzeile--mitte">
+        <span class="augenbraue">FAQ</span>
+        <h2 id="t-fragen">Was uns oft gefragt wird</h2>
+        <p>Steht Ihre Frage nicht dabei? Schreiben Sie uns &ndash; wir antworten auch dann,
+           wenn am Ende kein Auftrag daraus wird.</p>
+      </div>
 
-        <div class="fragen">
+      <div class="fragen fragen--breit">
 %(fragen)s
-        </div>
       </div>
     </div>
   </section>'''

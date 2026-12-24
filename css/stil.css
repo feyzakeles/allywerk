@@ -3266,3 +3266,13 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   transition:grid-template-rows .3s ease,padding-bottom .3s ease,
              opacity .22s ease .06s,visibility 0s;
 }
+
+/* Es ist immer nur eine Frage offen. Beim Oeffnen faellt die vorige zu -
+   und zwar ohne Bewegung: js/fragen.js setzt diese Klasse, rechnet den
+   Sprung im selben Schritt weg und nimmt sie im naechsten Bild wieder
+   ab. Liefe das Zuklappen animiert, wanderte der Boden ueber die ganze
+   Animation unter dem Finger weg.
+
+   Muss nach den beiden Regeln darueber stehen: gleiche Spezifitaet,
+   also entscheidet die Reihenfolge. */
+.js-fragen .frage--sofort .frage__fach{transition:none}
