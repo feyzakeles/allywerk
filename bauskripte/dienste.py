@@ -292,8 +292,8 @@ KURZCHECK = ('check', 'Web &amp; App', 'Kurzcheck',
 # Einleitungen mitten im Satz abbrachen. Höchstens 160 Zeichen.
 BESCHREIBUNG = {
  'webdesign': 'Websites neu bauen, nach WCAG 2.2 AA von Hand prüfen und in Ordnung bringen – plus kostenloser Kurzcheck. Köln.',
- 'app': 'App-Entwicklung aus Köln: erst prüfen, ob eine Website reicht – und wenn nicht, barrierefrei für iPhone und Android, mit Übergabe von Stores und Quelltext.',
- 'barrierefreiheit': 'Barrierefreiheit prüfen und umsetzen: 45 Prüfpunkte nach WCAG 2.2 AA und EN 301 549, von Hand getestet. Kostenloser Kurzcheck, Bericht als PDF, Umsetzung inklusive. Köln.',
+ 'app': 'App-Entwicklung aus Köln: erst prüfen, ob eine Website reicht – wenn nicht, barrierefrei für iPhone und Android. Stores und Quelltext gehören Ihnen.',
+ 'barrierefreiheit': 'Barrierefreiheit prüfen und beheben: 45 Prüfpunkte nach WCAG 2.2 AA, von Hand getestet. Kurzcheck kostenlos, Bericht als PDF, Umsetzung dazu. Köln.',
  'cms': 'Content-Management-System für Ihre Website: WordPress sauber aufgesetzt oder ein eigenes, das wir für Ihre Abläufe programmieren. Köln.',
  'ux-ui': 'Erst der Weg, dann die Seite: Aufbau und Bedienung entwerfen, bevor gebaut wird – geprüft mit Maus, Finger und Tastatur. Köln.',
  'hosting': 'Hosting und Domain laufen auf Ihren Namen, nicht auf unseren. HTTPS, regelmäßige Sicherungen und der Umzug Ihrer alten Seite inbegriffen. Köln.',
