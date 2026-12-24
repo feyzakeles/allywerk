@@ -49,6 +49,8 @@
     '.pruefpaar__wort .augenbraue, .pruefpaar__wort h2, .pruefpaar__wort > p,' +
     '.wortpaar__kopf .augenbraue, .wortpaar__kopf h2, .wortpaar__text > p,' +
     '.rasterfeld__zeichen, .rasterfeld__titel, .rasterfeld__text,' +
+    '.bildpaar__wort .augenbraue, .bildpaar__wort h2, .bildpaar__wort > p,' +
+    '.bildpaar__wort .knopfzeile,' +
     '.kontaktpaar__wege .augenbraue, .kontaktpaar__wege h1, .wege__vor,' +
     '.wege__titel, .weg, .anfrage');
   if (!ziele.length) return;

@@ -106,22 +106,38 @@ WEBDESIGN_EINLEITUNG = (
 # Abschnitt, der sie nennt und verlinkt. Die Texte zieht WD_BAUSTEINE
 # unten aus DIENSTE: Wer dort eine Zeile ändert, ändert sie auch hier.
 WEBDESIGN = [
- ('webdesign', 'Neu bauen',
-  'Entwurf und Aufbau als ein St&uuml;ck &ndash; nicht Gestaltung hier, Technik dort. Was im Entwurf steht, l&auml;sst sich auch bauen.',
-  [('Zug&auml;nglich von Anfang an', 'Kontraste, Fokus, &Uuml;berschriften und Formulare stehen schon im Entwurf fest. Nachr&uuml;sten kostet das Dreifache.'),
-   ('Auf allen Ger&auml;ten', 'Handy, Tablet, Rechner &ndash; und mit kurzen Ladezeiten, weil die Seite nicht mehr mitschleppt, als sie braucht.'),
-   ('Ihre Marke, nicht unsere Vorlage', 'Wir arbeiten mit Ihren Farben, Ihren Bildern und Ihrer Sprache. Wenn es noch nichts davon gibt, legen wir es gemeinsam fest.'),
-   ('Sauberer Code', 'Handgeschrieben, ohne Baukasten. Was darin steht, kann jemand anderes sp&auml;ter lesen und weiterpflegen.')],
-  ('../kontakt/', 'Projekt anfragen')),
-
- # Die vier Punkte stehen weiter unten: Sie werden aus DIENSTE
- # abgeleitet, und das steht erst danach im Satz.
+ # Erst, was dazugehoert - wie auf den anderen neun Seiten, gleich
+ # hinter dem Kopf. Die vier Punkte stehen weiter unten: Sie werden
+ # aus DIENSTE abgeleitet, und das steht erst danach im Satz.
  ('bieten', 'Was dazugeh&ouml;rt',
   'Eine Website ist nicht nur der Entwurf. Vier Dinge h&auml;ngen daran, und jedes davon '
   'machen wir selbst &ndash; hier steht, was sich dahinter verbirgt.',
   [],
   None),
+
+ # "Neu bauen" steht seit dem 24.12.2026 danach und als Bildpaar:
+ # links das Bild, rechts Augenbraue, Ueberschrift, ein Absatz und der
+ # Knopf. Die vier Punkte von vorher stecken in diesem einen Absatz -
+ # neben einem Bild ist eine Liste aus vier fetten Stichworten zu
+ # viel. Siehe BILDER weiter unten.
+ ('webdesign', 'Entwurf und Aufbau sind ein St&uuml;ck, nicht zwei.',
+  'Kontraste, Fokus, &Uuml;berschriften und Formulare stehen schon im Entwurf fest &ndash; '
+  'nachr&uuml;sten kostet das Dreifache. Die fertige Seite l&auml;uft auf Handy, Tablet und '
+  'Rechner, l&auml;dt schnell, weil sie nicht mehr mitschleppt, als sie braucht, und arbeitet '
+  'mit Ihren Farben, Ihren Bildern und Ihrer Sprache statt mit einer Vorlage. Der Code ist '
+  'handgeschrieben, ohne Baukasten: Was darin steht, kann jemand anderes sp&auml;ter lesen '
+  'und weiterpflegen.',
+  [],
+  ('../kontakt/', 'Projekt anfragen')),
 ]
+
+# Abschnitte, die statt der Absatzspalte ein Bild tragen. Der Eintrag
+# ist (Dateiname ohne Endung, Augenbraue). Es gibt die Datei zweimal,
+# als webp und als jpg; das <picture> nimmt, was der Browser kann.
+#
+# Das Bild ist Schmuck und traegt deshalb alt="" - es sagt nichts, was
+# nicht daneben steht, und ein Screenreader soll es ueberspringen.
+BILDER = {'webdesign': ('neu-bauen', 'Neu bauen')}
 
 # /barrierefreiheit/ ist seit dem 18.12.2026 wieder eine eigene Seite.
 # Sie war es bis zum 16.12. schon einmal, dann wurde sie zum Abschnitt
@@ -488,9 +504,10 @@ _zeile = dict((d[0], (d[2], d[3])) for d in DIENSTE)
 # dieselben Rasterfelder wie ueberall - der Titel ist der Verweis. Die
 # Punkte werden in die Tabelle nachgetragen; lang_abschnitt() baut
 # daraus das Raster, weil 'bieten' in SINNBILDER steht.
-WEBDESIGN[1] = WEBDESIGN[1][:3] + (
+_i = [e[0] for e in WEBDESIGN].index('bieten')
+WEBDESIGN[_i] = WEBDESIGN[_i][:3] + (
     [('<a href="../%s/">%s</a>' % (o, _zeile[o][0]), _zeile[o][1]) for o in WEGE],
-    WEBDESIGN[1][4])
+    WEBDESIGN[_i][4])
 
 WD_BAUSTEINE['kurzcheck'] = WD_BAUSTEINE_KURZCHECK
 

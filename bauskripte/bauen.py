@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
-                     BARRIERE_RASTER, SINNBILDER,
+                     BARRIERE_RASTER, SINNBILDER, BILDER,
                      BAUSTEINE, WD_BAUSTEINE,
                      FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
 
@@ -592,6 +592,21 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
 # stehen zwischen den Karten und dem Prozess. Seit dem 22.12.2026
 # traegt der Kopf die h1, nicht mehr der erste Abschnitt - jeder
 # Abschnitt ist jetzt eine h2 mit Sprungmarke, auch der erste.
+BILDPAAR_V = '''      <div class="bildpaar">
+        <div class="bildpaar__wort">
+          <span class="augenbraue">%(marke)s</span>
+          <h2 id="t2-%(anker)s">%(titel)s</h2>
+          <p>%(ein)s</p>%(cta)s
+        </div>
+
+        <picture class="bildpaar__bild">
+          <source srcset="../img/%(datei)s.webp" type="image/webp">
+          <img src="../img/%(datei)s.jpg" alt="" width="1248" height="832"
+               loading="lazy" decoding="async">
+        </picture>
+      </div>'''
+
+
 def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
     lis = "\n".join('          <p><strong>%s</strong> %s</p>' % (k, v) for k, v in punkte)
     cta = ""
@@ -609,7 +624,21 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
     # bleibt dabei die des Abschnitts, oben in der kopfzeile. Sonst:
     # Text links, Ueberschrift rechts, als Absaetze statt als Liste im
     # Rahmen.
-    if anker in SINNBILDER:
+    if anker in BILDER:
+        # Links das Bild, rechts das Wort. Im Markup steht das Wort
+        # zuerst: Auf dem Handy liegt es dann oben, und wer die Seite
+        # vorgelesen bekommt, hoert erst, worum es geht. Die Spalten
+        # tauscht das Raster ab 56 rem - dieselbe Loesung wie beim
+        # Kurzcheck (.paar).
+        # Der Knopf gehoert in die Wortspalte, nicht unter das Paar:
+        # Unter dem Bild stuende er auf halber Seitenbreite allein da,
+        # weit weg von dem Satz, auf den er antwortet.
+        datei, marke = BILDER[anker]
+        vorgabe = BILDPAAR_V % dict(anker=anker, titel=titel, ein=einleitung,
+                                    datei=datei, marke=marke,
+                                    cta=cta.replace('\n      ', '\n          '))
+        cta = ''
+    elif anker in SINNBILDER:
         vorgabe = rastergitter([(z, k, v) for z, (k, v)
                                 in zip(SINNBILDER[anker], punkte)])
         assert len(SINNBILDER[anker]) == len(punkte), \
@@ -655,7 +684,12 @@ def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,
     # Kopf, vor den eigenen Abschnitten.
     if dazu:
         teile.append(raster(*dazu))
-    teile += [lang_abschnitt(i, *a) for i, a in enumerate(tabelle)]
+    # Die Abschnitte wechseln die Tuenchung ab. Womit angefangen wird,
+    # haengt daran, was davor steht: Auf /barrierefreiheit/ ist das
+    # getuenchte Raster, dort faengt der erste Abschnitt also hell an.
+    # Auf /webdesign/ steht davor nur der Kopf, und der ist hell.
+    versatz = 0 if dazu else 1
+    teile += [lang_abschnitt(i + versatz, *a) for i, a in enumerate(tabelle)]
     if mit_prozess:
         teile.append(prozess(ordner))
     f = seitenfragen(ordner)

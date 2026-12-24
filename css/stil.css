@@ -1103,7 +1103,10 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .js-auftritt .anfrage.auftritt--da{transition-delay:.12s}
 .js-auftritt .paar__wort h2.auftritt--da,
 .js-auftritt .pruefpaar__wort h2.auftritt--da,
-.js-auftritt .wortpaar__kopf h2.auftritt--da{transition-delay:.09s}
+.js-auftritt .wortpaar__kopf h2.auftritt--da,
+.js-auftritt .bildpaar__wort h2.auftritt--da{transition-delay:.09s}
+.js-auftritt .bildpaar__wort > p.auftritt--da{transition-delay:.18s}
+.js-auftritt .bildpaar__wort .knopfzeile.auftritt--da{transition-delay:.27s}
 .js-auftritt .paar__wort > p.auftritt--da,
 .js-auftritt .pruefpaar__wort > p.auftritt--da{transition-delay:.18s}
 .js-auftritt .wortpaar__text > p.auftritt--da:nth-child(2){transition-delay:.09s}
@@ -2673,6 +2676,34 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Grenze nie, die Spalte ist schon schmaler. */
 .rasterfeld__text{margin:0;color:var(--ink-soft);font-size:.96rem;line-height:1.6;
   max-width:44ch}
+
+/* ---- 2b. Bild und Wort nebeneinander ----------------------------
+   Nur "Neu bauen" auf /webdesign/, nach Feyzas Vorlage vom
+   24.12.2026: links das Bild, rechts Augenbraue, Ueberschrift, ein
+   Absatz und der Knopf.
+
+   Im Markup steht das Wort zuerst - auf dem Handy liegt es dann oben,
+   und wer die Seite vorgelesen bekommt, hoert erst, worum es geht.
+   Erst ab 56 rem setzt das Raster das Bild nach links; darunter
+   stehen beide untereinander, Wort oben. */
+.bildpaar{display:grid;gap:clamp(1.8rem,4vw,3.4rem);align-items:center}
+@media (min-width:56rem){
+  .bildpaar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(2.4rem,5vw,4.5rem)}
+  .bildpaar__bild{grid-column:1;grid-row:1}
+  .bildpaar__wort{grid-column:2;grid-row:1}
+}
+.bildpaar__bild{display:block;margin:0}
+/* Hoehe aus dem Seitenverhaeltnis, nicht aus den Massen im Markup:
+   Die stehen nur da, damit der Platz schon vor dem Laden stimmt und
+   die Seite nicht springt. */
+.bildpaar__bild img{display:block;width:100%;height:auto;
+  border-radius:var(--radius)}
+.bildpaar__wort{display:grid;gap:1.05rem;justify-items:start}
+.bildpaar__wort h2{font-size:clamp(1.85rem,3.5vw,3rem);line-height:1.08;
+  letter-spacing:-.026em}
+.bildpaar__wort > p{color:var(--ink-soft);max-width:46ch;line-height:1.6}
+.bildpaar__wort .knopfzeile{margin-top:.55rem}
 
 /* ---- 3. Der Spurweg ---------------------------------------------
    Ab 56 rem eine waagerechte Spur mit vier oder fuenf Halten, darunter
