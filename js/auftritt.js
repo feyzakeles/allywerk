@@ -51,7 +51,7 @@
     '.rasterfeld__zeichen, .rasterfeld__titel, .rasterfeld__text,' +
     '.bildpaar__wort .augenbraue, .bildpaar__wort h2, .bildpaar__wort > p,' +
     '.bildpaar__wort .knopfzeile,' +
-    '.bodenbild, .balken i,' +
+    '.bodenbild,' +
     '.kontaktpaar__wege .augenbraue, .kontaktpaar__wege h1, .wege__vor,' +
     '.wege__titel, .weg, .anfrage');
   if (!ziele.length) return;

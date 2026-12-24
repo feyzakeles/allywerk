@@ -244,6 +244,12 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
   </section>
 
   <section class="abschnitt abschnitt--boden" id="redaktion" aria-labelledby="t2-redaktion">
+   <!-- Eine klebende Buehne wie beim Prozess und bei der Gabel, nur
+        ohne Halte: Hier faehrt das Bild selbst herauf, und die Balken
+        des Diagramms wachsen mit dem Fortschritt. js/weg.js setzt
+        --fortschritt auf .bodenbild; siehe .wegbuehne--bild. -->
+   <div class="wegbuehne wegbuehne--bild">
+    <div class="wegbuehne__fenster">
     <div class="bahn">
       <div class="kopfzeile kopfzeile--mitte">
         <span class="augenbraue">Ihr eigener Redaktionsbereich</span>
@@ -259,6 +265,10 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
          Text und klebt unten am Abschnitt. Den Uebergang macht ein
          Verlauf, siehe .bodenbild::after in stil.css. -->
     <div class="bodenbild">
+      <!-- Das Fenster schneidet, der Rahmen wandert darin. Ohne
+           js-weg ist das Fenster ein gewoehnliches div ohne Hoehe und
+           ohne Schnitt, und das Bild steht da wie bisher. -->
+      <div class="bodenbild__fenster">
       <div class="bodenbild__rahmen">
         <!-- Zwei Groessen: Das Bild steht hoechstens 1376 px breit, auf
              einem feinen Schirm braucht es dafuer die doppelte Zahl
@@ -305,7 +315,10 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
           <i class="dunkel" style="--i:23;left:67.883%;bottom:42.3%;width:1.51%;height:3.673%"></i>
         </div>
       </div>
+      </div>
     </div>
+    </div>
+   </div>
   </section>
 
   <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">

@@ -687,6 +687,12 @@ def jpg_masse(pfad):
 
 
 BREITBILD_V = '''  <section class="abschnitt%(tint)s abschnitt--boden" id="%(anker)s" aria-labelledby="t2-%(anker)s">
+   <!-- Eine klebende Buehne wie beim Prozess und bei der Gabel, nur
+        ohne Halte: Hier faehrt das Bild selbst herauf, und die Balken
+        des Diagramms wachsen mit dem Fortschritt. js/weg.js setzt
+        --fortschritt auf .bodenbild; siehe .wegbuehne--bild. -->
+   <div class="wegbuehne wegbuehne--bild">
+    <div class="wegbuehne__fenster">
     <div class="bahn">
       <div class="kopfzeile kopfzeile--mitte">
         <span class="augenbraue">%(marke)s</span>
@@ -699,6 +705,10 @@ BREITBILD_V = '''  <section class="abschnitt%(tint)s abschnitt--boden" id="%(ank
          Text und klebt unten am Abschnitt. Den Uebergang macht ein
          Verlauf, siehe .bodenbild::after in stil.css. -->
     <div class="bodenbild">
+      <!-- Das Fenster schneidet, der Rahmen wandert darin. Ohne
+           js-weg ist das Fenster ein gewoehnliches div ohne Hoehe und
+           ohne Schnitt, und das Bild steht da wie bisher. -->
+      <div class="bodenbild__fenster">
       <div class="bodenbild__rahmen">
         <!-- Zwei Groessen: Das Bild steht hoechstens 1376 px breit, auf
              einem feinen Schirm braucht es dafuer die doppelte Zahl
@@ -714,7 +724,10 @@ BREITBILD_V = '''  <section class="abschnitt%(tint)s abschnitt--boden" id="%(ank
         </picture>
 %(balken)s
       </div>
+      </div>
     </div>
+    </div>
+   </div>
   </section>'''
 
 BILDPAAR_V = '''      <div class="bildpaar">
