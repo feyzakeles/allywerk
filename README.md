@@ -641,63 +641,36 @@ als Spur erkennt und dass es eine Höhe `--3` gibt. Eine Linie hat diese
 Spur nicht; `--fortschritt` läuft dort ins Leere, und das ist billiger
 als ein Sonderfall im Skript.
 
-**Die beiden Geräte sind kein Foto.** Seit dem 24.12.2026 bestehen sie
-aus Markup: `bauskripte/appschirm.py` baut Gerät, Bildschirm, Zeichen
-und Stadtplan aus Text und Formen.
+**Die beiden Geräte sind wieder das Foto.** Zwischendurch waren sie
+Markup – und das ist eine Geschichte, die hier stehenbleiben soll,
+damit sie niemand ein zweites Mal durchläuft.
 
-Der Weg dahin war eine Sackgasse wert. Zuerst lag ein Bild dort, von
-Feyza aus einem Bildmodell geholt. Dann kamen zwei Wünsche, die mit
-einem Foto beide nicht zu erfüllen sind:
+Zwei Wünsche kamen am 24.12.2026 nacheinander: *„Quali verbessern"* und,
+mit einem Dribbble-Video dazu, *„so könnte es animiert sein"*. Mit einem
+Foto ist beides einzeln schon nicht zu haben: Ein Foto hat so viele
+Bildpunkte, wie es hat – gemessen 337 je Gerät –, und bewegen kann sich
+darin nichts. Also wurden Gerät, Bildschirm, Zeichen und Stadtplan aus
+Text und Formen nachgebaut (`bauskripte/appschirm.py`, in der
+Geschichte). Das funktionierte: scharf in jeder Größe, die CO₂-Zahl
+zählte hoch, die Zeilen bauten sich gestaffelt auf.
 
-- **„Quali verbessern".** Ein Foto hat so viele Bildpunkte, wie es hat
-  – gemessen 337 je Gerät. Oberhalb von rund 200 px Darstellung wird
-  es weich, und kein Filter ändert daran etwas.
-- **„So könnte es animiert sein"**, dazu ein Dribbble-Video, in dem
-  sich die Oberfläche *im* Bildschirm aufbaut. In einem Foto bewegt
-  sich nichts.
+**Feyza wollte trotzdem das Foto** („bild nutzen bitte"). Nachgebaute
+Oberflächen sehen nachgebaut aus; das Foto sieht aus wie eine App. Das
+ist ihre Entscheidung, und sie ist nachvollziehbar.
 
-Beides zusammen gibt es nur, wenn die Oberfläche aus Elementen
-besteht. Seitdem ist sie in jeder Größe scharf, und jedes Stück darin
-lässt sich einzeln ansprechen.
+Geblieben ist aus dem Umweg das Wissen, was ein Foto kostet – und zwei
+Lehren, die nichts mit dem Bild zu tun haben: Eine Klasse darf hier
+nicht `halt` heißen (die gehört der Prozessspur und wird unter `js-weg`
+global unsichtbar; im Gerät wäre sie hängengeblieben), und ein Bauteil,
+das eine App zeigt, darf nicht `var(--karte)` und `var(--ink)` benutzen
+– im dunklen Thema stand sonst ein violetter Bildschirm da.
 
-**Alles hängt an einer Zahl: `--gb`, der Gerätebreite.** Die
-Schriftgröße des Geräts wird daraus gerechnet, jedes Maß im Inneren
-steht in `em`. Das Gerät lässt sich damit beliebig groß ziehen, ohne
-dass etwas verrutscht.
-
-**Feste Farben, keine Marken.** Die Geräte zeigen ein Bild einer App –
-das folgt dem hellen oder dunklen Thema der Seite so wenig, wie ein
-Foto es täte. Der erste Versuch benutzte `var(--karte)` und `var(--ink)`
-und stand im dunklen Thema als violetter Bildschirm mit heller Schrift
-da; von einer App war nichts mehr zu erkennen. Nachgemessen in beiden
-Themen: Grund `rgb(244,245,248)`, Schrift `rgb(46,36,64)` – identisch.
-Nur `--gb` und die Hausschrift bleiben Marken.
-
-Die Farben sind auch nicht die der Vorlage: Deren Grün und Orange sind
-durch Allywerks Teal und einen warmen Ton ersetzt, so wie beim
-Redaktions-Dashboard. Eine fremde Palette mitten auf der Seite sähe aus
-wie ein Fremdkörper.
-
-**Was sich bewegt**, hängt an denselben Schritten wie der Text links:
-
-| Schritt | links | rechts |
-|---|---|---|
-| 1 | „Offline weiterarbeiten" | „Fahrt erfassen" erscheint |
-| 2 | „Kamera, Standort, Mitteilungen" | „Ergebnis" erscheint, darin bauen sich die Zeilen gestaffelt auf, die CO₂-Zahl zählt hoch |
-| 3 | „Nach den Regeln des Systems" | alles steht |
-
-**Die Zahl zählt mit zwei Zählern hoch**, nicht mit einem. CSS kann
-Zähler nur ganzzahlig, und eine Restrechnung gäbe es erst mit
-`round()`. Also laufen `--ganz` von 0 auf 5 und `--zehntel` von 0 auf 8
-gleich lang; zu sehen ist 0,0 → 1,2 → … → 5,8. Das liest sich wie eine
-Zahl, die hochzählt. Grundstellung ist der Endwert: Ohne `@property`,
-ohne Skript und bei abbestellter Bewegung steht 5,8 da.
-
-**Die Klasse heißt `app-stufe`, nicht `halt`.** `halt` gehört der
-Prozessspur: Alles damit wird unter `js-weg` global unsichtbar und
-wartet auf `halt--da`, das `js/weg.js` nur *innerhalb einer Spur*
-setzt. Im Gerät wäre es unsichtbar hängengeblieben. Beim ersten Versuch
-stand genau das im Markup.
+**Die Geräte kommen nacheinander.** Mit dem ersten Satz die Eingabe, mit
+dem zweiten das Ergebnis – gebunden an dieselben Schritte wie der Text,
+über `:has()` auf `.halt--da`. Dafür liegen sie als zwei Dateien vor,
+nicht als eine; nebenbei lädt ein Besucher auf dem Telefon nur, was er
+sieht. Was im Video *innerhalb* des Bildschirms passiert, bleibt damit
+außen vor.
 
 Die Geräte wandern nicht quer über die Seite: Ein wanderndes Bild war
 beim Dashboard auf `/webdesign/` ausdrücklich nicht gewollt.
@@ -705,6 +678,24 @@ beim Dashboard auf `/webdesign/` ausdrücklich nicht gewollt.
 Die Bühne fängt **nicht** bei null an (`--ab-null` ist weg): Sonst
 stünde der erste halbe Bildschirm der Bühne vollständig leer da – kein
 Satz, kein Gerät.
+
+**Größer, seit dem 24.12.2026** („bisschen groß"). Was das kostet, ist
+gemessen, nicht geschätzt:
+
+| Fenster | je Gerät | Dichte | Lücke zum Text |
+|---|---|---|---|
+| 896 × 608 | 202 px | 1,67× | 58 px |
+| 1000 × 625 | 226 px | 1,49× | 67 px |
+| 1200 × 800 | 267 px | 1,26× | 90 px |
+| 1440 × 900 | 267 px | 1,26× | 205 px |
+
+Unter dem Einfachen wäre es Hochrechnen – dort liegt die Grenze, nicht
+beim Geschmack.
+
+**Die Textspalte musste dafür zurück**, von 56 auf 44 Prozent: Die
+größeren Geräte reichen weiter nach links, und der Text lief darunter.
+Gemessen bei 1000 × 625 endete er auf 556 px, das erste Gerät begann auf
+511. Jetzt endet er auf 444.
 
 **Wo die Geräte hängen.** Nicht in der Textspalte, sondern absolut am
 rechten Rand der Bühne, mittig in der Höhe, mit etwas Abstand zur
@@ -756,24 +747,36 @@ schlagen die eine der späteren Regel, die Reihenfolge im Stylesheet
 spielt also keine Rolle. Beim ersten Versuch stand die Überschrift
 dadurch zusammengequetscht in der schmalen Ziffernspalte.
 
-**Das Foto ist weg, die Vorlage bleibt.** `bauskripte/app-fahrt-roh.png`
-ist das Bild, nach dem die beiden Bildschirme gebaut sind – es wird von
-der Seite nicht mehr geladen und liegt nur noch als Entwurfsvorlage da.
-Das Skript, das daraus WebP und PNG gemacht hat (`appbild.py`), ist mit
-den vier Dateien in `img/` gelöscht; wer es braucht, findet es in der
-Geschichte.
+**Das Bild.** `bauskripte/appbild.py` macht aus Feyzas Aufnahme
+(`app-fahrt-roh.png`) die vier Dateien in `img/`. Viel ist nicht zu tun
+– der Grund ist schon freigestellt. Drei Dinge doch:
+
+- **Zuschneiden.** Die Rohdatei ist 1344 × 756, die Geräte darin nur
+  783 × 687. Der Zuschnitt braucht eine Schwelle von 8: Über die ganze
+  Datei liegen einzelne Punkte mit Alpha 1 bis 8 verstreut, mit
+  Schwelle 0 umfasst der Kasten deshalb das ganze Bild.
+- **Trennen.** Gesucht werden senkrechte Spalten ohne einen einzigen
+  sichtbaren Punkt; dazwischen liegen die Geräte (0–337 und 446–783).
+- **Die Farbe nach außen fortschreiben.** Wo Alpha 0 ist, steht in der
+  Rohdatei noch Grau. Sichtbar ist das nie, aber Skalieren und WebP
+  rechnen damit weiter und ziehen es als grauen Saum in die Kante.
+
+Die Kodierung ist gemessen, und zwar nur über die *sichtbaren* Punkte –
+über das ganze Bild kommt Unsinn heraus, weil die Kodierer die Farbe
+unsichtbarer Punkte beliebig verwerfen. WebP q92 ist der Knick: 69 KB
+bei 37,1 dB, während q96 für 0,3 dB 19 KB mehr kostet. Das PNG ist auf
+256 Farben gezählt und damit die kleinere der beiden Dateien; es ist
+ohnehin nur die Rückfallebene.
 
 **Die App gibt es nicht.** Sie ist eine Darstellung, kein
 Kundenprojekt; die Strecke und alle Zahlen sind erfunden – die
-CO₂-Werte ausdrücklich eingeschlossen. Das steht im `aria-label` jedes
-Geräts und im Bildnachweis im Impressum. Sichtbar auf der Seite steht es
-nicht – eine Bildunterschrift „Beispiel" war am 24.12.2026 ausdrücklich
-nicht gewollt.
+CO₂-Werte ausdrücklich eingeschlossen. Das steht im Alternativtext
+beider Bilder und im Bildnachweis im Impressum. Sichtbar auf der Seite
+steht es nicht – eine Bildunterschrift „Beispiel" war am 24.12.2026
+ausdrücklich nicht gewollt.
 
-**Jedes Gerät ist ein `role="img"` mit einer Beschreibung**, und der
-Inhalt darin trägt `aria-hidden`. Sechzig vorgelesene Bruchstücke –
-„09:41", „PKW", „Benzin", „Diesel", „Standort" … – wären dort kein
-Gewinn; ein Satz, der sagt, was zu sehen ist, ist einer.
+Beide Bilder tragen den Hinweis, nicht nur eines: Wer nur eines davon
+vorgelesen bekommt, soll es trotzdem erfahren.
 
 **Die Texte sind ein Entwurf und von Feyza nicht geprüft.**
 

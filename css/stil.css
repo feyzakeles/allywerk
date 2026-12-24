@@ -3207,205 +3207,14 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    abbestellter Bewegung: Text, darunter das Bild, alles sichtbar. */
 .appschau__bild{margin-top:clamp(1.6rem,5vw,2.6rem);display:flex;
   justify-content:center;align-items:flex-end;gap:clamp(.4rem,2vw,1.1rem)}
-/* ---------------------------------- Die beiden Geraete auf /app/
-   Seit dem 24.12.2026 kein Foto mehr, sondern Markup (siehe
-   bauskripte/appschirm.py). Ein Foto hat so viele Bildpunkte, wie es
-   hat - gemessen 337 je Geraet, also oberhalb von rund 200 px
-   Darstellung weich - und bewegen kann sich darin gar nichts.
-
-   **Alles haengt an einer Zahl: --gb, der Geraetebreite.** Die
-   Schriftgroesse des Geraets wird daraus gerechnet, jedes Mass im
-   Inneren steht in `em`. Das Geraet laesst sich damit beliebig gross
-   ziehen, ohne dass irgendwo etwas verrutscht - und es gibt keine
-   Aufloesung mehr, ab der es weich wird. */
-/* **Feste Farben, keine Marken.** Die Geraete zeigen ein Bild einer
-   App - das folgt nicht dem hellen oder dunklen Thema der Seite, so
-   wenig wie ein Foto es taete. Im dunklen Thema stand sonst ein
-   violetter Bildschirm mit heller Schrift da, und von einer App war
-   nichts mehr zu erkennen. Die Werte sind Allywerks helle Farben,
-   abgeschrieben statt verlinkt. Nur das Mass (--gb) und die Hausschrift
-   bleiben Marken. */
-.geraet{
-  --gb:min(9.5rem,38vw);
-  position:relative;flex:0 0 auto;
-  width:var(--gb);aspect-ratio:1 / 1.97;
-  font-size:calc(var(--gb) / 20.6);
-  padding:calc(var(--gb) * .022);
-  border-radius:calc(var(--gb) * .155);
-  background:linear-gradient(145deg,#4a4a52,#17171b 22%,#17171b 78%,#4a4a52);
-  box-shadow:0 2px 4px rgba(46,36,64,.06),0 18px 40px -18px rgba(20,14,30,.55);
-}
-.geraet__insel{
-  position:absolute;z-index:3;top:calc(var(--gb) * .055);left:50%;
-  translate:-50% 0;width:calc(var(--gb) * .30);height:calc(var(--gb) * .082);
-  border-radius:999px;background:#0c0c0f;
-}
-.geraet__strich{
-  position:absolute;z-index:3;bottom:calc(var(--gb) * .028);left:50%;
-  translate:-50% 0;width:calc(var(--gb) * .34);height:calc(var(--gb) * .014);
-  border-radius:999px;background:rgba(20,16,28,.42);
-}
-.schirm{
-  height:100%;overflow:hidden;border-radius:calc(var(--gb) * .134);
-  background:#f4f5f8;color:#2e2440;
-  display:flex;flex-direction:column;gap:.55em;
-  padding:.5em .62em .2em;
-  font-family:var(--schrift);line-height:1.3;
-}
-.schirm__uhr{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:.72em;font-weight:700;padding:.1em .3em .15em;
-}
-.schirm__anzeigen{display:flex;gap:.25em;align-items:center}
-.schirm__anzeigen i{
-  display:block;width:.5em;height:.42em;border-radius:.1em;background:#2e2440;
-}
-.schirm__anzeigen i:nth-child(3){width:.8em}
-.schirm__kopf{
-  display:flex;align-items:center;gap:.4em;
-  padding-bottom:.5em;border-bottom:1px solid #e4dfed;
-}
-.app-zurueck{width:1em;height:1em;flex:none;color:#635879}
-.schirm__titel{
-  flex:1;text-align:center;font-weight:700;font-size:.92em;
-  margin-inline-end:1em;
-}
-.schirm__titel small{display:block;font-weight:400;font-size:.76em;
-  color:#635879}
-.schirm__inhalt{flex:1;display:flex;flex-direction:column;gap:.5em;min-height:0}
-.schirm__fuss{padding:.3em 0 .55em}
-/* Beim Ergebnis gibt es keine Flaeche, die mitwachsen will - dort
-   verteilt sich der Inhalt ueber die Hoehe. */
-.geraet--2 .schirm__inhalt{justify-content:space-between;padding-bottom:.5em}
-
-/* Alle Zeichen im Geraet: gestrichelt wie ueberall sonst auf der Seite. */
-.schirm svg{fill:none;stroke:currentColor;stroke-width:1.9;
-  stroke-linecap:round;stroke-linejoin:round}
-.app-zeichen{width:1.05em;height:1.05em;flex:none}
-
-.app-feldgruppe{
-  background:#ffffff;border:1px solid #e4dfed;
-  border-radius:.55em;padding:.4em;display:grid;gap:.35em;
-}
-.app-zwei{display:grid;grid-template-columns:1fr 1fr;gap:.35em}
-.app-wahl{
-  display:flex;align-items:center;justify-content:center;gap:.35em;
-  border:1px solid #e4dfed;border-radius:.4em;
-  padding:.4em .3em;font-size:.8em;font-weight:600;background:#ffffff;
-}
-.app-wahl--an{border-color:#0e7c66;background:#e9f4f0;color:#0e7c66}
-.app-reiter{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:.2em;
-  background:#f3effa;border-radius:.45em;padding:.2em;
-  font-size:.78em;font-weight:600;text-align:center;color:#635879;
-}
-.app-reiter span{padding:.3em 0;border-radius:.32em}
-.app-reiter__an{background:#0e7c66;color:#ffffff}
-.app-marke{margin:0;font-size:.78em;font-weight:700}
-.app-feld{
-  display:flex;align-items:center;gap:.4em;font-size:.8em;
-  background:#ffffff;border:1px solid #e4dfed;
-  border-radius:.45em;padding:.45em .5em;
-}
-.app-feld svg{color:#0e7c66}
-.app-feld--leer{color:#635879}
-.app-ziel{width:1em;height:1em;flex:none;margin-inline-start:auto;color:#0e7c66}
-
-/* Der Stadtplan. Selbst gerechnet wie der Sternenhimmel - keine echten
-   Strassen, eine Skizze. */
-/* Die Karte nimmt, was uebrig ist. Sonst stand unter dem Inhalt ein
-   Viertel Bildschirm leer - gemessen bei 1440 x 900. */
-.app-plankarte{
-  background:#ffffff;border:1px solid #e4dfed;
-  border-radius:.55em;overflow:hidden;
-  flex:1;display:flex;flex-direction:column;gap:.35em;
-  padding-bottom:.45em;min-height:0;
-}
-.app-plan__rahmen{position:relative;display:block;flex:1;min-height:5em}
-.app-plan{display:block;width:100%;height:100%}
-.app-plan__grund{fill:#eef0ee;stroke:none}
-.app-plan__gruen{fill:#dfeee4;stroke:none}
-.app-plan__wasser{stroke:#d7e6ef;stroke-width:7;fill:none}
-.app-plan__strasse{stroke:#fff;stroke-width:3.4;fill:none}
-.app-plan__weg{stroke:#0e7c66;stroke-width:2.2;fill:none;
-  stroke-dasharray:4 3.4}
-.app-stift{position:absolute;translate:-50% -100%;color:#0e7c66}
-.app-stift__bild{width:1.25em;height:1.25em;fill:#0e7c66;stroke:none}
-.app-werte{display:flex;justify-content:space-between;align-items:baseline;
-  font-size:.78em;padding-inline:.55em;color:#635879}
-.app-werte b{font-size:1.18em;color:#2e2440}
-.app-regler{display:block;height:.3em;border-radius:999px;background:#e4dfed;
-  margin-inline:.6em;position:relative}
-.app-regler i{position:absolute;inset:0 45% 0 0;border-radius:999px;
-  background:#0e7c66}
-.app-regler::after{content:"";position:absolute;top:50%;left:55%;
-  width:.62em;height:.62em;border-radius:999px;background:#0e7c66;
-  translate:-50% -50%;box-shadow:0 0 0 .14em #ffffff}
-.app-knopf{
-  display:flex;align-items:center;justify-content:center;gap:.4em;
-  background:#0e7c66;color:#ffffff;font-weight:700;font-size:.84em;
-  border-radius:.5em;padding:.6em;
-}
-.app-weiter{width:1em;height:1em;flex:none}
-
-/* ---- Bildschirm 2: das Ergebnis */
-.app-reise{
-  display:grid;grid-template-columns:1fr .9fr;align-items:center;
-  background:#ffffff;border:1px solid #e4dfed;
-  border-radius:.55em;overflow:hidden;
-}
-.app-reise__wort{padding:.5em .6em;font-size:.78em;color:#635879}
-.app-reise__wort b{display:block;font-size:1.3em;color:#2e2440}
-.app-reise__plan{display:block;height:2.9em}
-.app-ergebnis{
-  display:flex;align-items:center;gap:.4em;
-  background:#fdf2e6;border:1px solid #f0cda8;border-radius:.55em;
-  padding:.5em .6em;
-}
-.app-ergebnis__wort{flex:1;font-size:.78em;color:#8a4b12}
-.app-ergebnis__wort b{display:block;font-size:1.45em;font-weight:800}
-.app-marke--warm{background:#e2761b;color:#fff;border-radius:999px;
-  padding:.3em .55em;font-size:.68em;font-weight:700;white-space:nowrap}
-.app-ueber{margin:.1em 0 0;font-size:.78em;font-weight:700}
-.app-liste{display:grid;gap:.35em}
-.app-zeile{
-  display:flex;align-items:center;gap:.45em;
-  background:#ffffff;border:1px solid #e4dfed;
-  border-radius:.5em;padding:.42em .5em;
-}
-.app-zeile__bild{display:flex;color:#0e7c66}
-.app-zeile__wort{flex:1;font-size:.7em;color:#635879;line-height:1.25}
-.app-zeile__name{display:block;font-weight:600;color:#2e2440}
-.app-zeile__wert{display:block}
-.app-zeile__wert b{font-size:1.2em;color:#2e2440}
-.app-zeile__wort i{font-style:normal;color:#0e7c66;font-weight:700}
-.app-zeile__wort em{display:block;font-style:normal;font-size:.9em}
-
-/* Die Zahl zaehlt hoch. Zwei ganze Zahlen statt einer mit Komma:
-   CSS kann Zaehler nur ganzzahlig, und eine Restrechnung (modulo)
-   gaebe es erst mit round(), das noch nicht ueberall laeuft. Beide
-   laufen gleich lang - zu sehen ist 0,0 -> 1,2 -> ... -> 5,8, und das
-   liest sich wie eine Zahl, die hochzaehlt.
-
-   Grundstellung ist der Endwert: Ohne @property, ohne Skript und bei
-   abbestellter Bewegung steht 5,8 da. Eine Zahl, die auf 0,0
-   haengenbliebe, waere hier der schlimmste denkbare Fehler. */
-@property --ganz{syntax:"<integer>";initial-value:5;inherits:false}
-@property --zehntel{syntax:"<integer>";initial-value:8;inherits:false}
-.app-zahl{--ganz:5;--zehntel:8;
-  counter-reset:ganz var(--ganz) zehntel var(--zehntel)}
-.app-zahl::after{content:counter(ganz) "," counter(zehntel)}
-.app-marke--gut{background:#e9f4f0;color:#0e7c66;border-radius:999px;
-  padding:.3em .5em;font-size:.64em;font-weight:700;white-space:nowrap}
-.app-gleich{
-  display:grid;gap:.45em;background:#e9f4f0;
-  border:1px solid #cfe5dd;border-radius:.55em;padding:.5em;
-}
-.app-gleich__wort{display:flex;align-items:center;gap:.45em;
-  font-size:.76em;font-weight:700;color:#0e7c66;line-height:1.25}
-.app-gleich__wort em{display:block;font-style:normal;font-weight:400;
-  font-size:.88em;color:#635879}
-.app-knopf--klein{padding:.45em;font-size:.76em}
+/* flex:1 1 0 und nicht auto: Mit `auto` ergaebe sich die Breite aus dem
+   Bild, dessen Breite wiederum aus dem Behaelter - ein Zirkelschluss,
+   der beide Geraete auf 0 px zusammenfallen liess. Nachgemessen bei
+   390 px Fensterbreite. */
+.appschau__geraet{display:block;flex:1 1 0;min-width:0;max-width:337px}
+/* Nie groesser als die Datei: Mehr Bildpunkte, als darin stecken, kann
+   keine Regel herbeizaubern. Jedes Geraet misst 337 x 687. */
+.appschau__bild img{display:block;width:100%;height:auto;max-width:337px}
 .appschau__liste{list-style:none;margin:clamp(1.3rem,4dvh,2.2rem) 0 0;padding:0;
   display:grid;gap:clamp(.7rem,2.2dvh,1.3rem)}
 /* .halt bringt das Raster der Prozessspur mit - Ziffer links in einer
@@ -3436,7 +3245,11 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .appschau{position:relative;overflow:hidden;
     display:flex;align-items:center;min-height:min(74dvh,38rem)}
   .appschau > .bahn{width:100%}
-  .appspur{max-width:min(34rem,56%)}
+  /* 44 Prozent und nicht 56: Seit die Geraete groesser sind, reichen
+     sie weiter nach links, und der Text lief darunter. Gemessen bei
+     1000 x 625 endete er auf 556 px, das erste Geraet begann auf 512.
+     Die Zahl ist der gemessene Abstand, nicht geraten. */
+  .appspur{max-width:min(34rem,44%)}
 
   .appschau__bild{position:absolute;right:clamp(.5rem,2vw,2.5rem);
     bottom:50%;translate:0 50%;
@@ -3454,50 +3267,34 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
      herbeizaubern. Gemessen kommt das Bild damit auf 388 px Breite bei
      1000 x 625 (also das Doppelte der Datei) und auf 474 px bei
      1440 x 900 (das 1,65-fache). */
-  /* Auf der Buehne gibt die Fensterhoehe das Mass vor, nicht die
-     Breite - sonst waeren die Geraete auf einem flachen Fenster hoeher
-     als die Buehne. Eine Aufloesungsgrenze gibt es seit dem Umbau auf
-     Markup nicht mehr, sie duerfen also deutlich groesser werden als
-     das Foto vorher. */
-  .geraet{--gb:calc(min(66dvh,32rem,40vw) / 2.04)}
+  /* Groesser als vorher (Wunsch vom 24.12.2026). Was das kostet, ist
+     gemessen: Jedes Geraet in der Datei ist 337 px breit, dargestellt
+     wird es bei 1000 x 625 jetzt 226 px (also 1,49-fach) und bei
+     1440 x 900 267 px (1,26-fach). Unter dem Einfachen waere es
+     Hochrechnen - dort ist die Grenze, nicht beim Geschmack. */
+  .appschau__bild img{width:auto;height:min(76dvh,34rem,46vw);
+    max-width:none}
 
   /* Die beiden Geraete kommen nacheinander, gebunden an dieselben
      Schritte wie die Saetze links: mit dem ersten Satz die Eingabe,
      mit dem zweiten das Ergebnis. So erzaehlen Text und Bild dasselbe.
 
+     Was sich in dem Beispielvideo vom 24.12.2026 *im* Bildschirm
+     bewegt, geht mit einem Foto nicht - dafuer muesste die Oberflaeche
+     als HTML nachgebaut werden.
+
      Grundstellung bleibt sichtbar: Nur unter .js-weg wird etwas
      unsichtbar, und auch dort holt die Notbremse in js/weg.js nach
      zwoelf Sekunden alles hervor, was noch fehlt. */
-  .js-weg:not(.ruhe) .geraet{
+  .js-weg:not(.ruhe) .appschau__geraet{
     opacity:0;translate:0 22px;
     transition:opacity .55s ease-out,
                translate .65s cubic-bezier(.22,1,.36,1);
   }
   .js-weg:not(.ruhe) .appschau:has(.appschau__liste .halt:nth-child(1).halt--da)
-    .geraet--1,
+    .appschau__geraet--1,
   .js-weg:not(.ruhe) .appschau:has(.appschau__liste .halt:nth-child(2).halt--da)
-    .geraet--2{opacity:1;translate:0 0}
-
-  /* Und im Ergebnis bauen sich die Zeilen auf, sobald das Geraet da
-     ist - gestaffelt ueber --i. Der Uebergang steht auf der Regel, die
-     *zeigt*, nicht auf der, die versteckt: Sonst liefe er auch
-     rueckwaerts, wenn die Buehne verlassen wird.
-
-     `app-stufe` und nicht `halt`: Die Klasse gehoert der Prozessspur,
-     und js/weg.js setzt `halt--da` nur innerhalb einer Spur. Hier
-     bliebe alles unsichtbar haengen. */
-  .js-weg:not(.ruhe) .app-stufe{opacity:0;translate:0 .7em}
-  .js-weg:not(.ruhe) .appschau:has(.appschau__liste .halt:nth-child(2).halt--da)
-    .app-stufe{
-    opacity:1;translate:0 0;
-    transition:opacity .45s ease-out,
-               translate .55s cubic-bezier(.22,1,.36,1);
-    transition-delay:calc(.25s + var(--i,0) * .13s);
-  }
-  .js-weg:not(.ruhe) .app-zahl{--ganz:0;--zehntel:0}
-  .js-weg:not(.ruhe) .appschau:has(.appschau__liste .halt:nth-child(2).halt--da)
-    .app-zahl{--ganz:5;--zehntel:8;
-    transition:--ganz 1.1s ease-out .45s,--zehntel 1.1s ease-out .45s}
+    .appschau__geraet--2{opacity:1;translate:0 0}
 }
 
 /* Auf der Buehne fuellt die Schau das stehende Fenster - und der Text

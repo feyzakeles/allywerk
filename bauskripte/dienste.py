@@ -603,13 +603,8 @@ PROZESS_KOPF = {
 # weil eine Bildunterschrift "Beispiel" am 24.12.2026 ausdruecklich
 # nicht gewollt war.
 #
-# (Anker, Augenbraue, Titel, Einleitung, [(Name, Beschreibung)],
+# (Anker, Augenbraue, Titel, Einleitung, [(Datei, Alternativtext)],
 #  [(Titel, Text)])
-#
-# Die beiden Geraete sind seit dem 24.12.2026 kein Foto mehr, sondern
-# Markup (bauskripte/appschirm.py). Die Beschreibung wird dort zum
-# aria-label des Geraets - sie sagt dasselbe, was vorher im
-# Alternativtext stand.
 #
 # Die Bilder erscheinen beim Scrollen nacheinander: erst die Eingabe,
 # dann das Ergebnis - so wie in dem Beispielvideo, das Feyza am
@@ -626,12 +621,12 @@ BILDBUEHNE = {
   # Zwei Bilder, zwei Alternativtexte. Beide tragen den Hinweis, dass
   # nichts davon echt ist - wer nur eines von beiden vorgelesen
   # bekommt, soll es trotzdem erfahren.
-  [('Fahrt erfassen',
+  [('app-fahrt-1',
     'Beispielhafte Darstellung einer App, Bildschirm &bdquo;Fahrt erfassen&ldquo;: '
     'PKW mit Benzin gew&auml;hlt, Start und Ziel auf einer Karte, 28 Kilometer bei '
     '6,4 Litern auf 100 Kilometer, unten der Knopf &bdquo;Aussto&szlig; berechnen&ldquo;. '
     'Kein Kundenprojekt &ndash; die App und alle Zahlen darin sind erfunden.'),
-   ('Ergebnis',
+   ('app-fahrt-2',
     'Derselbe Entwurf, Bildschirm &bdquo;Ergebnis&ldquo;: 5,8 Kilogramm Kohlendioxid '
     'f&uuml;r die Fahrt, darunter drei Vergleiche &ndash; Bus 1,4 Kilogramm, Bahn 0,8 '
     'Kilogramm, Fahrrad null &ndash; und ein Angebot, den Aussto&szlig; auszugleichen. '
