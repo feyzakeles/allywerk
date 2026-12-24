@@ -3240,16 +3240,19 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .appschau > .bahn{width:100%}
   .appspur{max-width:min(34rem,56%)}
 
-  .appschau__bild{position:absolute;right:-2.5rem;bottom:0;margin:0;
-    width:auto;pointer-events:none}
-  /* Die Hoehe gibt das Mass vor, nicht die Breite: Sonst waere das
+  .appschau__bild{position:absolute;right:clamp(.5rem,2vw,2.5rem);
+    bottom:50%;translate:0 50%;
+    margin:0;width:auto;pointer-events:none}
+  /* Kein Verlauf und kein Anschnitt (24.12.2026): Das Handy steht
+     ganz da. Erst lief es rechts 2,5 rem hinaus und unten ueber eine
+     Maske aus - beides war nicht gewollt.
+
+     Die Hoehe gibt das Mass vor, nicht die Breite: Sonst waere das
      Handy auf einem flachen Fenster hoeher als die Buehne. Bei 625 px
-     Fensterhoehe steht es 462 px hoch und damit 226 px breit - die
-     Datei ist 579 px breit, also immer noch gut das Doppelte.
+     Fensterhoehe steht es 437 px hoch und damit 214 px breit - die
+     Datei ist 579 px breit, also immer noch mehr als das Doppelte.
      Verpixeln kann da nichts. */
-  .appschau__bild img{width:auto;height:min(74dvh,38rem);max-width:none;
-    -webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 96%);
-    mask-image:linear-gradient(to bottom,#000 58%,transparent 96%)}
+  .appschau__bild img{width:auto;height:min(70dvh,36rem);max-width:none}
 }
 
 /* Auf der Buehne fuellt die Schau das stehende Fenster - und der Text

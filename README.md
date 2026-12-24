@@ -646,22 +646,24 @@ beim Dashboard auf `/webdesign/` ausdrücklich nicht gewollt – hier gilt
 dasselbe. Es kommen nur die Sätze.
 
 **Wo das Bild hängt.** Nicht in der Textspalte, sondern absolut am
-rechten Rand der Bühne, 2,5 rem darüber hinaus. Abgeschnitten wird es
-von `.appschau`, nicht vom Fenster des Browsers: `overflow` auf einem
-*Vorfahren* der klebenden Bühne würde das Kleben abschalten, und ohne
-Schnitt gäbe es einen Balken zum Querscrollen. `.appschau` liegt **in**
-dem klebenden Fenster, nicht darum – deshalb geht es dort. Nachgemessen
-bei 1000 und 1440 px: kein Querbalken, das Bild reicht 40 px über den
-Rand.
+rechten Rand der Bühne, mittig in der Höhe, mit etwas Abstand zur
+Fensterkante.
 
-Unten läuft es über eine Maske aus (`mask-image`, 58 % bis 96 %) statt
-über einen Verlauf darüber: So ist der Untergrund egal, auf dem es
-steht.
+**Ohne Verlauf und ohne Anschnitt.** Die erste Fassung war näher an der
+Vorlage: Das Handy lief rechts 2,5 rem über den Rand hinaus und unten
+über eine Maske aus (`mask-image`, 58 % bis 96 %). Feyza wollte am
+24.12.2026 beides nicht – jetzt steht das Gerät ganz da.
+
+Aus der ersten Fassung bleibt eine Lehre: Abgeschnitten werden musste
+es von `.appschau`, nicht vom Fenster des Browsers. `overflow` auf
+einem *Vorfahren* der klebenden Bühne würde das Kleben abschalten, und
+ohne Schnitt gäbe es einen Balken zum Querscrollen. `.appschau` liegt
+**in** dem klebenden Fenster, nicht darum – deshalb ging es dort.
 
 **Das Maß gibt die Höhe vor, nicht die Breite** – sonst wäre das Handy
 auf einem flachen Fenster höher als die Bühne. Bei 625 px Fensterhöhe
-steht es 463 px hoch und 227 px breit; die Datei ist 579 px breit, also
-immer noch das Doppelte. Verpixeln kann da nichts.
+steht es 438 px hoch und 214 px breit; die Datei ist 579 px breit, also
+immer noch mehr als das Doppelte. Verpixeln kann da nichts.
 
 **Die Höhenschranke von `weg.js` ist von 40 rem auf 38 rem gefallen.**
 640 px lagen knapp **über** Feyzas Fenster von rund 625 px – auf ihrem

@@ -627,12 +627,11 @@ BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(an
           </div>
 
           <!-- Ausserhalb der Bahn: Das Bild haengt am rechten Rand der
-               Buehne, nicht an der Textspalte, und darf dort ein Stueck
-               hinauslaufen. Abgeschnitten wird es von .appschau, nicht
-               vom Fenster des Browsers - sonst gaebe es einen Balken
-               zum Querscrollen. Unten laeuft es ueber eine Maske aus.
-               Es bewegt sich nicht: Beim Dashboard auf /webdesign/ war
-               ein wanderndes Bild am 24.12.2026 ausdruecklich nicht
+               Buehne, nicht an der Textspalte. Es steht ganz da - erst
+               lief es rechts hinaus und unten ueber eine Maske aus,
+               beides war am 24.12.2026 nicht gewollt.
+               Es bewegt sich auch nicht: Beim Dashboard auf
+               /webdesign/ war ein wanderndes Bild ausdruecklich nicht
                gewollt, hier gilt dasselbe. Es kommen nur die Saetze. -->
           <div class="appschau__bild">
             <picture>
