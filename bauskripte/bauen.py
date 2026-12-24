@@ -621,20 +621,26 @@ def jpg_masse(pfad):
     raise AssertionError('keine Masse in %s' % pfad)
 
 
-BREITBILD_V = '''      <div class="kopfzeile kopfzeile--mitte">
+BREITBILD_V = '''  <section class="abschnitt%(tint)s abschnitt--boden" id="%(anker)s" aria-labelledby="t2-%(anker)s">
+    <div class="bahn">
+      <div class="kopfzeile kopfzeile--mitte">
         <span class="augenbraue">%(marke)s</span>
         <h2 id="t2-%(anker)s">%(titel)s</h2>
         <p>%(ein)s</p>%(cta)s
       </div>
+    </div>
 
-      <figure class="breitbild">
-        <picture>
-          <source srcset="../img/%(datei)s.webp" type="image/webp">
-          <img src="../img/%(datei)s.jpg" alt="%(alt)s" width="%(bw)d" height="%(bh)d"
-               loading="lazy" decoding="async">
-        </picture>
-        <figcaption>%(unter)s</figcaption>
-      </figure>'''
+    <!-- Ausserhalb der Bahn: Das Bild darf breiter werden als der
+         Text und klebt unten am Abschnitt. Den Uebergang macht ein
+         Verlauf, siehe .bodenbild::after in stil.css. -->
+    <div class="bodenbild">
+      <picture>
+        <source srcset="../img/%(datei)s.webp" type="image/webp">
+        <img src="../img/%(datei)s.jpg" alt="%(alt)s" width="%(bw)d" height="%(bh)d"
+             loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </section>'''
 
 BILDPAAR_V = '''      <div class="bildpaar">
         <div class="bildpaar__wort">
@@ -669,15 +675,18 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
     # Text links, Ueberschrift rechts, als Absaetze statt als Liste im
     # Rahmen.
     if anker in BREITBILD:
-        datei, marke, alt, unter = BREITBILD[anker]
+        # Der einzige Abschnitt, der seine Huelle selbst mitbringt: Das
+        # Bild steht ausserhalb der Bahn, damit es breiter werden darf
+        # als der Text und unten anstossen kann.
+        datei, marke, alt = BREITBILD[anker]
         bw, bh = jpg_masse('img/%s.jpg' % datei)
-        vorgabe = BREITBILD_V % dict(
+        return BREITBILD_V % dict(
+            tint=' abschnitt--tint' if i % 2 else '',
             anker=anker, titel=titel, ein=einleitung, datei=datei, marke=marke,
-            alt=alt, unter=unter, bw=bw, bh=bh,
+            alt=alt, bw=bw, bh=bh,
             cta=cta.replace('class="knopfzeile"', 'class="knopfzeile knopfzeile--mitte"')
                    .replace('\n      ', '\n        '))
-        cta = ''
-    elif anker in BILDER:
+    if anker in BILDER:
         # Links das Bild, rechts das Wort. Im Markup steht das Wort
         # zuerst: Auf dem Handy liegt es dann oben, und wer die Seite
         # vorgelesen bekommt, hoert erst, worum es geht. Die Spalten

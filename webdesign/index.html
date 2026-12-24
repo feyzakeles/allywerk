@@ -208,25 +208,27 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
     </div>
   </section>
 
-  <section class="abschnitt abschnitt--tint" id="redaktion" aria-labelledby="t2-redaktion">
+  <section class="abschnitt abschnitt--tint abschnitt--boden" id="redaktion" aria-labelledby="t2-redaktion">
     <div class="bahn">
       <div class="kopfzeile kopfzeile--mitte">
         <span class="augenbraue">Ihr eigener Redaktionsbereich</span>
         <h2 id="t2-redaktion">Inhalte pflegen, ohne jemanden zu fragen.</h2>
-        <p>Wenn ein Baukasten nicht passt, schreiben wir den Bereich hinter Ihrer Website selbst &ndash; mit genau den f&uuml;nf Einstellungen, die Sie jede Woche brauchen, an erster Stelle, und ohne die hundert, die niemand anfasst. Ein Bild ohne Alternativtext l&auml;sst sich darin gar nicht erst speichern: Sie k&ouml;nnen nichts kaputt machen, auch wenn Sie es eilig haben.</p>
+        <p>Passt kein Baukasten, schreiben wir den Bereich hinter Ihrer Website selbst &ndash; mit genau den Einstellungen, die Sie wirklich brauchen. Ein Bild ohne Alternativtext l&auml;sst sich darin gar nicht erst speichern.</p>
         <p class="knopfzeile knopfzeile--mitte">
           <a class="knopf knopf--voll" href="../cms/">Mehr zum Redaktionssystem</a>
         </p>
       </div>
+    </div>
 
-      <figure class="breitbild">
-        <picture>
-          <source srcset="../img/redaktion.webp" type="image/webp">
-          <img src="../img/redaktion.jpg" alt="Ein Redaktionsbereich im Browser: links die Navigation von den Artikeln bis zu den Statistiken, oben eine Suche und ein Knopf f&uuml;r einen neuen Artikel, darunter vier Kennzahlen, ein Balkendiagramm der Ver&ouml;ffentlichungen und der Stand aller Artikel." width="1560" height="1011"
-               loading="lazy" decoding="async">
-        </picture>
-        <figcaption>Ein Beispiel. Wie der Bereich aussieht, richtet sich nach Ihren Abl&auml;ufen &ndash; die Zahlen und Beitr&auml;ge im Bild sind erfunden.</figcaption>
-      </figure>
+    <!-- Ausserhalb der Bahn: Das Bild darf breiter werden als der
+         Text und klebt unten am Abschnitt. Den Uebergang macht ein
+         Verlauf, siehe .bodenbild::after in stil.css. -->
+    <div class="bodenbild">
+      <picture>
+        <source srcset="../img/redaktion.webp" type="image/webp">
+        <img src="../img/redaktion.jpg" alt="Beispielhafte Darstellung eines Redaktionsbereichs mit erfundenen Zahlen: links die Navigation von den Artikeln bis zu den Statistiken, oben eine Suche und ein Knopf f&uuml;r einen neuen Artikel, darunter vier Kennzahlen, ein Balkendiagramm der Ver&ouml;ffentlichungen und der Stand aller Artikel." width="1560" height="1011"
+             loading="lazy" decoding="async">
+      </picture>
     </div>
   </section>
 

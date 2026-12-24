@@ -133,31 +133,30 @@ WEBDESIGN = [
  # Nach Feyzas Vorlage vom 24.12.2026: Ueberschrift mittig, darunter
  # das Bild ueber die ganze Breite. Siehe BREITBILD weiter unten.
  ('redaktion', 'Inhalte pflegen, ohne jemanden zu fragen.',
-  'Wenn ein Baukasten nicht passt, schreiben wir den Bereich hinter Ihrer Website '
-  'selbst &ndash; mit genau den f&uuml;nf Einstellungen, die Sie jede Woche brauchen, an '
-  'erster Stelle, und ohne die hundert, die niemand anfasst. Ein Bild ohne '
-  'Alternativtext l&auml;sst sich darin gar nicht erst speichern: Sie k&ouml;nnen nichts '
-  'kaputt machen, auch wenn Sie es eilig haben.',
+  'Passt kein Baukasten, schreiben wir den Bereich hinter Ihrer Website selbst &ndash; '
+  'mit genau den Einstellungen, die Sie wirklich brauchen. Ein Bild ohne '
+  'Alternativtext l&auml;sst sich darin gar nicht erst speichern.',
   [],
   ('../cms/', 'Mehr zum Redaktionssystem')),
 ]
 
-# Abschnitte mit einem breiten Bild unter der mittigen Ueberschrift.
-# Der Eintrag ist (Dateiname ohne Endung, Augenbraue, Alternativtext,
-# Bildunterschrift).
+# Abschnitte, die unten mit einem breiten Bild abschliessen. Der
+# Eintrag ist (Dateiname ohne Endung, Augenbraue, Alternativtext).
 #
-# Die Unterschrift sagt ausdruecklich, dass die Zahlen erfunden sind.
-# Ein Bildschirmfoto auf der Seite einer Agentur liest sich sonst als
-# ein System, das so bei einem Kunden laeuft.
+# Der Alternativtext sagt im ersten Wort, dass es eine Darstellung mit
+# erfundenen Zahlen ist. Bis zum 24.12.2026 stand das als sichtbare
+# Bildunterschrift darunter; Feyza wollte sie weg, weil der Abschnitt
+# wenig Text tragen soll. Im Satz bleiben muss es trotzdem: Ein
+# Bildschirmfoto auf der Seite einer Agentur liest sich sonst als ein
+# System, das so bei einem Kunden laeuft. Es steht jetzt zusaetzlich
+# im Bildnachweis im Impressum.
 BREITBILD = {
  'redaktion': (
    'redaktion', 'Ihr eigener Redaktionsbereich',
-   'Ein Redaktionsbereich im Browser: links die Navigation von den Artikeln bis zu '
-   'den Statistiken, oben eine Suche und ein Knopf f&uuml;r einen neuen Artikel, '
-   'darunter vier Kennzahlen, ein Balkendiagramm der Ver&ouml;ffentlichungen und der '
-   'Stand aller Artikel.',
-   'Ein Beispiel. Wie der Bereich aussieht, richtet sich nach Ihren Abl&auml;ufen &ndash; '
-   'die Zahlen und Beitr&auml;ge im Bild sind erfunden.'),
+   'Beispielhafte Darstellung eines Redaktionsbereichs mit erfundenen Zahlen: links '
+   'die Navigation von den Artikeln bis zu den Statistiken, oben eine Suche und ein '
+   'Knopf f&uuml;r einen neuen Artikel, darunter vier Kennzahlen, ein Balkendiagramm '
+   'der Ver&ouml;ffentlichungen und der Stand aller Artikel.'),
 }
 
 # Abschnitte, die statt der Absatzspalte ein Bild tragen. Der Eintrag
