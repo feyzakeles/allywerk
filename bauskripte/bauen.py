@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import io, re, os, sys
+import io, re, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
@@ -592,6 +592,17 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
 # stehen zwischen den Karten und dem Prozess. Seit dem 22.12.2026
 # traegt der Kopf die h1, nicht mehr der erste Abschnitt - jeder
 # Abschnitt ist jetzt eine h2 mit Sprungmarke, auch der erste.
+def png_masse(pfad):
+    """Breite und Hoehe eines PNG, ohne Bibliothek: Im IHDR stehen sie
+       als zwei Zahlen ab Byte 16. Abgelesen statt eingetragen, damit
+       die Masse im Markup nicht auseinanderlaufen, wenn das Bild neu
+       gerechnet wird - und die Seite beim Laden nicht springt."""
+    with open(pfad, 'rb') as f:
+        kopf = f.read(24)
+    assert kopf[:8] == b'\x89PNG\r\n\x1a\n', '%s ist kein PNG' % pfad
+    return struct.unpack('>II', kopf[16:24])
+
+
 BILDPAAR_V = '''      <div class="bildpaar">
         <div class="bildpaar__wort">
           <span class="augenbraue">%(marke)s</span>
@@ -601,7 +612,7 @@ BILDPAAR_V = '''      <div class="bildpaar">
 
         <picture class="bildpaar__bild">
           <source srcset="../img/%(datei)s.webp" type="image/webp">
-          <img src="../img/%(datei)s.png" alt="" width="1126" height="662"
+          <img src="../img/%(datei)s.png" alt="" width="%(bw)d" height="%(bh)d"
                loading="lazy" decoding="async">
         </picture>
       </div>'''
@@ -634,8 +645,9 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
         # Unter dem Bild stuende er auf halber Seitenbreite allein da,
         # weit weg von dem Satz, auf den er antwortet.
         datei, marke = BILDER[anker]
+        bw, bh = png_masse('img/%s.png' % datei)
         vorgabe = BILDPAAR_V % dict(anker=anker, titel=titel, ein=einleitung,
-                                    datei=datei, marke=marke,
+                                    datei=datei, marke=marke, bw=bw, bh=bh,
                                     cta=cta.replace('\n      ', '\n          '))
         cta = ''
     elif anker in SINNBILDER:
