@@ -206,7 +206,7 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
   </section>
 
   <section class="band" id="koennen" aria-labelledby="t2-koennen">
-    <div class="wegbuehne wegbuehne--3 wegbuehne--ab-null">
+    <div class="wegbuehne wegbuehne--3">
       <div class="wegbuehne__fenster">
         <div class="appschau">
           <div class="bahn">
@@ -233,18 +233,25 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
             </div>
           </div>
 
-          <!-- Ausserhalb der Bahn: Das Bild haengt am rechten Rand der
-               Buehne, nicht an der Textspalte. Es steht ganz da - erst
-               lief es rechts hinaus und unten ueber eine Maske aus,
-               beides war am 24.12.2026 nicht gewollt.
-               Es bewegt sich auch nicht: Beim Dashboard auf
-               /webdesign/ war ein wanderndes Bild ausdruecklich nicht
-               gewollt, hier gilt dasselbe. Es kommen nur die Saetze. -->
+          <!-- Ausserhalb der Bahn: Die Geraete haengen am rechten Rand
+               der Buehne, nicht an der Textspalte. Sie stehen ganz da -
+               erst lief das Bild rechts hinaus und unten ueber eine
+               Maske aus, beides war am 24.12.2026 nicht gewollt.
+
+               Zwei Dateien, nicht eine: Beim Scrollen kommt erst die
+               Eingabe, dann das Ergebnis. Sie wandern dabei nicht quer
+               ueber die Seite - ein wanderndes Bild war beim Dashboard
+               auf /webdesign/ ausdruecklich nicht gewollt. -->
           <div class="appschau__bild">
-            <picture>
-              <source srcset="../img/app-fahrt.webp" type="image/webp">
-              <img src="../img/app-fahrt.png" alt="Beispielhafte Darstellung einer App zum Erfassen von Fahrten, zwei Bildschirme nebeneinander. Links die Eingabe: PKW mit Benzin, Start und Ziel auf einer Karte, 28 Kilometer bei 6,4 Litern auf 100 Kilometer, darunter der Knopf &bdquo;Aussto&szlig; berechnen&ldquo;. Rechts das Ergebnis: 5,8 Kilogramm Kohlendioxid f&uuml;r die Fahrt, darunter drei Vergleiche &ndash; Bus 1,4 Kilogramm, Bahn 0,8 Kilogramm, Fahrrad null &ndash; und ein Angebot, den Ausstoss auszugleichen. Kein Kundenprojekt: Die App, die Strecke und alle Zahlen darin sind erfunden."
-                   width="783" height="687" loading="lazy" decoding="async">
+            <picture class="appschau__geraet appschau__geraet--1">
+              <source srcset="../img/app-fahrt-1.webp" type="image/webp">
+              <img src="../img/app-fahrt-1.png" alt="Beispielhafte Darstellung einer App, Bildschirm &bdquo;Fahrt erfassen&ldquo;: PKW mit Benzin gew&auml;hlt, Start und Ziel auf einer Karte, 28 Kilometer bei 6,4 Litern auf 100 Kilometer, unten der Knopf &bdquo;Aussto&szlig; berechnen&ldquo;. Kein Kundenprojekt &ndash; die App und alle Zahlen darin sind erfunden."
+                   width="337" height="687" loading="lazy" decoding="async">
+            </picture>
+            <picture class="appschau__geraet appschau__geraet--2">
+              <source srcset="../img/app-fahrt-2.webp" type="image/webp">
+              <img src="../img/app-fahrt-2.png" alt="Derselbe Entwurf, Bildschirm &bdquo;Ergebnis&ldquo;: 5,8 Kilogramm Kohlendioxid f&uuml;r die Fahrt, darunter drei Vergleiche &ndash; Bus 1,4 Kilogramm, Bahn 0,8 Kilogramm, Fahrrad null &ndash; und ein Angebot, den Aussto&szlig; auszugleichen. Kein Kundenprojekt &ndash; die Werte sind Beispielzahlen, nicht nachgerechnet."
+                   width="337" height="687" loading="lazy" decoding="async">
             </picture>
           </div>
         </div>

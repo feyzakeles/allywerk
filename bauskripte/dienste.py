@@ -603,7 +603,14 @@ PROZESS_KOPF = {
 # weil eine Bildunterschrift "Beispiel" am 24.12.2026 ausdruecklich
 # nicht gewollt war.
 #
-# (Anker, Augenbraue, Titel, Einleitung, Alternativtext, [(Titel, Text)])
+# (Anker, Augenbraue, Titel, Einleitung, [(Datei, Alternativtext)],
+#  [(Titel, Text)])
+#
+# Die Bilder erscheinen beim Scrollen nacheinander: erst die Eingabe,
+# dann das Ergebnis - so wie in dem Beispielvideo, das Feyza am
+# 24.12.2026 geschickt hat. Was sich darin *im* Bildschirm bewegt, geht
+# mit einem Foto nicht; dafuer muesste die Oberflaeche als HTML
+# nachgebaut werden.
 #
 # Entwurf vom 24.12.2026, von Feyza noch nicht gegengelesen.
 BILDBUEHNE = {
@@ -611,13 +618,19 @@ BILDBUEHNE = {
  'app': ('koennen', 'Wof&uuml;r sich eine App lohnt', 'Was der Browser nicht kann.',
   'F&uuml;r fast alles reicht eine Website, die man sich auf den Startbildschirm legt. '
   'Drei Dinge bleiben &uuml;brig &ndash; und genau daf&uuml;r gibt es eine App.',
-  'Beispielhafte Darstellung einer App zum Erfassen von Fahrten, zwei Bildschirme '
-  'nebeneinander. Links die Eingabe: PKW mit Benzin, Start und Ziel auf einer '
-  'Karte, 28 Kilometer bei 6,4 Litern auf 100 Kilometer, darunter der Knopf '
-  '&bdquo;Aussto&szlig; berechnen&ldquo;. Rechts das Ergebnis: 5,8 Kilogramm '
-  'Kohlendioxid f&uuml;r die Fahrt, darunter drei Vergleiche &ndash; Bus 1,4 Kilogramm, '
-  'Bahn 0,8 Kilogramm, Fahrrad null &ndash; und ein Angebot, den Ausstoss auszugleichen. '
-  'Kein Kundenprojekt: Die App, die Strecke und alle Zahlen darin sind erfunden.',
+  # Zwei Bilder, zwei Alternativtexte. Beide tragen den Hinweis, dass
+  # nichts davon echt ist - wer nur eines von beiden vorgelesen
+  # bekommt, soll es trotzdem erfahren.
+  [('app-fahrt-1',
+    'Beispielhafte Darstellung einer App, Bildschirm &bdquo;Fahrt erfassen&ldquo;: '
+    'PKW mit Benzin gew&auml;hlt, Start und Ziel auf einer Karte, 28 Kilometer bei '
+    '6,4 Litern auf 100 Kilometer, unten der Knopf &bdquo;Aussto&szlig; berechnen&ldquo;. '
+    'Kein Kundenprojekt &ndash; die App und alle Zahlen darin sind erfunden.'),
+   ('app-fahrt-2',
+    'Derselbe Entwurf, Bildschirm &bdquo;Ergebnis&ldquo;: 5,8 Kilogramm Kohlendioxid '
+    'f&uuml;r die Fahrt, darunter drei Vergleiche &ndash; Bus 1,4 Kilogramm, Bahn 0,8 '
+    'Kilogramm, Fahrrad null &ndash; und ein Angebot, den Aussto&szlig; auszugleichen. '
+    'Kein Kundenprojekt &ndash; die Werte sind Beispielzahlen, nicht nachgerechnet.')],
   [('Offline weiterarbeiten',
     'Im Keller, im Zug, auf der Baustelle: erfassen, auch wenn kein Netz da ist, '
     'und &uuml;bertragen, sobald wieder eins da ist.'),

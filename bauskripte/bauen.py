@@ -610,7 +610,7 @@ BILDSCHAU_HALT = """                  <li class="halt">
                   </li>"""
 
 BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(anker)s">
-    <div class="wegbuehne wegbuehne--3 wegbuehne--ab-null">
+    <div class="wegbuehne wegbuehne--3">
       <div class="wegbuehne__fenster">
         <div class="appschau">
           <div class="bahn">
@@ -626,19 +626,17 @@ BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(an
             </div>
           </div>
 
-          <!-- Ausserhalb der Bahn: Das Bild haengt am rechten Rand der
-               Buehne, nicht an der Textspalte. Es steht ganz da - erst
-               lief es rechts hinaus und unten ueber eine Maske aus,
-               beides war am 24.12.2026 nicht gewollt.
-               Es bewegt sich auch nicht: Beim Dashboard auf
-               /webdesign/ war ein wanderndes Bild ausdruecklich nicht
-               gewollt, hier gilt dasselbe. Es kommen nur die Saetze. -->
+          <!-- Ausserhalb der Bahn: Die Geraete haengen am rechten Rand
+               der Buehne, nicht an der Textspalte. Sie stehen ganz da -
+               erst lief das Bild rechts hinaus und unten ueber eine
+               Maske aus, beides war am 24.12.2026 nicht gewollt.
+
+               Zwei Dateien, nicht eine: Beim Scrollen kommt erst die
+               Eingabe, dann das Ergebnis. Sie wandern dabei nicht quer
+               ueber die Seite - ein wanderndes Bild war beim Dashboard
+               auf /webdesign/ ausdruecklich nicht gewollt. -->
           <div class="appschau__bild">
-            <picture>
-              <source srcset="../img/%(datei)s.webp" type="image/webp">
-              <img src="../img/%(datei)s.png" alt="%(alt)s"
-                   width="%(bw)d" height="%(bh)d" loading="lazy" decoding="async">
-            </picture>
+%(bilder)s
           </div>
         </div>
       </div>
@@ -646,15 +644,26 @@ BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(an
   </section>"""
 
 
-def bildschau(ordner, datei='app-fahrt'):
-    """Die klebende Buehne mit dem Handy daneben. Die Masse liest sie
-       aus dem PNG, damit sie nicht auseinanderlaufen, wenn das Bild
-       neu gerechnet wird (bauskripte/appbild.py)."""
-    anker, augenbraue, titel, ein, alt, halte = BILDBUEHNE[ordner]
-    bw, bh = png_masse('img/%s.png' % datei)
+BILDSCHAU_BILD = """            <picture class="appschau__geraet appschau__geraet--%(nr)d">
+              <source srcset="../img/%(datei)s.webp" type="image/webp">
+              <img src="../img/%(datei)s.png" alt="%(alt)s"
+                   width="%(bw)d" height="%(bh)d" loading="lazy" decoding="async">
+            </picture>"""
+
+
+def bildschau(ordner):
+    """Die klebende Buehne mit den Geraeten daneben. Die Masse liest sie
+       aus den PNG, damit sie nicht auseinanderlaufen, wenn die Bilder
+       neu gerechnet werden (bauskripte/appbild.py)."""
+    anker, augenbraue, titel, ein, bilder, halte = BILDBUEHNE[ordner]
+    teile = []
+    for nr, (datei, alt) in enumerate(bilder, 1):
+        bw, bh = png_masse('img/%s.png' % datei)
+        teile.append(BILDSCHAU_BILD % dict(nr=nr, datei=datei, alt=alt,
+                                           bw=bw, bh=bh))
     return BILDSCHAU_V % dict(
-        anker=anker, augenbraue=augenbraue, titel=titel, ein=ein, alt=alt,
-        datei=datei, bw=bw, bh=bh,
+        anker=anker, augenbraue=augenbraue, titel=titel, ein=ein,
+        bilder='\n'.join(teile),
         halte='\n'.join(BILDSCHAU_HALT % dict(t=t, x=x) for t, x in halte))
 
 

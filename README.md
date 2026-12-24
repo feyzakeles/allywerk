@@ -641,9 +641,25 @@ als Spur erkennt und dass es eine Höhe `--3` gibt. Eine Linie hat diese
 Spur nicht; `--fortschritt` läuft dort ins Leere, und das ist billiger
 als ein Sonderfall im Skript.
 
-**Das Bild bewegt sich nicht.** Ein wanderndes Bild war am 24.12.2026
-beim Dashboard auf `/webdesign/` ausdrücklich nicht gewollt – hier gilt
-dasselbe. Es kommen nur die Sätze.
+**Die beiden Geräte kommen nacheinander.** Mit dem ersten Satz die
+Eingabe, mit dem zweiten das Ergebnis – gebunden an dieselben Schritte
+wie der Text, über `:has()` auf `.halt--da`. Dafür liegen sie als zwei
+Dateien vor, nicht als eine; nebenbei lädt ein Besucher auf dem Telefon
+nur, was er sieht.
+
+Vorlage war ein Dribbble-Video, das Feyza am 24.12.2026 geschickt hat.
+**Was darin passiert, geht so nicht:** Dort bewegt sich die Oberfläche
+*im* Bildschirm – Karten erscheinen, Zahlen zählen hoch. Das ist ein
+Foto; darin bewegt sich nichts. Dafür müssten die Bildschirme als HTML
+nachgebaut und über die Geräterahmen gelegt werden – dieselbe Arbeit,
+die auch die Auflösungsgrenze aufheben würde.
+
+Sie wandern dabei nicht quer über die Seite: Ein wanderndes Bild war
+beim Dashboard auf `/webdesign/` ausdrücklich nicht gewollt.
+
+Die Bühne fängt deshalb **nicht** mehr bei null an (`--ab-null` ist
+weg): Sonst stünde der erste halbe Bildschirm der Bühne vollständig
+leer da – kein Satz, kein Gerät.
 
 **Wo das Bild hängt.** Nicht in der Textspalte, sondern absolut am
 rechten Rand der Bühne, mittig in der Höhe, mit etwas Abstand zur
@@ -671,6 +687,9 @@ Gemessen am 24.12.2026:
 |---|---|---|
 | 1000 × 625 | 388 px breit | **2,02×** |
 | 1440 × 900 | 474 px breit | **1,65×** |
+
+Jedes Gerät steht damit 167 px breit bei 1000 × 625 und 204 px bei
+1440 × 900, bei einer Datei von 337 px – also 2,02× und 1,65×.
 
 **Das zweite Bild ist pro Gerät gröber als das erste.** Seit dem
 24.12.2026 zeigt es zwei Bildschirme nebeneinander statt einen. Die

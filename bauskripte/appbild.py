@@ -59,6 +59,45 @@ def farbe_fortschreiben(im):
     return Image.merge('RGBA', (r, g, b, a))
 
 
+def geraete_trennen(im):
+    """Die beiden Geraete einzeln. Gesucht werden senkrechte Spalten, in
+       denen kein einziger sichtbarer Punkt steht - dazwischen liegen
+       die Geraete. Gemessen am 24.12.2026: 0..337 und 446..783.
+
+       Zwei Dateien statt einer, damit sie nacheinander erscheinen
+       koennen (siehe .appschau__bild in stil.css). Nebenbei laedt ein
+       Besucher auf dem Telefon nur das, was er sieht."""
+    a = im.split()[3]
+    spalten = [any(a.getpixel((x, y)) > SCHWELLE for y in range(0, im.size[1], 3))
+               for x in range(im.size[0])]
+    teile, drin = [], False
+    for x, v in enumerate(spalten):
+        if v and not drin:
+            anfang, drin = x, True
+        elif not v and drin:
+            teile.append((anfang, x)); drin = False
+    if drin:
+        teile.append((anfang, im.size[0]))
+    return [im.crop((x0, 0, x1, im.size[1])) for x0, x1 in teile], teile
+
+
+def sichern(bild, ziel):
+    # WebP traegt die Darstellung, das PNG ist nur die Rueckfallebene.
+    # Ungezaehlt waere es zehnmal so gross wie das WebP; mit 256 Farben
+    # bleibt es brauchbar, weil die Flaechen in der Oberflaeche flach
+    # sind. Der Verlauf dahinter ist ohnehin durchsichtig.
+    #
+    # q92 ist gemessen, nicht geraten: ueber die sichtbaren Punkte
+    # gerechnet bringt q96 noch 0,3 dB und kostet 19 KB mehr.
+    bild.save(ziel + '.webp', quality=92, method=6)
+    bild.quantize(colors=256, method=Image.FASTOCTREE).save(ziel + '.png',
+                                                            optimize=True)
+    for e in ('.webp', '.png'):
+        print('  %-18s %4dx%-4d %7d Bytes'
+              % (os.path.basename(ziel + e), bild.size[0], bild.size[1],
+                 os.path.getsize(ziel + e)))
+
+
 def main():
     if not os.path.exists(ROH):
         sys.exit('fehlt: ' + ROH)
@@ -69,19 +108,16 @@ def main():
     im = im.crop(kasten)
     im = farbe_fortschreiben(im)
 
-    # WebP traegt die Darstellung, das PNG ist nur die Rueckfallebene.
-    # Ungezaehlt waere es zehnmal so gross wie das WebP; mit 256 Farben
-    # bleibt es brauchbar, weil die Flaechen in der Oberflaeche flach
-    # sind. Der Verlauf dahinter ist ohnehin durchsichtig.
-    im.save(ZIEL + '.webp', quality=92, method=6)
-    im.quantize(colors=256, method=Image.FASTOCTREE).save(ZIEL + '.png',
-                                                          optimize=True)
-
-    print('roh       %dx%d' % roh)
+    print('roh           %dx%d' % roh)
     print('zugeschnitten %dx%d  (Kasten %s)' % (im.size + (kasten,)))
-    for e in ('.png', '.webp'):
-        print('%-22s %7d Bytes' % (os.path.basename(ZIEL + e),
-                                   os.path.getsize(ZIEL + e)))
+
+    geraete, lagen = geraete_trennen(im)
+    if len(geraete) != 2:
+        sys.exit('erwartet werden zwei Geraete, gefunden: %d %s'
+                 % (len(geraete), lagen))
+    for nr, (bild, lage) in enumerate(zip(geraete, lagen), 1):
+        print('Geraet %d  Spalten %d..%d' % (nr, lage[0], lage[1]))
+        sichern(bild, '%s-%d' % (ZIEL, nr))
 
 
 if __name__ == '__main__':
