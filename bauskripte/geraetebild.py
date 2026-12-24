@@ -93,9 +93,54 @@ grund.paste(voll, (HANDY[0], HANDY[1]), hm)
 # Die Kamerainsel wieder darueber - sonst waere das Handy ein Rechteck.
 ImageDraw.Draw(grund).rounded_rectangle(INSEL, radius=13, fill=(8, 8, 10))
 
-grund.save(SC + '/komposit.png')
-grund.save('img/neu-bauen.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
-grund.save('img/neu-bauen.webp', 'WEBP', quality=82, method=6)
+
+# ------------------------------------------------------- Hintergrund weg
+import cv2
+
+roh = cv2.imread('bauskripte/neu-bauen-roh.jpg')
+mauer = roh.copy()
+cv2.fillConvexPoly(mauer, np.array(LAPTOP, np.int32), (0, 0, 255))
+# Das Handy ein Stueck nach innen zumauern - die wahre Aussenkante soll
+# die Fuellung selbst finden, samt ihrer runden Ecken.
+cv2.rectangle(mauer, (886, 224), (1123, 712), (0, 0, 255), -1)
+
+m = np.zeros((H + 2, W + 2), np.uint8)
+flagge = (4 | cv2.FLOODFILL_MASK_ONLY | (255 << 8) | cv2.FLOODFILL_FIXED_RANGE)
+rand = ([(x, 2) for x in range(4, W, 20)] + [(x, H - 3) for x in range(4, W, 20)] +
+        [(2, y) for y in range(4, H, 20)] + [(W - 3, y) for y in range(4, H, 20)])
+for saat in rand:
+    if m[saat[1] + 1, saat[0] + 1] == 0:
+        cv2.floodFill(mauer.copy(), m, saat, 255, (34,)*3, (34,)*3, flagge)
+vorne = (m[1:-1, 1:-1] == 0).astype(np.uint8)
+
+# Einzelne Sprenkel im Grund sind keine Geraete.
+n, teile, stat, _ = cv2.connectedComponentsWithStats(vorne, 8)
+vorne = np.zeros_like(vorne)
+for i in range(1, n):
+    if stat[i, cv2.CC_STAT_AREA] > 1500:
+        vorne[teile == i] = 1
+vorne = cv2.morphologyEx(vorne, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+# Ein Pixel schmaler, dann weich: Sonst bleibt ringsum ein grauer Saum
+# vom alten Grund stehen.
+vorne = cv2.erode(vorne, np.ones((3, 3), np.uint8))
+alpha = cv2.GaussianBlur(vorne * 255.0, (0, 0), 0.7)
+
+bild = grund.convert('RGBA')
+bild.putalpha(Image.fromarray(alpha.astype('uint8')))
+
+# Eng zuschneiden: Der leere Rand kostet nur Bytes, und auf der Seite
+# soll das Geraet die Breite fuellen, nicht ein Rahmen aus Nichts.
+kasten = bild.getbbox()
+bild = bild.crop(kasten)
+print('zugeschnitten auf %s (vorher %s)' % (bild.size, (W, H)))
+
+bild.save(SC + '/komposit.png')
+bild.save('img/neu-bauen.webp', 'WEBP', quality=84, method=6)
+# Der Rueckfall fuer Browser ohne webp. Mit allen Farben waeren es
+# 669 kB, mit 256 sind es 66 - und bei 502 px Anzeigebreite, so breit
+# steht das Bild auf der Seite, ist kein Unterschied zu sehen.
+bild.quantize(colors=256, method=Image.FASTOCTREE,
+              dither=Image.FLOYDSTEINBERG).save('img/neu-bauen.png', optimize=True)
 import os
-for f in ('img/neu-bauen.jpg', 'img/neu-bauen.webp'):
+for f in ('img/neu-bauen.webp', 'img/neu-bauen.png'):
     print('%-22s %6.1f kB' % (f, os.path.getsize(f)/1024.0))

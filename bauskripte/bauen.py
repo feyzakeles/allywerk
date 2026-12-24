@@ -601,7 +601,7 @@ BILDPAAR_V = '''      <div class="bildpaar">
 
         <picture class="bildpaar__bild">
           <source srcset="../img/%(datei)s.webp" type="image/webp">
-          <img src="../img/%(datei)s.jpg" alt="" width="1248" height="832"
+          <img src="../img/%(datei)s.png" alt="" width="1126" height="662"
                loading="lazy" decoding="async">
         </picture>
       </div>'''

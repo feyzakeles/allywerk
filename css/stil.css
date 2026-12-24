@@ -2697,8 +2697,18 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 /* Hoehe aus dem Seitenverhaeltnis, nicht aus den Massen im Markup:
    Die stehen nur da, damit der Platz schon vor dem Laden stimmt und
    die Seite nicht springt. */
+/* Kein Rahmen und keine runden Ecken: Das Bild ist freigestellt, es
+   hat gar keine Kante mehr. Der Schatten faellt deshalb auf den Umriss
+   der Geraete, nicht auf ein Rechteck - das kann nur drop-shadow, und
+   nur, weil das webp einen Alphakanal hat. */
 .bildpaar__bild img{display:block;width:100%;height:auto;
-  border-radius:var(--radius)}
+  filter:drop-shadow(0 16px 26px rgba(46,36,64,.22))}
+:root[data-theme="dark"] .bildpaar__bild img{
+  filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .bildpaar__bild img{
+    filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
+}
 .bildpaar__wort{display:grid;gap:1.05rem;justify-items:start}
 .bildpaar__wort h2{font-size:clamp(1.85rem,3.5vw,3rem);line-height:1.08;
   letter-spacing:-.026em}
