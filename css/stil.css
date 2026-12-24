@@ -2736,23 +2736,25 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    `transparent` nach --lila faengt in den meisten Browsern bei
    durchsichtigem SCHWARZ an und zieht einen grauen Schleier durch die
    Mitte; mit rgba() derselben Farbe passiert das nicht. */
+/* Die Farbe, in die das Bild laeuft, haengt am Abschnitt: getuencht
+   ist es --lila, sonst der Seitengrund. Als drei Zahlen, damit
+   rgba() daraus auch die durchsichtige Stufe bauen kann. */
+.bodenbild{--ausblend:251,250,253}
+.abschnitt--tint .bodenbild{--ausblend:243,239,250}
+:root[data-theme="dark"] .bodenbild{--ausblend:23,18,31}
+:root[data-theme="dark"] .abschnitt--tint .bodenbild{--ausblend:38,29,53}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .bodenbild{--ausblend:23,18,31}
+  :root:not([data-theme="light"]) .abschnitt--tint .bodenbild{--ausblend:38,29,53}
+}
 .bodenbild::after{
   content:"";position:absolute;inset:auto 0 0 0;pointer-events:none;
   /* Anteil statt fester Hoehe: Auf dem Handy ist das Bild 232 px
      hoch, am Rechner 830. Feste 220 px fraessen dort ein Drittel. */
   height:26%;min-height:54px;
   background:linear-gradient(to bottom,
-    rgba(243,239,250,0) 0%, rgba(243,239,250,.78) 58%, #f3effa 100%);
-}
-:root[data-theme="dark"] .bodenbild::after{
-  background:linear-gradient(to bottom,
-    rgba(38,29,53,0) 0%, rgba(38,29,53,.78) 58%, #261d35 100%);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .bodenbild::after{
-    background:linear-gradient(to bottom,
-      rgba(38,29,53,0) 0%, rgba(38,29,53,.78) 58%, #261d35 100%);
-  }
+    rgba(var(--ausblend),0) 0%, rgba(var(--ausblend),.78) 58%,
+    rgb(var(--ausblend)) 100%);
 }
 /* Die Balken des Diagramms liegen ueber dem Bild, nicht darin: Im
    Bild sind sie unsichtbar aufgenommen, damit sie hier wachsen
@@ -2787,6 +2789,77 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .bodenbild{padding-inline:0}
   .bodenbild img{border-radius:0}
 }
+
+/* ---- 2d. Die Gabel: eine Linie, die sich teilt ------------------
+   Nur "Zwei Wege" auf /webdesign/. Dieselbe klebende Buehne wie beim
+   Prozess und beim Bogen, nur mit zwei Halten statt vier - links
+   WordPress, rechts ein eigenes System. Beim Scrollen waechst die
+   Linie aus einem Punkt und teilt sich.
+
+   Wie ueberall hier: Der Ruhezustand ist der fertige. Ohne Skript,
+   bei prefers-reduced-motion, unter 64 rem und bei eingeschalteter
+   Ruhe stehen beide Karten da und die Linie ist voll. */
+.gabel{position:relative;--gabel-hoehe:clamp(6rem,11vw,10rem)}
+.gabel__linie{display:none}
+.gabel__halte{list-style:none;margin:0;padding:0;display:grid;gap:1.6rem}
+@media (min-width:44rem){
+  .gabel__halte{grid-template-columns:1fr 1fr}
+}
+@media (min-width:56rem){
+  /* width:100% ausdruecklich: Ein <svg> ist ein ersetztes Element und
+     nimmt sonst seine eigenen Masse aus dem viewBox-Verhaeltnis -
+     left:0 und right:0 allein machten daraus ein Quadrat von 128 px.
+     Nachgemessen, es war eines. */
+  .gabel__linie{
+    display:block;position:absolute;left:0;top:0;
+    width:100%;height:var(--gabel-hoehe);overflow:visible;
+  }
+  /* Der Platz fuer die Linie steht als Polster an der Gabel, nicht als
+     Abstand an der Liste. Als Abstand faellt er mit dem Rand der Gabel
+     zusammen und wandert nach draussen - die Gabel faengt dann erst
+     bei den Karten an, und die Linie liegt mitten darauf. Genau das
+     war beim ersten Versuch zu sehen. */
+  .gabel{padding-top:var(--gabel-hoehe)}
+}
+/* vector-effect, damit die Strichstaerke die Verzerrung durch
+   preserveAspectRatio="none" nicht mitmacht - sonst waere die
+   senkrechte Linie duenn und die waagerechte dick. */
+.gabel__linie path{
+  fill:none;stroke:rgba(255,255,255,.42);stroke-width:2;
+  stroke-linecap:round;vector-effect:non-scaling-stroke;
+}
+/* Die Linie waechst nicht ueber stroke-dashoffset wie beim Bogen,
+   sondern wird von oben her freigelegt. Grund: Das Feld ist hier
+   achtmal so breit wie hoch, und die Strichmuster rechnet der Browser
+   zusammen mit non-scaling-stroke in der verzerrten Flaeche - beim
+   ersten Versuch zerfiel die Gabel in vier Stuecke mit Luecken
+   dazwischen. Ein Zuschnitt kennt dieses Problem nicht, und fuer eine
+   Gabel ist er ohnehin der richtige Weg: Die beiden Aeste tauchen
+   gemeinsam auf, sobald der Schnitt die Teilung erreicht.
+
+   Ohne Skript ist --fortschritt ungesetzt, der Vorgabewert 1 greift,
+   und der Zuschnitt schneidet nichts ab. */
+.gabel__linie{clip-path:inset(0 0 calc((1 - var(--fortschritt,1)) * 100%) 0)}
+
+/* .halt bringt das Raster der Prozessspur mit - Ziffer links, Wort
+   rechts, Verbindungslinie davor, und ab 56 rem justify-items:center
+   fuer die waagerechte Spur. Die Karte braucht nichts davon; hier
+   bleibt vom Halt nur das Auftauchen. Darum nicht einzeln
+   zurueckgenommen, sondern das Raster der Karte neu gesetzt - sonst
+   steht jede Zeile zentriert in ihrer Zelle. */
+.gabel .halt{
+  display:grid;margin:0;gap:.7rem;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:none;
+  justify-items:start;align-items:start;text-align:left;
+  /* .halbe bringt eine eigene Scroll-Animation mit (karte-auf an
+     einer view()-Zeitleiste). Auf einer klebenden Buehne bewegt sich
+     die Karte aber nicht durchs Bild, die Zeitleiste steht also
+     still - und eine Animation schlaegt die Deckkraft, die js/weg.js
+     setzt. Beides zusammen ergab zwei Karten, die nie auftauchten.
+     Hier fuehrt die Buehne Regie, also keine zweite Animation. */
+  animation:none;
+}
+.gabel .halt::before{display:none}
 
 /* ---- 3. Der Spurweg ---------------------------------------------
    Ab 56 rem eine waagerechte Spur mit vier oder fuenf Halten, darunter
@@ -2997,6 +3070,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Bildschirm je Halt ausser dem ersten. Vier Halte sind damit 2,5
    Bildschirme, fuenf sind 3. Mehr, und der Abschnitt wird zur
    Sackgasse; weniger, und die Halte huschen vorbei. */
+.js-weg:not(.ruhe) .wegbuehne--2{height:calc(100dvh + 1 * 50dvh)}
 .js-weg:not(.ruhe) .wegbuehne--4{height:calc(100dvh + 3 * 50dvh)}
 .js-weg:not(.ruhe) .wegbuehne--5{height:calc(100dvh + 4 * 50dvh)}
 .js-weg:not(.ruhe) .wegbuehne__fenster{

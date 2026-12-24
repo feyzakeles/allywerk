@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
-                     BARRIERE_RASTER, SINNBILDER, BILDER, BREITBILD,
+                     BARRIERE_RASTER, SINNBILDER, BILDER, BREITBILD, GABEL,
                      WD_BAUSTEINE,
                      FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
 
@@ -587,6 +587,59 @@ def png_masse(pfad):
     return struct.unpack('>II', kopf[16:24])
 
 
+WEG_V = '''            <li class="halt halbe">
+              <h3>%(t)s</h3>
+              <p>%(z)s</p>
+              <ul>
+%(punkte)s
+              </ul>
+            </li>'''
+
+# Zwei Bogen, die sich denselben Stamm teilen. Zusammen ergeben sie
+# eine Linie, die sich gabelt - der Stamm wird zweimal gezeichnet,
+# deckungsgleich. Drei Pfade (Stamm plus zwei Aeste) waeren sauberer
+# gedacht, liefen aber mit einem gemeinsamen --fortschritt alle drei
+# gleichzeitig los: Die Aeste waeren da, bevor der Stamm ankommt.
+#
+# preserveAspectRatio="none" zieht das Feld 0..100 auf die wirkliche
+# Breite und Hoehe. Die Enden liegen bei 24,5 und 75,5 Prozent, nicht
+# bei 25 und 75: Die Mitte einer Spalte ist (Breite minus Luecke) / 4,
+# und die Luecke von 1,6 rem verschiebt sie um ein halbes Prozent.
+GABEL_V = '''      <div class="gabel">
+        <svg class="gabel__linie" viewBox="0 0 100 100" preserveAspectRatio="none"
+             aria-hidden="true" focusable="false">
+          <path d="M50,0 V24 C50,58 24.5,62 24.5,100"></path>
+          <path d="M50,0 V24 C50,58 75.5,62 75.5,100"></path>
+        </svg>
+        <ul class="gabel__halte">
+%(wege)s
+        </ul>
+      </div>'''
+
+
+def gabel(anker, titel, einleitung):
+    marke, wege = GABEL[anker]
+    w = '\n'.join(
+        WEG_V % dict(t=t, z=z, punkte='\n'.join(
+            '                <li>%s</li>' % x for x in punkte))
+        for t, z, punkte in wege)
+    return ('  <section class="band" aria-labelledby="t2-%(a)s">\n'
+            '    <div class="wegbuehne wegbuehne--2">\n'
+            '      <div class="wegbuehne__fenster">\n'
+            '        <div class="bahn">\n'
+            '      <div class="kopfzeile kopfzeile--mitte">\n'
+            '        <span class="augenbraue">%(m)s</span>\n'
+            '        <h2 id="t2-%(a)s">%(t)s</h2>\n'
+            '        <p>%(e)s</p>\n'
+            '      </div>\n\n'
+            '%(g)s\n'
+            '        </div>\n'
+            '      </div>\n'
+            '    </div>\n'
+            '  </section>' % dict(a=anker, m=marke, t=titel, e=einleitung,
+                                  g=GABEL_V % dict(wege=w)))
+
+
 BALKEN_V = '''        <!-- Die Balken des Diagramms liegen nicht im Bild, sondern
              darueber: Nur so lassen sie sich beim Scrollen wachsen
              lassen. Ihre Masse sind an der aufgenommenen Seite
@@ -696,6 +749,11 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
     # bleibt dabei die des Abschnitts, oben in der kopfzeile. Sonst:
     # Text links, Ueberschrift rechts, als Absaetze statt als Liste im
     # Rahmen.
+    if anker in GABEL:
+        # Eine Buehne bringt ihre Huelle selbst mit: Sie klebt, und
+        # dafuer muss .wegbuehne der Abschnitt von innen sein, nicht
+        # ein Kasten in der Bahn.
+        return gabel(anker, titel, einleitung)
     if anker in BREITBILD:
         # Der einzige Abschnitt, der seine Huelle selbst mitbringt: Das
         # Bild steht ausserhalb der Bahn, damit es breiter werden darf

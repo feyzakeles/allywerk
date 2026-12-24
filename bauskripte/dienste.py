@@ -121,6 +121,16 @@ WEBDESIGN = [
   [],
   ('../kontakt/', 'Projekt anfragen')),
 
+ # Die Wahl des Systems, als klebende Buehne: Beim Scrollen teilt
+ # sich eine Linie in zwei Wege. Der Text stand bis zum 24.12.2026 auf
+ # /cms/; die Seite ist weg, die Entscheidung bleibt. Siehe GABEL.
+ ('wege', 'Dasselbe Ziel: Sie pflegen Ihre Inhalte selbst',
+  'Welches System das richtige ist, h&auml;ngt davon ab, wie Sie arbeiten &ndash; nicht '
+  'davon, was gerade in Mode ist. Wir sagen Ihnen im Gespr&auml;ch, welches wir '
+  'f&uuml;r Sie nehmen w&uuml;rden und warum.',
+  [],
+  None),
+
  # Nach Feyzas Vorlage vom 24.12.2026: Ueberschrift mittig, darunter
  # das Bild ueber die ganze Breite. Siehe BREITBILD weiter unten.
  ('redaktion', 'Inhalte pflegen, ohne jemanden zu fragen.',
@@ -130,6 +140,23 @@ WEBDESIGN = [
   [],
   ('../kontakt/', 'Redaktionsbereich anfragen')),
 ]
+
+# Abschnitte, die sich beim Scrollen in zwei Wege teilen. Der
+# Eintrag ist (Augenbraue, [(Titel, Zeile, [Punkte]), ...]). Zwei
+# Wege sind das Hoechste, was die Gabel traegt - eine Linie, die sich
+# dreifach teilt, ist kein Bild mehr, sondern ein Gestruepp.
+GABEL = {
+ 'wege': ('Zwei Wege', [
+   ('WordPress', 'Das verbreitetste System der Welt, sauber aufgesetzt.',
+    ['Hilfe finden Sie &uuml;berall, nicht nur bei uns',
+     'So wenige Plugins wie m&ouml;glich, jedes einzelne begr&uuml;ndet',
+     'Sie sind nicht an uns gebunden']),
+   ('Ein eigenes, programmiert', 'Genau auf Ihre Abl&auml;ufe zugeschnitten.',
+    ['Nur die f&uuml;nf Einstellungen, die Sie jede Woche brauchen',
+     'Ein Bild ohne Alternativtext l&auml;sst sich gar nicht speichern',
+     'Kein Plugin-Update kann etwas umwerfen']),
+ ]),
+}
 
 # Abschnitte, die unten mit einem breiten Bild abschliessen. Der
 # Eintrag ist (Dateiname ohne Endung, Augenbraue, Alternativtext).

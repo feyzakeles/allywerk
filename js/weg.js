@@ -45,8 +45,9 @@
   /* Der Fortschritt wird als Eigenschaft gesetzt und vererbt sich nach
      unten. Beim Bogen liest ihn der Pfad im <svg>, und das ist ein
      Geschwister der Liste - deshalb muss er auf .bogen sitzen, dem
-     gemeinsamen Vorfahren, nicht auf der Liste. */
-  var spur = buehne.querySelector('.spurweg, .bogen');
+     gemeinsamen Vorfahren, nicht auf der Liste. Bei der Gabel auf
+     /webdesign/ ist es genauso. */
+  var spur = buehne.querySelector('.spurweg, .bogen, .gabel');
   if (!spur) return;
 
   var halte = [].slice.call(spur.querySelectorAll('.halt'));
