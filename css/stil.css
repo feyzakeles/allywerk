@@ -2210,11 +2210,19 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Entwurf, den Feyza am 22.12.2026 mitgebracht hat, und dem Vorbild
    dribbble.com/shots/23564415.
 
-   scroll-margin-top:1.5rem kommt zu den 5,5 rem scroll-padding oben
-   hinzu: zusammen 7 rem. Springt jemand auf #expertise, steht die
-   erste Reihe damit unter der schwebenden Kapsel und nicht dahinter. */
+   **Der Sprung auf #expertise schlaegt buendig an.** Vorher kamen
+   5,5 rem scroll-padding von <html> und 1,5 rem scroll-margin
+   zusammen: Der Abschnitt hielt 112 px vor der Oberkante an, und
+   genau dieser Streifen des Kopfbereichs blieb oben stehen - gemeldet
+   am 24.12.2026. Das negative scroll-margin hebt beides auf.
+
+   Die Sorge dahinter war, die erste Kachelreihe koennte hinter der
+   schwebenden Kapsel landen. Nachgemessen ist davon nichts: Der Kopf
+   ist 69 px hoch, die Ueberschrift steht 166 px (390 px breit) bis
+   230 px (1440 px breit) unter der Kante des Abschnitts, die Kacheln
+   noch weiter darunter. Platz ist reichlich. */
 .abschnitt--kacheln{padding-top:calc(var(--luft) + 2.5rem)}
-#expertise{scroll-margin-top:1.5rem}
+#expertise{scroll-margin-top:-5.5rem}
 
 .kachelwand{
   list-style:none;margin:0;padding:0;

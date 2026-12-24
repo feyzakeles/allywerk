@@ -1626,10 +1626,30 @@ aus seinem Kasten läuft. Die Umbruchpunkte stehen in `css/stil.css`:
 noch einmal. Unter 30 rem gehen zusätzlich der Scrollstand und der
 Trennstrich in der Kapsel, und die Marke wird kleiner. Das Menü wird
 unter 52 rem einspaltig. Der Kopf ist dadurch auf jeder Breite rund
-70 px hoch; `scroll-padding-top` steht auf 5,5 rem (88 px) und deckt ihn
-– sonst landete ein angesprungenes Ziel hinter dem Kopf (WCAG 2.4.11).
-Wie das Menü im Einzelnen gebaut ist, steht unter „Kopf, Kapsel und
-Menü".
+70 px hoch – nachgemessen 69; `scroll-padding-top` steht auf 5,5 rem
+(88 px) und deckt ihn – sonst landete ein angesprungenes Ziel hinter dem
+Kopf (WCAG 2.4.11). Wie das Menü im Einzelnen gebaut ist, steht unter
+„Kopf, Kapsel und Menü".
+
+**Eine Ausnahme: `#expertise` schlägt bündig an.** Dort ist das Ziel
+kein Textanfang, sondern die Kante eines ganzen Abschnitts – und der
+Versatz zeigte genau das, was verschwinden sollte. Der Pfeil „Weiter"
+am Ende des Kopfbereichs sprang 112 px zu früh (88 px
+`scroll-padding-top` plus 24 px `scroll-margin-top`), und dieser
+Streifen des Kopfbereichs blieb oben stehen; gemeldet am 24.12.2026.
+`#expertise{scroll-margin-top:-5.5rem}` hebt beides auf.
+
+Die Sorge hinter dem alten Versatz war, die erste Kachelreihe könnte
+hinter der schwebenden Kapsel landen. Nachgemessen ist davon nichts:
+
+| Fenster | Sektionskante | erste Kachel | Kopf endet bei |
+|---|---|---|---|
+| 390 × 844 | 0 px | 220 px | 69 px |
+| 1000 × 625 | 0 px | 270 px | 69 px |
+| 1440 × 900 | 0 px | 442 px | 69 px |
+
+Geprüft auch von unten: Der Fußzeilen-Verweis „Leistungen" landet
+ebenfalls auf 0.
 
 Unter 30 rem schrumpft der Nach-oben-Knopf auf einen runden Pfeil.
 
