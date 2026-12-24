@@ -1257,7 +1257,16 @@ Fehler.
 
 - **Freepik-Lizenzstufe klären.** Bei einem kostenlosen Download muss im
   Bildnachweis der Name der Urheberin oder des Urhebers stehen, nicht
-  nur „Freepik". Siehe „Das Kachelraster der Leistungen".
+  nur „Freepik". Siehe „Das Kachelraster der Leistungen". Offen, weil
+  nur Feyza weiß, ob der Zugang bezahlt ist, und weil der Name auf der
+  Downloadseite der Datei steht.
+- **Schriftlizenzen erledigt (24.12.2026).** Atkinson Hyperlegible und
+  IBM Plex Mono stehen unter der SIL Open Font License 1.1, die
+  verlangt, dass jede Kopie den Lizenztext mitführt. Er liegt jetzt in
+  `fonts/` neben den Dateien, dazu eine Übersicht in
+  `fonts/LIESMICH.md` und ein Abschnitt „Schriften" im Impressum. Die
+  Urheberangaben sind nicht abgeschrieben, sondern aus der
+  Namenstabelle der `.woff2`-Dateien gelesen.
 - LinkedIn-Profil verlinken
 - Steuerliche Behandlung der Preise mit der Steuerberatung klären
 - Die Gestaltungs-Punktzahl in dieser Liste stand auf 19, im Prüfwerkzeug
