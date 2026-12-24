@@ -16,7 +16,7 @@
    über dem Formular, die den Fokus bekommt, und an jedem Feld die
    Meldung im Klartext (WCAG 3.3.1, 3.3.3). */
 (function () {
-  var DIENST = '';
+  var DIENST = 'https://fancy-snowflake-532e.shrill-wind-658d.workers.dev/';
 
   var form = document.getElementById('anfrage');
   if (!form) return;
