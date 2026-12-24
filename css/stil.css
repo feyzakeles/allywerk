@@ -3152,6 +3152,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    sein Inhalt laenger ist: Das Bild ragte 305 px darueber hinaus.
    Nachgemessen bei 1440 x 700. */
 .js-weg:not(.ruhe) .wegbuehne--2{height:calc(100dvh + 1 * 50dvh)}
+.js-weg:not(.ruhe) .wegbuehne--3{height:calc(100dvh + 2 * 50dvh)}
 .js-weg:not(.ruhe) .wegbuehne--4{height:calc(100dvh + 3 * 50dvh)}
 .js-weg:not(.ruhe) .wegbuehne--5{height:calc(100dvh + 4 * 50dvh)}
 .js-weg:not(.ruhe) .wegbuehne__fenster{
@@ -3190,6 +3191,89 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   /* Ohne Skript und bei abbestellter Bewegung steht sie sofort voll da
      - kein Uebergang, der dann nie ablaeuft. */
   .js-weg:not(.ruhe) .spurweg::after{transition:transform .25s linear}
+}
+
+/* ------------------------------------ Die Bildbuehne auf /app/
+   Links drei Saetze, die beim Scrollen nacheinander kommen, rechts das
+   Handy. Die Mechanik ist dieselbe wie bei der Gabel auf /webdesign/
+   (js/weg.js, .halt, .halt--da); hier steht nur, wo die beiden Teile
+   liegen.
+
+   **Das Bild bewegt sich nicht.** Ein wanderndes Bild war am
+   24.12.2026 beim Dashboard auf /webdesign/ ausdruecklich nicht
+   gewollt; hier gilt dasselbe. Es kommen nur die Saetze.
+
+   Grundstellung - ohne Skript, auf dem Telefon, bei Ruhe und bei
+   abbestellter Bewegung: Text, darunter das Bild, alles sichtbar. */
+.appschau__bild{margin-top:clamp(1.6rem,5vw,2.6rem);display:flex;
+  justify-content:center}
+.appschau__bild img{display:block;width:min(16rem,62vw);height:auto}
+.appschau__liste{list-style:none;margin:clamp(1.3rem,4dvh,2.2rem) 0 0;padding:0;
+  display:grid;gap:clamp(.7rem,2.2dvh,1.3rem)}
+/* .halt bringt das Raster der Prozessspur mit - Ziffer links in einer
+   3,1-rem-Spalte, Wort rechts - und ab 56 rem obendrein
+   justify-items:center. Beides passt hier nicht: Hier steht nur eine
+   Ueberschrift mit einem Absatz darunter. Das ganze Raster wird
+   deshalb neu gesetzt statt einzelner Eigenschaften, genau wie bei
+   .gabel .halt. Zwei Klassen schlagen die eine der spaeteren Regel,
+   die Reihenfolge im Stylesheet spielt also keine Rolle. */
+.appschau__liste .halt{
+  display:grid;margin:0;gap:.15rem;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:none;
+  justify-items:start;align-items:start;text-align:left;
+}
+.appschau__liste .halt::before{display:none}
+.appschau__liste h3{margin:0 0 .25rem;font-size:1.05rem;letter-spacing:-.01em;
+  color:#fff}
+.appschau__liste p{margin:0;color:var(--auf-violett-soft);line-height:1.6;
+  max-width:46ch}
+
+@media (min-width:56rem){
+  /* Ab hier haengt das Bild am rechten Rand der Schau statt unter dem
+     Text. Es laeuft rechts ein Stueck hinaus und wird von .appschau
+     abgeschnitten - nicht vom Fenster des Browsers: `overflow` auf
+     einem Vorfahren der klebenden Buehne wuerde das Kleben abschalten,
+     und ohne Schnitt gaebe es einen Balken zum Querscrollen.
+     .appschau liegt *in* dem klebenden Fenster, nicht darum. */
+  .appschau{position:relative;overflow:hidden;
+    display:flex;align-items:center;min-height:min(74dvh,38rem)}
+  .appschau > .bahn{width:100%}
+  .appspur{max-width:min(34rem,56%)}
+
+  .appschau__bild{position:absolute;right:-2.5rem;bottom:0;margin:0;
+    width:auto;pointer-events:none}
+  /* Die Hoehe gibt das Mass vor, nicht die Breite: Sonst waere das
+     Handy auf einem flachen Fenster hoeher als die Buehne. Bei 625 px
+     Fensterhoehe steht es 462 px hoch und damit 226 px breit - die
+     Datei ist 579 px breit, also immer noch gut das Doppelte.
+     Verpixeln kann da nichts. */
+  .appschau__bild img{width:auto;height:min(74dvh,38rem);max-width:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 96%);
+    mask-image:linear-gradient(to bottom,#000 58%,transparent 96%)}
+}
+
+/* Auf der Buehne fuellt die Schau das stehende Fenster - und der Text
+   muss in dieses eine Fenster passen. Deshalb haengen die Groessen
+   hier an der Fensterhoehe, nicht nur an der Breite.
+
+   Nachgemessen vor dem Schrumpfen: Bei 1000 x 625 - Feyzas Fenster -
+   stand die Textspalte 639 px hoch, also 14 px mehr, als da war. Bei
+   1000 x 560 waren es 636 von 560. Eine Schranke, die solche Fenster
+   einfach ausschliesst, waere der bequeme Weg; sie hat schon zweimal
+   dazu gefuehrt, dass bei ihr gar nichts passierte. */
+@media (min-width:56rem){
+  .js-weg:not(.ruhe) .appschau{height:100dvh;min-height:0}
+  .js-weg:not(.ruhe) .appschau .kopfzeile h2{
+    font-size:clamp(1.25rem,min(2.6vw,4.4dvh),2.4rem)}
+  .js-weg:not(.ruhe) .appschau .kopfzeile p{
+    font-size:clamp(.9rem,min(1.25vw,2.2dvh),1.05rem)}
+  .js-weg:not(.ruhe) .appschau .kopfzeile{margin-bottom:clamp(.3rem,1.4dvh,1.3rem)}
+  .js-weg:not(.ruhe) .appschau__liste{margin-top:clamp(.6rem,2.4dvh,2rem);
+    gap:clamp(.45rem,1.8dvh,1.3rem)}
+  .js-weg:not(.ruhe) .appschau__liste h3{
+    font-size:clamp(.92rem,min(1.3vw,2.3dvh),1.05rem);margin-bottom:.15rem}
+  .js-weg:not(.ruhe) .appschau__liste p{
+    font-size:clamp(.84rem,min(1.1vw,2dvh),1rem);line-height:1.5}
 }
 
 /* ---- 4. Die Fragen ----------------------------------------------

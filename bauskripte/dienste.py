@@ -592,6 +592,43 @@ PROZESS_KOPF = {
  'wirken':  ('So gehen wir vor', 'Vier Schritte, und nach jedem steht etwas Nachpr&uuml;fbares.'),
 }
 
+# --------------------------------------------- Die Bildbuehne auf /app/
+# Text links, das Handy rechts, und die drei Saetze kommen beim
+# Scrollen nacheinander - dieselbe Mechanik wie die Gabel auf
+# /webdesign/ (js/weg.js), nur mit einem Bild daneben.
+#
+# Das Bild ist eine Darstellung, kein Kundenprojekt: Die App und alle
+# Zahlen darin sind erfunden. Das steht im Alternativtext und im
+# Bildnachweis im Impressum - sichtbar auf der Seite steht es nicht,
+# weil eine Bildunterschrift "Beispiel" am 24.12.2026 ausdruecklich
+# nicht gewollt war.
+#
+# (Anker, Augenbraue, Titel, Einleitung, Alternativtext, [(Titel, Text)])
+#
+# Entwurf vom 24.12.2026, von Feyza noch nicht gegengelesen.
+BILDBUEHNE = {
+
+ 'app': ('koennen', 'Wof&uuml;r sich eine App lohnt', 'Was der Browser nicht kann.',
+  'F&uuml;r fast alles reicht eine Website, die man sich auf den Startbildschirm legt. '
+  'Drei Dinge bleiben &uuml;brig &ndash; und genau daf&uuml;r gibt es eine App.',
+  'Beispielhafte Darstellung einer App zum Erfassen von Fahrten: oben die Wahl '
+  'zwischen PKW, Benzin und Diesel, darunter Start und Ziel mit einer Karte, '
+  '28 Kilometer bei 6,4 Litern auf 100 Kilometer, unten der Knopf '
+  '&bdquo;Aussto&szlig; berechnen&ldquo;. Kein Kundenprojekt &ndash; die App und die '
+  'Zahlen darin sind erfunden.',
+  [('Offline weiterarbeiten',
+    'Im Keller, im Zug, auf der Baustelle: erfassen, auch wenn kein Netz da ist, '
+    'und &uuml;bertragen, sobald wieder eins da ist.'),
+   ('Kamera, Standort, Mitteilungen',
+    'Was das Ger&auml;t kann, steht einer App offen. Der Browser darf davon nur '
+    'einen Teil &ndash; und auf jedem System einen anderen.'),
+   ('Nach den Regeln des Systems bedienbar',
+    'VoiceOver auf dem iPhone, TalkBack auf Android, Schriftgr&ouml;&szlig;en, die das '
+    'Ger&auml;t vorgibt. Das geh&ouml;rt in den Entwurf, nicht in eine Nachbesserung.')]),
+
+}
+
+
 # ------------------------------------------------------------- Fragen
 # Je Seite drei. Entwürfe vom 22.12.2026, von Feyza noch nicht
 # gegengelesen – keine Preise, keine Zusagen, keine Rechtsauskunft.

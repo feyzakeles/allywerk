@@ -223,6 +223,9 @@ einem Vorbild, das Feyza mitgebracht hat
 | 3 | **„So gehen wir vor"** – die Schritte als waagerechte Spur | `PROZESS` |
 | 4 | **„Häufige Fragen"** – dasselbe Akkordeon wie auf der Startseite | `FRAGEN_SEITE` |
 
+Eine Seite kann dazwischen noch eine **Bildbühne** haben – bisher nur
+`/app/`, gespeist aus `BILDBUEHNE`. Siehe „Die Bildbühne auf /app/".
+
 Davor stand auf jeder Seite nur eine Überschrift, ein Absatz daneben
 und eine graue Tafel mit einer Liste.
 
@@ -622,6 +625,95 @@ in Worten, ist also schmückend; sie liegt trotzdem über 3:1
 der Schriftgröße des Elements selbst misst und `.kachel__wort` die
 kleine trägt – „App-Entwicklung" brach nach der ersten Silbe. Die
 Schranke gehört an die Zeile, wo sie gemeint ist.
+
+## Die Bildbühne auf /app/
+
+Links drei Sätze, die beim Scrollen nacheinander kommen, rechts ein
+Handy mit einer App darauf (Wunsch vom 24.12.2026, nach einer Vorlage,
+die Feyza mitgebracht hat: Text links, Oberfläche rechts, am Rand
+auslaufend).
+
+**Die Mechanik ist geliehen, nicht neu gebaut.** Es ist dieselbe
+klebende Bühne wie die Gabel auf `/webdesign/`: `.wegbuehne` außen,
+`js/weg.js` rechnet bei jedem Bild nach, wie weit sie durchlaufen ist,
+und setzt `halt--da`. Neu ist nur, dass `weg.js` jetzt auch `.appspur`
+als Spur erkennt und dass es eine Höhe `--3` gibt. Eine Linie hat diese
+Spur nicht; `--fortschritt` läuft dort ins Leere, und das ist billiger
+als ein Sonderfall im Skript.
+
+**Das Bild bewegt sich nicht.** Ein wanderndes Bild war am 24.12.2026
+beim Dashboard auf `/webdesign/` ausdrücklich nicht gewollt – hier gilt
+dasselbe. Es kommen nur die Sätze.
+
+**Wo das Bild hängt.** Nicht in der Textspalte, sondern absolut am
+rechten Rand der Bühne, 2,5 rem darüber hinaus. Abgeschnitten wird es
+von `.appschau`, nicht vom Fenster des Browsers: `overflow` auf einem
+*Vorfahren* der klebenden Bühne würde das Kleben abschalten, und ohne
+Schnitt gäbe es einen Balken zum Querscrollen. `.appschau` liegt **in**
+dem klebenden Fenster, nicht darum – deshalb geht es dort. Nachgemessen
+bei 1000 und 1440 px: kein Querbalken, das Bild reicht 40 px über den
+Rand.
+
+Unten läuft es über eine Maske aus (`mask-image`, 58 % bis 96 %) statt
+über einen Verlauf darüber: So ist der Untergrund egal, auf dem es
+steht.
+
+**Das Maß gibt die Höhe vor, nicht die Breite** – sonst wäre das Handy
+auf einem flachen Fenster höher als die Bühne. Bei 625 px Fensterhöhe
+steht es 463 px hoch und 227 px breit; die Datei ist 579 px breit, also
+immer noch das Doppelte. Verpixeln kann da nichts.
+
+**Die Höhenschranke von `weg.js` ist von 40 rem auf 38 rem gefallen.**
+640 px lagen knapp **über** Feyzas Fenster von rund 625 px – auf ihrem
+Schirm lief deshalb keine einzige Bühne, auf keiner Seite. Die neue
+Zahl ist gemessen: Der Inhalt jeder Bühne auf jeder Seite wurde bei
+608 px Fensterhöhe in drei Breiten nachgerechnet (896, 1000, 1280 px).
+
+| Bühne | 896 × 608 | 1000 × 608 |
+|---|---|---|
+| `/app/` Bildbühne | 608 von 608 | 608 von 608 |
+| `/app/` Prozessspur | 527 | 489 |
+| `/webdesign/` Gabel | 366 | 369 |
+| `/barrierefreiheit/` Bogen | **591** | 549 |
+
+Tiefer geht es nicht ohne Verlust: Bei 544 px ragt derselbe Bogen 47 px
+hinaus.
+
+Damit der Text der Bildbühne in ein Fenster passt, hängen seine Größen
+an `dvh`, nicht nur an `vw`. Vorher stand die Textspalte bei 1000 × 625
+genau 639 px hoch – 14 px mehr, als da waren. Jetzt sind es 419 px.
+
+**Das Raster von `.halt` muss zurückgesetzt werden.** Es bringt die
+Prozessspur mit – Ziffer in einer 3,1-rem-Spalte, Wort daneben – und ab
+56 rem obendrein `justify-items:center`. Hier steht nur eine Überschrift
+mit einem Absatz. Zurückgesetzt wird deshalb das **ganze** Raster, nicht
+einzelne Eigenschaften, genau wie bei `.gabel .halt`; zwei Klassen
+schlagen die eine der späteren Regel, die Reihenfolge im Stylesheet
+spielt also keine Rolle. Beim ersten Versuch stand die Überschrift
+dadurch zusammengequetscht in der schmalen Ziffernspalte.
+
+**Das Bild.** `bauskripte/appbild.py` macht aus Feyzas Freisteller die
+beiden Dateien. Viel ist nicht zu tun – der Grund ist schon weg. Zwei
+Dinge doch:
+
+- **Zuschneiden.** Die Rohdatei ist 756 × 1344, das Handy darin nur
+  579 × 1182. Der Zuschnitt braucht eine Schwelle von 8: Über die ganze
+  Datei liegen einzelne Punkte mit Alpha 1 bis 8 verstreut, mit
+  Schwelle 0 umfasst der Kasten deshalb das ganze Bild.
+- **Die Farbe nach außen fortschreiben.** Wo Alpha 0 ist, steht in der
+  Rohdatei noch Grau. Sichtbar ist das nie, aber Skalieren und WebP
+  rechnen damit weiter und ziehen es als grauen Saum in die Kante.
+
+Das PNG ist auf 256 Farben gezählt und damit **49 KB** statt 673 –
+kleiner als das WebP mit 60 KB. Es ist ohnehin nur die Rückfallebene.
+
+**Die App im Bild gibt es nicht.** Sie ist eine Darstellung, kein
+Kundenprojekt; die Strecke und alle Zahlen sind erfunden. Das steht im
+Alternativtext und im Bildnachweis im Impressum. Sichtbar auf der Seite
+steht es nicht – eine Bildunterschrift „Beispiel" war am 24.12.2026
+ausdrücklich nicht gewollt.
+
+**Die Texte sind ein Entwurf und von Feyza nicht geprüft.**
 
 ## Die Fragen
 

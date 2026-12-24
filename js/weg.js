@@ -20,12 +20,18 @@
    der die Spur ohnehin waagerecht steht; Telefone und hochkant
    gehaltene Tablets bleiben darunter.
 
-   Dazu eine Schranke nach der Hoehe: 40 rem, also 640 px. Darunter
-   passt der Inhalt nicht mehr in ein Fenster von einem Bildschirm -
-   nachgemessen bei 896 x 544 standen Gabel und Bogen 35 bis 62 px
-   darueber hinaus. Die Zahl stammt aus der Messung, nicht aus dem
-   Gefuehl: Bei 640 px passt es ueberall, auch im schmalsten Fenster,
-   das die Breitenschranke noch durchlaesst.
+   Dazu eine Schranke nach der Hoehe. Sie lag bis zum 24.12.2026 bei
+   40 rem, also 640 px - und damit knapp **ueber** Feyzas Fenster von
+   rund 625 px. Auf ihrem Schirm lief deshalb keine einzige Buehne.
+
+   Jetzt 38 rem, also 608 px. Auch diese Zahl ist gemessen, nicht
+   geraten: Der Inhalt jeder Buehne auf jeder Seite wurde bei 608 px
+   Fensterhoehe und in drei Breiten nachgerechnet (896, 1000 und
+   1280 px). Alles passt; am knappsten der Bogen auf
+   /barrierefreiheit/ mit 591 von 608 px bei 896 px Breite.
+
+   Tiefer geht es nicht ohne Verlust: Bei 544 px ragt derselbe Bogen
+   47 px hinaus.
 
    **Es zählt die Lage, nicht ein Ereignis** – dieselbe Technik wie bei
    js/buehne.js und js/auftritt.js. Ein IntersectionObserver meldet nur
@@ -42,7 +48,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var wurzel = document.documentElement;
-  var gross = matchMedia('(min-width: 56rem) and (min-height: 40rem)');
+  var gross = matchMedia('(min-width: 56rem) and (min-height: 38rem)');
   var buehnen = [].slice.call(document.querySelectorAll('.wegbuehne'));
   if (!buehnen.length) return;
 
@@ -59,8 +65,13 @@
      unten. Beim Bogen liest ihn der Pfad im <svg>, und das ist ein
      Geschwister der Liste - deshalb muss er auf .bogen sitzen, dem
      gemeinsamen Vorfahren, nicht auf der Liste. Bei der Gabel auf
-     /webdesign/ ist es genauso. */
-  var spur = buehne.querySelector('.spurweg, .bogen, .gabel');
+     /webdesign/ ist es genauso.
+
+     `.appspur` ist die Bildbuehne auf /app/ (seit 24.12.2026): links
+     drei Saetze, die nacheinander kommen, rechts das Handy. Eine Linie
+     hat sie nicht, --fortschritt laeuft dort also ins Leere - das
+     stoert nicht und haelt diese Stelle frei von Sonderfaellen. */
+  var spur = buehne.querySelector('.spurweg, .bogen, .gabel, .appspur');
   if (!spur) return;
 
   var halte = [].slice.call(spur.querySelectorAll('.halt'));

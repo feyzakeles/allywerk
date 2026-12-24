@@ -5,6 +5,7 @@ from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
                      BARRIERE_RASTER, SINNBILDER, BILDER, BREITBILD, GABEL,
+                     BILDBUEHNE,
                      WD_BAUSTEINE,
                      FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
 
@@ -592,6 +593,72 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
     io.open(ordner + '/index.html', 'w', encoding='utf-8').write(s)
     return s
 
+def png_masse(pfad):
+    """Breite und Hoehe eines PNG, ohne Bibliothek: Im IHDR stehen sie
+       als zwei Zahlen ab Byte 16. Abgelesen statt eingetragen, damit
+       die Masse im Markup nicht auseinanderlaufen, wenn das Bild neu
+       gerechnet wird - und die Seite beim Laden nicht springt."""
+    with open(pfad, 'rb') as f:
+        kopf = f.read(24)
+    assert kopf[:8] == b'\x89PNG\r\n\x1a\n', '%s ist kein PNG' % pfad
+    return struct.unpack('>II', kopf[16:24])
+
+
+BILDSCHAU_HALT = """                  <li class="halt">
+                    <h3>%(t)s</h3>
+                    <p>%(x)s</p>
+                  </li>"""
+
+BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(anker)s">
+    <div class="wegbuehne wegbuehne--3 wegbuehne--ab-null">
+      <div class="wegbuehne__fenster">
+        <div class="appschau">
+          <div class="bahn">
+            <div class="appspur">
+              <div class="kopfzeile">
+                <span class="augenbraue">%(augenbraue)s</span>
+                <h2 id="t2-%(anker)s">%(titel)s</h2>
+                <p>%(ein)s</p>
+              </div>
+              <ul class="appschau__liste">
+%(halte)s
+              </ul>
+            </div>
+          </div>
+
+          <!-- Ausserhalb der Bahn: Das Bild haengt am rechten Rand der
+               Buehne, nicht an der Textspalte, und darf dort ein Stueck
+               hinauslaufen. Abgeschnitten wird es von .appschau, nicht
+               vom Fenster des Browsers - sonst gaebe es einen Balken
+               zum Querscrollen. Unten laeuft es ueber eine Maske aus.
+               Es bewegt sich nicht: Beim Dashboard auf /webdesign/ war
+               ein wanderndes Bild am 24.12.2026 ausdruecklich nicht
+               gewollt, hier gilt dasselbe. Es kommen nur die Saetze. -->
+          <div class="appschau__bild">
+            <picture>
+              <source srcset="../img/%(datei)s.webp" type="image/webp">
+              <img src="../img/%(datei)s.png" alt="%(alt)s"
+                   width="%(bw)d" height="%(bh)d" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>"""
+
+
+def bildschau(ordner, datei='app-fahrt'):
+    """Die klebende Buehne mit dem Handy daneben. Die Masse liest sie
+       aus dem PNG, damit sie nicht auseinanderlaufen, wenn das Bild
+       neu gerechnet wird (bauskripte/appbild.py)."""
+    anker, augenbraue, titel, ein, alt, halte = BILDBUEHNE[ordner]
+    bw, bh = png_masse('img/%s.png' % datei)
+    return BILDSCHAU_V % dict(
+        anker=anker, augenbraue=augenbraue, titel=titel, ein=ein, alt=alt,
+        datei=datei, bw=bw, bh=bh,
+        halte='\n'.join(BILDSCHAU_HALT % dict(t=t, x=x) for t, x in halte))
+
+
 # ------------------------------------------------- die Leistungsseiten
 # Vier Abschnitte je Seite, immer in derselben Reihenfolge: Kopf, "Was
 # dazugehoert", Prozess, Fragen.
@@ -599,11 +666,16 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
     teile = [dienstkopf(gruppe, titel, kurz, knopf, ordner=ordner)]
     if ordner in SINNBILDER:
         teile.append(bieten(ordner, einleitung, punkte))
+    # Eine Seite kann dahinter eine Bildbuehne haben - bisher nur /app/.
+    if ordner in BILDBUEHNE:
+        teile.append(bildschau(ordner))
     teile.append(prozess(ordner))
     f = seitenfragen(ordner)
     if f:
         teile.append(f)
     teile.append(schluss(ordner))
+    # js/weg.js steht ohnehin auf jeder Seite (siehe seite()) und
+    # treibt damit auch die Bildbuehne - nichts extra noetig.
     seite(ordner, '%s – Allywerk, Köln' % entity_frei(titel),
           BESCHREIBUNG[ordner], '\n\n'.join(teile),
           skripte=('fragen.js',) if f else ())
@@ -614,15 +686,6 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
 # stehen zwischen den Karten und dem Prozess. Seit dem 22.12.2026
 # traegt der Kopf die h1, nicht mehr der erste Abschnitt - jeder
 # Abschnitt ist jetzt eine h2 mit Sprungmarke, auch der erste.
-def png_masse(pfad):
-    """Breite und Hoehe eines PNG, ohne Bibliothek: Im IHDR stehen sie
-       als zwei Zahlen ab Byte 16. Abgelesen statt eingetragen, damit
-       die Masse im Markup nicht auseinanderlaufen, wenn das Bild neu
-       gerechnet wird - und die Seite beim Laden nicht springt."""
-    with open(pfad, 'rb') as f:
-        kopf = f.read(24)
-    assert kopf[:8] == b'\x89PNG\r\n\x1a\n', '%s ist kein PNG' % pfad
-    return struct.unpack('>II', kopf[16:24])
 
 
 WEG_V = '''            <li class="halt halbe">

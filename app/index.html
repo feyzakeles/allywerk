@@ -205,6 +205,54 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
     </div>
   </section>
 
+  <section class="band" id="koennen" aria-labelledby="t2-koennen">
+    <div class="wegbuehne wegbuehne--3 wegbuehne--ab-null">
+      <div class="wegbuehne__fenster">
+        <div class="appschau">
+          <div class="bahn">
+            <div class="appspur">
+              <div class="kopfzeile">
+                <span class="augenbraue">Wof&uuml;r sich eine App lohnt</span>
+                <h2 id="t2-koennen">Was der Browser nicht kann.</h2>
+                <p>F&uuml;r fast alles reicht eine Website, die man sich auf den Startbildschirm legt. Drei Dinge bleiben &uuml;brig &ndash; und genau daf&uuml;r gibt es eine App.</p>
+              </div>
+              <ul class="appschau__liste">
+                  <li class="halt">
+                    <h3>Offline weiterarbeiten</h3>
+                    <p>Im Keller, im Zug, auf der Baustelle: erfassen, auch wenn kein Netz da ist, und &uuml;bertragen, sobald wieder eins da ist.</p>
+                  </li>
+                  <li class="halt">
+                    <h3>Kamera, Standort, Mitteilungen</h3>
+                    <p>Was das Ger&auml;t kann, steht einer App offen. Der Browser darf davon nur einen Teil &ndash; und auf jedem System einen anderen.</p>
+                  </li>
+                  <li class="halt">
+                    <h3>Nach den Regeln des Systems bedienbar</h3>
+                    <p>VoiceOver auf dem iPhone, TalkBack auf Android, Schriftgr&ouml;&szlig;en, die das Ger&auml;t vorgibt. Das geh&ouml;rt in den Entwurf, nicht in eine Nachbesserung.</p>
+                  </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Ausserhalb der Bahn: Das Bild haengt am rechten Rand der
+               Buehne, nicht an der Textspalte, und darf dort ein Stueck
+               hinauslaufen. Abgeschnitten wird es von .appschau, nicht
+               vom Fenster des Browsers - sonst gaebe es einen Balken
+               zum Querscrollen. Unten laeuft es ueber eine Maske aus.
+               Es bewegt sich nicht: Beim Dashboard auf /webdesign/ war
+               ein wanderndes Bild am 24.12.2026 ausdruecklich nicht
+               gewollt, hier gilt dasselbe. Es kommen nur die Saetze. -->
+          <div class="appschau__bild">
+            <picture>
+              <source srcset="../img/app-fahrt.webp" type="image/webp">
+              <img src="../img/app-fahrt.png" alt="Beispielhafte Darstellung einer App zum Erfassen von Fahrten: oben die Wahl zwischen PKW, Benzin und Diesel, darunter Start und Ziel mit einer Karte, 28 Kilometer bei 6,4 Litern auf 100 Kilometer, unten der Knopf &bdquo;Aussto&szlig; berechnen&ldquo;. Kein Kundenprojekt &ndash; die App und die Zahlen darin sind erfunden."
+                   width="579" height="1182" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="abschnitt" id="prozess" aria-labelledby="t-prozess">
     <div class="wegbuehne wegbuehne--4">
       <div class="wegbuehne__fenster">
