@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
-                     BARRIERE_RASTER,
+                     BARRIERE_RASTER, SINNBILDER,
                      BAUSTEINE, WD_BAUSTEINE,
                      FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
 
@@ -219,34 +219,6 @@ def dienstkopf(gruppe, titel, lead, knopf, anker='t-d', ordner=None):
                          erst=knopf or 'Kontakt aufnehmen', anker=anker)
 
 
-SATZ_V = '        <p><strong>%(k)s</strong> %(v)s</p>'
-
-BIETEN_V = '''  <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
-    <div class="bahn">
-      <!-- Text links, Ueberschrift rechts - dasselbe Paar wie bei der
-           Umsetzung auf /barrierefreiheit/. Bis zum 24.12.2026 standen
-           hier vier nummerierte Karten; es waren nie vier gleichartige
-           Dinge, sondern vier Saetze darueber, was dazugehoert. -->
-      <div class="wortpaar">
-        <div class="wortpaar__kopf">
-          <span class="augenbraue">Was wir bieten</span>
-          <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
-        </div>
-        <div class="wortpaar__text">
-          <p>%(ein)s</p>
-%(saetze)s
-        </div>
-      </div>
-    </div>
-  </section>'''
-
-
-def bieten(einleitung, punkte):
-    """Die Punkte der Seite als Flie&szlig;text, nicht als Karten. Der
-       Stichpunkt bleibt als fettes Wort am Satzanfang stehen - er
-       sagt, worum es geht, ohne dass ein Rahmen darum noetig waere."""
-    saetze = '\n'.join(SATZ_V % dict(k=k, v=v) for k, v in punkte)
-    return BIETEN_V % dict(ein=einleitung, saetze=saetze)
 
 
 # ------------------------------------------------- "Was dazugehoert"
@@ -276,6 +248,57 @@ SINNBILD = {
  'werkzeug': ('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/>'
               '<circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
  'haken':    '<circle cx="12" cy="12" r="9"/><path d="M8.3 12.2 11 14.9l4.8-5.4"/>',
+
+ # Ab dem 24.12.2026 tragen alle acht Seiten mit "Was dazugehoert" das
+ # Raster, nicht nur /barrierefreiheit/. Dafuer braucht jeder Punkt
+ # sein Zeichen - welches, steht in SINNBILDER in dienste.py.
+ 'frage':    ('<circle cx="12" cy="12" r="9"/>'
+              '<path d="M9.4 9.5a2.7 2.7 0 0 1 5.3.8c0 1.8-2.6 2.2-2.6 3.9"/>'
+              '<path d="M12 17.5h.01"/>'),
+ 'stimme':   ('<path d="M4 9.5h3L11.5 6v12L7 14.5H4z"/>'
+              '<path d="M15.2 9.3a4 4 0 0 1 0 5.4M18 6.6a8 8 0 0 1 0 10.8"/>'),
+ 'geraete':  ('<rect x="2.5" y="3.5" width="11.5" height="15" rx="2"/>'
+              '<rect x="16.5" y="8" width="5" height="12.5" rx="1.5"/>'
+              '<path d="M7 15.2h2.5M19 18h.01"/>'),
+ 'schluessel': ('<circle cx="8" cy="15.2" r="4.2"/>'
+              '<path d="m11 12.2 9-9M17.4 5.6l2.2 2.2M14.9 8.1l2.2 2.2"/>'),
+ 'weg':      ('<circle cx="6" cy="19" r="2.8"/><circle cx="18" cy="5" r="2.8"/>'
+              '<path d="M8.8 19h8.4a3.4 3.4 0 0 0 0-6.8H6.8a3.4 3.4 0 0 1 0-6.8h8.4"/>'),
+ 'stift':    ('<path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+              '<path d="m14.4 5.6 3 3"/>'),
+ 'zeiger':   '<path d="m4 4 6.4 15.8 2.2-6.5 6.6-2.2z"/><path d="m13.2 13.2 5.4 5.4"/>',
+ 'schild':   ('<path d="M12 2.8 20 6v5.4c0 4.6-3.2 8.2-8 9.8-4.8-1.6-8-5.2-8-9.8V6z"/>'
+              '<path d="m9 12 2.2 2.2L15.3 10"/>'),
+ # Der Pfeil in die Klammer war das Zeichen fuers Anmelden, nicht
+ # fuers Umziehen. Zwei Pfeile in beide Richtungen sagen klarer, dass
+ # etwas von einem Ort zum anderen geht.
+ 'umzug':    ('<path d="M3.5 8.5h15M15.2 5.2l3.3 3.3-3.3 3.3"/>'
+              '<path d="M20.5 15.5h-15M8.8 12.2 5.5 15.5l3.3 3.3"/>'),
+ # Ein Zahnrad als Strichzeichnung wurde bei 24 px zur Sonne: Der
+ # kleine Kreis mit acht abgesetzten Strichen hat keine Zaehne, nur
+ # Strahlen. Fuer "Technik" sagen spitze Klammern dasselbe und sind
+ # nicht zu verwechseln.
+ 'code':     '<path d="m8.4 16.6-4.6-4.6 4.6-4.6M15.6 7.4 20.2 12l-4.6 4.6"/>',
+ 'uhr':      '<circle cx="12" cy="12" r="9"/><path d="M12 6.6V12l3.6 2.2"/>',
+ 'ort':      ('<path d="M12 21.4c0 0 7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/>'
+              '<circle cx="12" cy="10.2" r="2.6"/>'),
+ 'sprechblase': ('<path d="M20.4 11.5a7.5 7.5 0 0 1-8.1 7.5 8.6 8.6 0 0 1-2.6-.4L4.6 20.4'
+              'l1.7-4.9a7.3 7.3 0 0 1-.7-3.2A7.5 7.5 0 0 1 12.9 4.4a7.5 7.5 0 0 1 7.5 7.1z"/>'),
+ 'untertitel': ('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/>'
+              '<path d="M9.6 10.6a2.6 2.6 0 1 0 0 2.8M17.6 10.6a2.6 2.6 0 1 0 0 2.8"/>'),
+ 'kalender': ('<rect x="3" y="5.2" width="18" height="15.8" rx="2.3"/>'
+              '<path d="M8 3v4.2M16 3v4.2M3 10.4h18"/>'),
+ 'kette':    ('<path d="M10.2 13.4a4.4 4.4 0 0 0 6.6.5l2.3-2.3a4.4 4.4 0 0 0-6.2-6.2l-1.4 1.3"/>'
+              '<path d="M13.8 10.6a4.4 4.4 0 0 0-6.6-.5l-2.3 2.3a4.4 4.4 0 0 0 6.2 6.2l1.3-1.3"/>'),
+ 'absatz':   '<path d="M4 5.5h16M4 10h16M4 14.5h16M4 19h9"/>',
+ 'bild':     ('<rect x="3" y="3" width="18" height="18" rx="2.4"/>'
+              '<circle cx="8.8" cy="9" r="1.8"/>'
+              '<path d="m21 15.3-3.1-3.1a2 2 0 0 0-2.8 0L6.2 21"/>'),
+ 'kreislauf': ('<path d="M20.5 12a8.5 8.5 0 0 0-8.5-8.5 9.2 9.2 0 0 0-6.3 2.6L3.5 8.2"/>'
+              '<path d="M3.5 3.6v4.6h4.6"/>'
+              '<path d="M3.5 12a8.5 8.5 0 0 0 8.5 8.5 9.2 9.2 0 0 0 6.3-2.6l2.2-2.1"/>'
+              '<path d="M20.5 20.4v-4.6h-4.6"/>'),
+ 'verboten': '<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
 }
 
 RASTERFELD_V = '''        <article class="rasterfeld">
@@ -294,7 +317,7 @@ RASTER_V = '''  <section class="abschnitt abschnitt--tint" id="bieten" aria-labe
         <p>%(ein)s</p>
       </div>
 
-      <div class="raster">
+      <div class="raster raster--%(n)d">
 %(felder)s
       </div>
     </div>
@@ -302,17 +325,37 @@ RASTER_V = '''  <section class="abschnitt abschnitt--tint" id="bieten" aria-labe
 
 
 def raster(einleitung, felder):
-    """Sechs Felder in einem Raster. Drei Spalten ab 56 rem, zwei ab
-       44 rem, darunter eines - sechs geht in allen dreien glatt auf,
-       es bleibt nie ein einzelnes Feld allein in der letzten Zeile.
+    """Die Punkte einer Seite als Raster.
 
-       Die Linien entstehen nicht aus Raendern an den Feldern, sondern
-       aus einer Luecke von 1 px, durch die der Grund des Rasters
-       durchscheint. So trifft jede Linie genau einmal, egal wie viele
-       Spalten die Breite gerade hergibt."""
+       Wie viele Spalten daraus werden, entscheidet die Zahl der
+       Felder - die steht als raster--3 bis raster--6 in der Klasse,
+       die Aufteilung in stil.css. Jede Zeile wird voll: Bliebe ein
+       Platz frei, waere er nicht leer, sondern eine graue Flaeche,
+       denn die Trennlinien entstehen nicht aus Raendern an den
+       Feldern, sondern aus einer Luecke von 1 px, durch die der Grund
+       des Rasters durchscheint. So trifft jede Linie genau einmal,
+       egal wie viele Spalten die Breite gerade hergibt."""
+    n = len(felder)
+    if not 3 <= n <= 6:
+        print('  ACHTUNG: %d Felder - fuer diese Zahl gibt es keine '
+              'Spaltenaufteilung, das Raster bleibt einspaltig. '
+              'Siehe .raster--n in css/stil.css.' % n)
     k = '\n'.join(RASTERFELD_V % dict(ikon=SINNBILD[i], k=t, v=v)
                   for i, t, v in felder)
-    return RASTER_V % dict(ein=einleitung, felder=k)
+    return RASTER_V % dict(ein=einleitung, felder=k, n=n)
+
+
+def bieten(ordner, einleitung, punkte):
+    """"Was dazugehoert" fuer die sieben Seiten, die den Abschnitt aus
+       DIENSTE bekommen. Bis zum 24.12.2026 stand er hier als
+       Fliesstext; seit /barrierefreiheit/ das Raster hat, tragen ihn
+       alle acht gleich."""
+    zeichen = SINNBILDER[ordner]
+    assert len(zeichen) == len(punkte), \
+        'SINNBILDER[%r]: %d Zeichen, aber %d Punkte' % (
+            ordner, len(zeichen), len(punkte))
+    return raster(einleitung,
+                  [(z, k, v) for z, (k, v) in zip(zeichen, punkte)])
 
 
 # Titel und Text in einer gemeinsamen Huelle: Ab 56 rem liegen die
@@ -521,7 +564,7 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
             'BAUSTEINE[%r] faengt nicht mehr mit dem Schliesser an' % ordner
         teile.append(roh[len(kopf_zu):].rstrip() + '\n    </div>\n  </section>')
     else:
-        teile.append(bieten(einleitung, punkte))
+        teile.append(bieten(ordner, einleitung, punkte))
     teile.append(prozess(ordner))
     f = seitenfragen(ordner)
     if f:

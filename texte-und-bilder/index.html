@@ -148,21 +148,34 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
 
   <section class="abschnitt abschnitt--tint" id="bieten" aria-labelledby="t-bieten">
     <div class="bahn">
-      <!-- Text links, Ueberschrift rechts - dasselbe Paar wie bei der
-           Umsetzung auf /barrierefreiheit/. Bis zum 24.12.2026 standen
-           hier vier nummerierte Karten; es waren nie vier gleichartige
-           Dinge, sondern vier Saetze darueber, was dazugehoert. -->
-      <div class="wortpaar">
-        <div class="wortpaar__kopf">
-          <span class="augenbraue">Was wir bieten</span>
-          <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
-        </div>
-        <div class="wortpaar__text">
-          <p>Gute Technik tr&auml;gt nur, wenn auch etwas darauf steht. Texte und Bilder machen wir nach denselben Ma&szlig;st&auml;ben wie alles andere.</p>
-        <p><strong>Texte</strong> F&uuml;r die Website und f&uuml;r Beitr&auml;ge: in klaren S&auml;tzen, ohne Werbesprache, mit &Uuml;berschriften, an denen man sich entlanghangeln kann.</p>
-        <p><strong>Bilder</strong> Zugeschnitten, komprimiert und mit Alternativtext &ndash; damit sie schnell laden und niemand vor einem leeren Rahmen sitzt.</p>
-        <p><strong>Leichte Sprache, wo sie n&ouml;tig ist</strong> Nicht jeder Text muss das. Wo Ihr Publikum es braucht, schreiben wir eine zweite, einfachere Fassung.</p>
-        </div>
+      <div class="kopfzeile">
+        <span class="augenbraue">Was wir bieten</span>
+        <h2 id="t-bieten">Was dazugeh&ouml;rt</h2>
+        <p>Gute Technik tr&auml;gt nur, wenn auch etwas darauf steht. Texte und Bilder machen wir nach denselben Ma&szlig;st&auml;ben wie alles andere.</p>
+      </div>
+
+      <div class="raster raster--3">
+        <article class="rasterfeld">
+          <span class="rasterfeld__zeichen" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16M4 10h16M4 14.5h16M4 19h9"/></svg>
+          </span>
+          <h3 class="rasterfeld__titel">Texte</h3>
+          <p class="rasterfeld__text">F&uuml;r die Website und f&uuml;r Beitr&auml;ge: in klaren S&auml;tzen, ohne Werbesprache, mit &Uuml;berschriften, an denen man sich entlanghangeln kann.</p>
+        </article>
+        <article class="rasterfeld">
+          <span class="rasterfeld__zeichen" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2.4"/><circle cx="8.8" cy="9" r="1.8"/><path d="m21 15.3-3.1-3.1a2 2 0 0 0-2.8 0L6.2 21"/></svg>
+          </span>
+          <h3 class="rasterfeld__titel">Bilder</h3>
+          <p class="rasterfeld__text">Zugeschnitten, komprimiert und mit Alternativtext &ndash; damit sie schnell laden und niemand vor einem leeren Rahmen sitzt.</p>
+        </article>
+        <article class="rasterfeld">
+          <span class="rasterfeld__zeichen" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 11.5a7.5 7.5 0 0 1-8.1 7.5 8.6 8.6 0 0 1-2.6-.4L4.6 20.4l1.7-4.9a7.3 7.3 0 0 1-.7-3.2A7.5 7.5 0 0 1 12.9 4.4a7.5 7.5 0 0 1 7.5 7.1z"/></svg>
+          </span>
+          <h3 class="rasterfeld__titel">Leichte Sprache, wo sie n&ouml;tig ist</h3>
+          <p class="rasterfeld__text">Nicht jeder Text muss das. Wo Ihr Publikum es braucht, schreiben wir eine zweite, einfachere Fassung.</p>
+        </article>
       </div>
     </div>
   </section>

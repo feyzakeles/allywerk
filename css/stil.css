@@ -2583,8 +2583,33 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   border:1px solid var(--rahmen);border-radius:var(--radius);
   overflow:hidden;
 }
-@media (min-width:44rem){.raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:56rem){.raster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Die Spaltenzahl haengt an der Zahl der Felder, nicht an der Breite
+   allein: Bliebe in der letzten Zeile ein Platz frei, waere er nicht
+   leer, sondern eine graue Flaeche - die Linien kommen ja aus dem
+   Grund des Rasters. Also wird jede Zeile voll.
+
+     drei, sechs Felder   drei Spalten
+     vier Felder          zwei Spalten
+     fuenf Felder         sechs Spalten: erst drei Felder zu je zwei,
+                          dann zwei Felder zu je drei
+
+   Der erste Anlauf am 24.12.2026 liess stattdessen das letzte Feld
+   ueber beide Spalten laufen. Dann stand ein Kasten von 1074 px da,
+   dessen Text nur die linke Haelfte fuellte; und richtete man ihn
+   zweispaltig ein, rutschte der Titel weit unter sein Zeichen, weil
+   das Raster die Hoehe des uebergreifenden Textes auf beide Zeilen
+   verteilt. Eine volle Zeile hat dieses Problem gar nicht erst.
+
+   Eine andere Zahl als drei bis sechs bekommt keinen Zusatz und
+   bleibt einspaltig - immer richtig, nur nicht huebsch. bauen.py
+   sagt Bescheid. */
+@media (min-width:44rem){
+  .raster--3,.raster--6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .raster--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .raster--5{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .raster--5 .rasterfeld{grid-column:span 2}
+  .raster--5 .rasterfeld:nth-child(n+4){grid-column:span 3}
+}
 .rasterfeld{
   background:var(--karte);
   padding:clamp(1.6rem,3.2vw,2.3rem);
@@ -2612,7 +2637,12 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   stroke-linecap:round;stroke-linejoin:round;
 }
 .rasterfeld__titel{margin:.15rem 0 0;font-size:1.12rem;letter-spacing:-.012em}
-.rasterfeld__text{margin:0;color:var(--ink-soft);font-size:.96rem;line-height:1.6}
+/* Bei zwei Spalten ist ein Feld auf 1440 px ueber 500 px breit - eine
+   Zeile liefe sonst ueber 90 Zeichen. 44ch halten sie bei rund 70,
+   dort, wo sich am leichtesten liest. Bei drei Spalten greift die
+   Grenze nie, die Spalte ist schon schmaler. */
+.rasterfeld__text{margin:0;color:var(--ink-soft);font-size:.96rem;line-height:1.6;
+  max-width:44ch}
 
 /* ---- 3. Der Spurweg ---------------------------------------------
    Ab 56 rem eine waagerechte Spur mit vier oder fuenf Halten, darunter

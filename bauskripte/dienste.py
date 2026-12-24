@@ -187,6 +187,24 @@ BARRIERE_RASTER = [
   'Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht. Auch dann, wenn etwas offen bleibt.'),
 ]
 
+# Ein Zeichen je Punkt, in der Reihenfolge der Punkte in DIENSTE. Nicht
+# in die Tabellen selbst geschrieben: Dieselben Tabellen tragen auch
+# /webdesign/ und /barrierefreiheit/ als Fliesstext, und ein drittes
+# Feld in jedem Tupel muesste dort ueberall mitgeschleppt werden.
+#
+# Die Zeichen sind Schmuck und tragen aria-hidden; jedes Feld sagt im
+# Titel selbst, worum es geht. Dass eines zweimal vorkommt - ein Bild
+# bleibt ein Bild -, ist deshalb kein Problem.
+SINNBILDER = {
+ 'app':                ['frage', 'stimme', 'geraete', 'schluessel'],
+ 'ux-ui':              ['weg', 'stift', 'zeiger', 'tastatur'],
+ 'hosting':            ['schluessel', 'schild', 'umzug'],
+ 'seo':                ['code', 'absatz', 'ort', 'haken'],
+ 'social-media':       ['sprechblase', 'untertitel', 'kalender', 'kette'],
+ 'texte-und-bilder':   ['absatz', 'bild', 'sprechblase'],
+ 'ki-automatisierung': ['kreislauf', 'bild', 'uhr', 'werkzeug', 'verboten'],
+}
+
 # Der Kurzcheck ist seit dem 18.12.2026 kein eigener Ordner mehr.
 # Das Werkzeug selbst – Formular, Ampel, Befunde, PDF – steht im
 # Abschnitt #kurzcheck dieser Seite; /check/ leitet dorthin weiter.
