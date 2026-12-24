@@ -9,10 +9,23 @@
    steht die ganze Spur einfach da. Ein Halt, der unsichtbar
    hängenbleibt, wäre hier der schlimmste denkbare Fehler.
 
-   **Unter 64 rem gar nicht erst.** Dort stapelt sich die Spur
+   **Unter 56 rem gar nicht erst.** Dort stapelt sich die Spur
    untereinander; eine klebende Sektion, die vier Bildschirme lang
    nichts tut als vier Zeilen einzublenden, ist auf dem Telefon ein
    Hindernis, kein Erzählen.
+
+   Die Grenze lag bis zum 24.12.2026 bei 64 rem. Das schloss ein
+   Browserfenster aus, das nicht über den ganzen Schirm geht – bei
+   Feyza bewegte sich deshalb nichts. 56 rem ist dieselbe Grenze, ab
+   der die Spur ohnehin waagerecht steht; Telefone und hochkant
+   gehaltene Tablets bleiben darunter.
+
+   Dazu eine Schranke nach der Hoehe: 40 rem, also 640 px. Darunter
+   passt der Inhalt nicht mehr in ein Fenster von einem Bildschirm -
+   nachgemessen bei 896 x 544 standen Gabel und Bogen 35 bis 62 px
+   darueber hinaus. Die Zahl stammt aus der Messung, nicht aus dem
+   Gefuehl: Bei 640 px passt es ueberall, auch im schmalsten Fenster,
+   das die Breitenschranke noch durchlaesst.
 
    **Es zählt die Lage, nicht ein Ereignis** – dieselbe Technik wie bei
    js/buehne.js und js/auftritt.js. Ein IntersectionObserver meldet nur
@@ -29,7 +42,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var wurzel = document.documentElement;
-  var gross = matchMedia('(min-width: 64rem)');
+  var gross = matchMedia('(min-width: 56rem) and (min-height: 40rem)');
   var buehnen = [].slice.call(document.querySelectorAll('.wegbuehne'));
   if (!buehnen.length) return;
 

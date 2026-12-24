@@ -2787,7 +2787,20 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Wie ueberall: Der Ruhezustand ist der fertige. Ohne js-weg hat das
    Fenster keine Hoehe und schneidet nicht, der Rahmen wandert nicht,
    und die Balken stehen voll da. */
-.wegbuehne--bild{--bildband:clamp(10rem,min(42dvh,100dvh - 34rem),30rem)}
+.wegbuehne--bild{--kopfbedarf:34rem;
+  --bildband:clamp(8rem,min(46dvh,100dvh - var(--kopfbedarf)),30rem)}
+
+/* Auf einem flachen Schirm wird der Kopf kleiner, damit unter ihm
+   noch ein Fenster bleibt. Bis zum 24.12.2026 gab es die Buehne dort
+   einfach nicht - und ein Browserfenster, das nicht ueber den ganzen
+   Schirm geht, ist flach. */
+@media (max-height:52rem){
+  .js-weg:not(.ruhe) .wegbuehne--bild{--kopfbedarf:23rem}
+  .js-weg:not(.ruhe) .wegbuehne--bild .kopfzeile h2{
+    font-size:clamp(1.35rem,2.6vw,2rem)}
+  .js-weg:not(.ruhe) .wegbuehne--bild .kopfzeile p{font-size:.98rem}
+  .js-weg:not(.ruhe) .wegbuehne--bild .knopf{padding:.7rem 1.2rem;font-size:.95rem}
+}
 
 /* Auf einem flachen Schirm gibt es die Buehne nicht - aber js/weg.js
    laeuft trotzdem, es sieht nur auf die Breite. Die allgemeine Regel
@@ -2799,13 +2812,13 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .js-weg:not(.ruhe) .wegbuehne--bild .wegbuehne__fenster{
   position:static;height:auto;display:block}
 
-@media (min-height:46rem){
+@media (min-height:34rem){
   .js-weg:not(.ruhe) .wegbuehne--bild{height:calc(100dvh + 75dvh)}
   /* Oben so viel Luft, dass die Augenbraue nicht hinter der
      schwebenden Menuepille liegt - sie steht bei rund 60 px. */
   .js-weg:not(.ruhe) .wegbuehne--bild .wegbuehne__fenster{
     position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;
-    justify-content:flex-start;padding-top:clamp(4rem,9dvh,6rem);
+    justify-content:flex-start;padding-top:clamp(3.2rem,9dvh,6rem);
   }
   /* Enger als sonst: Was der Kopf an Hoehe spart, bekommt das
      Fenster fuer das Bild. */
@@ -2915,6 +2928,49 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Ohne Skript ist --fortschritt ungesetzt, der Vorgabewert 1 greift,
    und der Zuschnitt schneidet nichts ab. */
 .gabel__linie{clip-path:inset(0 0 calc((1 - var(--fortschritt,1)) * 100%) 0)}
+
+/* Auf einem flachen Schirm muss eine Buehne enger werden, sonst steht
+   sie ueber ihr eigenes Fenster hinaus. Nachgemessen: die Gabel
+   brauchte bei 960 x 560 603 px fuer 560, der Bogen auf
+   /barrierefreiheit/ bei 896 x 544 606 px fuer 544.
+
+   Beides kommt daher, dass die Schriftgroessen an der Breite haengen
+   und nicht an der Hoehe: Ein schmales, flaches Fenster bekommt
+   grosse Zeilen in wenig Platz. */
+@media (max-height:44rem){
+  .js-weg:not(.ruhe) .bogen__halte{grid-auto-rows:minmax(3.8rem,1fr)}
+  .js-weg:not(.ruhe) .bogen .halt__titel{font-size:1rem}
+  .js-weg:not(.ruhe) .bogen .halt__text{font-size:.86rem;line-height:1.45}
+  .js-weg:not(.ruhe) .pruefpaar__wort h2{font-size:clamp(1.3rem,2.4vw,1.9rem)}
+  .js-weg:not(.ruhe) .pruefpaar__wort > p{font-size:.93rem}
+  .js-weg:not(.ruhe) .pruefpaar__vor{font-size:.95rem}
+}
+/* Noch flacher: Dann muss auch der Bogen enger werden. Bei 896 x 544
+   brauchte er sonst 601 px fuer 544. */
+@media (max-height:38rem){
+  .js-weg:not(.ruhe) .bogen__halte{grid-auto-rows:minmax(3.1rem,1fr)}
+  .js-weg:not(.ruhe) .bogen .halt__titel{font-size:.94rem}
+  .js-weg:not(.ruhe) .bogen .halt__text{font-size:.8rem;line-height:1.4}
+  .js-weg:not(.ruhe) .bogen{--kreis:2.5rem}
+  .js-weg:not(.ruhe) .bogen .halt__zahl{font-size:.78rem}
+  .js-weg:not(.ruhe) .pruefpaar__wort h2{font-size:clamp(1.2rem,2.2vw,1.6rem)}
+  .js-weg:not(.ruhe) .pruefpaar__wort > p{font-size:.88rem}
+}
+/* Auf der Gabel haengt die Schriftgroesse auch an der Hoehe, nicht
+   nur an der Breite: Ein breites, flaches Fenster bekaeme sonst eine
+   Ueberschrift von 42 px in 720 px Hoehe, und der Inhalt stuende
+   21 px ueber dem Fenster. min() nimmt, was kleiner ist. */
+.js-weg:not(.ruhe) .wegbuehne--2 .kopfzeile h2{
+  font-size:clamp(1.3rem,min(2.6vw,4.4dvh),2.4rem)}
+.js-weg:not(.ruhe) .wegbuehne--2 .kopfzeile p{
+  font-size:clamp(.88rem,min(1.05rem,1.9dvh),1.05rem)}
+.js-weg:not(.ruhe) .wegbuehne--2 .kopfzeile{margin-bottom:clamp(.8rem,2.6dvh,2.2rem)}
+.js-weg:not(.ruhe) .wegbuehne--2 .gabel{--gabel-hoehe:clamp(2.6rem,9dvh,8rem)}
+.js-weg:not(.ruhe) .wegbuehne--2 .halbe{padding:clamp(.9rem,2.4dvh,1.8rem) 1.3rem}
+.js-weg:not(.ruhe) .wegbuehne--2 .halbe li{
+  font-size:clamp(.82rem,min(.93rem,1.7dvh),.93rem)}
+.js-weg:not(.ruhe) .wegbuehne--2 .halbe p{
+  font-size:clamp(.86rem,min(.96rem,1.75dvh),.96rem)}
 
 /* .halt bringt das Raster der Prozessspur mit - Ziffer links, Wort
    rechts, Verbindungslinie davor, und ab 56 rem justify-items:center
