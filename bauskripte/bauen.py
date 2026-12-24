@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import io, re, os, struct, sys
+import io, json, re, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
@@ -587,6 +587,34 @@ def png_masse(pfad):
     return struct.unpack('>II', kopf[16:24])
 
 
+BALKEN_V = '''        <!-- Die Balken des Diagramms liegen nicht im Bild, sondern
+             darueber: Nur so lassen sie sich beim Scrollen wachsen
+             lassen. Ihre Masse sind an der aufgenommenen Seite
+             gemessen und in Prozent umgerechnet - siehe
+             bauskripte/balken.json. Schmuck, deshalb aria-hidden;
+             das Bild darunter traegt den Alternativtext. -->
+        <div class="balken" aria-hidden="true">
+%(stäbe)s
+        </div>'''
+
+STAB_V = ('          <i%(d)s style="--i:%(i)d;left:%(l)s%%;bottom:%(b)s%%;'
+          'width:%(w)s%%;height:%(h)s%%"></i>')
+
+
+def balken(datei):
+    """Die Balken als Lage ueber dem Bild. Ohne die Datei kommt nichts
+       - dann steht dort einfach das Bild, wie bisher."""
+    pfad = 'bauskripte/%s.json' % datei
+    if not os.path.exists(pfad):
+        return ''
+    d = json.load(io.open(pfad, encoding='utf-8'))
+    saetze = '\n'.join(
+        STAB_V % dict(i=i, d=' class="dunkel"' if b['d'] else '',
+                      l=b['l'], b=b['b'], w=b['w'], h=b['h'])
+        for i, b in enumerate(d['balken']))
+    return BALKEN_V % {'st\u00e4be': saetze}
+
+
 def jpg_masse(pfad):
     """Breite und Hoehe eines JPEG, ohne Bibliothek: Die Masse stehen
        im SOF-Abschnitt, dem ersten Marker zwischen C0 und CF ausser
@@ -618,11 +646,14 @@ BREITBILD_V = '''  <section class="abschnitt%(tint)s abschnitt--boden" id="%(ank
          Text und klebt unten am Abschnitt. Den Uebergang macht ein
          Verlauf, siehe .bodenbild::after in stil.css. -->
     <div class="bodenbild">
-      <picture>
-        <source srcset="../img/%(datei)s.webp" type="image/webp">
-        <img src="../img/%(datei)s.jpg" alt="%(alt)s" width="%(bw)d" height="%(bh)d"
-             loading="lazy" decoding="async">
-      </picture>
+      <div class="bodenbild__rahmen">
+        <picture>
+          <source srcset="../img/%(datei)s.webp" type="image/webp">
+          <img src="../img/%(datei)s.jpg" alt="%(alt)s" width="%(bw)d" height="%(bh)d"
+               loading="lazy" decoding="async">
+        </picture>
+%(balken)s
+      </div>
     </div>
   </section>'''
 
@@ -667,7 +698,7 @@ def lang_abschnitt(i, anker, titel, einleitung, punkte, knopf):
         return BREITBILD_V % dict(
             tint=' abschnitt--tint' if i % 2 else '',
             anker=anker, titel=titel, ein=einleitung, datei=datei, marke=marke,
-            alt=alt, bw=bw, bh=bh,
+            alt=alt, bw=bw, bh=bh, balken=balken('balken'),
             cta=cta.replace('class="knopfzeile"', 'class="knopfzeile knopfzeile--mitte"')
                    .replace('\n      ', '\n        '))
     if anker in BILDER:

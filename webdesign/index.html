@@ -217,11 +217,45 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
          Text und klebt unten am Abschnitt. Den Uebergang macht ein
          Verlauf, siehe .bodenbild::after in stil.css. -->
     <div class="bodenbild">
-      <picture>
-        <source srcset="../img/redaktion.webp" type="image/webp">
-        <img src="../img/redaktion.jpg" alt="Beispielhafte Darstellung eines Redaktionsbereichs mit erfundenen Zahlen: links die Navigation von den Artikeln bis zu den Statistiken, oben eine Suche und ein Knopf f&uuml;r einen neuen Artikel, darunter vier Kennzahlen, ein Balkendiagramm der Ver&ouml;ffentlichungen und der Stand aller Artikel." width="1560" height="1011"
-             loading="lazy" decoding="async">
-      </picture>
+      <div class="bodenbild__rahmen">
+        <picture>
+          <source srcset="../img/redaktion.webp" type="image/webp">
+          <img src="../img/redaktion.jpg" alt="Beispielhafte Darstellung eines Redaktionsbereichs mit erfundenen Zahlen: links die Navigation von den Artikeln bis zu den Statistiken, oben eine Suche und ein Knopf f&uuml;r einen neuen Artikel, darunter vier Kennzahlen, ein Balkendiagramm der Ver&ouml;ffentlichungen und der Stand aller Artikel." width="1240" height="1026"
+               loading="lazy" decoding="async">
+        </picture>
+        <!-- Die Balken des Diagramms liegen nicht im Bild, sondern
+             darueber: Nur so lassen sie sich beim Scrollen wachsen
+             lassen. Ihre Masse sind an der aufgenommenen Seite
+             gemessen und in Prozent umgerechnet - siehe
+             bauskripte/balken.json. Schmuck, deshalb aria-hidden;
+             das Bild darunter traegt den Alternativtext. -->
+        <div class="balken" aria-hidden="true">
+          <i style="--i:0;left:23.145%;bottom:42.3%;width:1.511%;height:7.631%"></i>
+          <i class="dunkel" style="--i:1;left:24.898%;bottom:42.3%;width:1.51%;height:3.533%"></i>
+          <i style="--i:2;left:27.053%;bottom:42.3%;width:1.511%;height:10.599%"></i>
+          <i class="dunkel" style="--i:3;left:28.805%;bottom:42.3%;width:1.511%;height:5.653%"></i>
+          <i style="--i:4;left:30.961%;bottom:42.3%;width:1.511%;height:6.218%"></i>
+          <i class="dunkel" style="--i:5;left:32.714%;bottom:42.3%;width:1.51%;height:2.827%"></i>
+          <i style="--i:6;left:34.869%;bottom:42.3%;width:1.511%;height:11.588%"></i>
+          <i class="dunkel" style="--i:7;left:36.622%;bottom:42.3%;width:1.511%;height:4.805%"></i>
+          <i style="--i:8;left:38.778%;bottom:42.3%;width:1.511%;height:8.761%"></i>
+          <i class="dunkel" style="--i:9;left:40.53%;bottom:42.3%;width:1.51%;height:6.925%"></i>
+          <i style="--i:10;left:42.685%;bottom:42.3%;width:1.511%;height:12.153%"></i>
+          <i class="dunkel" style="--i:11;left:44.438%;bottom:42.3%;width:1.51%;height:4.24%"></i>
+          <i style="--i:12;left:46.593%;bottom:42.3%;width:1.511%;height:9.893%"></i>
+          <i class="dunkel" style="--i:13;left:48.346%;bottom:42.3%;width:1.51%;height:5.935%"></i>
+          <i style="--i:14;left:50.5%;bottom:42.3%;width:1.511%;height:13.001%"></i>
+          <i class="dunkel" style="--i:15;left:52.253%;bottom:42.3%;width:1.51%;height:8.48%"></i>
+          <i style="--i:16;left:54.408%;bottom:42.3%;width:1.511%;height:8.196%"></i>
+          <i class="dunkel" style="--i:17;left:56.161%;bottom:42.3%;width:1.51%;height:5.228%"></i>
+          <i style="--i:18;left:58.315%;bottom:42.3%;width:1.511%;height:11.023%"></i>
+          <i class="dunkel" style="--i:19;left:60.068%;bottom:42.3%;width:1.51%;height:7.206%"></i>
+          <i style="--i:20;left:62.223%;bottom:42.3%;width:1.511%;height:9.186%"></i>
+          <i class="dunkel" style="--i:21;left:63.976%;bottom:42.3%;width:1.51%;height:4.805%"></i>
+          <i style="--i:22;left:66.13%;bottom:42.3%;width:1.511%;height:6.783%"></i>
+          <i class="dunkel" style="--i:23;left:67.883%;bottom:42.3%;width:1.51%;height:3.673%"></i>
+        </div>
+      </div>
     </div>
   </section>
 

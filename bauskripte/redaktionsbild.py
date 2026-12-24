@@ -20,8 +20,25 @@
 
        python3 bauskripte/redaktionsbild.py
 
-   Ergebnis ist bauskripte/redaktion-dashboard.html. Das wird dann
-   aufgenommen und als img/redaktion.{webp,jpg} abgelegt.
+   Ergebnis ist bauskripte/redaktion-dashboard.html. Daraus entsteht
+   das Bild auf der Seite, und zwar so:
+
+     Fenster 1240 x H, doppelte Aufloesung. 1240, weil der Entwurf
+     unter 1100 px umbricht und weil alles darin bei schmalerem
+     Fenster groesser wird - das Bild steht auf der Seite ohnehin nur
+     rund 1376 px breit. H ist die Unterkante der letzten Tafel, die
+     noch ganz ins Fenster passt, plus 23 px Luft; am 24.12.2026 waren
+     das 1026.
+
+     Vor der Aufnahme bekommen die Balken des Diagramms
+     visibility:hidden - nur verstecken, nicht entfernen, damit nichts
+     verrutscht. Sie liegen auf der Seite als echte Elemente ueber dem
+     Bild und wachsen beim Scrollen; im Bild waeren sie starr.
+
+     Ihre Masse werden vorher gemessen (#bars .bar, Rechtecke relativ
+     zur Aufnahme) und als Prozentwerte nach bauskripte/balken.json
+     geschrieben. bauen.py liest die Datei und setzt daraus die Lage
+     im Markup.
 """
 import colorsys, io, re, sys
 

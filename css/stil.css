@@ -2712,9 +2712,13 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .abschnitt--boden{padding-bottom:0}
 .bodenbild{
   position:relative;z-index:1;
-  width:min(84rem,100%);margin:clamp(2.4rem,5vw,3.8rem) auto 0;
+  width:min(90rem,100%);margin:clamp(2.4rem,5vw,3.8rem) auto 0;
   padding-inline:clamp(1rem,4vw,2rem);
 }
+/* Der Rahmen ist genau das Bild - er traegt die Balken, und die
+   richten sich in Prozent nach ihm. Die Luft links und rechts gehoert
+   zu .bodenbild, nicht hierher, sonst saessen die Balken daneben. */
+.bodenbild__rahmen{position:relative}
 /* picture ist von Haus aus inline: Ohne display:block bleibt unter
    dem Bild der Platz fuer Unterlaengen stehen, und es klebt 22 px zu
    tief - nachgemessen, der Abschnitt endete vor dem Bild. */
@@ -2750,6 +2754,28 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
       rgba(38,29,53,0) 0%, rgba(38,29,53,.78) 58%, #261d35 100%);
   }
 }
+/* Die Balken des Diagramms liegen ueber dem Bild, nicht darin: Im
+   Bild sind sie unsichtbar aufgenommen, damit sie hier wachsen
+   koennen. Lage und Groesse stehen in Prozent im Markup, gemessen an
+   der aufgenommenen Seite (bauskripte/balken.json).
+
+   Die Farben sind dieselben wie im Entwurf, nach der Tondrehung von
+   bauskripte/redaktionsbild.py. */
+.balken{position:absolute;inset:0;pointer-events:none}
+.balken i{position:absolute;display:block;border-radius:3px 3px 0 0;
+  background:#c4a8dc}
+.balken i.dunkel{background:#a074c6}
+
+/* Beim Scrollen wachsen sie aus der Grundlinie. Alle 24 haben
+   dieselbe Unterkante - eingeklappt liegen sie also auf einer Linie,
+   und der Positionstest in js/auftritt.js deckt sie gemeinsam auf.
+   Die Reihenfolge macht --i, nicht die Lage. */
+.js-auftritt .balken i.auftritt{
+  opacity:1;translate:none;scale:1 0;transform-origin:bottom}
+.js-auftritt .balken i.auftritt--da{
+  scale:1 1;transition:scale .75s cubic-bezier(.22,1,.36,1);
+  transition-delay:calc(var(--i,0) * .035s)}
+
 /* Der Knopf steht als einziger unter dem Absatz und traegt den
    Abstand, den sonst der naechste Absatz braeuchte. */
 .abschnitt--boden .knopfzeile{margin-top:1.9rem}
