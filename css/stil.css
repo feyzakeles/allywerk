@@ -1287,24 +1287,6 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 @media (max-width:39.99rem){.weitere dd{border-top:0;padding-top:0;text-align:left;color:var(--ink-soft)}}
 .weitere dl > dt:first-of-type,.weitere dl > dt:first-of-type + dd{border-top:0}
 
-/* ------------------------------------------------------------------ Grenzen */
-.grenzen{display:grid;gap:.1rem;background:var(--karte);border:1px solid var(--rahmen);
-  border-radius:var(--radius);padding:clamp(1.2rem,3vw,2rem);list-style:none;margin:0}
-.grenzen li{padding:1rem 0;border-top:1px solid var(--rahmen);font-size:.98rem;color:var(--ink-soft)}
-.grenzen li:first-child{border-top:0;padding-top:0}
-.grenzen li:last-child{padding-bottom:0}
-.grenzen strong{color:var(--ink);display:block;margin-bottom:.15rem}
-/* Dieselbe Liste, nur dass die Überschrift der Zeile ein Verweis ist.
-   Die Fläche darunter zieht der Verweis über die ganze Zeile – sonst
-   wäre das Ziel nur so groß wie das Wort (WCAG 2.5.8). Der Fokusrahmen
-   legt sich deshalb um die Zeile, nicht um das Wort. */
-.grenzen--wege li{position:relative}
-.grenzen--wege a{color:var(--ink)}
-.grenzen--wege li:hover a{text-decoration-thickness:2px}
-.grenzen--wege a::after{content:"";position:absolute;inset:0}
-.grenzen--wege li:has(a:focus-visible){outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
-.grenzen--wege a:focus-visible{outline:none}
-
 /* ------------------------------------------------------------------ Belege */
 .belege{display:grid;gap:.8rem;margin-top:1.75rem}
 @media (min-width:46rem){.belege{grid-template-columns:repeat(3,1fr)}}
@@ -2101,7 +2083,6 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .expertise h3 a{color:inherit;text-decoration:none}
 .expertise h3 a:hover{text-decoration:underline;text-underline-offset:3px}
 /* Auf der Leistungsseite folgt auf jede Liste ein Knopf. */
-.grenzen + .knopfzeile{margin-top:1.6rem;margin-bottom:0}
 /* Knopfzeile mittig – in der Kontakttafel, die selbst zentriert ist. */
 .knopfzeile--mitte{justify-content:center;margin-bottom:0}
 
@@ -2633,7 +2614,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    /webdesign/. Der Verweis spannt sich ueber das ganze Feld, damit
    nicht nur zwei Worte anklickbar sind. Ohne Unterstreichung; sie
    kommt beim Darueberfahren. Genau das tat die Liste, die hier bis
-   zum 24.12.2026 stand (.grenzen--wege). */
+   zum 24.12.2026 stand. */
 .rasterfeld__titel a{color:inherit;text-decoration:none}
 .rasterfeld__titel a::after{content:"";position:absolute;inset:0}
 .rasterfeld:hover .rasterfeld__titel a{

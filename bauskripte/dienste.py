@@ -21,15 +21,6 @@ DIENSTE = [
     'Genau wie bei Hosting und Domain.')],
   'Projekt besprechen'),
 
- ('cms', 'Web &amp; App', 'Content-Management-System',
-  'Der Bereich, in dem Sie Ihre Inhalte selbst pflegen &ndash; mit WordPress oder einem, das wir f&uuml;r Sie programmieren.',
-  'zwei Wege',
-  'Welches der beiden Systeme es wird, entscheiden wir gemeinsam &ndash; danach h&auml;ngt nichts mehr davon ab. Das hier bekommen Sie in jedem Fall.',
-  [('Eine Einweisung', 'Wir gehen gemeinsam durch, wo Sie was &auml;ndern. Danach k&ouml;nnen Sie es.'),
-   ('Eine Anleitung in Ihrer Sprache', 'Zwei Seiten, keine Entwicklerdokumentation &ndash; und sie liegt bei Ihnen, nicht bei uns.'),
-   ('Hosting und Domain auf Ihren Namen', 'Auch dann noch, wenn wir nicht mehr zusammenarbeiten. Sie nehmen beides mit.')],
-  None),
-
  ('ux-ui', 'Web &amp; App', 'UX / UI',
   'Erst der Weg, dann die Seite: wie jemand findet, wof&uuml;r er gekommen ist.',
   'vor dem Bauen',
@@ -110,7 +101,7 @@ WEBDESIGN = [
  # hinter dem Kopf. Die vier Punkte stehen weiter unten: Sie werden
  # aus DIENSTE abgeleitet, und das steht erst danach im Satz.
  ('bieten', 'Was dazugeh&ouml;rt',
-  'Eine Website ist nicht nur der Entwurf. Vier Dinge h&auml;ngen daran, und jedes davon '
+  'Eine Website ist nicht nur der Entwurf. Drei Dinge h&auml;ngen daran, und jedes davon '
   'machen wir selbst &ndash; hier steht, was sich dahinter verbirgt.',
   [],
   None),
@@ -137,7 +128,7 @@ WEBDESIGN = [
   'mit genau den Einstellungen, die Sie wirklich brauchen. Ein Bild ohne '
   'Alternativtext l&auml;sst sich darin gar nicht erst speichern.',
   [],
-  ('../cms/', 'Mehr zum Redaktionssystem')),
+  ('../kontakt/', 'Redaktionsbereich anfragen')),
 ]
 
 # Abschnitte, die unten mit einem breiten Bild abschliessen. Der
@@ -249,7 +240,6 @@ SINNBILDER = {
  'social-media':       ['sprechblase', 'untertitel', 'kalender', 'kette'],
  'texte-und-bilder':   ['absatz', 'bild', 'sprechblase'],
  'ki-automatisierung': ['kreislauf', 'bild', 'uhr', 'werkzeug', 'verboten'],
- 'cms':                ['sprechblase', 'bericht', 'schluessel'],
  # Die beiden Abschnitte von /webdesign/ stehen hier mit ihrer
  # Sprungmarke, nicht mit einem Ordner: Die Seite wird ueber
  # lange_seite() gebaut, und dort heisst der Schluessel anker.
@@ -257,7 +247,7 @@ SINNBILDER = {
  # mit einem Ordner: Die Seite wird ueber lange_seite() gebaut, und dort
  # heisst der Schluessel anker. "Neu bauen" bleibt bewusst Fliesstext -
  # eine Seite, zwei Raster waere zweimal dieselbe Geste.
- 'bieten':             ['weg', 'tastatur', 'lupe', 'server'],
+ 'bieten':             ['weg', 'lupe', 'server'],
 }
 
 # Der Kurzcheck ist seit dem 18.12.2026 kein eigener Ordner mehr.
@@ -394,7 +384,6 @@ BESCHREIBUNG = {
  'webdesign': 'Websites neu bauen, nach WCAG 2.2 AA von Hand prüfen und in Ordnung bringen – plus kostenloser Kurzcheck. Köln.',
  'app': 'App-Entwicklung aus Köln: erst prüfen, ob eine Website reicht – wenn nicht, barrierefrei für iPhone und Android. Stores und Quelltext gehören Ihnen.',
  'barrierefreiheit': 'Barrierefreiheit prüfen und beheben: 45 Prüfpunkte nach WCAG 2.2 AA, von Hand getestet. Kurzcheck kostenlos, Bericht als PDF, Umsetzung dazu. Köln.',
- 'cms': 'Content-Management-System für Ihre Website: WordPress sauber aufgesetzt oder ein eigenes, das wir für Ihre Abläufe programmieren. Köln.',
  'ux-ui': 'Erst der Weg, dann die Seite: Aufbau und Bedienung entwerfen, bevor gebaut wird – geprüft mit Maus, Finger und Tastatur. Köln.',
  'hosting': 'Hosting und Domain laufen auf Ihren Namen, nicht auf unseren. HTTPS, regelmäßige Sicherungen und der Umzug Ihrer alten Seite inbegriffen. Köln.',
  'seo': 'Technisches und inhaltliches SEO: Ladezeit, Seitenstruktur, Titel und Überschriften – ohne Tricks und ohne gekaufte Verlinkungen. Köln.',
@@ -403,42 +392,6 @@ BESCHREIBUNG = {
  'ki-automatisierung': 'Prüfungen, die bei jeder Änderung mitlaufen, und Alternativtexte, die das Feld vorschlägt. KI entwirft, freigegeben wird von Hand. Köln.',
 }
 
-# Einzelne Seiten bekommen statt der Liste einen eigenen Baustein. Das CSS
-# hat davon mehr, als die Leistungsseiten bisher benutzt haben: das dunkle
-# Band mit zwei Karten, die Schrittfolge, das Zahlenband, die Belege.
-# Was hier steht, ersetzt die <ul class="grenzen"> der jeweiligen Seite.
-BAUSTEINE = {
- 'cms': '''  <section class="band" aria-labelledby="t-wege">
-    <div class="bahn">
-      <div class="kopfzeile">
-        <span class="augenbraue">Zwei Wege</span>
-        <h2 id="t-wege">Dasselbe Ziel: Sie pflegen Ihre Inhalte selbst</h2>
-        <p>Welches System das richtige ist, h&auml;ngt davon ab, wie Sie arbeiten &ndash; nicht davon, was gerade in Mode ist. Wir sagen Ihnen im Gespr&auml;ch, welches wir f&uuml;r Sie nehmen w&uuml;rden und warum.</p>
-      </div>
-      <div class="gegenueber">
-        <article class="halbe">
-          <h3>WordPress</h3>
-          <p>Das verbreitetste System der Welt, sauber aufgesetzt.</p>
-          <ul>
-            <li>Hilfe finden Sie &uuml;berall, nicht nur bei uns</li>
-            <li>So wenige Plugins wie m&ouml;glich, jedes einzelne begr&uuml;ndet</li>
-            <li>Sie sind nicht an uns gebunden</li>
-          </ul>
-        </article>
-        <article class="halbe">
-          <h3>Ein eigenes, programmiert</h3>
-          <p>Genau auf Ihre Abl&auml;ufe zugeschnitten.</p>
-          <ul>
-            <li>Nur die f&uuml;nf Einstellungen, die Sie jede Woche brauchen</li>
-            <li>Ein Bild ohne Alternativtext l&auml;sst sich gar nicht speichern</li>
-            <li>Kein Plugin-Update kann etwas umwerfen</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-''',
-}
 
 # Bausteine für die Abschnitte von /webdesign/, nach Sprungmarke. Was hier
 # steht, ersetzt die <ul class="grenzen"> des jeweiligen Abschnitts.
@@ -521,11 +474,11 @@ WD_BAUSTEINE = {
 }
 
 
-# Die vier Seiten, die /webdesign/ nennt. Reihenfolge wie im Projekt:
-# erst der Weg, dann das Pflegen, dann das Gefundenwerden, dann der Ort,
-# an dem alles liegt. Titel und Zeile stammen aus DIENSTE, damit hier
+# Die Seiten, die /webdesign/ nennt. Reihenfolge wie im Projekt: erst
+# der Weg, dann das Gefundenwerden, dann der Ort, an dem alles liegt.
+# /cms/ stand hier bis zum 24.12.2026 an zweiter Stelle. Titel und Zeile stammen aus DIENSTE, damit hier
 # nichts eigenes steht, das veralten kann.
-WEGE = ['ux-ui', 'cms', 'seo', 'hosting']
+WEGE = ['ux-ui', 'seo', 'hosting']
 _zeile = dict((d[0], (d[2], d[3])) for d in DIENSTE)
 
 # Seit dem 24.12.2026 keine Liste in einem Rahmen mehr, sondern
@@ -567,7 +520,7 @@ WD_BAUSTEINE['umsetzung'] = '''      <div class="wortpaar">
 # versprochen wird, steht in den Punkten darüber; hier steht die
 # Reihenfolge.
 FAMILIE = {
- 'app': 'bauen', 'cms': 'bauen', 'ux-ui': 'bauen', 'hosting': 'bauen',
+ 'app': 'bauen', 'ux-ui': 'bauen', 'hosting': 'bauen',
  'texte-und-bilder': 'bauen', 'webdesign': 'bauen',
  'barrierefreiheit': 'pruefen',
  'seo': 'wirken', 'social-media': 'wirken', 'ki-automatisierung': 'wirken',
@@ -632,23 +585,6 @@ FRAGEN_SEITE = {
    'geh&ouml;rt Ihnen &ndash; genau wie bei Hosting und Domain.</p>'),
  ],
 
- 'cms': [
-  ('WordPress oder etwas Eigenes?',
-   '<p>Das h&auml;ngt davon ab, wie Sie arbeiten. WordPress ist das verbreitetste System der '
-   'Welt: Sie finden &uuml;berall Hilfe und sind nicht an uns gebunden. Ein eigener '
-   'Redaktionsbereich lohnt sich, wenn Sie etwas Besonderes brauchen oder bewusst schlank '
-   'bleiben wollen.</p><p>Wir sagen Ihnen, welcher der beiden Wege bei Ihnen der '
-   'g&uuml;nstigere ist &ndash; vor dem Angebot, nicht danach.</p>'),
-  ('Kann ich die Inhalte wirklich selbst pflegen?',
-   '<p>Ja, darum geht es. Sie bekommen eine Einweisung und eine kurze Anleitung in Ihrer '
-   'Sprache, nicht in der von Entwicklern. Die f&uuml;nf Handgriffe, die Sie jede Woche '
-   'brauchen, stehen an erster Stelle.</p>'),
-  ('Kann ich dabei etwas kaputt machen?',
-   '<p>In einem System, das wir selbst bauen, l&auml;sst sich ein Bild ohne Alternativtext gar '
-   'nicht erst speichern. Sie k&ouml;nnen also nichts &uuml;bersehen, auch wenn Sie es eilig '
-   'haben. Bei WordPress halten wir den Plugin-Stapel klein &ndash; jedes Plugin ist Code von '
-   'jemand anderem, der mitgepflegt werden muss.</p>'),
- ],
 
  'ux-ui': [
   ('Was ist der Unterschied zwischen UX und UI?',

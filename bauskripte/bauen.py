@@ -5,7 +5,7 @@ from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
                      BARRIERE_RASTER, SINNBILDER, BILDER, BREITBILD,
-                     BAUSTEINE, WD_BAUSTEINE,
+                     WD_BAUSTEINE,
                      FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
 
 # Kopf und Einwilligungsbanner stammen aus einer von Hand gepflegten
@@ -223,8 +223,8 @@ def dienstkopf(gruppe, titel, lead, knopf, anker='t-d', ordner=None):
 
 # ------------------------------------------------- "Was dazugehoert"
 # als Raster. Sieben der zehn Leistungsseiten tragen den Abschnitt als
-# Fliesstext (siehe bieten()); /cms/ und /webdesign/ sagen dasselbe in
-# eigenen Abschnitten. /barrierefreiheit/ hatte ihn gar nicht - sie
+# Fliesstext (siehe bieten()); /webdesign/ sagt dasselbe in einem
+# eigenen Abschnitt. /barrierefreiheit/ hatte ihn gar nicht - sie
 # wird ueber lange_seite() gebaut, und dort gab es ihn nie.
 #
 # Hier steht er seit dem 24.12.2026 als Raster nach Feyzas Vorlage:
@@ -554,27 +554,11 @@ if(t==='hell'||t==='dunkel')document.documentElement.setAttribute('data-theme',t
     io.open(ordner + '/index.html', 'w', encoding='utf-8').write(s)
     return s
 
-# ------------------------------------------------- die acht Leistungsseiten
-# Vier Abschnitte je Seite, immer in derselben Reihenfolge: Kopf,
-# Karten, Prozess, Fragen. Seiten mit einem eigenen Baustein (BAUSTEINE)
-# setzen diesen an die Stelle der Karten.
+# ------------------------------------------------- die Leistungsseiten
+# Vier Abschnitte je Seite, immer in derselben Reihenfolge: Kopf, "Was
+# dazugehoert", Prozess, Fragen.
 for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
     teile = [dienstkopf(gruppe, titel, kurz, knopf, ordner=ordner)]
-    if ordner in BAUSTEINE:
-        # /cms/ bringt einen eigenen Abschnitt mit: "Zwei Wege", die
-        # Gegenueberstellung von WordPress und einem selbst gebauten
-        # System. Sie steht vor "Was dazugehoert" - erst die Wahl,
-        # dann das, was in beiden Faellen gilt.
-        #
-        # Seit dem 24.12.2026 ein vollstaendiger Abschnitt. Vorher
-        # stammte der Baustein aus der Zeit, als er als Rumpf *in*
-        # einen offenen Abschnitt gesetzt wurde: Er begann damit,
-        # diesen zu schliessen, und am Ende musste der Aufrufer
-        # schliessen, was er geoeffnet hatte.
-        roh = BAUSTEINE[ordner].strip('\n')
-        assert roh.startswith('  <section') and roh.endswith('</section>'), \
-            'BAUSTEINE[%r] ist kein vollstaendiger Abschnitt' % ordner
-        teile.append(roh)
     if ordner in SINNBILDER:
         teile.append(bieten(ordner, einleitung, punkte))
     teile.append(prozess(ordner))
