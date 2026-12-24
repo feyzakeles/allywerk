@@ -675,9 +675,23 @@ außen vor.
 Die Geräte wandern nicht quer über die Seite: Ein wanderndes Bild war
 beim Dashboard auf `/webdesign/` ausdrücklich nicht gewollt.
 
-Die Bühne fängt **nicht** bei null an (`--ab-null` ist weg): Sonst
-stünde der erste halbe Bildschirm der Bühne vollständig leer da – kein
-Satz, kein Gerät.
+**Die Bühne fängt bei null an** (`wegbuehne--ab-null`, wieder gesetzt
+am 24.12.2026). Ohne das zeigt `js/weg.js` den ersten Halt schon im
+ersten Bild – das erste Gerät *stand* dann einfach da, statt zu
+erscheinen. Genau dieselbe Meldung kam vorher zum WordPress-Kasten auf
+`/webdesign/`, und es ist derselbe Schalter.
+
+Der Preis ist ein halber Bildschirm, auf dem noch nichts von beidem
+steht. Leer ist er trotzdem nicht: Augenbraue, Überschrift und
+Einleitung liegen in der `kopfzeile`, nicht in den Halten, und bleiben
+sichtbar. Gemessen bei 1000 × 625:
+
+| Bühne durchlaufen | Überschrift | Sätze | Gerät 1 | Gerät 2 |
+|---|---|---|---|---|
+| 4 % | da | – | – | – |
+| 33 % | da | 1 | **erscheint** | – |
+| 61 % | da | 2 | da | **erscheint** |
+| 90 % | da | 3 | da | da |
 
 **Größer, seit dem 24.12.2026** („bisschen groß"). Was das kostet, ist
 gemessen, nicht geschätzt:

@@ -610,7 +610,7 @@ BILDSCHAU_HALT = """                  <li class="halt">
                   </li>"""
 
 BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(anker)s">
-    <div class="wegbuehne wegbuehne--3">
+    <div class="wegbuehne wegbuehne--3 wegbuehne--ab-null">
       <div class="wegbuehne__fenster">
         <div class="appschau">
           <div class="bahn">
