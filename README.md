@@ -1635,6 +1635,30 @@ verschwände.
 Nachgemessen im Feld: Titel 15,79:1, Text 8,30:1, Zeichen 13,75:1 –
 alle besser als vorher, weil der Grund dunkler wurde.
 
+**Zwei Kanten im violetten Band** (gemeldet am 25.12.2026 für den
+Abschnitt „Was der Browser nicht kann" auf `/app/`). Beide sahen aus
+wie ein Strich, waren aber Verschiedenes:
+
+- **Eine waagerechte, echte Kante.** Der Lichtfleck in `.band::before`
+  sitzt bei 28 % der Höhe und reicht mit seinem Radius 7 % *über* die
+  Oberkante dieser Ebene hinaus – dort wurde er hart abgeschnitten.
+  Nachgemessen ein Sprung von **1,47 von 255** bei y = 117, der größte
+  im ganzen Band; 117 und nicht 143, weil die Ebene beim Scrollen um
+  bis zu 26 px wandert. Eine Maske lässt sie jetzt an ihren Rändern
+  auslaufen: größter waagerechter Sprung danach **0,23**.
+- **Eine diagonale, die keine Kante ist.** Der Verlauf läuft über
+  1792 px, aber nur über 44 Farbstufen (R 35 → 79): Jede Stufe wird ein
+  rund 50 px breiter Streifen, bei 135 Grad liegen sie diagonal.
+  Gemessen Sprünge von genau **1 von 255** – also die Quantisierung von
+  acht Bit, kein Fehler im Stylesheet. Dagegen hilft kein weiterer
+  Farbstopp, sondern Rauschen: `--koernung`, selbst gerechnet mit
+  `feTurbulence`, 160 × 160 Punkte, grau, 3,5 % deckend. Gleichfarbige
+  Nachbarpunkte fallen damit von **22,9 % auf 9,9 %**.
+
+Das Rauschen hellt den Grund um knapp drei Stufen auf. Nachgemessen
+kostet das beim Text 14,95:1 → 14,41:1 (weiß) und 11,19:1 → 10,78:1
+(`--auf-violett-soft`) – beides weit über AA.
+
 Gefunden wurde das mit einer Sonde, die auf jeder Seite jede gefärbte
 Fläche mit dem Grund ihres **Abschnitts** vergleicht. Der erste Versuch
 verglich mit dem nächstgelegenen gefärbten Vorfahren und übersah das

@@ -89,6 +89,9 @@
 
   --haken:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 9.5 18 20 6'/%3E%3C/svg%3E");
 
+  /* Rauschen zum Dithern grosser Verlaeufe. Siehe .band. */
+  --koernung:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23k)' opacity='.035'/%3E%3C/svg%3E");
+
   --schatten:0 1px 2px rgba(46,36,64,.05),0 8px 24px -12px rgba(46,36,64,.22);
   --schatten-hoch:0 2px 4px rgba(46,36,64,.06),0 18px 40px -18px rgba(46,36,64,.32);
 
@@ -981,9 +984,21 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    26 px, bleibt also von selbst drin und beschneidet keinen Fokusrahmen. */
 .band{position:relative}
 .band > .bahn{position:relative;z-index:1}
+/* Die Maske ist nicht Zierde, sondern Reparatur. Der Lichtfleck sitzt
+   bei 28 Prozent der Hoehe und reicht mit seinem Radius bis 7 Prozent
+   *ueber* die Oberkante dieser Ebene hinaus - dort wurde er hart
+   abgeschnitten. Auf /app/ war das eine sichtbare waagerechte Kante
+   quer durch den Abschnitt; nachgemessen ein Sprung von 1,47 von 255
+   bei y=117, der groesste im ganzen Band. 117 und nicht 143, weil die
+   Ebene mit dem Scrollen um bis zu 26 px wandert.
+   Gemeldet am 25.12.2026. */
 .band::before{
   content:"";position:absolute;inset:8% 0;pointer-events:none;
   background:radial-gradient(60% 50% at 72% 28%,rgba(255,255,255,.13),transparent 70%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,
+                                     #000 86%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 14%,
+                             #000 86%,transparent 100%);
   animation:band-tiefe linear both;
   animation-timeline:view();
   animation-range:cover 0% cover 100%;
@@ -1234,7 +1249,24 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .leistung p{color:var(--ink-soft);font-size:.96rem}
 
 /* ------------------------------------------------------------------ Dunkles Band */
-.band{background:var(--verlauf);color:var(--auf-violett);padding-block:var(--luft)}
+/* **Koernung gegen Streifen.** Der Verlauf laeuft ueber 1792 px, aber
+   nur ueber 44 Farbstufen (R 35 -> 79): Jede Stufe wird ein rund 50 px
+   breiter Streifen, und bei 135 Grad liegen die Streifen diagonal.
+   Nachgemessen: Spruenge von genau 1 von 255, quer durch jede Zeile -
+   also keine Kante, sondern die Quantisierung von acht Bit. Gemeldet
+   am 25.12.2026 fuer /app/.
+
+   Dagegen hilft kein weiterer Farbstopp, sondern nur Rauschen: Es
+   verwischt die Stufengrenze, weil benachbarte Punkte zufaellig eine
+   Stufe hoeher oder tiefer liegen. Das Rauschen ist selbst gerechnet
+   (feTurbulence), 160 x 160 Punkte gross, grau und 3,5 Prozent
+   deckend - als Textur sieht man es nicht, als Dither wirkt es. */
+.band{
+  background:
+    var(--koernung),
+    var(--verlauf);
+  color:var(--auf-violett);padding-block:var(--luft);
+}
 .band .augenbraue{color:var(--auf-violett-soft)}
 .band .kopfzeile h2{color:#fff}
 .band .kopfzeile p{color:var(--auf-violett-soft)}
