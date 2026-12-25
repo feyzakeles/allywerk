@@ -553,16 +553,14 @@ WD_BAUSTEINE['umsetzung'] = '''      <div class="wortpaar">
 # Die Schritte sagen, was wir tun, nicht was der Kunde davon hat. Was
 # versprochen wird, steht in den Punkten darüber; hier steht die
 # Reihenfolge.
-# Brotkrumen und Augenbraue weichen normalerweise nicht voneinander
-# ab: Beide tragen die Gruppe aus DIENTE. Wo ein Eintrag hier steht,
-# gilt er statt dessen - (Brotkrume, Augenbraue).
+# Die Augenbraue traegt normalerweise die Gruppe aus DIENSTE ("Web &
+# App", "Marketing", "KI"). Wo ein Eintrag hier steht, gilt er statt
+# dessen: die Nummer der Kachel auf der Startseite.
 #
-# Fuer /ki-automatisierung/ (25.12.2026): Die Brotkrume nennt jetzt die
-# Seite selbst statt der Gruppe "KI", und die Augenbraue traegt die
-# Nummer der Kachel auf der Startseite. Beides gilt nur hier, denn vier
-# der sieben Leistungsseiten haben gar keine Kachelnummer - ux-ui,
-# hosting, seo und texte-und-bilder stehen auf der Startseite nicht als
-# eigene Kachel.
+# Nicht fuer alle Seiten moeglich - ux-ui, hosting, seo und
+# texte-und-bilder stehen auf der Startseite nicht als eigene Kachel
+# und haben deshalb keine Nummer. 02 (Barrierefreiheit) und 03 (App)
+# gaebe es, sie sind nur noch nicht gewuenscht worden.
 # ------------------------------------------- Transparenz und Werkzeuge
 # Ein eigener Abschnitt auf /ki-automatisierung/ (25.12.2026). Er sagt,
 # was die Seite sonst nur verspricht: dass wir KI selbst benutzen, und
@@ -618,8 +616,9 @@ HALTUNG = {
 
 
 KOPFTEXT = {
- 'ki-automatisierung': ('KI &amp; Automatisierung', 'Leistung &middot; 04'),
- 'social-media':       ('Social Media', 'Leistung &middot; 05'),
+ 'webdesign':          'Leistung &middot; 01',
+ 'ki-automatisierung': 'Leistung &middot; 04',
+ 'social-media':       'Leistung &middot; 05',
 }
 
 
@@ -903,6 +902,21 @@ FRAGEN_SEITE = {
   ('Kann ich die Seite hinterher selbst &auml;ndern?',
    '<p>Ja, wenn Sie das m&ouml;chten. Dazu geh&ouml;rt ein Redaktionsbereich &ndash; entweder '
    'WordPress oder einer, den wir f&uuml;r Sie programmieren.</p>'),
+  ('Pr&uuml;fen Sie auch nach WCAG&nbsp;2.2&nbsp;AA und BFSG?',
+   '<p>Ja &ndash; und zwar nicht am Ende, sondern von der ersten Zeile an. Kontraste, '
+   'Bedienung nur mit der Tastatur, sichtbarer Fokus, saubere &Uuml;berschriften und '
+   'Formulare, die ihre Fehler im Klartext melden: Das steht schon im Entwurf fest. '
+   'Nachr&uuml;sten kostet das Dreifache.</p>'
+   '<p>Wie die Pr&uuml;fung im Einzelnen abl&auml;uft, steht unter '
+   '<a href="../barrierefreiheit/">Barrierefreiheit</a>.</p>'),
+  ('Nutzen Sie beim Webdesign KI &ndash; und landen Kundendaten im Training?',
+   '<p>KI ja, und wir sagen es offen: f&uuml;r Vorarbeit, f&uuml;r Struktur und f&uuml;r '
+   'erste Entw&uuml;rfe im Code. Gepr&uuml;ft und verantwortet wird von Hand &ndash; ein '
+   'Modell kann vorschlagen, geradestehen kann es nicht.</p>'
+   '<p>Im Training landen Ihre Daten nicht. Wir arbeiten &uuml;ber gesch&auml;ftliche '
+   'Schnittstellen, bei denen das ausgeschlossen ist, und geben ohnehin nur weiter, was '
+   'die Aufgabe braucht. Mehr dazu unter '
+   '<a href="../ki-automatisierung/#haltung">KI &amp; Automatisierung</a>.</p>'),
  ],
 
  'barrierefreiheit': [

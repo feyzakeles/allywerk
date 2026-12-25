@@ -2163,7 +2163,11 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    sind billiger als die Diskussion. inline-block, sonst bleibt das
    Polster am Kasten wirkungslos. */
 .brotkrumen a{color:var(--ink-soft);display:inline-block;padding-block:.25rem}
-.brotkrumen span{padding-inline:.4rem;opacity:.6}
+/* Nur die Schraegstriche sind blass. Die letzte Krume ist die Seite,
+   auf der man steht - sie traegt aria-current und darf das auch sehen
+   lassen. Vorher griff `.brotkrumen span` auf beides. */
+.brotkrumen span[aria-hidden]{padding-inline:.4rem;opacity:.6}
+.brotkrumen__hier{color:var(--ink)}
 /* Karte ohne Symbol: die Pille steht dann allein und links. */
 .leistung__zahl--allein{margin-left:0;align-self:flex-start}
 

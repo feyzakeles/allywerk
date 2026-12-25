@@ -211,7 +211,9 @@ def entity_frei(t):
 
 KOPF_V = '''  <section class="abschnitt dienstkopf" aria-labelledby="%(anker)s">
     <div class="bahn">
-      <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> %(krume)s</p>
+      <nav class="brotkrumen" aria-label="Brotkrumen">
+        <a href="../">Start</a><span aria-hidden="true">/</span><a href="../#expertise">Leistungen</a><span aria-hidden="true">/</span><span class="brotkrumen__hier" aria-current="page">%(krume)s</span>
+      </nav>
       <span class="augenbraue">%(braue)s</span>
       <h1 id="%(anker)s" class="dienstkopf__titel">%(titel)s</h1>
       <p class="dienstkopf__lead">%(lead)s</p>
@@ -237,10 +239,10 @@ def dienstkopf(gruppe, titel, lead, knopf, anker='t-d', ordner=None):
     # derselbe Sprung mit einem Umweg.
     check = ('#kurzcheck' if ordner == 'barrierefreiheit'
              else '../barrierefreiheit/#kurzcheck')
-    # Normalerweise tragen Brotkrume und Augenbraue beide die Gruppe.
-    # Wo in KOPFTEXT etwas steht, gilt das statt dessen - siehe dort,
-    # warum das nicht fuer alle Seiten taugt.
-    krume, braue = KOPFTEXT.get(ordner, (gruppe, gruppe))
+    # Die Brotkrume nennt die Seite selbst, nicht ihre Gruppe: Sie sagt,
+    # wo man steht. Die Augenbraue traegt die Gruppe - oder, wo in
+    # KOPFTEXT etwas steht, die Nummer der Kachel auf der Startseite.
+    krume, braue = titel, KOPFTEXT.get(ordner, gruppe)
     return KOPF_V % dict(krume=krume, braue=braue, titel=titel, lead=lead,
                          check=check, erst=knopf or 'Kontakt aufnehmen',
                          anker=anker)

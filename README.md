@@ -851,6 +851,29 @@ vorgelesen bekommt, soll es trotzdem erfahren.
 
 **Die Texte sind ein Entwurf und von Feyza nicht geprüft.**
 
+## Die Brotkrume
+
+`<nav class="brotkrumen" aria-label="Brotkrumen">` mit drei Stufen:
+**Start / Leistungen / Seitenname**, die letzte mit `aria-current="page"`
+(25.12.2026, gewünscht für `/webdesign/`).
+
+Sie steht auf **allen** Leistungsseiten so, nicht nur auf der einen.
+Zwei verschiedene Brotkrumen auf Schwesterseiten wären für Besucher
+verwirrend und für den Generator eine Sonderregel ohne Grund.
+
+Dabei ist ein Fehler mit herausgefallen: Die letzte Krume nannte
+vorher die **Gruppe** statt der Seite. Auf `/app/` stand „Leistungen /
+Web & App" – eine Brotkrume, die nicht sagt, wo man steht. Jetzt nennt
+sie den Seitentitel, auf jeder Seite.
+
+**Nur die Schrägstriche sind blass.** Vorher griff `.brotkrumen span`
+auf alle Spans; seit die letzte Krume selbst einer ist, trifft die
+Regel nur noch die mit `aria-hidden`. Die aktuelle Seite steht in
+`--ink` statt `--ink-soft`: 14,00:1 im hellen und 15,79:1 im dunklen
+Thema, die Verweise daneben 6,31:1 und 8,30:1.
+
+Die Verweise sind 29 px hoch – WCAG 2.5.8 verlangt 24.
+
 ## Der Transparenz-Abschnitt
 
 Ein eigener Abschnitt zwischen „Was dazugehört" und dem Prozess
