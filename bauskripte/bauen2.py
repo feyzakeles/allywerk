@@ -73,8 +73,14 @@ for ordner in ['ueber', 'kontakt']:
 # /check/ steht nicht mehr darin: Dort liegt seit dem 18.12.2026 nur
 # noch eine Weiterleitung auf /barrierefreiheit/#kurzcheck, von Hand
 # gepflegt und ohne Kopf, Fuss und Schlussblock.
+# 404.html mit '/' davor, nicht mit './': GitHub Pages liefert diese
+# eine Datei fuer *jeden* fehlenden Pfad aus, und die Adresse im Browser
+# bleibt dabei die falsche. Unter /gibt/es/nicht/ zeigte ein relativer
+# Verweis auf css/stil.css ins Leere - die Seite kaeme ohne Stylesheet,
+# ohne Menue und mit lauter toten Verweisen. Absolut gilt sie ueberall.
 UEBRIGE = {'index.html': '',
-           'impressum.html': './', 'datenschutz.html': './'}
+           'impressum.html': './', 'datenschutz.html': './',
+           '404.html': '/'}
 for datei, pre in UEBRIGE.items():
     s = io.open(datei, encoding='utf-8').read()
     s = kopf_ersetzen(s, pre)

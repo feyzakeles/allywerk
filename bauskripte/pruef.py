@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import io, re, os, collections
-SEITEN=['index.html','ueber/index.html','kontakt/index.html','impressum.html','datenschutz.html']+[o+'/index.html' for o in ['webdesign','barrierefreiheit','app','ux-ui','hosting','seo','social-media','texte-und-bilder','ki-automatisierung']]
+SEITEN=['index.html','ueber/index.html','kontakt/index.html','impressum.html','datenschutz.html','404.html']+[o+'/index.html' for o in ['webdesign','barrierefreiheit','app','ux-ui','hosting','seo','social-media','texte-und-bilder','ki-automatisierung']]
 fehler=[]
 ids={}
 for f in SEITEN:
@@ -19,7 +19,13 @@ for f in SEITEN:
         if pfad=='':
             ziel=f
         else:
-            z=os.path.normpath(os.path.join(basis,pfad))
+            # Ein fuehrender Schraegstrich meint die Wurzel des Repos,
+            # nicht die der Festplatte: 404.html verweist absolut, weil
+            # GitHub Pages sie unter jedem fehlenden Pfad ausliefert.
+            if pfad.startswith('/'):
+                z=os.path.normpath(pfad.lstrip('/')) or '.'
+            else:
+                z=os.path.normpath(os.path.join(basis,pfad))
             if os.path.isdir(z): z=os.path.join(z,'index.html')
             elif not z.endswith('.html') and not os.path.exists(z): z=z+'/index.html' if os.path.isdir(z) else z
             if not os.path.exists(z):

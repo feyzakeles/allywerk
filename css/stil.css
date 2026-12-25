@@ -3348,6 +3348,29 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
     font-size:clamp(.84rem,min(1.1vw,2dvh),1rem);line-height:1.5}
 }
 
+/* ------------------------------------------- Die Fehlerseite 404
+   Eine Liste von Wegen, waagerecht und mittig, mit Haarlinien
+   dazwischen. Mehr braucht die Seite nicht: Wer hier landet, sucht
+   etwas und will nicht noch einen Entwurf bewundern. */
+.wohin{
+  list-style:none;margin:1.8rem auto 0;padding:0;max-width:52rem;
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:.4rem 1.6rem;
+}
+.wohin li{position:relative}
+.wohin li + li::before{
+  content:"";position:absolute;left:-.85rem;top:50%;translate:0 -50%;
+  width:1px;height:1em;background:var(--rahmen);
+}
+.wohin a{
+  display:inline-block;padding:.35rem .1rem;
+  font-weight:600;color:var(--ink);
+}
+.wohin__nachsatz{
+  margin:1.8rem auto 0;max-width:46ch;text-align:center;
+  color:var(--ink-soft);font-size:.95rem;
+}
+
 /* ---- 4. Die Fragen ----------------------------------------------
    Dasselbe Akkordeon wie auf der Startseite, nur ohne die klebende
    Leiste daneben - auf einer Leistungsseite sind es drei Fragen, nicht

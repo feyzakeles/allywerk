@@ -24,18 +24,20 @@ https://allywerk.de
     ki-automatisierung/
     impressum.html      Impressum nach § 5 DDG
     datenschutz.html    Datenschutzerklärung
+    404.html            Fehlerseite, von GitHub Pages ausgeliefert
     css/stil.css        Schriften, Farben, Abstände
     js/navigation.js    Menü, Thema, Scrollstand, saubere Adressen
     js/fragen.js        das Akkordeon bei den Fragen (alle Seiten)
     js/auftritt.js      Texte tauchen auf, wenn sie ins Bild kommen
     js/buehne.js        die Leistungen als Bühne (nur Startseite, ab 64 rem)
-    js/weg.js           die Prozessspur als Bühne (Leistungsseiten, ab 64 rem)
+    js/weg.js           die Prozessspur als Bühne (Leistungsseiten,
+                        ab 56 rem Breite und 38 rem Höhe)
     img/                Logo (hell und dunkel) und Favicon
     fonts/              die beiden Schriften, mitgeliefert
     CNAME               die Domain für GitHub Pages
     worker/kurzcheck.js Prüfdienst für Cloudflare – gehört NICHT auf die Website
     js/fremd/           jsPDF, mitgeliefert statt von einem CDN geladen
-    sitemap.xml         13 URLs – ohne die drei Weiterleitungen,
+    sitemap.xml         12 URLs – ohne die Weiterleitungen, ohne 404,
                         ohne Impressum und Datenschutz (noindex)
     robots.txt          verweist auf die Sitemap
     .htaccess           nur für den Fall eines Umzugs auf Apache-Webspace
@@ -1681,6 +1683,40 @@ Abschnitt ergänzt, nimmt `kopfzeile--mitte`.
 `check/index.html` als Vorlage gezogen und von `bauen2.py` überall
 ersetzt. Wer die Navigation ändert, ändert `bauskripte/nav.py` oder die
 Vorlage – nie eine einzelne Seite.
+
+## Die Fehlerseite
+
+`404.html` im Wurzelverzeichnis. GitHub Pages liefert sie bei jedem
+fehlenden Pfad mit Status 404 aus; vorher kam dort die englische
+Standardseite von GitHub.
+
+**Jeder Verweis darin ist absolut.** Das ist keine Vorliebe, sondern
+Pflicht: Die Datei wird unter *jeder* fehlenden Adresse ausgeliefert,
+und die Adresse im Browser bleibt dabei die falsche. Unter
+`/gibt/es/nicht/` zeigte ein relatives `css/stil.css` auf
+`/gibt/es/nicht/css/stil.css` – die Seite käme ohne Stylesheet, ohne
+Menü und mit lauter toten Verweisen. Deshalb steht sie in `bauen2.py`
+mit dem Präfix `/` statt `./`.
+
+Nachgemessen mit einem Server, der sich wie GitHub Pages verhält
+(404.html bei fehlender Datei, Status 404), aufgerufen unter
+`/gibt/es/nicht/`: Status 404, Stylesheet geladen, Hausschrift aktiv,
+**37 Verweise, alle richtig aufgelöst** – bis auf `#inhalt` und
+`#seitenanfang`, die absichtlich auf die Seite selbst zeigen. Kein
+Querbalken, hell und dunkel geprüft.
+
+**Zwei Skripte fehlen mit Absicht.** `js/auftritt.js` blendet Texte
+beim Scrollen ein – auf einer Fehlerseite steht alles sofort da.
+`js/statistik.js` fehlt, weil eine Einwilligungsfrage auf einer
+Fehlerseite eine Zumutung wäre; ohne das Skript setzt die Seite
+ohnehin nichts. Der Knopf „Statistik-Einstellung" im Fuß steht mit
+`hidden` im Markup und wird nur von diesem Skript sichtbar – es bleibt
+also kein Bedienelement stehen, das nichts tut.
+
+**`pruef.py` kennt jetzt absolute Verweise.** Ein führender
+Schrägstrich meint die Wurzel des Repos, nicht die der Festplatte;
+sonst hätte der Prüfer bei jedem Verweis der Fehlerseite „Ziel fehlt"
+gemeldet. 404.html steht in seiner Seitenliste.
 
 ## Drei Dinge, die man leicht kaputtmacht
 
