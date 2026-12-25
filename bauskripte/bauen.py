@@ -3,6 +3,7 @@ import io, json, re, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
+                     HALTUNG, KOPFTEXT, PROZESS_SEITE,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
                      SINNBILDER, BILDER, BREITBILD, GABEL,
                      BILDBUEHNE,
@@ -210,8 +211,8 @@ def entity_frei(t):
 
 KOPF_V = '''  <section class="abschnitt dienstkopf" aria-labelledby="%(anker)s">
     <div class="bahn">
-      <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> %(gruppe)s</p>
-      <span class="augenbraue">%(gruppe)s</span>
+      <p class="brotkrumen"><a href="../#expertise">Leistungen</a> <span aria-hidden="true">/</span> %(krume)s</p>
+      <span class="augenbraue">%(braue)s</span>
       <h1 id="%(anker)s" class="dienstkopf__titel">%(titel)s</h1>
       <p class="dienstkopf__lead">%(lead)s</p>
       <p class="knopfzeile">
@@ -236,8 +237,13 @@ def dienstkopf(gruppe, titel, lead, knopf, anker='t-d', ordner=None):
     # derselbe Sprung mit einem Umweg.
     check = ('#kurzcheck' if ordner == 'barrierefreiheit'
              else '../barrierefreiheit/#kurzcheck')
-    return KOPF_V % dict(gruppe=gruppe, titel=titel, lead=lead, check=check,
-                         erst=knopf or 'Kontakt aufnehmen', anker=anker)
+    # Normalerweise tragen Brotkrume und Augenbraue beide die Gruppe.
+    # Wo in KOPFTEXT etwas steht, gilt das statt dessen - siehe dort,
+    # warum das nicht fuer alle Seiten taugt.
+    krume, braue = KOPFTEXT.get(ordner, (gruppe, gruppe))
+    return KOPF_V % dict(krume=krume, braue=braue, titel=titel, lead=lead,
+                         check=check, erst=knopf or 'Kontakt aufnehmen',
+                         anker=anker)
 
 
 
@@ -434,12 +440,20 @@ def prozess(ordner):
        - siehe FAMILIE in dienste.py. Was wir bauen, was wir pruefen und
        was wir in Gang bringen, laeuft jeweils gleich ab; zehn erfundene
        Ablaeufe waeren nur zehnmal dieselbe Erzaehlung."""
-    art = FAMILIE.get(ordner, 'bauen')
-    titel, unter = PROZESS_KOPF[art]
+    # Ein eigener Ablauf schlaegt die Familie. Bisher hat nur
+    # /ki-automatisierung/ einen: Dort geht es nicht um Entwurf und
+    # Umsetzung, sondern darum, welche Felder durchgelassen werden und
+    # wo ein Mensch zustimmen muss.
+    if ordner in PROZESS_SEITE:
+        titel, unter, schritte = PROZESS_SEITE[ordner]
+    else:
+        art = FAMILIE.get(ordner, 'bauen')
+        titel, unter = PROZESS_KOPF[art]
+        schritte = PROZESS[art]
     halte = '\n'.join(HALT_V % dict(nr=i + 1, k=k, v=v)
-                      for i, (k, v) in enumerate(PROZESS[art]))
+                      for i, (k, v) in enumerate(schritte))
     return PROZESS_V % dict(titel=titel, unter=unter, halte=halte,
-                            n=len(PROZESS[art]))
+                            n=len(schritte))
 
 
 FRAGE_V = '''        <div class="frage">
@@ -684,6 +698,48 @@ def bildschau(ordner):
         halte='\n'.join(BILDSCHAU_HALT % dict(t=t, x=x) for t, x in halte))
 
 
+HALTUNG_WERKZEUG = """          <li class="werkzeug">
+            <h3 class="werkzeug__name">%(name)s</h3>
+            <p class="werkzeug__wofuer">%(wofuer)s</p>
+          </li>"""
+
+HALTUNG_V = """  <section class="abschnitt%(tint)s" id="%(anker)s" aria-labelledby="t2-%(anker)s">
+    <div class="bahn">
+      <div class="kopfzeile kopfzeile--mitte">
+        <span class="augenbraue">%(augenbraue)s</span>
+        <h2 id="t2-%(anker)s">%(titel)s</h2>
+%(absaetze)s
+      </div>
+
+      <!-- Die Werkzeuge stehen als Liste, nicht als Karten mit Verweis:
+           Es sind fremde Dienste, und ein Verweis darauf waere Werbung
+           fuer sie, nicht Auskunft fuer den Leser. -->
+      <ul class="tool-raster">
+%(werkzeuge)s
+      </ul>
+    </div>
+  </section>"""
+
+
+def haltung(ordner):
+    """Der Abschnitt "Transparenz und Werkzeuge". Bisher nur auf
+       /ki-automatisierung/ - siehe HALTUNG in dienste.py.
+
+       **Ohne Tuenchung, und zwar fest.** Er steht unmittelbar hinter
+       "Was dazugehoert", und das ist getuencht; zwei getuenchte
+       Baender nebeneinander sehen aus wie ein einziges, doppelt hohes.
+       Dass danach der Prozess ebenfalls hell ist, faellt dagegen kaum
+       auf - er bringt seine eigene Spur mit. Dieselbe Reihenfolge
+       steht auf /webdesign/ schon so."""
+    anker, augenbraue, titel, absaetze, werkzeuge = HALTUNG[ordner]
+    return HALTUNG_V % dict(
+        tint='',
+        anker=anker, augenbraue=augenbraue, titel=titel,
+        absaetze='\n'.join('        <p>%s</p>' % a for a in absaetze),
+        werkzeuge='\n'.join(HALTUNG_WERKZEUG % dict(name=n, wofuer=w)
+                            for n, w in werkzeuge))
+
+
 # ------------------------------------------------- die Leistungsseiten
 # Vier Abschnitte je Seite, immer in derselben Reihenfolge: Kopf, "Was
 # dazugehoert", Prozess, Fragen.
@@ -694,6 +750,10 @@ for ordner, gruppe, titel, kurz, pille, einleitung, punkte, knopf in DIENSTE:
     # Eine Seite kann dahinter eine Bildbuehne haben - bisher nur /app/.
     if ordner in BILDBUEHNE:
         teile.append(bildschau(ordner))
+    # ... oder einen Abschnitt ueber die eigene Haltung - bisher nur
+    # /ki-automatisierung/.
+    if ordner in HALTUNG:
+        teile.append(haltung(ordner))
     teile.append(prozess(ordner))
     f = seitenfragen(ordner)
     if f:

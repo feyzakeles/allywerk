@@ -1186,6 +1186,10 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .kopfzeile h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;letter-spacing:-.025em;
   margin-bottom:1.1rem}
 .kopfzeile p{color:var(--ink-soft);font-size:1.12rem;line-height:1.6}
+/* Zwei Absaetze in einer Kopfzeile gibt es erst seit dem Abschnitt
+   "Transparenz" auf /ki-automatisierung/ (25.12.2026). Ohne diese
+   Zeile stossen sie ohne Luft aneinander und lesen sich wie einer. */
+.kopfzeile p + p{margin-top:.9rem}
 
 /* Knopfzeile und Preishinweis im Kurzcheck-Einstieg. Der Hinweis steht da,
    weil die Seite keine Preisliste mehr hat: Besucher sollen wissen, dass es
@@ -3419,6 +3423,37 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
     font-size:clamp(.92rem,min(1.3vw,2.3dvh),1.05rem);margin-bottom:.15rem}
   .js-weg:not(.ruhe) .appschau__liste p{
     font-size:clamp(.84rem,min(1.1vw,2dvh),1rem);line-height:1.5}
+}
+
+/* ------------------------- Werkzeuge auf /ki-automatisierung/#haltung
+   Vier Kaesten nebeneinander, darunter zwei, auf dem Telefon einer.
+   Keine Verweise darin: Es sind fremde Dienste, und ein Verweis waere
+   Werbung fuer sie statt Auskunft fuer den Leser. Deshalb auch keine
+   Hover-Bewegung - es gibt nichts anzuklicken.
+
+   Die Kaesten stehen auf hellem Grund (der Abschnitt traegt keine
+   Tuenchung), `--karte` hebt sich dort in beiden Themen ab. */
+.tool-raster{
+  list-style:none;margin:clamp(2rem,4vw,2.9rem) 0 0;padding:0;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.7rem,1.6vw,1rem);
+}
+@media (min-width:38rem){
+  .tool-raster{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:62rem){
+  .tool-raster{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.werkzeug{
+  background:var(--karte);border:1px solid var(--rahmen);
+  border-radius:var(--radius);
+  padding:clamp(1.1rem,2.2vw,1.4rem);
+  display:flex;flex-direction:column;gap:.35rem;
+}
+.werkzeug__name{
+  margin:0;font-size:1rem;letter-spacing:-.01em;color:var(--ink);
+}
+.werkzeug__wofuer{
+  margin:0;font-size:.92rem;line-height:1.5;color:var(--ink-soft);
 }
 
 /* ------------------------------------------- Die Fehlerseite 404

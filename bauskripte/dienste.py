@@ -71,15 +71,34 @@ DIENSTE = [
   None),
 
  ('ki-automatisierung', 'KI', 'KI &amp; Automatisierung',
-  'Wiederkehrende Arbeit an kleine Programme abgeben &ndash; und die Maschine entwerfen lassen, was ein Mensch freigibt.',
+  'Wiederkehrende Abl&auml;ufe an kleine Programme abgeben &ndash; Entwurf statt Versand, '
+  'ausgeschlossenes Modell-Training und menschliche Freigabe.',
   'neu',
-  'Der Kurzcheck auf dieser Website pr&uuml;ft eine Startseite in 1,7 Sekunden und legt das Ergebnis als PDF hin. Dahinter sitzt niemand: Einmal gebaut, seitdem l&auml;uft er. Genau diese Art von Arbeit nehmen wir auch Ihnen ab.',
-  [('Pr&uuml;fen, ohne daran zu denken', 'Bei jeder &Auml;nderung an Ihrer Website l&auml;uft die Pr&uuml;fung automatisch mit: Kontraste, Alternativtexte, &Uuml;berschriften, Ladezeit. Sie erfahren von einem Fehler, bevor Ihre Besucher ihn finden.'),
-   ('Alternativtexte, die schon im Feld stehen', 'In einem Redaktionsbereich, den wir bauen, l&auml;sst sich ein Bild ohne Alternativtext nicht speichern. Ein Sprachmodell kann dort einen Vorschlag hineinschreiben &ndash; Sie lesen ihn, &auml;ndern ihn, geben ihn frei. Das ist der Unterschied zwischen Hilfe und Behauptung.'),
-   ('Wiederkehrende Handgriffe', 'Monatsberichte zusammenstellen, Daten aus einem System ins n&auml;chste tragen, Beitr&auml;ge vorbereiten, Dateien ablegen. Wenn Sie den Ablauf in f&uuml;nf S&auml;tzen beschreiben k&ouml;nnen, kann ein kleines Programm ihn &uuml;bernehmen.'),
-   ('Ein Werkzeug, kein Abonnement', 'Sie bekommen etwas, das genau Ihren Ablauf abbildet, statt einer Standardl&ouml;sung mit Monatsgeb&uuml;hr. Der Code geh&ouml;rt Ihnen &ndash; auch dann, wenn Sie morgen jemand anderen damit weiterarbeiten lassen.'),
-   ('Was wir nicht machen', 'Keine Chatbots, die Kundenfragen raten: Eine falsch beantwortete Frage kostet mehr als eine unbeantwortete. Keine Texte, die ungelesen online gehen. Und nichts, was personenbezogene Daten an einen fremden Dienst schickt, ohne dass es in Ihrer Datenschutzerkl&auml;rung steht.')],
-  'Dar&uuml;ber sprechen'),
+  'Der Kurzcheck auf dieser Website pr&uuml;ft eine Startseite in 1,7 Sekunden und legt das '
+  'Ergebnis als PDF hin &ndash; einmal gebaut, l&auml;uft er seither ohne Zutun mit. Genau so '
+  'sehen die Abl&auml;ufe aus, die wir bauen: klein, nachvollziehbar und an einer Stelle, an '
+  'der sonst jemand immer wieder dasselbe t&auml;te.',
+  [('Pr&uuml;fen, ohne daran zu denken',
+    'Kontraste, Alternativtexte, &Uuml;berschriften und Ladezeit laufen als Vorpr&uuml;fung '
+    'mit, bevor etwas ver&ouml;ffentlicht wird. Kein Ersatz f&uuml;r die Pr&uuml;fung von '
+    'Hand &ndash; aber die offensichtlichen Dinge gehen so gar nicht erst online.'),
+   ('Alternativtexte als Entwurf',
+    'Ein Sprachmodell schl&auml;gt vor, was auf einem Bild zu sehen ist. Ein Mensch liest, '
+    'korrigiert und gibt frei. Ein Vorschlag ist noch kein Alternativtext &ndash; er wird '
+    'erst einer, wenn jemand das Bild wirklich gesehen hat.'),
+   ('Formulare, Weiterleitung und Entw&uuml;rfe',
+    'Anfragen landen geb&uuml;ndelt an einer Stelle, die Felder werden getrennt, und die '
+    'Antwort liegt als Entwurf im Postfach &ndash; statt als ungepr&uuml;fte automatische '
+    'E-Mail beim Empf&auml;nger.'),
+   ('Kein Training, kein Zwang zum gro&szlig;en Tarif',
+    'Wir arbeiten &uuml;ber gesch&auml;ftliche API-Zug&auml;nge nach Verbrauch. Dort ist das '
+    'Training der Modelle mit Ihren Daten ausgeschlossen; daf&uuml;r braucht es keinen '
+    'teuren Enterprise-Vertrag. Der Code geh&ouml;rt Ihnen.'),
+   ('Was wir nicht machen',
+    'Keine ratenden Chatbots, die Kunden etwas erz&auml;hlen. Keine bindenden Zusagen ohne '
+    'Freigabe. Und nichts, bei dem Daten dorthin abflie&szlig;en, wo niemand mehr '
+    'nachsehen kann.')],
+  'Workflow anfragen'),
 ]
 
 # /webdesign/ ist die einzige Seite mit mehreren Abschnitten. Feyza wollte am
@@ -239,7 +258,7 @@ SINNBILDER = {
  'seo':                ['code', 'absatz', 'ort', 'haken'],
  'social-media':       ['sprechblase', 'untertitel', 'kalender', 'kette'],
  'texte-und-bilder':   ['absatz', 'bild', 'sprechblase'],
- 'ki-automatisierung': ['kreislauf', 'bild', 'uhr', 'werkzeug', 'verboten'],
+ 'ki-automatisierung': ['kreislauf', 'bild', 'weg', 'schluessel', 'verboten'],
  # Die beiden Abschnitte von /webdesign/ stehen hier mit ihrer
  # Sprungmarke, nicht mit einem Ordner: Die Seite wird ueber
  # lange_seite() gebaut, und dort heisst der Schluessel anker.
@@ -519,6 +538,52 @@ WD_BAUSTEINE['umsetzung'] = '''      <div class="wortpaar">
 # Die Schritte sagen, was wir tun, nicht was der Kunde davon hat. Was
 # versprochen wird, steht in den Punkten darüber; hier steht die
 # Reihenfolge.
+# Brotkrumen und Augenbraue weichen normalerweise nicht voneinander
+# ab: Beide tragen die Gruppe aus DIENTE. Wo ein Eintrag hier steht,
+# gilt er statt dessen - (Brotkrume, Augenbraue).
+#
+# Fuer /ki-automatisierung/ (25.12.2026): Die Brotkrume nennt jetzt die
+# Seite selbst statt der Gruppe "KI", und die Augenbraue traegt die
+# Nummer der Kachel auf der Startseite. Beides gilt nur hier, denn vier
+# der sieben Leistungsseiten haben gar keine Kachelnummer - ux-ui,
+# hosting, seo und texte-und-bilder stehen auf der Startseite nicht als
+# eigene Kachel.
+# ------------------------------------------- Transparenz und Werkzeuge
+# Ein eigener Abschnitt auf /ki-automatisierung/ (25.12.2026). Er sagt,
+# was die Seite sonst nur verspricht: dass wir KI selbst benutzen, und
+# wofuer nicht. Eine Agentur, die Automatisierung verkauft und
+# verschweigt, womit sie arbeitet, verkauft eine Haltung, die sie
+# selbst nicht hat.
+#
+# Die Werkzeuge stehen mit Namen da. Das ist eine Festlegung: Wechselt
+# eines, muss diese Liste mitwandern.
+#
+# (Anker, Augenbraue, Titel, [Absaetze], [(Werkzeug, wofuer)])
+HALTUNG = {
+
+ 'ki-automatisierung': ('haltung', 'Transparenz',
+  'Wir nutzen KI auch selbst &ndash; offen und begrenzt.',
+  ['Bei Allywerk geh&ouml;rt KI zum Arbeitsalltag: beim Strukturieren, bei der '
+   'Vorarbeit am Code, bei ersten Entw&uuml;rfen und bei Vorpr&uuml;fungen. Das zu '
+   'verschweigen w&auml;re albern &ndash; und es w&auml;re das Gegenteil dessen, was wir '
+   'Ihnen hier empfehlen.',
+   'Drei Dinge bleiben von Hand: die Pr&uuml;fung auf Barrierefreiheit nach '
+   'WCAG&nbsp;2.2&nbsp;AA, rechtlich bedeutsame Angaben &ndash; und die Verantwortung '
+   'f&uuml;r das, was am Ende dasteht. Ein Modell kann vorschlagen; geradestehen kann '
+   'es nicht.'],
+  [('Make', 'Webhooks, Formular-Weiterleitung und Fehlerpfade'),
+   ('Claude', 'Strukturieren, Vorarbeit am Code und Entw&uuml;rfe'),
+   ('ChatGPT und Gemini', 'Vorpr&uuml;fungen und Vorschl&auml;ge f&uuml;r Alternativtexte'),
+   ('CMS und E-Mail bei IONOS', 'Entw&uuml;rfe, Best&auml;tigungen und saubere &Uuml;bergabe')]),
+
+}
+
+
+KOPFTEXT = {
+ 'ki-automatisierung': ('KI &amp; Automatisierung', 'Leistung &middot; 04'),
+}
+
+
 FAMILIE = {
  'app': 'bauen', 'ux-ui': 'bauen', 'hosting': 'bauen',
  'texte-und-bilder': 'bauen', 'webdesign': 'bauen',
@@ -558,6 +623,34 @@ PROZESS = {
    '&ndash; und was nicht.'),
  ],
 }
+
+# Ein eigener Ablauf fuer /ki-automatisierung/. Sonst teilen sich die
+# Seiten drei Ablaeufe nach FAMILIE - zehn erfundene waeren zehnmal
+# dieselbe Erzaehlung. Hier ist er wirklich ein anderer: Es geht nicht
+# um Entwurf und Umsetzung, sondern darum, welche Felder ueberhaupt
+# durchgelassen werden und wo ein Mensch zustimmen muss. Das laesst
+# sich in "Gespraech, Bestandsaufnahme, Umsetzung, Auswertung" nicht
+# ehrlich unterbringen.
+PROZESS_SEITE = {
+
+ 'ki-automatisierung': (
+  'So gehen wir vor',
+  'Vier Schritte, und der dritte ist der, an dem die meisten Abl&auml;ufe scheitern.',
+  [('Engpass kl&auml;ren',
+    'Welche Handgriffe wiederholen sich, wie oft, und was kostet ein Fehler darin? '
+    'Manches lohnt die Automatisierung nicht &ndash; das sagen wir dann auch.'),
+   ('Felder und Schutz',
+    'Wir legen fest, welche Datenfelder &uuml;berhaupt durchgelassen werden, trennen die '
+    'Zug&auml;nge voneinander und schreiben auf, was passiert, wenn ein Schritt fehlschl&auml;gt.'),
+   ('Test und Freigabe',
+    'Die Grenzf&auml;lle werden durchgespielt, nicht nur der gute Fall. Und wir pr&uuml;fen, '
+    'ob die Entwurfs-Stopps wirklich halten &ndash; dass nichts hinausgeht, das niemand gelesen hat.'),
+   ('&Uuml;bergabe und Nachschau',
+    'Sie bekommen den Ablauf dokumentiert, in Ihren Zug&auml;ngen. Nach einigen Wochen sehen '
+    'wir gemeinsam nach, was in der Praxis klemmt, und justieren nach.')]),
+
+}
+
 
 PROZESS_KOPF = {
  'bauen':   ('So gehen wir vor', 'Vier Schritte, und Sie wissen nach jedem, woran Sie sind.'),
@@ -708,16 +801,28 @@ FRAGEN_SEITE = {
  ],
 
  'ki-automatisierung': [
-  ('Schreibt bei Ihnen am Ende eine Maschine die Texte?',
-   '<p>Nein. Ein Sprachmodell darf vorschlagen, ver&ouml;ffentlicht wird nichts ungelesen. Der '
-   'Unterschied ist wichtig: Ein Vorschlag spart Zeit, ein ungepr&uuml;fter Text kostet '
-   'Vertrauen.</p>'),
+  ('Landen unsere Daten im Training einer KI?',
+   '<p>Nein. Wir arbeiten &uuml;ber gesch&auml;ftliche API-Zug&auml;nge, und dort ist das '
+   'Training der Modelle mit den &uuml;bergebenen Daten ausgeschlossen. Dazu kommt ein '
+   'zweiter Riegel: Vor dem Schritt, der ein Modell &uuml;berhaupt erreicht, werden die '
+   'Felder gefiltert &ndash; hin&uuml;ber geht nur, was die Aufgabe wirklich braucht.</p>'),
+  ('M&uuml;ssen wir daf&uuml;r einen Enterprise-Tarif buchen?',
+   '<p>Nein. Abrechnung nach Verbrauch &uuml;ber die Schnittstelle reicht f&uuml;r die '
+   'allermeisten Abl&auml;ufe. Die gro&szlig;en Vertr&auml;ge l&ouml;sen Probleme, die ein '
+   'kleines Unternehmen selten hat.</p>'),
+  ('Schreibt bei Ihnen am Ende eine Maschine die Texte oder die E-Mails?',
+   '<p>Nein. Entwurf statt Versand: Was ein Modell vorschl&auml;gt, liegt als Entwurf im '
+   'Postfach und geht erst hinaus, wenn ein Mensch es gelesen hat. Ein Vorschlag spart '
+   'Zeit, ein ungepr&uuml;fter Text kostet Vertrauen.</p>'),
+  ('Nutzt Allywerk selbst KI?',
+   '<p>Ja, und das sagen wir offen: f&uuml;r Routine, f&uuml;r Struktur und f&uuml;r erste '
+   'Entw&uuml;rfe. Nicht an eine Maschine geht die Pr&uuml;fung nach '
+   'WCAG&nbsp;2.2&nbsp;AA, gehen rechtlich bedeutsame Angaben &ndash; und geht die '
+   'Verantwortung f&uuml;r das Ergebnis.</p>'),
   ('Was automatisieren Sie nicht?',
-   '<p>Keine Chatbots, die Kundenfragen raten &ndash; eine falsch beantwortete Frage kostet mehr '
-   'als eine unbeantwortete. Und nichts, was danach niemand mehr nachvollziehen kann.</p>'),
-  ('Brauche ich daf&uuml;r ein Abonnement?',
-   '<p>Nein. Sie bekommen ein Werkzeug, das Ihren Ablauf abbildet, statt einer '
-   'Standardl&ouml;sung mit Monatsgeb&uuml;hr. Der Code geh&ouml;rt Ihnen.</p>'),
+   '<p>Keine Chatbots, die Kundenfragen raten &ndash; eine falsch beantwortete Frage kostet '
+   'mehr als eine unbeantwortete. Und nichts, was danach niemand mehr nachvollziehen '
+   'kann.</p>'),
  ],
 
  'webdesign': [

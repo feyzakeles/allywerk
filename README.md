@@ -228,6 +228,10 @@ einem Vorbild, das Feyza mitgebracht hat
 Eine Seite kann dazwischen noch eine **Bildbühne** haben – bisher nur
 `/app/`, gespeist aus `BILDBUEHNE`. Siehe „Die Bildbühne auf /app/".
 
+Oder einen Abschnitt über die eigene **Haltung** – bisher nur
+`/ki-automatisierung/`, gespeist aus `HALTUNG`. Siehe „Transparenz auf
+/ki-automatisierung/".
+
 **`/barrierefreiheit/` hat kein „Was dazugehört"** (Wunsch vom
 25.12.2026). Der Abschnitt stand dort als Sechserraster zwischen Kopf
 und Kurzcheck; sein Inhalt war die Kurzfassung dessen, was in `BARRIERE`
@@ -846,6 +850,59 @@ Beide Bilder tragen den Hinweis, nicht nur eines: Wer nur eines davon
 vorgelesen bekommt, soll es trotzdem erfahren.
 
 **Die Texte sind ein Entwurf und von Feyza nicht geprüft.**
+
+## Transparenz auf /ki-automatisierung/
+
+Ein eigener Abschnitt zwischen „Was dazugehört" und dem Prozess
+(25.12.2026). Er sagt, was die Seite sonst nur verspricht: dass wir KI
+selbst benutzen, und wofür nicht. Eine Agentur, die Automatisierung
+verkauft und verschweigt, womit sie arbeitet, verkauft eine Haltung,
+die sie selbst nicht hat.
+
+**Die Werkzeuge stehen mit Namen da** – Make, Claude, ChatGPT und
+Gemini, CMS und E-Mail bei IONOS. Das ist eine Festlegung: Wechselt
+eines, muss `HALTUNG` in `dienste.py` mitwandern.
+
+**Ohne Verweise.** Es sind fremde Dienste; ein Verweis darauf wäre
+Werbung für sie statt Auskunft für den Leser. Deshalb auch keine
+Hover-Bewegung an den Kästen – es gibt nichts anzuklicken. Und deshalb
+ist der Rand bei 1,28:1 kein Verstoß gegen WCAG 1.4.11: Der gilt für
+Bedienelemente, und das sind diese Kästen nicht.
+
+**Ohne Tünchung, und zwar fest statt gerechnet.** Der Abschnitt steht
+unmittelbar hinter „Was dazugehört", und das ist getüncht; zwei
+getünchte Bänder nebeneinander sehen aus wie ein einziges, doppelt
+hohes. Dass danach der Prozess ebenfalls hell ist, fällt kaum auf – er
+bringt seine eigene Spur mit, und dieselbe Reihenfolge steht auf
+`/webdesign/` schon so.
+
+Das Raster läuft über `.tool-raster`: vier Spalten, ab 62 rem zwei, auf
+dem Telefon eine. Nachgemessen bei 1000, 700 und 390 px. Kontraste:
+Name 14,56:1 (hell) und 14,20:1 (dunkel), Text 6,56:1 und 7,46:1.
+
+**Zwei Absätze in einer Kopfzeile gibt es hier zum ersten Mal.** Ohne
+`.kopfzeile p + p` stießen sie ohne Luft aneinander und lasen sich wie
+einer. Die Regel greift sonst nirgends – nachgezählt über alle Seiten.
+
+**Drei Dinge weichen hier vom Rest ab**, jedes über eine eigene
+Tabelle, damit keine andere Seite mitwandert:
+
+- `KOPFTEXT` trennt Brotkrume und Augenbraue. Sonst tragen beide die
+  Gruppe aus `DIENSTE`; hier nennt die Brotkrume die Seite selbst und
+  die Augenbraue die Nummer der Kachel auf der Startseite. Das lässt
+  sich **nicht** verallgemeinern: Vier der sieben Leistungsseiten –
+  `ux-ui`, `hosting`, `seo` und `texte-und-bilder` – stehen auf der
+  Startseite gar nicht als eigene Kachel und haben deshalb keine
+  Nummer.
+- `PROZESS_SEITE` schlägt die Familie. Sonst teilen sich die Seiten
+  drei Abläufe (siehe `FAMILIE`); zehn erfundene wären zehnmal
+  dieselbe Erzählung. Hier ist er wirklich ein anderer: Es geht nicht
+  um Entwurf und Umsetzung, sondern darum, welche Felder überhaupt
+  durchgelassen werden und wo ein Mensch zustimmen muss.
+- `HALTUNG` baut diesen Abschnitt.
+
+Geprüft, dass die Geschwisterseiten unberührt bleiben: Beim Neubau
+ändert sich nur `ki-automatisierung/index.html`.
 
 ## Die Fragen
 
