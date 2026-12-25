@@ -1609,6 +1609,40 @@ Alle Werte stehen oben in `css/stil.css` als Variablen. Sie sind gegen
 WCAG 2.2 AA gemessen: Text mindestens 4,5:1, Rahmen und Bedienelemente
 mindestens 3:1. Wer eine Farbe ändert, misst nach.
 
+**Kontrast ist nicht nur Text auf Fläche, sondern auch Fläche auf
+Fläche.** Im dunklen Thema liegen `--karte` (#231b30) und die Tünchung
+`--lila` (#261d35) drei Werte auseinander. Jede Karte auf einem
+getünchten Abschnitt verschwand damit darin:
+
+- **Das Raster „Was dazugehört"** zeigte nur noch seine Haarlinien –
+  gemeldet am 25.12.2026 für `/app/` und `/webdesign/`, es betraf alle
+  acht Leistungsseiten. Nebenbei verschwanden auch die
+  Zeichen-Plaketten: Sie sind `--lila` und lagen damit 10 Werte von der
+  Karte entfernt.
+- **Das Browserfenster auf `/barrierefreiheit/`** löste sich ganz auf.
+  Es hat keinen Rand, nur einen Schatten – und ein Schatten trägt auf
+  dunklem Grund nichts. Zu sehen blieben die drei Punkte und eine
+  Trennlinie, die im Nichts hingen.
+
+Beide bekommen im dunklen Thema auf getünchten Abschnitten `--grund`
+(#17121f) als Fläche. Damit ist die Staffelung dieselbe wie im hellen
+Thema, nur andersherum: Dort ist die Karte heller als der Abschnitt,
+hier dunkler; die Linie liegt in beiden Fällen dazwischen. Abstand zum
+Abschnitt jetzt 48 statt 3. Das Fenster bekommt zusätzlich eine Kante,
+weil seine Leiste oben genau `--lila` ist und sonst weiter im Abschnitt
+verschwände.
+
+Nachgemessen im Feld: Titel 15,79:1, Text 8,30:1, Zeichen 13,75:1 –
+alle besser als vorher, weil der Grund dunkler wurde.
+
+Gefunden wurde das mit einer Sonde, die auf jeder Seite jede gefärbte
+Fläche mit dem Grund ihres **Abschnitts** vergleicht. Der erste Versuch
+verglich mit dem nächstgelegenen gefärbten Vorfahren und übersah das
+Raster komplett – dessen Felder liegen im Linien-Container, nicht im
+Abschnitt. Übrig bleibt eine Stelle mit Abstand 10, die Hero-Tafel auf
+der Startseite; sie trägt Sterne, Verlauf und Schleier und braucht
+keine eigene Kante.
+
 ## Schrift
 
 Atkinson Hyperlegible (Text) und IBM Plex Mono (Zahlen), beide unter

@@ -763,6 +763,29 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   background:var(--karte);color:var(--ink);border-radius:var(--radius);
   box-shadow:0 30px 60px -30px rgba(0,0,0,.6);overflow:hidden;
 }
+/* Dasselbe wie bei .rasterfeld: Im dunklen Thema liegen `--karte`
+   (#231b30) und die Tuenchung `--lila` (#261d35) drei Werte
+   auseinander, und die Leiste oben ist sogar genau `--lila`. Das
+   Fenster loeste sich damit vollstaendig auf - zu sehen blieben die
+   drei Punkte und eine Trennlinie, die im Nichts hingen. Einen Rand
+   hat es nicht, und der Schatten traegt auf dunklem Grund nichts.
+   Gefunden am 25.12.2026 beim Nachmessen aller Flaechen.
+
+   Zwei Dinge sind noetig, nicht eines. Der Koerper wird dunkler als
+   der Abschnitt - das allein liess aber die Leiste oben weiter im
+   Abschnitt verschwinden, denn sie ist genau `--lila`. Im hellen Thema
+   ist das auch so, dort traegt ein Schatten die Fensterform; auf
+   dunklem Grund traegt ein Schatten nichts. Also bekommt das Fenster
+   dort eine Kante - dasselbe Mittel, mit dem schon das Raster seine
+   Felder trennt. */
+:root[data-theme="dark"] .abschnitt--tint .fenster{
+  background:var(--grund);border:1px solid var(--rahmen);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .abschnitt--tint .fenster{
+    background:var(--grund);border:1px solid var(--rahmen);
+  }
+}
 .fenster__leiste{display:flex;align-items:center;gap:.45rem;padding:.7rem .9rem;
   background:var(--lila);border-bottom:1px solid var(--rahmen)}
 .fenster__punkt{width:.6rem;height:.6rem;border-radius:50%;background:var(--rahmen-stark)}
@@ -2627,6 +2650,24 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .raster--5{grid-template-columns:repeat(6,minmax(0,1fr))}
   .raster--5 .rasterfeld{grid-column:span 2}
   .raster--5 .rasterfeld:nth-child(n+4){grid-column:span 3}
+}
+/* **Im dunklen Thema bekommen die Felder einen anderen Grund.**
+   `--karte` ist dort #231b30, die Tuenchung `--lila` ist #261d35 - drei
+   Werte auseinander. Die Felder verschwanden damit im Abschnitt, und
+   zu sehen blieben nur die Haarlinien; gemeldet am 25.12.2026 fuer
+   /app/ und /webdesign/.
+
+   Helles Thema: Feld #fff, Linie #e4dfed, Abschnitt #f3effa - das Feld
+   ist heller als der Abschnitt, die Linie liegt dazwischen. Im dunklen
+   Thema geht dieselbe Staffelung nur andersherum: Das Feld wird
+   dunkler als der Abschnitt (`--grund`, #17121f), die Linie bleibt
+   heller als beide. Abstand zum Abschnitt damit 48 statt 3.
+
+   Nur auf getuenchten Abschnitten - auf hellem Grund steht `--karte`
+   weiterhin richtig. */
+:root[data-theme="dark"] .abschnitt--tint .rasterfeld{background:var(--grund)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .abschnitt--tint .rasterfeld{background:var(--grund)}
 }
 .rasterfeld{
   background:var(--karte);
