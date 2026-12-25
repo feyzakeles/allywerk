@@ -3427,32 +3427,48 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 
 /* ------------------------- Werkzeuge auf /ki-automatisierung/#haltung
    Vier nebeneinander, darunter noch einmal vier - ab 38 rem zwei
-   Spalten, auf dem Telefon eine. Acht Werkzeuge, also bleibt in jeder
-   Anordnung jede Zeile voll; das muss so sein, weil die Trennlinien
-   aus dem Grund des Rasters kommen und ein leeres Feld keine Luecke
-   waere, sondern eine graue Flaeche. Dieselbe Technik wie bei .raster.
+   Spalten, auf dem Telefon eine.
+
+   **Keine Kaesten.** Erst standen die Werkzeuge in gefuellten Karten
+   mit Rahmen; Feyza wollte am 25.12.2026 "ohne Rechteck dahinter".
+   Geblieben sind die Haarlinien zwischen den Spalten, so wie in ihrer
+   Vorlage (agentur-pacemaker.de/ki-tools/) - sie trennen, ohne eine
+   Flaeche aufzuspannen.
+
+   Die Linien sitzen deshalb an den Feldern (border-left), nicht am
+   Raster: Die sonst uebliche Technik - `gap:1px` und ein Grund im
+   Behaelter - braucht genau die Flaeche, die hier weg soll.
+
+   Welche Felder eine Linie bekommen, haengt an der Spaltenzahl, und
+   die wechselt mit der Breite: In der ersten Spalte waere sie ein
+   Strich im Nichts. Einspaltig trennen deshalb waagerechte Linien.
 
    Keine Verweise darin: Es sind fremde Dienste, und ein Verweis waere
-   Werbung fuer sie statt Auskunft fuer den Leser. Deshalb auch keine
-   Hover-Bewegung - es gibt nichts anzuklicken. */
+   Werbung fuer sie statt Auskunft fuer den Leser. */
 .tool-raster{
   list-style:none;margin:clamp(2rem,4vw,2.9rem) 0 0;padding:0;
   display:grid;grid-template-columns:minmax(0,1fr);
-  gap:1px;background:var(--rahmen);
-  border:1px solid var(--rahmen);border-radius:var(--radius);
-  overflow:hidden;
 }
+.werkzeug{
+  padding:clamp(1.1rem,2.4vw,1.5rem) clamp(.6rem,1.6vw,1.1rem);
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  text-align:center;
+}
+/* Einspaltig: Linien zwischen den Zeilen. */
+.werkzeug + .werkzeug{border-top:1px solid var(--rahmen)}
+
 @media (min-width:38rem){
   .tool-raster{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .werkzeug + .werkzeug{border-top:0}
+  .werkzeug:nth-child(2n){border-left:1px solid var(--rahmen)}
+  .werkzeug:nth-child(n+3){border-top:1px solid var(--rahmen)}
 }
 @media (min-width:62rem){
   .tool-raster{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-.werkzeug{
-  background:var(--karte);
-  padding:clamp(1.2rem,2.4vw,1.6rem) clamp(.9rem,2vw,1.2rem);
-  display:flex;flex-direction:column;align-items:center;gap:.3rem;
-  text-align:center;
+  .werkzeug:nth-child(2n){border-left:0}
+  .werkzeug:not(:nth-child(4n+1)){border-left:1px solid var(--rahmen)}
+  .werkzeug:nth-child(n+3){border-top:0}
+  .werkzeug:nth-child(n+5){border-top:1px solid var(--rahmen)}
 }
 .werkzeug__name{
   margin:0;font-size:1rem;letter-spacing:-.01em;color:var(--ink);

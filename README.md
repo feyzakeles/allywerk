@@ -865,10 +865,8 @@ eine Festlegung: Wechselt eines, muss `HALTUNG` in `dienste.py`
 mitwandern. IONOS stand bis zum 25.12.2026 dabei und ist auf Feyzas
 Wunsch heraus – es ist Hosting, keine KI.
 
-**Acht und nicht sieben**, weil die Trennlinien aus dem Grund des
-Rasters kommen: Bliebe in der letzten Zeile ein Platz frei, wäre er
-keine Lücke, sondern eine graue Fläche. Acht geht glatt durch vier,
-zwei und eins auf.
+**Acht und nicht sieben**, damit in jeder Anordnung jede Zeile voll
+bleibt: Acht geht glatt durch vier, zwei und eins auf.
 
 **Ohne Verweise.** Es sind fremde Dienste; ein Verweis darauf wäre
 Werbung für sie statt Auskunft für den Leser. Deshalb auch keine
@@ -883,12 +881,29 @@ hohes. Dass danach der Prozess ebenfalls hell ist, fällt kaum auf – er
 bringt seine eigene Spur mit, und dieselbe Reihenfolge steht auf
 `/webdesign/` schon so.
 
-Das Raster läuft über `.tool-raster`: vier Spalten nebeneinander und
-darunter noch einmal vier, ab 62 rem zwei Spalten, auf dem Telefon
-eine. Getrennt wird mit Haarlinien – `gap:1px` und der Grund des
-Rasters, dieselbe Technik wie bei `.raster`. Nachgemessen bei 1000,
-700 und 390 px. Kontraste: Name 14,56:1 (hell) und 14,20:1 (dunkel),
-Text 6,56:1 und 7,46:1.
+**Keine Kästen.** Die erste Fassung stellte die Werkzeuge in gefüllte
+Karten mit Rahmen; Feyza wollte „ohne Rechteck dahinter". Geblieben
+sind die Haarlinien zwischen den Spalten, so wie in ihrer Vorlage – sie
+trennen, ohne eine Fläche aufzuspannen.
+
+Die Linien sitzen deshalb **an den Feldern** (`border-left`), nicht am
+Raster: Die sonst übliche Technik – `gap:1px` und ein Grund im
+Behälter, wie bei `.raster` – braucht genau die Fläche, die hier weg
+soll. Welches Feld eine Linie bekommt, hängt an der Spaltenzahl, und
+die wechselt mit der Breite; in der ersten Spalte wäre sie ein Strich
+im Nichts. Einspaltig trennen waagerechte Linien.
+
+Nachgemessen, Feld für Feld (L = Linie links, O = Linie oben):
+
+| Breite | Spalten | Linien |
+|---|---|---|
+| 1000 px | 4 | `.. L. L. L.` / `.O LO LO LO` |
+| 700 px | 2 | `.. L.` / `.O LO` / `.O LO` / `.O LO` |
+| 390 px | 1 | `..` / `.O` × 7 |
+
+Kein Hintergrund, kein Rahmen um das Raster – beides gemessen auf
+`rgba(0, 0, 0, 0)` beziehungsweise `0px`. Kontraste: Name 14,56:1
+(hell) und 14,20:1 (dunkel), Text 6,56:1 und 7,46:1.
 
 **Zwei Absätze in einer Kopfzeile gibt es hier zum ersten Mal.** Ohne
 `.kopfzeile p + p` stießen sie ohne Luft aneinander und lasen sich wie
