@@ -859,9 +859,16 @@ selbst benutzen, und wofür nicht. Eine Agentur, die Automatisierung
 verkauft und verschweigt, womit sie arbeitet, verkauft eine Haltung,
 die sie selbst nicht hat.
 
-**Die Werkzeuge stehen mit Namen da** – Make, Claude, ChatGPT und
-Gemini, CMS und E-Mail bei IONOS. Das ist eine Festlegung: Wechselt
-eines, muss `HALTUNG` in `dienste.py` mitwandern.
+**Die Werkzeuge stehen mit Namen da** – ChatGPT, Claude, Gemini,
+Perplexity, Midjourney, Adobe Firefly, ElevenLabs und Make. Das ist
+eine Festlegung: Wechselt eines, muss `HALTUNG` in `dienste.py`
+mitwandern. IONOS stand bis zum 25.12.2026 dabei und ist auf Feyzas
+Wunsch heraus – es ist Hosting, keine KI.
+
+**Acht und nicht sieben**, weil die Trennlinien aus dem Grund des
+Rasters kommen: Bliebe in der letzten Zeile ein Platz frei, wäre er
+keine Lücke, sondern eine graue Fläche. Acht geht glatt durch vier,
+zwei und eins auf.
 
 **Ohne Verweise.** Es sind fremde Dienste; ein Verweis darauf wäre
 Werbung für sie statt Auskunft für den Leser. Deshalb auch keine
@@ -876,9 +883,12 @@ hohes. Dass danach der Prozess ebenfalls hell ist, fällt kaum auf – er
 bringt seine eigene Spur mit, und dieselbe Reihenfolge steht auf
 `/webdesign/` schon so.
 
-Das Raster läuft über `.tool-raster`: vier Spalten, ab 62 rem zwei, auf
-dem Telefon eine. Nachgemessen bei 1000, 700 und 390 px. Kontraste:
-Name 14,56:1 (hell) und 14,20:1 (dunkel), Text 6,56:1 und 7,46:1.
+Das Raster läuft über `.tool-raster`: vier Spalten nebeneinander und
+darunter noch einmal vier, ab 62 rem zwei Spalten, auf dem Telefon
+eine. Getrennt wird mit Haarlinien – `gap:1px` und der Grund des
+Rasters, dieselbe Technik wie bei `.raster`. Nachgemessen bei 1000,
+700 und 390 px. Kontraste: Name 14,56:1 (hell) und 14,20:1 (dunkel),
+Text 6,56:1 und 7,46:1.
 
 **Zwei Absätze in einer Kopfzeile gibt es hier zum ersten Mal.** Ohne
 `.kopfzeile p + p` stießen sie ohne Luft aneinander und lasen sich wie

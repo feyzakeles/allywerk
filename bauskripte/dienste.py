@@ -571,10 +571,14 @@ HALTUNG = {
    'WCAG&nbsp;2.2&nbsp;AA, rechtlich bedeutsame Angaben &ndash; und die Verantwortung '
    'f&uuml;r das, was am Ende dasteht. Ein Modell kann vorschlagen; geradestehen kann '
    'es nicht.'],
-  [('Make', 'Webhooks, Formular-Weiterleitung und Fehlerpfade'),
-   ('Claude', 'Strukturieren, Vorarbeit am Code und Entw&uuml;rfe'),
-   ('ChatGPT und Gemini', 'Vorpr&uuml;fungen und Vorschl&auml;ge f&uuml;r Alternativtexte'),
-   ('CMS und E-Mail bei IONOS', 'Entw&uuml;rfe, Best&auml;tigungen und saubere &Uuml;bergabe')]),
+  [('ChatGPT', 'Vorpr&uuml;fungen und Entw&uuml;rfe'),
+   ('Claude', 'Strukturieren und Vorarbeit am Code'),
+   ('Gemini', 'Bildbeschreibungen und Vorschl&auml;ge'),
+   ('Perplexity', 'Recherche mit Quellenangabe'),
+   ('Midjourney', 'Bildentw&uuml;rfe'),
+   ('Adobe Firefly', 'Bildentw&uuml;rfe und Freisteller'),
+   ('ElevenLabs', 'Sprachaufnahmen'),
+   ('Make', 'Webhooks und Formular-Weiterleitung')]),
 
 }
 

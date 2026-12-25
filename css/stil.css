@@ -3426,16 +3426,21 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 
 /* ------------------------- Werkzeuge auf /ki-automatisierung/#haltung
-   Vier Kaesten nebeneinander, darunter zwei, auf dem Telefon einer.
+   Vier nebeneinander, darunter noch einmal vier - ab 38 rem zwei
+   Spalten, auf dem Telefon eine. Acht Werkzeuge, also bleibt in jeder
+   Anordnung jede Zeile voll; das muss so sein, weil die Trennlinien
+   aus dem Grund des Rasters kommen und ein leeres Feld keine Luecke
+   waere, sondern eine graue Flaeche. Dieselbe Technik wie bei .raster.
+
    Keine Verweise darin: Es sind fremde Dienste, und ein Verweis waere
    Werbung fuer sie statt Auskunft fuer den Leser. Deshalb auch keine
-   Hover-Bewegung - es gibt nichts anzuklicken.
-
-   Die Kaesten stehen auf hellem Grund (der Abschnitt traegt keine
-   Tuenchung), `--karte` hebt sich dort in beiden Themen ab. */
+   Hover-Bewegung - es gibt nichts anzuklicken. */
 .tool-raster{
   list-style:none;margin:clamp(2rem,4vw,2.9rem) 0 0;padding:0;
-  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.7rem,1.6vw,1rem);
+  display:grid;grid-template-columns:minmax(0,1fr);
+  gap:1px;background:var(--rahmen);
+  border:1px solid var(--rahmen);border-radius:var(--radius);
+  overflow:hidden;
 }
 @media (min-width:38rem){
   .tool-raster{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3444,16 +3449,17 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .tool-raster{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 .werkzeug{
-  background:var(--karte);border:1px solid var(--rahmen);
-  border-radius:var(--radius);
-  padding:clamp(1.1rem,2.2vw,1.4rem);
-  display:flex;flex-direction:column;gap:.35rem;
+  background:var(--karte);
+  padding:clamp(1.2rem,2.4vw,1.6rem) clamp(.9rem,2vw,1.2rem);
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  text-align:center;
 }
 .werkzeug__name{
   margin:0;font-size:1rem;letter-spacing:-.01em;color:var(--ink);
 }
 .werkzeug__wofuer{
-  margin:0;font-size:.92rem;line-height:1.5;color:var(--ink-soft);
+  margin:0;font-size:.88rem;line-height:1.45;color:var(--ink-soft);
+  max-width:22ch;
 }
 
 /* ------------------------------------------- Die Fehlerseite 404
