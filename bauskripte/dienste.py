@@ -52,13 +52,28 @@ DIENSTE = [
   'Sichtbarkeit pr&uuml;fen lassen'),
 
  ('social-media', 'Marketing', 'Social Media',
-  'Beitr&auml;ge nach Redaktionsplan, mit Alternativtext und Untertiteln.',
+  'Beitr&auml;ge, Bilder und Kurzvideos so aufbauen, dass sie lesbar, verst&auml;ndlich und '
+  'barrierefrei ankommen &ndash; mit Alternativtexten, Untertiteln und menschlicher Freigabe.',
   'fester Rhythmus',
-  'Die meisten Beitr&auml;ge schlie&szlig;en Menschen aus, ohne dass es jemandem auff&auml;llt: Bilder ohne Alternativtext, Videos ohne Untertitel, Text als Grafik. Wir machen es andersherum.',
-  [('Beitr&auml;ge, die ankommen', 'Wir schreiben, was Sie sagen wollen, so dass es jemand liest &ndash; abgestimmt auf den Kanal, ohne Phrasen und ohne erfundene Zahlen.'),
-   ('Barrierefrei auch im Feed', 'Alternativtext zu jedem Bild, Untertitel zu jedem Video, Kontraste, die sitzen, kein Text als Grafik.'),
-   ('Redaktionsplan', 'Wir legen fest, wie oft etwas erscheint und wor&uuml;ber. Sie wissen vier Wochen im Voraus, was kommt &ndash; und m&uuml;ssen nicht jede Woche neu entscheiden.'),
-   ('Verzahnt mit Ihrer Website', 'Beitr&auml;ge f&uuml;hren dorthin, wo die ausf&uuml;hrliche Antwort steht &ndash; auf Ihre eigene Seite, die Ihnen geh&ouml;rt.')],
+  'Ein gro&szlig;er Teil dessen, was t&auml;glich in den Feeds landet, schlie&szlig;t Menschen '
+  'aus: Bilder ohne Alternativtext, Videos ohne Untertitel, Text, der als Grafik '
+  'hineingelegt wird. Gute Arbeit im Feed erkennt man daran, dass sie auch ohne Ton '
+  'funktioniert &ndash; und mit einem Screenreader.',
+  [('Alternativtexte, die erkl&auml;ren',
+    'Eine Bildbeschreibung sagt, was zu sehen ist und wozu es im Beitrag steht. Kein '
+    'Stapel Schlagworte, kein &bdquo;Bild&ldquo; als Platzhalter &ndash; davon hat niemand '
+    'etwas, auch die Suche nicht.'),
+   ('Untertitel und Lesbarkeit',
+    'Saubere Untertitel statt automatisch erratener. Genug Kontrast zwischen Schrift und '
+    'Hintergrund. Hashtags in Binnenversalien, also #Barrierefreiheit statt '
+    '#barrierefreiheit &ndash; nur so liest ein Screenreader die W&ouml;rter einzeln. Und '
+    'kein Text, der als Grafik hineingelegt wird.'),
+   ('Redaktionsplan und Freigabe',
+    'Vorlagen und Entw&uuml;rfe liegen vorbereitet da, mit Termin und Thema. '
+    'Ver&ouml;ffentlicht wird erst, wenn Sie freigegeben haben.'),
+   ('Verzahnt mit Ihrer Website',
+    'Beitr&auml;ge f&uuml;hren dorthin, wo Sie zu Hause sind: auf Ihre eigene Website. Ein '
+    'Kanal, den Ihnen morgen jemand abschalten kann, ist kein Fundament.')],
   'Kan&auml;le besprechen'),
 
  ('texte-und-bilder', 'Marketing', 'Texte und Bilder',
@@ -256,7 +271,7 @@ SINNBILDER = {
  'ux-ui':              ['weg', 'stift', 'zeiger', 'tastatur'],
  'hosting':            ['schluessel', 'schild', 'umzug'],
  'seo':                ['code', 'absatz', 'ort', 'haken'],
- 'social-media':       ['sprechblase', 'untertitel', 'kalender', 'kette'],
+ 'social-media':       ['bild', 'untertitel', 'kalender', 'kette'],
  'texte-und-bilder':   ['absatz', 'bild', 'sprechblase'],
  'ki-automatisierung': ['kreislauf', 'bild', 'weg', 'schluessel', 'verboten'],
  # Die beiden Abschnitte von /webdesign/ stehen hier mit ihrer
@@ -580,11 +595,26 @@ HALTUNG = {
    ('ElevenLabs', 'Sprachaufnahmen'),
    ('Make', 'Webhooks und Formular-Weiterleitung')]),
 
+ 'social-media': ('haltung', 'Transparenz',
+  'Wir nutzen KI auch f&uuml;r Vorarbeit &ndash; die Freigabe bleibt Handarbeit.',
+  ['KI darf hier mitarbeiten: beim Strukturieren, bei ersten Entw&uuml;rfen f&uuml;r Text '
+   'und Alternativtext, bei der Rohfassung von Untertiteln. Das spart die Arbeit, die '
+   'niemand vermisst.',
+   'Was von Hand bleibt, ist das, woran man einen Kanal erkennt: die Tonlage, die '
+   'Richtigkeit der Angaben, die Kontraste &ndash; und die Verantwortung f&uuml;r das, was '
+   'ver&ouml;ffentlicht wird.'],
+  [('Redaktion und Planung', 'Themenkalender, Entw&uuml;rfe und Freigabestand'),
+   ('Untertitel und Ton', 'Rohfassungen, Schnittkontrolle und Lesbarkeit'),
+   ('Grafik und Layout', 'Kontraste, Lesbarkeit und saubere Exporte'),
+   ('KI &uuml;ber die Schnittstelle', 'Entw&uuml;rfe und Alt-Text-Vorschl&auml;ge, kein '
+    'blindes Ver&ouml;ffentlichen')]),
+
 }
 
 
 KOPFTEXT = {
  'ki-automatisierung': ('KI &amp; Automatisierung', 'Leistung &middot; 04'),
+ 'social-media':       ('Social Media', 'Leistung &middot; 05'),
 }
 
 
@@ -652,6 +682,23 @@ PROZESS_SEITE = {
    ('&Uuml;bergabe und Nachschau',
     'Sie bekommen den Ablauf dokumentiert, in Ihren Zug&auml;ngen. Nach einigen Wochen sehen '
     'wir gemeinsam nach, was in der Praxis klemmt, und justieren nach.')]),
+
+ 'social-media': (
+  'So gehen wir vor',
+  'Vier Schritte &ndash; und der zweite ist der, den die meisten &uuml;berspringen.',
+  [('Ziel und Kan&auml;le',
+    'Wof&uuml;r die Kan&auml;le da sein sollen und welche davon es wirklich braucht. Drei '
+    'gepflegte Kan&auml;le sind mehr wert als sechs verwaiste.'),
+   ('Leitplanken',
+    'Farben und Kontraste, die Regel f&uuml;r Alternativtexte, die Schreibweise der '
+    'Hashtags, die Vorlagen f&uuml;r Bild und Video. Einmal festgelegt, gilt es f&uuml;r '
+    'jeden Beitrag &ndash; auch f&uuml;r die, die Sie selbst schreiben.'),
+   ('Entwurf und Pr&uuml;fung',
+    'Beitr&auml;ge werden vorbereitet, gepr&uuml;ft und Ihnen vorgelegt. '
+    'Ver&ouml;ffentlicht wird erst nach Ihrer Freigabe.'),
+   ('Auswertung',
+    'Nach einigen Wochen sehen wir nach, was gelesen wurde und was nicht &ndash; und '
+    'sch&auml;rfen nach. Ohne Zahlen, die gut aussehen und nichts bedeuten.')]),
 
 }
 
@@ -778,17 +825,27 @@ FRAGEN_SEITE = {
 
  'social-media': [
   ('&Uuml;bernehmen Sie das Ver&ouml;ffentlichen?',
-   '<p>Wir legen den Redaktionsplan fest und bereiten die Beitr&auml;ge vor &ndash; Text, Bild, '
-   'Alternativtext, Untertitel. Wie viel davon wir selbst ver&ouml;ffentlichen und wie viel bei '
-   'Ihnen bleibt, besprechen wir vorher.</p>'),
-  ('Warum Alternativtext und Untertitel im Feed?',
-   '<p>Weil die meisten Beitr&auml;ge Menschen ausschlie&szlig;en, ohne dass es jemandem '
-   'auff&auml;llt: Bilder ohne Alternativtext, Videos ohne Untertitel, Text als Grafik. '
-   'Untertitel liest &uuml;brigens auch, wer gerade keinen Ton anhaben kann.</p>'),
+   '<p>Auf Wunsch ja &ndash; aber nie ungefragt. Beitr&auml;ge liegen fertig vor, mit '
+   'Termin und Alternativtext; hinaus gehen sie erst, wenn Sie freigegeben haben. Wer '
+   'einen Kanal in fremde H&auml;nde gibt, soll wenigstens wissen, was dort '
+   'erscheint.</p>'),
+  ('Warum Alternativtext und Untertitel ausgerechnet im Feed?',
+   '<p>Weil dort die meisten Bilder und Videos liegen und die wenigsten beschrieben '
+   'sind. Untertitel helfen nicht nur geh&ouml;rlosen Menschen: Der gr&ouml;&szlig;te '
+   'Teil aller Videos im Feed wird ohne Ton angesehen. Ein Beitrag ohne Untertitel ist '
+   'dort einfach ein stummer Beitrag.</p>'),
+  ('Schreibt bei Ihnen KI die Beitr&auml;ge allein?',
+   '<p>Nein. Sie darf strukturieren, erste Entw&uuml;rfe liefern und Untertitel in einer '
+   'Rohfassung vorschlagen. Tonlage, Angaben und Freigabe bleiben von Hand &ndash; ein '
+   'Kanal, der nach niemandem klingt, klingt nach nichts.</p>'),
+  ('Werden Kundendaten ins Training einer KI gegeben?',
+   '<p>Nein. Wir arbeiten &uuml;ber gesch&auml;ftliche Schnittstellen, bei denen das '
+   'Training mit den &uuml;bergebenen Daten ausgeschlossen ist. Mehr dazu steht unter '
+   '<a href="../ki-automatisierung/#haltung">KI &amp; Automatisierung</a>.</p>'),
   ('Was bringt mir das, wenn die Website schon steht?',
-   '<p>Beitr&auml;ge f&uuml;hren dorthin, wo die ausf&uuml;hrliche Antwort steht &ndash; auf '
-   'Ihre eigene Seite, die Ihnen geh&ouml;rt. Ein Kanal, den Ihnen jemand anderes morgen '
-   'abschalten kann, ersetzt das nicht.</p>'),
+   '<p>Die Kan&auml;le f&uuml;hren dorthin zur&uuml;ck. Eine gepflegte Website und ein '
+   'Feed, der auf sie zeigt, arbeiten in dieselbe Richtung &ndash; ein Kanal ohne Ziel '
+   'sammelt Aufmerksamkeit ein und l&auml;sst sie wieder fallen.</p>'),
  ],
 
  'texte-und-bilder': [

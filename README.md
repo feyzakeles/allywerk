@@ -851,13 +851,23 @@ vorgelesen bekommt, soll es trotzdem erfahren.
 
 **Die Texte sind ein Entwurf und von Feyza nicht geprüft.**
 
-## Transparenz auf /ki-automatisierung/
+## Der Transparenz-Abschnitt
 
 Ein eigener Abschnitt zwischen „Was dazugehört" und dem Prozess
 (25.12.2026). Er sagt, was die Seite sonst nur verspricht: dass wir KI
 selbst benutzen, und wofür nicht. Eine Agentur, die Automatisierung
 verkauft und verschweigt, womit sie arbeitet, verkauft eine Haltung,
 die sie selbst nicht hat.
+
+Er steht auf zwei Seiten, aus `HALTUNG` in `dienste.py`:
+
+- **`/ki-automatisierung/`** – „Wir nutzen KI auch selbst – offen und
+  begrenzt." Dort stehen die Werkzeuge mit Namen.
+- **`/social-media/`** – „Wir nutzen KI auch für Vorarbeit – die
+  Freigabe bleibt Handarbeit." Dort stehen Gewerke statt Namen:
+  Redaktion, Untertitel, Grafik, KI über die Schnittstelle. Das ist
+  kein Versehen – welches Schnittprogramm jemand benutzt, interessiert
+  niemanden; dass Untertitel nicht geraten werden, schon.
 
 **Die Werkzeuge stehen mit Namen da** – ChatGPT, Claude, Gemini,
 Perplexity, Midjourney, Adobe Firefly, ElevenLabs und Make. Das ist
@@ -915,8 +925,8 @@ die Liste wieder im reinen Präsens – wer sie ändert, sollte wissen,
 dass Perplexity, Midjourney, Adobe Firefly und ElevenLabs an dem Tag
 noch nicht im täglichen Einsatz waren.
 
-**Drei Dinge weichen hier vom Rest ab**, jedes über eine eigene
-Tabelle, damit keine andere Seite mitwandert:
+**Drei Dinge weichen auf diesen Seiten vom Rest ab**, jedes über eine
+eigene Tabelle, damit keine andere Seite mitwandert:
 
 - `KOPFTEXT` trennt Brotkrume und Augenbraue. Sonst tragen beide die
   Gruppe aus `DIENSTE`; hier nennt die Brotkrume die Seite selbst und
@@ -924,7 +934,8 @@ Tabelle, damit keine andere Seite mitwandert:
   sich **nicht** verallgemeinern: Vier der sieben Leistungsseiten –
   `ux-ui`, `hosting`, `seo` und `texte-und-bilder` – stehen auf der
   Startseite gar nicht als eigene Kachel und haben deshalb keine
-  Nummer.
+  Nummer. Eingetragen sind `ki-automatisierung` (04) und
+  `social-media` (05).
 - `PROZESS_SEITE` schlägt die Familie. Sonst teilen sich die Seiten
   drei Abläufe (siehe `FAMILIE`); zehn erfundene wären zehnmal
   dieselbe Erzählung. Hier ist er wirklich ein anderer: Es geht nicht
