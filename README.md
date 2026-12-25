@@ -851,6 +851,50 @@ vorgelesen bekommt, soll es trotzdem erfahren.
 
 **Die Texte sind ein Entwurf und von Feyza nicht geprüft.**
 
+## Der Kopfbereich auf /ueber/
+
+Seit dem 25.12.2026 hat `/ueber/` einen eigenen Kopfbereich: dunkel
+oben, ein Lichtbogen von unten, darin ein Ring, die `h1` „Über uns"
+und ein Satz. Nach einer Vorlage, die Feyza mitgebracht hat.
+
+**Dieselbe Hülle wie die Startseite**, `.hero` und `.hero__tafel`, nur
+mit `hero--knapp`. Das ist nicht nur Formsache: An `.hero` hängen die
+Regeln, die den Seitenkopf hell beschriften, und `js/navigation.js`
+sucht `.hero__tafel`, um ihn wieder umzuschalten, sobald man vorbei
+ist. Ohne beides stünde die dunkle Marke auf dunklem Grund.
+Nachgemessen: Bei `scrollY 0` ist das Logo weiß, ab 360 px trägt der
+Kopf `kopf--fest` und das Logo wieder `--ink`.
+
+Knapper als auf der Startseite: Dort füllt der Kopfbereich das Fenster
+(100 dvh), hier sind es `clamp(22rem, 58dvh, 30rem)` – gemessen 412 px
+bei 1000 × 625. Er soll ein Auftakt sein und kein Vorhang.
+
+**Der Lichtbogen steigt höher und heller.** Auf der Startseite steht
+Text bis weit nach unten, und jede Stelle muss 4,5:1 schaffen; hier
+endet der Text in der oberen Hälfte. Der eigentliche Bremser war aber
+nicht der Bogen, sondern der **Leseschleier**: Er dunkelt unten noch
+einmal ab, damit dort Text trägt. Gemessen, Mitte oben gegen Mitte
+unten:
+
+| | oben | unten |
+|---|---|---|
+| mit dem Schleier der Startseite | 52 | 43 |
+| ohne Leseschleier | 59 | 99 |
+| ohne Abdunklung | 52 | 55 |
+| **jetzt** (Schleier läuft nach unten aus) | 48 | **90** |
+
+Gegengeprüft am fertigen Bild, mit ausgeblendetem Text, gegen den
+**hellsten** Punkt hinter der Schrift: Überschrift 14,82:1,
+Unterzeile 5,82:1.
+
+**Der Ring** ist ein Kegelverlauf mit einer Maske in der Mitte – keine
+Datei, keine Lizenzfrage, auf jeder Größe gestochen. Er trägt
+`aria-hidden`; was die Seite sagt, steht daneben.
+
+Die bisherige `h1` ist zur `h2` geworden (eine Seite hat eine `h1`),
+und ihre Augenbraue heißt jetzt „Wer dahintersteht" statt „Über uns" –
+sonst stünde dasselbe Wort zweimal untereinander.
+
 ## Die Brotkrume
 
 `<nav class="brotkrumen" aria-label="Brotkrumen">` mit drei Stufen:

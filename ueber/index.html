@@ -151,12 +151,37 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
 
 <main id="inhalt">
 
-  <section class="abschnitt" aria-labelledby="t-ueber">
+  <!-- Dieselbe Huelle wie der Kopfbereich der Startseite: ein grosser
+       Lichtbogen von unten, darueber der Leseschleier. Nicht nur der
+       Form wegen - an `.hero` haengen die Regeln, die den Seitenkopf
+       hell beschriften, und js/navigation.js findet `.hero__tafel` und
+       schaltet ihn wieder um, sobald man vorbei ist. Ohne beides
+       stuende die dunkle Marke auf dunklem Grund.
+
+       Knapper als auf der Startseite: Dort fuellt der Kopfbereich das
+       Fenster, hier soll er ein Auftakt sein und kein Vorhang. -->
+  <section class="hero hero--knapp" aria-labelledby="t-ueber">
+    <div class="bahn">
+      <div class="hero__tafel">
+        <div class="hero__grund" aria-hidden="true"></div>
+        <div class="hero__schleier" aria-hidden="true"></div>
+
+        <div class="hero__mitte">
+          <span class="hero__ring" aria-hidden="true"></span>
+          <h1 id="t-ueber">&Uuml;ber uns</h1>
+          <p class="hero__unter">Eine Person, die entwirft, baut und am Ende selbst
+             mit der Tastatur durch die Seite geht.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="t-person">
     <div class="bahn">
       <div class="kopfzeile kopfzeile--breit">
         <div>
-          <span class="augenbraue">&Uuml;ber uns</span>
-          <h1 id="t-ueber">Entworfen, gebaut und wirklich bedient</h1>
+          <span class="augenbraue">Wer dahintersteht</span>
+          <h2 id="t-person">Entworfen, gebaut und wirklich bedient</h2>
         </div>
         <p>In vielen Agenturen entwirft die eine Person, baut die n&auml;chste, und mit der Tastatur bedient die Seite niemand. Bei uns ist das dieselbe Person &ndash; deshalb f&auml;llt zwischen den Schritten nichts durch.</p>
       </div>

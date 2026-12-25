@@ -612,6 +612,69 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .hero__mitte{display:grid;justify-items:center;text-align:center;
   gap:clamp(1rem,2.4vh,1.6rem);position:relative;z-index:4}
 
+/* ---------- Knapper Kopfbereich, bisher nur /ueber/ ----------
+   Dieselbe Huelle wie auf der Startseite, nur niedriger: Dort fuellt
+   der Kopfbereich das Fenster, hier ist er ein Auftakt und kein
+   Vorhang. Die Ueberschrift ist ein Wort, kein Versprechen, und
+   braucht die grosse Groesse nicht. */
+.hero--knapp .hero__tafel{min-height:clamp(22rem,58dvh,30rem)}
+.hero--knapp h1{font-size:clamp(2.4rem,5.2vw,4rem);max-width:none}
+
+/* Der Lichtbogen steigt hier hoeher und heller als auf der
+   Startseite. Dort traegt die Tafel vier Zeilen Text und zwei
+   Knoepfe bis weit nach unten, und jede Stelle muss 4,5:1 schaffen;
+   hier steht unter der Unterzeile nichts mehr, der untere Rand darf
+   also leuchten.
+
+   Die Abdunklung ringsum rueckt dafuer nach oben (44 % -> 28 %): Sie
+   soll den Text tragen, nicht das Licht darunter ersticken.
+
+   Gemessen wird trotzdem, und zwar am fertigen Bild: Ueberschrift
+   und Unterzeile gegen die Punkte, die wirklich hinter ihnen
+   liegen. */
+.hero--knapp .hero__grund{
+  background:
+    radial-gradient(34% 26% at 50% 100%,rgba(236,222,255,.72),transparent 66%),
+    radial-gradient(44% 34% at 84% 88%,rgba(34,186,150,.34),transparent 68%),
+    radial-gradient(52% 40% at 12% 6%,rgba(92,118,230,.30),transparent 72%),
+    radial-gradient(150% 104% at 50% 104%,
+      rgba(186,142,255,.82) 0%,
+      rgba(124,92,214,.56) 26%,
+      rgba(62,44,116,.24) 52%,
+      transparent 74%),
+    linear-gradient(to bottom,#120d21 0%,#1b1331 40%,#241a3e 100%);
+}
+.hero--knapp .hero__grund::after{
+  background:radial-gradient(92% 72% at 50% 28%,transparent 48%,rgba(9,5,18,.40) 100%);
+}
+/* Der Leseschleier traegt den Text - und auf der Startseite steht
+   Text bis weit nach unten, deshalb dunkelt er dort auch den unteren
+   Rand ab. Hier endet der Text in der oberen Haelfte; unten dunkelt
+   er nur das Licht weg.
+
+   Nachgemessen: Mit dem Schleier der Startseite war der untere Rand
+   dunkler als der obere (43 gegen 52 von 255). Ohne ihn 99 gegen 59.
+   Jetzt laeuft er nach unten aus, statt dort noch einmal zuzulegen. */
+.hero--knapp .hero__schleier{
+  background:
+    radial-gradient(78% 50% at 50% 34%,rgba(9,6,15,.58),rgba(9,6,15,.26) 62%,
+                    rgba(9,6,15,0) 100%),
+    linear-gradient(to bottom,rgba(9,6,15,.58) 0%,rgba(9,6,15,.14) 30%,
+                    rgba(9,6,15,.04) 66%,rgba(9,6,15,0) 100%);
+}
+
+/* Der Ring. Selbst gerechnet wie alles andere hier: ein
+   Kegelverlauf, aus dem eine Maske die Mitte ausschneidet - keine
+   Datei, keine Lizenzfrage, auf jeder Groesse gestochen. Er ist
+   Zierde und traegt aria-hidden; was die Seite sagt, steht daneben. */
+.hero__ring{
+  width:clamp(2.4rem,5vw,3.2rem);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 200deg,
+    var(--violett-hell), var(--teal) 38%, #e6daf5 62%, var(--violett-hell));
+  -webkit-mask:radial-gradient(circle,transparent 57%,#000 59%);
+  mask:radial-gradient(circle,transparent 57%,#000 59%);
+}
+
 /* ---------- Sternenhimmel ----------
    Selbst gerechnet statt aus der Vorlage uebernommen - dieselbe
    Ueberlegung wie beim Linienmuster: Ein Sternenfoto von einer
