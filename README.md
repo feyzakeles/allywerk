@@ -226,6 +226,18 @@ einem Vorbild, das Feyza mitgebracht hat
 Eine Seite kann dazwischen noch eine **Bildbühne** haben – bisher nur
 `/app/`, gespeist aus `BILDBUEHNE`. Siehe „Die Bildbühne auf /app/".
 
+**`/barrierefreiheit/` hat kein „Was dazugehört"** (Wunsch vom
+25.12.2026). Der Abschnitt stand dort als Sechserraster zwischen Kopf
+und Kurzcheck; sein Inhalt war die Kurzfassung dessen, was in `BARRIERE`
+ausführlich steht – Kurzcheck, Prüfpunkte, Bericht, Umsetzung,
+Nachprüfung –, und damit zweimal dasselbe auf einer Seite. Mit ihm ist
+`BARRIERE_RASTER` aus `dienste.py` gefallen; wer ihn zurückholen will,
+findet beides in der Geschichte.
+
+Übrig bleiben drei Zeichen in `SINNBILD`, die jetzt niemand mehr
+benutzt (`blitz`, `liste`, `bericht`). Sie stehen in einer Sammlung,
+nicht an einer Stelle – deshalb bleiben sie liegen.
+
 Davor stand auf jeder Seite nur eine Überschrift, ein Absatz daneben
 und eine graue Tafel mit einer Liste.
 
@@ -1670,7 +1682,26 @@ Abschnitt ergänzt, nimmt `kopfzeile--mitte`.
 ersetzt. Wer die Navigation ändert, ändert `bauskripte/nav.py` oder die
 Vorlage – nie eine einzelne Seite.
 
-## Zwei Dinge, die man leicht kaputtmacht
+## Drei Dinge, die man leicht kaputtmacht
+
+**Die Tünchung der Abschnitte wird gerechnet, nicht eingetragen.** Sie
+wechselt ab, und die Fragen am Ende tragen *immer* eine. Was
+unmittelbar davor steht, darf deshalb keine haben – sonst stoßen zwei
+getünchte Bänder aneinander und sehen aus wie ein einziges, doppelt
+hohes.
+
+Auf den meisten Seiten schiebt sich der Prozess dazwischen und fängt
+das ab. Auf `/barrierefreiheit/` gibt es ihn nicht, und genau dort ist
+es am 25.12.2026 passiert: Ein Abschnitt fiel weg, aus vier eigenen
+Abschnitten wurden drei, die Parität kippte – „Umsetzung" und „Häufige
+Fragen" standen beide getüncht untereinander. Seitdem korrigiert
+`lange_seite()` den Versatz selbst:
+
+    if not mit_prozess and (len(tabelle) - 1 + versatz) % 2:
+        versatz = 1 - versatz
+
+Eine Zahl von Hand hätte denselben Fehler beim nächsten Mal wieder
+gemacht.
 
 Die Dateien brauchen `<!doctype html>` und `<html lang="de">`. Beides
 fehlte bis zum 22.11.2026 – das ist WCAG 3.1.1 auf Stufe A, der

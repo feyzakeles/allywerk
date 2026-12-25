@@ -224,33 +224,6 @@ BARRIERE = [
   None),
 ]
 
-# "Was dazugehört" für /barrierefreiheit/ – der einzigen Leistungsseite,
-# die den Abschnitt bisher nicht hatte. Sie wird nicht über DIENSTE
-# gebaut, sondern über lange_seite(), und dort gab es ihn nicht.
-#
-# Nicht als Fließtext wie auf den sieben anderen Seiten, sondern als
-# Raster nach Feyzas Vorlage vom 24.12.2026
-# (agentur-pacemaker.de/websites/): Sinnbild, Titel, zwei Sätze, durch
-# Haarlinien getrennt.
-#
-# Die sechs Felder erzählen nicht noch einmal die drei Stufen aus der
-# Einleitung, sondern nennen, was am Ende tatsächlich auf dem Tisch
-# liegt. Jeder Satz steht so schon in BARRIERE – hier nur kürzer.
-BARRIERE_RASTER = [
- ('blitz', 'Kurzcheck',
-  'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden. Kostenlos, ohne Anmeldung, mit PDF.'),
- ('liste', '45 Pr&uuml;fpunkte',
-  'Der Detail-Check nach WCAG 2.2 AA an bis zu sechs Seiten &ndash; den Seiten, die Ihre Besucher wirklich benutzen.'),
- ('tastatur', 'Gepr&uuml;ft von Hand',
-  'Bedienung nur mit der Tastatur, Reihenfolge des Fokus, Screenreader, Formulare und Fehlermeldungen, Bedienung mit dem Finger.'),
- ('bericht', 'Bericht mit L&ouml;sung',
-  'Jeder Befund mit Priorit&auml;t, Screenshot und einem konkreten Vorschlag &ndash; etwas, das ein Team abarbeiten kann.'),
- ('werkzeug', 'Umsetzung im Bestand',
-  'Wir beheben die Befunde im Code oder im Redaktionssystem, WordPress eingeschlossen. Ihre Seite bleibt Ihre Seite.'),
- ('haken', 'Nachpr&uuml;fung',
-  'Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht. Auch dann, wenn etwas offen bleibt.'),
-]
-
 # Ein Zeichen je Punkt, in der Reihenfolge der Punkte in DIENSTE. Nicht
 # in die Tabellen selbst geschrieben: Dieselben Tabellen tragen auch
 # /webdesign/ und /barrierefreiheit/ als Fliesstext, und ein drittes

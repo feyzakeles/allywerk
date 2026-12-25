@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav import block
 from dienste import (DIENSTE, KURZCHECK, BESCHREIBUNG, WEBDESIGN,
                      WEBDESIGN_EINLEITUNG, BARRIERE, BARRIERE_EINLEITUNG,
-                     BARRIERE_RASTER, SINNBILDER, BILDER, BREITBILD, GABEL,
+                     SINNBILDER, BILDER, BREITBILD, GABEL,
                      BILDBUEHNE,
                      WD_BAUSTEINE,
                      FAMILIE, PROZESS, PROZESS_KOPF, FRAGEN_SEITE)
@@ -944,10 +944,22 @@ def lange_seite(ordner, h1, augenbraue, seiten_ein, tabelle, titel_tag,
     if dazu:
         teile.append(raster(*dazu))
     # Die Abschnitte wechseln die Tuenchung ab. Womit angefangen wird,
-    # haengt daran, was davor steht: Auf /barrierefreiheit/ ist das
-    # getuenchte Raster, dort faengt der erste Abschnitt also hell an.
-    # Auf /webdesign/ steht davor nur der Kopf, und der ist hell.
+    # haengt daran, was davor steht: Steht ein getuenchtes Raster
+    # davor, faengt der erste Abschnitt hell an; sonst steht davor nur
+    # der Kopf, und der ist hell.
     versatz = 0 if dazu else 1
+    # Die Fragen tragen immer eine Tuenchung. Was unmittelbar davor
+    # steht, darf deshalb keine haben - sonst stossen zwei getuenchte
+    # Baender aneinander und sehen aus wie ein einziges, doppelt hohes.
+    # Auf /webdesign/ schiebt sich der Prozess dazwischen und faengt
+    # das ab; auf /barrierefreiheit/ gibt es ihn nicht.
+    #
+    # Gerechnet statt eingetragen: Genau das ist am 25.12.2026
+    # passiert, als dort ein Abschnitt wegfiel und aus vier eigenen
+    # Abschnitten drei wurden. Eine Zahl von Hand haette denselben
+    # Fehler beim naechsten Mal wieder gemacht.
+    if not mit_prozess and (len(tabelle) - 1 + versatz) % 2:
+        versatz = 1 - versatz
     teile += [lang_abschnitt(i + versatz, *a) for i, a in enumerate(tabelle)]
     if mit_prozess:
         teile.append(prozess(ordner))
@@ -967,6 +979,9 @@ lange_seite('webdesign', 'Webdesign', 'Web &amp; App', WEBDESIGN_EINLEITUNG,
 lange_seite('barrierefreiheit', 'Barrierefreiheit', 'Pr&uuml;fen und beheben',
             BARRIERE_EINLEITUNG, BARRIERE, 'Barrierefreiheit – Allywerk, Köln',
             knopf='Pr&uuml;fung anfragen', skripte=('kurzcheck.js',),
-            mit_prozess=False,
-            dazu=('Was Sie bekommen, wenn Sie uns Ihre Website geben &ndash; von der '
-                  'kostenlosen Stichprobe bis zur Nachpr&uuml;fung.', BARRIERE_RASTER))
+            mit_prozess=False)
+# Kein "Was dazugehoert" auf dieser Seite (Wunsch vom 24.12.2026). Der
+# Abschnitt stand als Raster zwischen Kopf und Kurzcheck; sein Inhalt
+# war ohnehin die Kurzfassung dessen, was in BARRIERE ausfuehrlich
+# steht. Mit ihm ist BARRIERE_RASTER aus dienste.py gefallen - wer es
+# zurueckholen will, findet es in der Geschichte.
