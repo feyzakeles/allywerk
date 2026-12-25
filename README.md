@@ -854,7 +854,8 @@ vorgelesen bekommt, soll es trotzdem erfahren.
 ## Der Kopfbereich auf /ueber/
 
 Seit dem 25.12.2026 hat `/ueber/` einen eigenen Kopfbereich: dunkel
-oben, ein Lichtbogen von unten, darin ein Ring, die `h1` „Über uns"
+oben, ein Lichtbogen von unten, darin das Zeichen, die `h1`
+„Über uns"
 und ein Satz. Nach einer Vorlage, die Feyza mitgebracht hat.
 
 **Dieselbe Hülle wie die Startseite**, `.hero` und `.hero__tafel`, nur
@@ -887,9 +888,32 @@ Gegengeprüft am fertigen Bild, mit ausgeblendetem Text, gegen den
 **hellsten** Punkt hinter der Schrift: Überschrift 14,82:1,
 Unterzeile 5,82:1.
 
-**Der Ring** ist ein Kegelverlauf mit einer Maske in der Mitte – keine
-Datei, keine Lizenzfrage, auf jeder Größe gestochen. Er trägt
-`aria-hidden`; was die Seite sagt, steht daneben.
+**Über der Überschrift stand zuerst ein Ring**, ein gerechneter
+Kegelverlauf mit ausgeschnittener Mitte. Hübsch, aber beliebig: Ein
+Ring sagt nichts über diese Seite. Seit dem 25.12.2026 steht dort das
+Zeichen selbst, `img/zeichen.svg`, derselbe Pfad wie im Fuß – als
+Maske geladen, nicht als `<img>`: Die Datei liegt dann im Stylesheet,
+wird auf keiner Seite vorgelesen, und die Farbe kommt aus `background`.
+Das Seitenverhältnis ist das des Zeichens (332 zu 172), nicht 1:1 –
+sonst ließe `contain` oben und unten Luft.
+
+**Feste Farben, keine Variablen.** Der Ring nahm `var(--violett-hell)`
+und `var(--teal)`, und beide kippen mit dem Thema: hell `#7e5ba6` und
+`#0e7c66`, dunkel `#5f4583` und `#4fd5b0`. Die Tafel kippt nicht, sie
+ist immer dunkel – der Ring sah also in den beiden Themen verschieden
+aus, ohne Grund. Nachgemessen im Mittel 6,0:1 gegen den Grund im
+hellen Thema, 7,3:1 im dunklen. Dieselbe Falle wie bei den
+App-Bildschirmen, die dem Thema folgten.
+
+Mit festen Farben ist es in beiden Themen dasselbe Bild. Gemessen
+wurde über eine Deckungsmaske – das Zeichen einmal deckend weiß,
+einmal deckend schwarz aufgenommen, der Abstand dazwischen ist die
+Deckung je Pixel – und nur über die voll gedeckten Pixel gerechnet;
+Kantenpixel sind Mischwerte und sagen nichts über die Farbe. 11 794
+solche Pixel, der schlechteste davon **12,0:1**, in beiden Themen
+gleich.
+
+Es trägt `aria-hidden`; was die Seite sagt, steht daneben.
 
 Die bisherige `h1` ist zur `h2` geworden (eine Seite hat eine `h1`),
 und ihre Augenbraue heißt jetzt „Wer dahintersteht" statt „Über uns" –

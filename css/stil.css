@@ -663,16 +663,36 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
                     rgba(9,6,15,.04) 66%,rgba(9,6,15,0) 100%);
 }
 
-/* Der Ring. Selbst gerechnet wie alles andere hier: ein
-   Kegelverlauf, aus dem eine Maske die Mitte ausschneidet - keine
-   Datei, keine Lizenzfrage, auf jeder Groesse gestochen. Er ist
-   Zierde und traegt aria-hidden; was die Seite sagt, steht daneben. */
-.hero__ring{
-  width:clamp(2.4rem,5vw,3.2rem);aspect-ratio:1;border-radius:50%;
-  background:conic-gradient(from 200deg,
-    var(--violett-hell), var(--teal) 38%, #e6daf5 62%, var(--violett-hell));
-  -webkit-mask:radial-gradient(circle,transparent 57%,#000 59%);
-  mask:radial-gradient(circle,transparent 57%,#000 59%);
+/* Das Zeichen ueber der Ueberschrift. Bis zum 25.12.2026 stand hier
+   ein gerechneter Kegelverlauf mit ausgeschnittener Mitte - huebsch,
+   aber beliebig: Ein Ring sagt nichts ueber diese Seite.
+
+   Jetzt ist es die Marke selbst, img/zeichen.svg, derselbe Pfad wie
+   im Fuss. Als Maske geladen und nicht als <img>: Die Datei liegt
+   dann im Stylesheet, wird auf keiner Seite vorgelesen, und die
+   Farbe kommt aus background.
+
+   Feste Farben, keine Variablen. Der Kegelverlauf nahm
+   var(--violett-hell) und var(--teal), und beide kippen mit dem
+   Thema: hell #7e5ba6 und #0e7c66, dunkel #5f4583 und #4fd5b0. Die
+   Tafel kippt nicht, sie ist immer dunkel - der Ring sah also in den
+   beiden Themen verschieden aus, ohne Grund. Nachgemessen im Mittel
+   6,0:1 gegen den Grund im hellen Thema, 7,3:1 im dunklen. Dieselbe
+   Falle wie bei den App-Bildschirmen, die dem Thema folgten.
+
+   Mit festen Farben ist es in beiden Themen dasselbe Bild: 11 794
+   voll gedeckte Pixel, der schlechteste davon 12,0:1 gegen den Punkt,
+   der wirklich dahinterliegt.
+
+   Das Seitenverhaeltnis ist das des Zeichens (332 zu 172). Mit 1:1
+   liesse contain oben und unten Luft, und das Zeichen waere
+   schmaler als die angegebene Breite. */
+.hero__zeichen{
+  width:clamp(6.5rem,13vw,9rem);
+  aspect-ratio:332 / 172;
+  background:linear-gradient(104deg,#f3ecff 0%,#ddcdfa 44%,#8fe6cb 100%);
+  -webkit-mask:url("../img/zeichen.svg") center/contain no-repeat;
+  mask:url("../img/zeichen.svg") center/contain no-repeat;
 }
 
 /* ---------- Sternenhimmel ----------
