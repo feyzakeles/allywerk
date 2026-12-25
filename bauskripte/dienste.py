@@ -617,6 +617,7 @@ HALTUNG = {
 
 KOPFTEXT = {
  'webdesign':          'Leistung &middot; 01',
+ 'barrierefreiheit':   'Leistung &middot; 02',
  'ki-automatisierung': 'Leistung &middot; 04',
  'social-media':       'Leistung &middot; 05',
 }
@@ -936,5 +937,23 @@ FRAGEN_SEITE = {
    '<em>stimmt</em>, ob die Reihenfolge Sinn ergibt, ob man mit der Tastatur ans Ziel kommt: '
    'Das sieht nur ein Mensch. Deshalb erst automatisch &uuml;ber alle Seiten, dann von Hand an '
    'den wichtigsten.</p>'),
+  ('Was bringt der Detail-Check im Vergleich zur Umsetzung?',
+   '<p>Der Detail-Check sagt, was ist: 45 Pr&uuml;fpunkte nach WCAG&nbsp;2.2&nbsp;AA an bis '
+   'zu sechs Seiten, dazu ein Bericht mit Ma&szlig;nahmenplan und eine Nachkontrolle. '
+   'Damit wissen Sie, woran Sie sind &ndash; auch dann, wenn Sie die Arbeit selbst '
+   'machen oder machen lassen.</p>'
+   '<p>Die Umsetzung behebt, was dort steht, direkt in Ihrem System. Eine Grenze gibt es '
+   'dabei: Wenn das Fundament keine Barrierefreiheit hergibt &ndash; ein Baukasten etwa, '
+   'der sich nicht in die Tastaturbedienung hineinreden l&auml;sst &ndash;, sagen wir das, '
+   'statt daran herumzuflicken.</p>'),
+  ('Nutzt Allywerk bei Pr&uuml;fungen oder Berichten KI &ndash; und gehen Daten ins Training?',
+   '<p>KI hilft bei Struktur und Vorarbeit, und wir sagen das offen. Was sie nicht tut: '
+   'pr&uuml;fen. Ob ein Alternativtext das Bild beschreibt, ob die Reihenfolge des Fokus '
+   'einen Sinn ergibt, ob eine Fehlermeldung verst&auml;ndlich ist &ndash; das entscheidet '
+   'ein Mensch, und derselbe Mensch verantwortet den Bericht.</p>'
+   '<p>Ins Training gehen Ihre Daten nicht: Wir arbeiten &uuml;ber gesch&auml;ftliche '
+   'Schnittstellen, bei denen das ausgeschlossen ist, und geben nur weiter, was die '
+   'Aufgabe braucht. Mehr dazu unter '
+   '<a href="../ki-automatisierung/#haltung">KI &amp; Automatisierung</a>.</p>'),
  ],
 }
