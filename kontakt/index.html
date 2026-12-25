@@ -195,7 +195,15 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
         </div>
 
         <form class="anfrage" id="anfrage" novalidate>
-          <h2 class="nur-sr">Anfrage senden</h2>
+          <!-- Bis zum 25.12.2026 stand hier eine Ueberschrift nur fuer
+               Screenreader. Sie ist jetzt sichtbar: Wer die Seite sieht,
+               hat damit dieselbe Ueberschrift wie alle anderen, und die
+               Spalte bekommt denselben Auftakt wie "So erreichen Sie
+               uns" daneben. -->
+          <div class="anfrage__kopf">
+            <h2 class="anfrage__titel">Lieber schreiben?</h2>
+            <p class="anfrage__vor">Vier Felder und ein Haken, mehr brauchen wir nicht.</p>
+          </div>
 
           <!-- Die Sammelmeldung steht vor den Feldern und bekommt den
                Fokus, wenn etwas fehlt. Ohne sie muesste jemand mit

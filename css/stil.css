@@ -2136,6 +2136,18 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .anfrage{display:grid;gap:1.15rem;background:var(--karte);
   border:1px solid var(--rahmen);border-radius:var(--radius);
   padding:clamp(1.2rem,3vw,1.8rem);box-shadow:var(--schatten)}
+/* Der Auftakt ueber den Feldern. Eigener Block, damit die beiden
+   Zeilen zusammenbleiben: .anfrage ist ein Raster mit 1,15 rem
+   Abstand, und darin stuenden Ueberschrift und Satz so weit
+   auseinander wie zwei Felder.
+
+   Die Groesse ist die von .wege__titel. Links steht "So erreichen Sie
+   uns", rechts das hier - zwei Spalten derselben Hoehe fangen mit
+   derselben Zeile an. */
+.anfrage__kopf{display:grid;gap:.4rem;margin-bottom:.3rem}
+.anfrage__titel{font-size:clamp(1.15rem,2.2vw,1.35rem);margin:0;
+  letter-spacing:-.015em}
+.anfrage__vor{margin:0;color:var(--ink-soft);font-size:.98rem;line-height:1.55}
 .anfrage__reihe{display:grid;gap:1.15rem}
 @media (min-width:34rem){.anfrage__reihe{grid-template-columns:1fr 1fr}}
 .feld{margin:0;display:grid;gap:.4rem}
