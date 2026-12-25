@@ -573,7 +573,12 @@ WD_BAUSTEINE['umsetzung'] = '''      <div class="wortpaar">
 # Die Werkzeuge stehen mit Namen da. Das ist eine Festlegung: Wechselt
 # eines, muss diese Liste mitwandern.
 #
-# (Anker, Augenbraue, Titel, [Absaetze], [(Werkzeug, wofuer)])
+# (Anker, Augenbraue, Titel, [Absaetze], [(Werkzeug, wofuer)], Aufbau)
+#
+# Aufbau 'mitte' stellt die Ueberschrift mittig und das Raster in voller
+# Breite darunter; 'paar' setzt das Raster links und das Wort rechts.
+# Feyza wollte am 25.12.2026 beides: 'paar' auf /social-media/, und auf
+# /ki-automatisierung/ sollte es bleiben, wie es war.
 HALTUNG = {
 
  'ki-automatisierung': ('haltung', 'Transparenz',
@@ -593,7 +598,7 @@ HALTUNG = {
    ('Midjourney', 'Bildentw&uuml;rfe'),
    ('Adobe Firefly', 'Bildentw&uuml;rfe und Freisteller'),
    ('ElevenLabs', 'Sprachaufnahmen'),
-   ('Make', 'Webhooks und Formular-Weiterleitung')]),
+   ('Make', 'Webhooks und Formular-Weiterleitung')], 'mitte'),
 
  'social-media': ('haltung', 'Transparenz',
   'Wir nutzen KI auch f&uuml;r Vorarbeit &ndash; die Freigabe bleibt Handarbeit.',
@@ -607,7 +612,7 @@ HALTUNG = {
    ('Untertitel und Ton', 'Rohfassungen, Schnittkontrolle und Lesbarkeit'),
    ('Grafik und Layout', 'Kontraste, Lesbarkeit und saubere Exporte'),
    ('KI &uuml;ber die Schnittstelle', 'Entw&uuml;rfe und Alt-Text-Vorschl&auml;ge, kein '
-    'blindes Ver&ouml;ffentlichen')]),
+    'blindes Ver&ouml;ffentlichen')], 'paar'),
 
 }
 

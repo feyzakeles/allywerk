@@ -891,16 +891,27 @@ hohes. Dass danach der Prozess ebenfalls hell ist, fällt kaum auf – er
 bringt seine eigene Spur mit, und dieselbe Reihenfolge steht auf
 `/webdesign/` schon so.
 
-**Links die Werkzeuge, rechts das Wort** (25.12.2026). Im Markup steht
-das Wort zuerst, damit es auf dem Handy oben liegt und zuerst
-vorgelesen wird; getauscht wird erst im Raster – dieselbe Lösung wie
-beim Kurzcheck (`.paar`). Zu tabben gibt es in diesem Abschnitt nichts,
-die Reihenfolge im Markup ist also auch die, die zählt.
+**Zwei Aufbauten, je Seite einer.** Welcher gilt, steht als sechstes
+Feld in `HALTUNG`:
 
-Damit sind es zwei Spalten statt vier: In einer halben Seitenbreite
-wären vier zu schmal. Auf `/ki-automatisierung/` stehen die acht
-Werkzeuge dadurch als 2 × 4 neben dem Text, auf `/social-media/` die
-vier als 2 × 2.
+| | `/ki-automatisierung/` | `/social-media/` |
+|---|---|---|
+| Aufbau | `mitte` | `paar` |
+| Überschrift | mittig | rechts, linksbündig |
+| Raster | volle Breite darunter | links daneben |
+| Spalten bei 1100 px | 4 | 2 |
+
+Der mittige Aufbau war zuerst da und stand kurz auf beiden Seiten.
+Feyza wollte das Paar auf `/social-media/` – und auf der KI-Seite
+sollte es bleiben, wie es war. Mit acht Werkzeugen passt der mittige
+Aufbau dort auch besser: vier nebeneinander, darunter noch einmal vier.
+
+Im Paar steht das Wort **im Markup zuerst**, damit es auf dem Handy
+oben liegt und zuerst vorgelesen wird; getauscht werden nur die
+Spalten – dieselbe Lösung wie beim Kurzcheck (`.paar`). Zu tabben gibt
+es in diesem Abschnitt nichts, die Reihenfolge im Markup ist also auch
+die, die zählt. Zwei Spalten statt vier, weil dort nur die halbe Seite
+zur Verfügung steht.
 
 **Keine Kästen.** Die erste Fassung stellte die Werkzeuge in gefüllte
 Karten mit Rahmen; Feyza wollte „ohne Rechteck dahinter". Geblieben
@@ -916,9 +927,11 @@ im Nichts. Einspaltig trennen waagerechte Linien.
 
 Kein Hintergrund, kein Rahmen um das Raster – beides gemessen auf
 `rgba(0, 0, 0, 0)` beziehungsweise `0px`. Kontraste: Name 14,56:1
-(hell) und 14,20:1 (dunkel), Text 6,56:1 und 7,46:1. Nachgemessen bei
-1100 px: Raster ab 32 px und 491 px breit, Wort ab 578 px und ebenso
-breit; bei 390 px stehen beide untereinander.
+(hell) und 14,20:1 (dunkel), Text 6,56:1 und 7,46:1.
+
+Beide Aufbauten bei 1100, 700 und 390 px nachgemessen: Spalten 4/2/1
+beziehungsweise 2/2/1, kein Querbalken, und bei 390 px stehen Wort und
+Raster überall untereinander.
 
 **Zwei Absätze in einer Kopfzeile gibt es hier zum ersten Mal.** Ohne
 `.kopfzeile p + p` stießen sie ohne Luft aneinander und lasen sich wie

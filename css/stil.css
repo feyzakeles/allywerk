@@ -3426,10 +3426,18 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 
 /* --------------------------------- Der Transparenz-Abschnitt
-   Links die Werkzeuge, rechts das Wort (Wunsch vom 25.12.2026). Im
-   Markup steht das Wort zuerst, damit es auf dem Handy oben liegt und
-   zuerst vorgelesen wird; getauscht wird erst im Raster - dieselbe
-   Loesung wie beim Kurzcheck (.paar).
+   Zwei Aufbauten, je Seite einer (siehe HALTUNG in dienste.py):
+
+   `.haltungmitte` - Ueberschrift mittig, Raster in voller Breite
+   darunter, vier Spalten. So steht er auf /ki-automatisierung/, wo
+   acht Werkzeuge in zwei Zeilen Platz finden.
+
+   `.haltungpaar` - Raster links, Wort rechts. So steht er auf
+   /social-media/. Im Markup steht das Wort zuerst, damit es auf dem
+   Handy oben liegt und zuerst vorgelesen wird; getauscht wird erst im
+   Raster - dieselbe Loesung wie beim Kurzcheck (.paar). In einer
+   halben Seitenbreite bleiben es zwei Spalten; vier waeren dort zu
+   schmal.
 
    **Keine Kaesten.** Erst standen die Werkzeuge in gefuellten Karten
    mit Rahmen; Feyza wollte "ohne Rechteck dahinter". Geblieben sind
@@ -3445,30 +3453,24 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 
    Keine Verweise darin: Es sind fremde Dienste, und ein Verweis waere
    Werbung fuer sie statt Auskunft fuer den Leser. */
-.haltungpaar{display:grid;gap:clamp(1.8rem,4vw,2.6rem)}
-@media (min-width:56rem){
-  .haltungpaar{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    gap:clamp(2rem,5vw,4rem);align-items:center;
-  }
-  .tool-raster{grid-column:1;grid-row:1}
-  .haltungpaar__wort{grid-column:2;grid-row:1}
-}
-/* Links statt mittig: Die Kopfzeile steht jetzt in einer halben
-   Spalte, und mittiger Text in einer schmalen Spalte zerfaellt in
-   lauter kurze Zeilen. */
-.haltungpaar__wort{text-align:left}
-.haltungpaar__wort h2{margin-inline:0}
-
 .tool-raster{
   list-style:none;margin:0;padding:0;
   display:grid;grid-template-columns:minmax(0,1fr);
 }
+.haltungmitte .tool-raster{margin-top:clamp(2rem,4vw,2.9rem)}
 .werkzeug{
   padding:clamp(1.1rem,2.4vw,1.5rem) clamp(.6rem,1.6vw,1.1rem);
   display:flex;flex-direction:column;align-items:center;gap:.3rem;
   text-align:center;
 }
+.werkzeug__name{
+  margin:0;font-size:1rem;letter-spacing:-.01em;color:var(--ink);
+}
+.werkzeug__wofuer{
+  margin:0;font-size:.88rem;line-height:1.45;color:var(--ink-soft);
+  max-width:22ch;
+}
+
 /* Einspaltig: Linien zwischen den Zeilen. */
 .werkzeug + .werkzeug{border-top:1px solid var(--rahmen)}
 
@@ -3478,13 +3480,29 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .werkzeug:nth-child(2n){border-left:1px solid var(--rahmen)}
   .werkzeug:nth-child(n+3){border-top:1px solid var(--rahmen)}
 }
-.werkzeug__name{
-  margin:0;font-size:1rem;letter-spacing:-.01em;color:var(--ink);
+
+/* Nur im mittigen Aufbau geht es auf vier Spalten. Im Paar bleibt es
+   bei zweien - dort ist nur die halbe Seite da. */
+@media (min-width:62rem){
+  .haltungmitte .tool-raster{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .haltungmitte .werkzeug:nth-child(2n){border-left:0}
+  .haltungmitte .werkzeug:not(:nth-child(4n+1)){border-left:1px solid var(--rahmen)}
+  .haltungmitte .werkzeug:nth-child(n+3){border-top:0}
+  .haltungmitte .werkzeug:nth-child(n+5){border-top:1px solid var(--rahmen)}
 }
-.werkzeug__wofuer{
-  margin:0;font-size:.88rem;line-height:1.45;color:var(--ink-soft);
-  max-width:22ch;
+
+.haltungpaar{display:grid;gap:clamp(1.8rem,4vw,2.6rem)}
+@media (min-width:56rem){
+  .haltungpaar{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(2rem,5vw,4rem);align-items:center;
+  }
+  .haltungpaar .tool-raster{grid-column:1;grid-row:1}
+  .haltungpaar__wort{grid-column:2;grid-row:1}
 }
+/* Links statt mittig: Mittiger Text in einer schmalen Spalte zerfaellt
+   in lauter kurze Zeilen. */
+.haltungpaar__wort{text-align:left}
 
 /* ------------------------------------------- Die Fehlerseite 404
    Eine Liste von Wegen, waagerecht und mittig, mit Haarlinien

@@ -703,7 +703,24 @@ HALTUNG_WERKZEUG = """          <li class="werkzeug">
             <p class="werkzeug__wofuer">%(wofuer)s</p>
           </li>"""
 
-HALTUNG_V = """  <section class="abschnitt%(tint)s" id="%(anker)s" aria-labelledby="t2-%(anker)s">
+HALTUNG_MITTE = """  <section class="abschnitt%(tint)s" id="%(anker)s" aria-labelledby="t2-%(anker)s">
+    <div class="bahn haltungmitte">
+      <div class="kopfzeile kopfzeile--mitte">
+        <span class="augenbraue">%(augenbraue)s</span>
+        <h2 id="t2-%(anker)s">%(titel)s</h2>
+%(absaetze)s
+      </div>
+
+      <!-- Die Werkzeuge stehen als Liste, nicht als Karten mit Verweis:
+           Es sind fremde Dienste, und ein Verweis darauf waere Werbung
+           fuer sie, nicht Auskunft fuer den Leser. -->
+      <ul class="tool-raster">
+%(werkzeuge)s
+      </ul>
+    </div>
+  </section>"""
+
+HALTUNG_PAAR = """  <section class="abschnitt%(tint)s" id="%(anker)s" aria-labelledby="t2-%(anker)s">
     <div class="bahn">
       <!-- Links die Werkzeuge, rechts das Wort. Im Markup steht das Wort
            zuerst: Auf dem Handy liegt es dann oben, und wer die Seite
@@ -717,9 +734,6 @@ HALTUNG_V = """  <section class="abschnitt%(tint)s" id="%(anker)s" aria-labelled
 %(absaetze)s
         </div>
 
-        <!-- Die Werkzeuge stehen als Liste, nicht als Karten mit
-             Verweis: Es sind fremde Dienste, und ein Verweis darauf
-             waere Werbung fuer sie, nicht Auskunft fuer den Leser. -->
         <ul class="tool-raster">
 %(werkzeuge)s
         </ul>
@@ -727,22 +741,32 @@ HALTUNG_V = """  <section class="abschnitt%(tint)s" id="%(anker)s" aria-labelled
     </div>
   </section>"""
 
+HALTUNG_WERKZEUG = """          <li class="werkzeug">
+            <h3 class="werkzeug__name">%(name)s</h3>
+            <p class="werkzeug__wofuer">%(wofuer)s</p>
+          </li>"""
+
 
 def haltung(ordner):
-    """Der Abschnitt "Transparenz und Werkzeuge". Bisher nur auf
-       /ki-automatisierung/ - siehe HALTUNG in dienste.py.
+    """Der Abschnitt "Transparenz und Werkzeuge" - siehe HALTUNG in
+       dienste.py.
+
+       Zwei Aufbauten: 'mitte' stellt die Ueberschrift mittig und das
+       Raster in voller Breite darunter, 'paar' setzt das Raster links
+       und das Wort rechts. Welcher gilt, steht in der Tabelle.
 
        **Ohne Tuenchung, und zwar fest.** Er steht unmittelbar hinter
        "Was dazugehoert", und das ist getuencht; zwei getuenchte
        Baender nebeneinander sehen aus wie ein einziges, doppelt hohes.
        Dass danach der Prozess ebenfalls hell ist, faellt dagegen kaum
-       auf - er bringt seine eigene Spur mit. Dieselbe Reihenfolge
-       steht auf /webdesign/ schon so."""
-    anker, augenbraue, titel, absaetze, werkzeuge = HALTUNG[ordner]
-    return HALTUNG_V % dict(
+       auf - er bringt seine eigene Spur mit."""
+    anker, augenbraue, titel, absaetze, werkzeuge, aufbau = HALTUNG[ordner]
+    vorgabe = HALTUNG_PAAR if aufbau == 'paar' else HALTUNG_MITTE
+    tiefe = '          ' if aufbau == 'paar' else '        '
+    return vorgabe % dict(
         tint='',
         anker=anker, augenbraue=augenbraue, titel=titel,
-        absaetze='\n'.join('          <p>%s</p>' % a for a in absaetze),
+        absaetze='\n'.join('%s<p>%s</p>' % (tiefe, a) for a in absaetze),
         werkzeuge='\n'.join(HALTUNG_WERKZEUG % dict(name=n, wofuer=w)
                             for n, w in werkzeuge))
 

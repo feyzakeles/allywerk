@@ -213,24 +213,18 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
   </section>
 
   <section class="abschnitt" id="haltung" aria-labelledby="t2-haltung">
-    <div class="bahn">
-      <!-- Links die Werkzeuge, rechts das Wort. Im Markup steht das Wort
-           zuerst: Auf dem Handy liegt es dann oben, und wer die Seite
-           vorgelesen bekommt, hoert erst, worum es geht. Die Spalten
-           tauscht das Raster ab 56 rem - dieselbe Loesung wie beim
-           Kurzcheck (.paar). -->
-      <div class="haltungpaar">
-        <div class="kopfzeile haltungpaar__wort">
-          <span class="augenbraue">Transparenz</span>
-          <h2 id="t2-haltung">Wir nutzen KI auch selbst &ndash; offen und begrenzt.</h2>
-          <p>Bei Allywerk geh&ouml;rt KI zum Arbeitsalltag: beim Strukturieren, bei der Vorarbeit am Code, bei ersten Entw&uuml;rfen und bei Vorpr&uuml;fungen. Das zu verschweigen w&auml;re albern &ndash; und es w&auml;re das Gegenteil dessen, was wir Ihnen hier empfehlen.</p>
-          <p>Drei Dinge bleiben von Hand: die Pr&uuml;fung auf Barrierefreiheit nach WCAG&nbsp;2.2&nbsp;AA, rechtlich bedeutsame Angaben &ndash; und die Verantwortung f&uuml;r das, was am Ende dasteht. Ein Modell kann vorschlagen; geradestehen kann es nicht.</p>
-        </div>
+    <div class="bahn haltungmitte">
+      <div class="kopfzeile kopfzeile--mitte">
+        <span class="augenbraue">Transparenz</span>
+        <h2 id="t2-haltung">Wir nutzen KI auch selbst &ndash; offen und begrenzt.</h2>
+        <p>Bei Allywerk geh&ouml;rt KI zum Arbeitsalltag: beim Strukturieren, bei der Vorarbeit am Code, bei ersten Entw&uuml;rfen und bei Vorpr&uuml;fungen. Das zu verschweigen w&auml;re albern &ndash; und es w&auml;re das Gegenteil dessen, was wir Ihnen hier empfehlen.</p>
+        <p>Drei Dinge bleiben von Hand: die Pr&uuml;fung auf Barrierefreiheit nach WCAG&nbsp;2.2&nbsp;AA, rechtlich bedeutsame Angaben &ndash; und die Verantwortung f&uuml;r das, was am Ende dasteht. Ein Modell kann vorschlagen; geradestehen kann es nicht.</p>
+      </div>
 
-        <!-- Die Werkzeuge stehen als Liste, nicht als Karten mit
-             Verweis: Es sind fremde Dienste, und ein Verweis darauf
-             waere Werbung fuer sie, nicht Auskunft fuer den Leser. -->
-        <ul class="tool-raster">
+      <!-- Die Werkzeuge stehen als Liste, nicht als Karten mit Verweis:
+           Es sind fremde Dienste, und ein Verweis darauf waere Werbung
+           fuer sie, nicht Auskunft fuer den Leser. -->
+      <ul class="tool-raster">
           <li class="werkzeug">
             <h3 class="werkzeug__name">ChatGPT</h3>
             <p class="werkzeug__wofuer">Vorpr&uuml;fungen und Entw&uuml;rfe</p>
@@ -263,8 +257,7 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
             <h3 class="werkzeug__name">Make</h3>
             <p class="werkzeug__wofuer">Webhooks und Formular-Weiterleitung</p>
           </li>
-        </ul>
-      </div>
+      </ul>
     </div>
   </section>
 
