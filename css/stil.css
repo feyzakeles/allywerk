@@ -3425,28 +3425,43 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
     font-size:clamp(.84rem,min(1.1vw,2dvh),1rem);line-height:1.5}
 }
 
-/* ------------------------- Werkzeuge auf /ki-automatisierung/#haltung
-   Vier nebeneinander, darunter noch einmal vier - ab 38 rem zwei
-   Spalten, auf dem Telefon eine.
+/* --------------------------------- Der Transparenz-Abschnitt
+   Links die Werkzeuge, rechts das Wort (Wunsch vom 25.12.2026). Im
+   Markup steht das Wort zuerst, damit es auf dem Handy oben liegt und
+   zuerst vorgelesen wird; getauscht wird erst im Raster - dieselbe
+   Loesung wie beim Kurzcheck (.paar).
 
    **Keine Kaesten.** Erst standen die Werkzeuge in gefuellten Karten
-   mit Rahmen; Feyza wollte am 25.12.2026 "ohne Rechteck dahinter".
-   Geblieben sind die Haarlinien zwischen den Spalten, so wie in ihrer
-   Vorlage (agentur-pacemaker.de/ki-tools/) - sie trennen, ohne eine
-   Flaeche aufzuspannen.
+   mit Rahmen; Feyza wollte "ohne Rechteck dahinter". Geblieben sind
+   die Haarlinien dazwischen - sie trennen, ohne eine Flaeche
+   aufzuspannen.
 
    Die Linien sitzen deshalb an den Feldern (border-left), nicht am
    Raster: Die sonst uebliche Technik - `gap:1px` und ein Grund im
-   Behaelter - braucht genau die Flaeche, die hier weg soll.
-
-   Welche Felder eine Linie bekommen, haengt an der Spaltenzahl, und
-   die wechselt mit der Breite: In der ersten Spalte waere sie ein
-   Strich im Nichts. Einspaltig trennen deshalb waagerechte Linien.
+   Behaelter, wie bei .raster - braucht genau die Flaeche, die hier weg
+   soll. Welches Feld eine Linie bekommt, haengt an der Spaltenzahl,
+   und die wechselt mit der Breite; in der ersten Spalte waere sie ein
+   Strich im Nichts. Einspaltig trennen waagerechte Linien.
 
    Keine Verweise darin: Es sind fremde Dienste, und ein Verweis waere
    Werbung fuer sie statt Auskunft fuer den Leser. */
+.haltungpaar{display:grid;gap:clamp(1.8rem,4vw,2.6rem)}
+@media (min-width:56rem){
+  .haltungpaar{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(2rem,5vw,4rem);align-items:center;
+  }
+  .tool-raster{grid-column:1;grid-row:1}
+  .haltungpaar__wort{grid-column:2;grid-row:1}
+}
+/* Links statt mittig: Die Kopfzeile steht jetzt in einer halben
+   Spalte, und mittiger Text in einer schmalen Spalte zerfaellt in
+   lauter kurze Zeilen. */
+.haltungpaar__wort{text-align:left}
+.haltungpaar__wort h2{margin-inline:0}
+
 .tool-raster{
-  list-style:none;margin:clamp(2rem,4vw,2.9rem) 0 0;padding:0;
+  list-style:none;margin:0;padding:0;
   display:grid;grid-template-columns:minmax(0,1fr);
 }
 .werkzeug{
@@ -3462,13 +3477,6 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .werkzeug + .werkzeug{border-top:0}
   .werkzeug:nth-child(2n){border-left:1px solid var(--rahmen)}
   .werkzeug:nth-child(n+3){border-top:1px solid var(--rahmen)}
-}
-@media (min-width:62rem){
-  .tool-raster{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .werkzeug:nth-child(2n){border-left:0}
-  .werkzeug:not(:nth-child(4n+1)){border-left:1px solid var(--rahmen)}
-  .werkzeug:nth-child(n+3){border-top:0}
-  .werkzeug:nth-child(n+5){border-top:1px solid var(--rahmen)}
 }
 .werkzeug__name{
   margin:0;font-size:1rem;letter-spacing:-.01em;color:var(--ink);

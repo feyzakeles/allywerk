@@ -891,10 +891,21 @@ hohes. Dass danach der Prozess ebenfalls hell ist, fällt kaum auf – er
 bringt seine eigene Spur mit, und dieselbe Reihenfolge steht auf
 `/webdesign/` schon so.
 
+**Links die Werkzeuge, rechts das Wort** (25.12.2026). Im Markup steht
+das Wort zuerst, damit es auf dem Handy oben liegt und zuerst
+vorgelesen wird; getauscht wird erst im Raster – dieselbe Lösung wie
+beim Kurzcheck (`.paar`). Zu tabben gibt es in diesem Abschnitt nichts,
+die Reihenfolge im Markup ist also auch die, die zählt.
+
+Damit sind es zwei Spalten statt vier: In einer halben Seitenbreite
+wären vier zu schmal. Auf `/ki-automatisierung/` stehen die acht
+Werkzeuge dadurch als 2 × 4 neben dem Text, auf `/social-media/` die
+vier als 2 × 2.
+
 **Keine Kästen.** Die erste Fassung stellte die Werkzeuge in gefüllte
 Karten mit Rahmen; Feyza wollte „ohne Rechteck dahinter". Geblieben
-sind die Haarlinien zwischen den Spalten, so wie in ihrer Vorlage – sie
-trennen, ohne eine Fläche aufzuspannen.
+sind die Haarlinien zwischen den Spalten – sie trennen, ohne eine
+Fläche aufzuspannen.
 
 Die Linien sitzen deshalb **an den Feldern** (`border-left`), nicht am
 Raster: Die sonst übliche Technik – `gap:1px` und ein Grund im
@@ -903,17 +914,11 @@ soll. Welches Feld eine Linie bekommt, hängt an der Spaltenzahl, und
 die wechselt mit der Breite; in der ersten Spalte wäre sie ein Strich
 im Nichts. Einspaltig trennen waagerechte Linien.
 
-Nachgemessen, Feld für Feld (L = Linie links, O = Linie oben):
-
-| Breite | Spalten | Linien |
-|---|---|---|
-| 1000 px | 4 | `.. L. L. L.` / `.O LO LO LO` |
-| 700 px | 2 | `.. L.` / `.O LO` / `.O LO` / `.O LO` |
-| 390 px | 1 | `..` / `.O` × 7 |
-
 Kein Hintergrund, kein Rahmen um das Raster – beides gemessen auf
 `rgba(0, 0, 0, 0)` beziehungsweise `0px`. Kontraste: Name 14,56:1
-(hell) und 14,20:1 (dunkel), Text 6,56:1 und 7,46:1.
+(hell) und 14,20:1 (dunkel), Text 6,56:1 und 7,46:1. Nachgemessen bei
+1100 px: Raster ab 32 px und 491 px breit, Wort ab 578 px und ebenso
+breit; bei 390 px stehen beide untereinander.
 
 **Zwei Absätze in einer Kopfzeile gibt es hier zum ersten Mal.** Ohne
 `.kopfzeile p + p` stießen sie ohne Luft aneinander und lasen sich wie

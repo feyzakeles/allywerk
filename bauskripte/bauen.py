@@ -705,18 +705,25 @@ HALTUNG_WERKZEUG = """          <li class="werkzeug">
 
 HALTUNG_V = """  <section class="abschnitt%(tint)s" id="%(anker)s" aria-labelledby="t2-%(anker)s">
     <div class="bahn">
-      <div class="kopfzeile kopfzeile--mitte">
-        <span class="augenbraue">%(augenbraue)s</span>
-        <h2 id="t2-%(anker)s">%(titel)s</h2>
+      <!-- Links die Werkzeuge, rechts das Wort. Im Markup steht das Wort
+           zuerst: Auf dem Handy liegt es dann oben, und wer die Seite
+           vorgelesen bekommt, hoert erst, worum es geht. Die Spalten
+           tauscht das Raster ab 56 rem - dieselbe Loesung wie beim
+           Kurzcheck (.paar). -->
+      <div class="haltungpaar">
+        <div class="kopfzeile haltungpaar__wort">
+          <span class="augenbraue">%(augenbraue)s</span>
+          <h2 id="t2-%(anker)s">%(titel)s</h2>
 %(absaetze)s
-      </div>
+        </div>
 
-      <!-- Die Werkzeuge stehen als Liste, nicht als Karten mit Verweis:
-           Es sind fremde Dienste, und ein Verweis darauf waere Werbung
-           fuer sie, nicht Auskunft fuer den Leser. -->
-      <ul class="tool-raster">
+        <!-- Die Werkzeuge stehen als Liste, nicht als Karten mit
+             Verweis: Es sind fremde Dienste, und ein Verweis darauf
+             waere Werbung fuer sie, nicht Auskunft fuer den Leser. -->
+        <ul class="tool-raster">
 %(werkzeuge)s
-      </ul>
+        </ul>
+      </div>
     </div>
   </section>"""
 
@@ -735,7 +742,7 @@ def haltung(ordner):
     return HALTUNG_V % dict(
         tint='',
         anker=anker, augenbraue=augenbraue, titel=titel,
-        absaetze='\n'.join('        <p>%s</p>' % a for a in absaetze),
+        absaetze='\n'.join('          <p>%s</p>' % a for a in absaetze),
         werkzeuge='\n'.join(HALTUNG_WERKZEUG % dict(name=n, wofuer=w)
                             for n, w in werkzeuge))
 
