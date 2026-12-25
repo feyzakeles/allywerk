@@ -877,10 +877,11 @@ Die Verweise sind 29 px hoch – WCAG 2.5.8 verlangt 24.
 **Die Augenbraue** trägt normalerweise die Gruppe aus `DIENSTE`
 („Web & App", „Marketing", „KI"). Wo in `KOPFTEXT` ein Eintrag steht,
 gilt statt dessen die Nummer der Kachel auf der Startseite:
-`/webdesign/` 01, `/barrierefreiheit/` 02, `/ki-automatisierung/` 04,
-`/social-media/` 05. Für `/app/` gäbe es die 03; die vier übrigen
-Leistungsseiten stehen auf der Startseite gar nicht als eigene Kachel
-und haben deshalb keine Nummer.
+`/webdesign/` 01, `/barrierefreiheit/` 02, `/app/` 03,
+`/ki-automatisierung/` 04, `/social-media/` 05. Damit sind alle
+Leistungsseiten versorgt, die auf der Startseite eine Kachel haben; die
+vier übrigen – `ux-ui`, `hosting`, `seo` und `texte-und-bilder` – haben
+keine und tragen weiter ihre Gruppe.
 
 ## Der Transparenz-Abschnitt
 

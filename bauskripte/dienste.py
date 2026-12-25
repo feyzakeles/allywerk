@@ -618,6 +618,7 @@ HALTUNG = {
 KOPFTEXT = {
  'webdesign':          'Leistung &middot; 01',
  'barrierefreiheit':   'Leistung &middot; 02',
+ 'app':                'Leistung &middot; 03',
  'ki-automatisierung': 'Leistung &middot; 04',
  'social-media':       'Leistung &middot; 05',
 }
@@ -784,6 +785,22 @@ FRAGEN_SEITE = {
   ('Wem geh&ouml;ren App und Quelltext?',
    '<p>Ihnen. Die Zug&auml;nge zu den App-Stores laufen auf Ihren Namen, der Quelltext '
    'geh&ouml;rt Ihnen &ndash; genau wie bei Hosting und Domain.</p>'),
+  ('Wie wird eine App barrierefrei?',
+   '<p>Jedes der beiden Systeme bringt seine eigenen Regeln mit: VoiceOver auf dem '
+   'iPhone, TalkBack auf Android, und die Schriftgr&ouml;&szlig;e, die der Mensch im '
+   'Ger&auml;t eingestellt hat &ndash; eine App, die bei 200&nbsp;Prozent zerf&auml;llt, '
+   'ist nicht fertig.</p>'
+   '<p>Das geh&ouml;rt in den Entwurf, nicht in einen Nachtrag. Kontraste, ein sichtbarer '
+   'Fokus und Bedienelemente, die gro&szlig; genug zum Treffen sind, lassen sich am '
+   'Anfang festlegen; hinterher sind sie ein Umbau.</p>'),
+  ('Nutzen Sie bei der App-Entwicklung KI &ndash; und landen Daten oder Quelltext im Training?',
+   '<p>KI hilft beim Entwurf und bei der Struktur, und wir sagen das offen. Gepr&uuml;ft '
+   'und freigegeben wird von Hand &ndash; was ein Modell vorschl&auml;gt, geht nicht '
+   'ungelesen in eine App, die Menschen t&auml;glich benutzen.</p>'
+   '<p>Weder Ihre Daten noch Ihr Quelltext gehen ins Training. Wir arbeiten &uuml;ber '
+   'gesch&auml;ftliche Schnittstellen, bei denen das ausgeschlossen ist, und geben nur '
+   'weiter, was die Aufgabe braucht. Mehr dazu unter '
+   '<a href="../ki-automatisierung/#haltung">KI &amp; Automatisierung</a>.</p>'),
  ],
 
 
