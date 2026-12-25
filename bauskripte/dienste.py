@@ -570,9 +570,7 @@ HALTUNG = {
    'Drei Dinge bleiben von Hand: die Pr&uuml;fung auf Barrierefreiheit nach '
    'WCAG&nbsp;2.2&nbsp;AA, rechtlich bedeutsame Angaben &ndash; und die Verantwortung '
    'f&uuml;r das, was am Ende dasteht. Ein Modell kann vorschlagen; geradestehen kann '
-   'es nicht.',
-   'Nicht alles im Kasten unten l&auml;uft t&auml;glich mit: Manches ist fester Teil der '
-   'Arbeit, anderes gerade erst dazugekommen.'],
+   'es nicht.'],
   [('ChatGPT', 'Vorpr&uuml;fungen und Entw&uuml;rfe'),
    ('Claude', 'Strukturieren und Vorarbeit am Code'),
    ('Gemini', 'Bildbeschreibungen und Vorschl&auml;ge'),

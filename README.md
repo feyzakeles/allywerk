@@ -909,6 +909,12 @@ Kein Hintergrund, kein Rahmen um das Raster – beides gemessen auf
 `.kopfzeile p + p` stießen sie ohne Luft aneinander und lasen sich wie
 einer. Die Regel greift sonst nirgends – nachgezählt über alle Seiten.
 
+Ein dritter Absatz stand am 25.12.2026 kurz darunter: dass nicht alles
+im Raster täglich mitläuft. Feyza wollte ihn wieder weg. Damit steht
+die Liste wieder im reinen Präsens – wer sie ändert, sollte wissen,
+dass Perplexity, Midjourney, Adobe Firefly und ElevenLabs an dem Tag
+noch nicht im täglichen Einsatz waren.
+
 **Drei Dinge weichen hier vom Rest ab**, jedes über eine eigene
 Tabelle, damit keine andere Seite mitwandert:
 
