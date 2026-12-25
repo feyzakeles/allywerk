@@ -753,10 +753,37 @@ zum Querscrollen. `.appschau` liegt **in** dem klebenden Fenster, nicht
 darum – deshalb ging es dort.
 
 **Das Maß gibt die Höhe vor, nicht die Breite** – sonst wären die
-Geräte auf einem flachen Fenster höher als die Bühne. Gemessen steht
-jedes Gerät 196 px breit bei 1000 × 625 und 251 px bei 1440 × 900.
-Eine Auflösungsgrenze gibt es nicht mehr; sie dürfen beliebig größer
-werden.
+Geräte auf einem flachen Fenster höher als die Bühne.
+
+**Zwei Größen je Gerät** (25.12.2026). Die Datei hat 337 Punkte je
+Gerät, dargestellt werden 191 px bei 390, 226 px bei 1000 und 267 px ab
+1200 – auf einem Zweifach-Schirm also bis zu **534 echte Punkte**. Mit
+nur einer Datei rechnet der Browser dort hoch, und zwar glatt; genau
+das war die Unschärfe.
+
+Die `-2x`-Fassung nimmt ihm das ab: Lanczos auf die doppelte Größe,
+dazu ein Hauch Nachschärfen (Radius 1,0, 60 %, Schwelle 2 – darüber
+bekamen die Knopfkanten einen hellen Saum). Geschärft wird nur die
+Farbe, nicht das Alpha; ein geschärftes Alpha gibt eine ausgefranste
+Silhouette.
+
+**Das erfindet keine Einzelheiten.** Es geht allein darum, *wer*
+hochrechnet. Gemessen an der Kantenschärfe des fertig gerenderten
+Bildes bei 1440 × 900 und doppelter Punktdichte:
+
+| | Datei | Kantenschärfe |
+|---|---|---|
+| vorher | `app-fahrt-2.webp` (337 px) | 2,268 |
+| jetzt | `app-fahrt-2-2x.webp` (674 px) | **2,552** |
+
+Das sind 12,5 % mehr. Geprüft, welche Datei der Browser wirklich holt:
+bei einfacher Punktdichte die kleine (226 von 337 Punkten reichen), ab
+doppelter die große. Ein Zweifach-Schirm lädt damit 119 KB statt 70 –
+die große Fassung liegt nur als WebP vor, als PNG wäre sie die
+Rückfallebene einer Rückfallebene.
+
+Wer wirklich mehr Einzelheiten will, braucht eine höher aufgelöste
+Vorlage; aus 337 Punkten holt keine Rechnung welche heraus.
 
 **Die Höhenschranke von `weg.js` ist von 40 rem auf 38 rem gefallen.**
 640 px lagen knapp **über** Feyzas Fenster von rund 625 px – auf ihrem

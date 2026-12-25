@@ -644,8 +644,24 @@ BILDSCHAU_V = """  <section class="band" id="%(anker)s" aria-labelledby="t2-%(an
   </section>"""
 
 
+# Zwei Groessen. Die Datei hat 337 Punkte je Geraet, dargestellt werden
+# 191 bis 267 CSS-Pixel - auf einem Zweifach-Schirm also bis zu 534
+# echte Punkte. Mit nur einer Datei rechnet der Browser dort hoch, und
+# zwar glatt; die -2x-Fassung tut dasselbe mit Lanczos und einem Hauch
+# Nachschaerfen (siehe bauskripte/appbild.py). Neue Einzelheiten
+# entstehen dabei keine - es geht allein darum, wer hochrechnet.
+#
+# `sizes` nennt die *wirkliche* Darstellungsbreite, nicht die des
+# Fensters: nachgemessen 191 px bei 390, 226 px bei 1000, 267 px ab
+# 1200. Steht dort zu viel, laedt jedes Telefon die grosse Datei.
+BILDSCHAU_MASSE = ('(min-width:75rem) 270px,'
+                   '(min-width:56rem) 230px,'
+                   '50vw')
+
 BILDSCHAU_BILD = """            <picture class="appschau__geraet appschau__geraet--%(nr)d">
-              <source srcset="../img/%(datei)s.webp" type="image/webp">
+              <source type="image/webp" sizes="%(masse)s"
+                      srcset="../img/%(datei)s.webp %(bw)dw,
+                              ../img/%(datei)s-2x.webp %(bw2)dw">
               <img src="../img/%(datei)s.png" alt="%(alt)s"
                    width="%(bw)d" height="%(bh)d" loading="lazy" decoding="async">
             </picture>"""
@@ -660,7 +676,8 @@ def bildschau(ordner):
     for nr, (datei, alt) in enumerate(bilder, 1):
         bw, bh = png_masse('img/%s.png' % datei)
         teile.append(BILDSCHAU_BILD % dict(nr=nr, datei=datei, alt=alt,
-                                           bw=bw, bh=bh))
+                                           bw=bw, bh=bh, bw2=bw * 2,
+                                           masse=BILDSCHAU_MASSE))
     return BILDSCHAU_V % dict(
         anker=anker, augenbraue=augenbraue, titel=titel, ein=ein,
         bilder='\n'.join(teile),

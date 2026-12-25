@@ -81,6 +81,30 @@ def geraete_trennen(im):
     return [im.crop((x0, 0, x1, im.size[1])) for x0, x1 in teile], teile
 
 
+def doppelt(bild):
+    """Die doppelte Groesse fuer feine Schirme.
+
+       **Das erfindet keine Einzelheiten.** Die Datei hat 337 Punkte je
+       Geraet, mehr steckt nicht darin. Es geht allein darum, *wer*
+       hochrechnet: Dargestellt werden 226 bis 267 CSS-Pixel, auf einem
+       Zweifach-Schirm also 452 bis 534 echte Punkte - der Browser
+       rechnet also ohnehin hoch, und zwar glatt. Lanczos trifft Kanten
+       besser, und ein Hauch Nachschaerfen holt zurueck, was jede
+       Interpolation weichzeichnet. Flaechige Oberflaechen mit klaren
+       Kanten vertragen das gut; ein Foto von einem Gesicht nicht.
+
+       Zahlen gemessen, nicht geraten (siehe README): Radius 1,0,
+       60 Prozent, Schwelle 2 - darueber bekamen die Knopfkanten einen
+       hellen Saum."""
+    gross = bild.resize((bild.size[0] * 2, bild.size[1] * 2), Image.LANCZOS)
+    # Nur die Farbe schaerfen, nicht das Alpha: Ein geschaerftes Alpha
+    # gibt eine ausgefranste Silhouette.
+    r, g, b, a = gross.split()
+    farbe = Image.merge('RGB', (r, g, b)).filter(
+        ImageFilter.UnsharpMask(radius=1.0, percent=60, threshold=2))
+    return Image.merge('RGBA', farbe.split() + (a,))
+
+
 def sichern(bild, ziel):
     # WebP traegt die Darstellung, das PNG ist nur die Rueckfallebene.
     # Ungezaehlt waere es zehnmal so gross wie das WebP; mit 256 Farben
@@ -92,9 +116,15 @@ def sichern(bild, ziel):
     bild.save(ziel + '.webp', quality=92, method=6)
     bild.quantize(colors=256, method=Image.FASTOCTREE).save(ziel + '.png',
                                                             optimize=True)
-    for e in ('.webp', '.png'):
-        print('  %-18s %4dx%-4d %7d Bytes'
-              % (os.path.basename(ziel + e), bild.size[0], bild.size[1],
+    # Die doppelte Groesse gibt es nur als WebP. Als PNG waere sie die
+    # Rueckfallebene einer Rueckfallebene - und viermal so viele Punkte
+    # kosten dort am meisten. q82 statt q92: Das Bild ist ohnehin
+    # interpoliert, da traegt ein hoeherer Wert nichts mehr.
+    gross = doppelt(bild)
+    gross.save(ziel + '-2x.webp', quality=82, method=6)
+    for e, b in (('.webp', bild), ('.png', bild), ('-2x.webp', gross)):
+        print('  %-20s %4dx%-4d %7d Bytes'
+              % (os.path.basename(ziel + e), b.size[0], b.size[1],
                  os.path.getsize(ziel + e)))
 
 
