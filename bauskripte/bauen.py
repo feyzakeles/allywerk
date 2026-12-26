@@ -160,6 +160,7 @@ def fuss(pre):
         <ul>
           <li><a href="%(p)simpressum.html">Impressum</a></li>
           <li><a href="%(p)sdatenschutz.html">Datenschutzerkl&auml;rung</a></li>
+          <li><a href="%(p)sbarrierefreiheitserklaerung.html">Barrierefreiheit</a></li>
         </ul>
         <!-- Steht ausserhalb der Liste: Der Knopf traegt hidden, bis
              js/statistik.js ihn zeigt. Als Listenpunkt bliebe solange

@@ -80,6 +80,7 @@ for ordner in ['ueber', 'kontakt']:
 # ohne Menue und mit lauter toten Verweisen. Absolut gilt sie ueberall.
 UEBRIGE = {'index.html': '',
            'impressum.html': './', 'datenschutz.html': './',
+           'barrierefreiheitserklaerung.html': './',
            '404.html': '/'}
 for datei, pre in UEBRIGE.items():
     s = io.open(datei, encoding='utf-8').read()
