@@ -158,7 +158,6 @@ def fuss(pre):
       <nav class="fuss__spalte" aria-labelledby="f-recht">
         <h2 id="f-recht">Rechtliches</h2>
         <ul>
-          <li><a href="%(wurzel)s">Startseite</a></li>
           <li><a href="%(p)simpressum.html">Impressum</a></li>
           <li><a href="%(p)sdatenschutz.html">Datenschutzerkl&auml;rung</a></li>
         </ul>
