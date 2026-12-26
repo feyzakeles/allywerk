@@ -1376,9 +1376,35 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Stufe hoeher oder tiefer liegen. Das Rauschen ist selbst gerechnet
    (feTurbulence), 160 x 160 Punkte gross, grau und 3,5 Prozent
    deckend - als Textur sieht man es nicht, als Dither wirkt es. */
+/* Der Schleier in der Mitte des Stapels ist Reparatur, keine Zierde.
+   --auf-violett-soft traegt auf dieser Bahn jeden Fliesstext. Am
+   Farbwert steht "6,1:1 auf der Verlaufsmitte" - und genau das war
+   die Luecke: gemessen wurde die Mitte. Der Verlauf wird nach einer
+   Seite hin heller, und dort fiel derselbe Ton auf 4,08:1 (/ueber/
+   und /webdesign/) und 4,48:1 (/app/). 1.4.3 verlangt 4,5:1.
+
+   Zwei Wege waren verbaut. Den hellen Fleck in .band::before zu
+   dimmen bringt nichts - nachgemessen bei .13, .10, .08 und .06
+   immer rund 4,0:1, weil die hellste Stelle hinter dem Text gar
+   nicht unter dem Fleck liegt. Und --auf-violett-soft aufzuhellen
+   ginge kaum: Gegen diesen Grund schafft selbst reines Weiss nur
+   5,37:1, der weiche Ton muesste also auf 83 Prozent der
+   Weiss-Helligkeit - dann waere er von den Ueberschriften nicht mehr
+   zu unterscheiden.
+
+   Also ein duenner dunkler Schleier, und zwar hier und nicht an
+   --verlauf: An dem haengen auch die Knoepfe und das Kuerzel-Rund auf
+   /ueber/, die sollen sich nicht mitverdunkeln. Er liegt unter der
+   Koernung, damit die weiter auf dem fertigen Ton sitzt.
+
+   Nachgemessen ueber alle Textstellen aller drei Bahnen, bei 1000,
+   390 und 1440 Bildpunkten Breite: .05 ergibt 4,32:1, .07 ergibt
+   4,45:1, .09 ergibt 4,53:1, .11 ergibt 4,69:1. Genommen ist .11 -
+   .09 laege nur drei Hundertstel ueber der Grenze. */
 .band{
   background:
     var(--koernung),
+    linear-gradient(rgba(14,8,24,.11),rgba(14,8,24,.11)),
     var(--verlauf);
   color:var(--auf-violett);padding-block:var(--luft);
 }
@@ -1386,7 +1412,31 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .band .kopfzeile h2{color:#fff}
 .band .kopfzeile p{color:var(--auf-violett-soft)}
 .gegenueber{display:grid;gap:1.6rem}
-@media (min-width:44rem){.gegenueber{grid-template-columns:1fr 1fr}}
+@media (min-width:44rem){
+  .gegenueber{grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,3.5rem)}
+}
+/* Die beiden Bloecke auf /ueber/, seit dem 26.12.2026 ohne Kasten.
+   Dieselbe Sprache wie der Steckbrief weiter oben: eine Haarlinie
+   oben statt Rahmen, Flaeche und Rundung ringsum. Zwei gerahmte
+   Kaesten unter einem Abschnitt, der seine Kaesten gerade abgelegt
+   hat, sahen wie ein Rest aus.
+
+   Eigene Klasse statt .halbe ohne Rahmen: .halbe baut auf den
+   Leistungsseiten die Halte der Prozessspur. Die stehen dort auf
+   derselben violetten Bahn und sollen ihre Karten behalten.
+
+   Der Linienton ist der, den die Kaesten vorher als Rahmen trugen -
+   er ist auf dieser Bahn schon geprueft. Der Spaltenabstand waechst
+   dafuer: Ohne Rahmen trennt nichts mehr die beiden Spalten ausser
+   der Luecke. */
+.gegenhalb{display:grid;gap:.7rem;align-content:start;
+  padding-top:1.15rem;border-top:1px solid rgba(255,255,255,.26)}
+.gegenhalb h3{font-size:1.1rem;color:#fff;margin:0}
+.gegenhalb p{color:var(--auf-violett-soft);font-size:.96rem;margin:0}
+.gegenhalb ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+.gegenhalb li{display:flex;gap:.6rem;font-size:.93rem;color:var(--auf-violett-soft)}
+.gegenhalb li::before{content:"";flex:none;width:.45rem;height:.45rem;margin-top:.58rem;
+  border-radius:50%;background:rgba(255,255,255,.75)}
 .halbe{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);
   border-radius:var(--radius);padding:clamp(1.4rem,3vw,2rem);display:grid;gap:.7rem}
 .halbe h3{font-size:1.1rem;color:#fff}

@@ -966,6 +966,59 @@ Kein Querbalken. Die Überschriftenfolge ist dabei gerade geworden:
 „Feyza Keles" war eine `h2` neben der Abschnitts-`h2` und ist jetzt eine
 `h3` darunter.
 
+## Der Schleier auf der violetten Bahn
+
+Beim Abnehmen der Rahmen auf `/ueber/` ist ein älterer Fehler
+aufgefallen. `--auf-violett-soft` (#e6daf5) trägt auf jeder `.band`
+den Fließtext. Am Farbwert steht seit jeher „6,1:1 auf der
+Verlaufsmitte" – und genau das war die Lücke: Gemessen wurde die
+**Mitte**. Der Verlauf wird zu einer Seite hin heller, und dort fiel
+derselbe Ton unter die Grenze von 1.4.3.
+
+Gemessen über jede Textstelle aller drei Bahnen (`/ueber/`, `/app/`,
+`/webdesign/`), bei 1000, 390 und 1440 Bildpunkten Breite, jeweils
+gegen den hellsten Punkt, der wirklich dahinterliegt:
+
+| | vorher | jetzt |
+|---|---|---|
+| `/ueber/` | 4,08:1 | **4,76:1** |
+| `/webdesign/` | 4,08:1 | **4,70:1** |
+| `/app/` | 4,48:1 | **4,90:1** |
+
+**Zwei naheliegende Wege waren verbaut.** Den hellen Fleck in
+`.band::before` zu dimmen bringt nichts – nachgemessen bei `.13`,
+`.10`, `.08` und `.06` immer rund 4,0:1, weil die hellste Stelle
+hinter dem Text gar nicht unter dem Fleck liegt. Und
+`--auf-violett-soft` aufzuhellen ginge kaum: Gegen diesen Grund
+schafft selbst reines Weiß nur 5,37:1, der weiche Ton müsste also auf
+83 Prozent der Weiß-Helligkeit – dann wäre er von den Überschriften
+nicht mehr zu unterscheiden, und die Abstufung auf der Bahn wäre weg.
+
+Stattdessen liegt jetzt ein dünner dunkler Schleier im
+Hintergrundstapel von `.band`, zwischen Körnung und Verlauf:
+`linear-gradient(rgba(14,8,24,.11), …)`. **Dort und nicht an
+`--verlauf`** – an dem hängen auch die Knöpfe und das Kürzel-Rund auf
+`/ueber/`, die sollen sich nicht mitverdunkeln. Unter der Körnung,
+damit die weiter auf dem fertigen Ton sitzt.
+
+Die Stärke ist gemessen, nicht geschätzt: `.05` ergibt 4,32:1, `.07`
+ergibt 4,45:1, `.09` ergibt 4,53:1, `.11` ergibt 4,69:1. Genommen ist
+`.11`; `.09` läge nur drei Hundertstel über der Grenze.
+
+### Zwei Fallen in dieser Messung
+
+**Der Seitenkopf und der Nach-oben-Knopf schweben über der Bahn.**
+Bleiben sie stehen, fängt die Messung ihr Weiß ein und meldet 1,34:1,
+wo der Text in Wahrheit gar nicht unter ihnen liegt. Und
+`visibility:hidden` am Vater reicht nicht: `.nach-oben--da` setzt
+`visibility:visible` und holt den Knopf zurück. Es braucht
+`display:none` – alle drei liegen `fixed` oder absolut, der Umbruch
+ändert sich also nicht.
+
+**Die Emulation des hellen Themas ist Pflicht.** Ein Durchlauf ohne
+`prefers-color-scheme: light` misst im dunklen Thema; die Bahn ist
+dort dunkler, und dieselbe Stelle meldete 6,36:1 statt 4,08:1.
+
 ## Die Brotkrume
 
 `<nav class="brotkrumen" aria-label="Brotkrumen">` mit drei Stufen:
