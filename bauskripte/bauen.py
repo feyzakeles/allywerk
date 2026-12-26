@@ -171,8 +171,7 @@ def fuss(pre):
 
     <div class="fuss__unten">
       <p class="fuss__hinweis">
-        &copy; 2026 Allywerk <span aria-hidden="true">&middot;</span> K&ouml;ln
-        <span aria-hidden="true">&middot;</span> Keine Rechts- oder Steuerberatung.
+        &copy; 2026 Allywerk. Alle Rechte vorbehalten.
       </p>
       <p class="fuss__anderswo">
         <a href="https://www.linkedin.com/company/allywerk">
