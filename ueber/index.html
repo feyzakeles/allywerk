@@ -169,8 +169,8 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
         <div class="hero__mitte">
           <span class="hero__zeichen" aria-hidden="true"></span>
           <h1 id="t-ueber">&Uuml;ber uns</h1>
-          <p class="hero__unter">Eine Person, die entwirft, baut und am Ende selbst
-             mit der Tastatur durch die Seite geht.</p>
+          <p class="hero__unter">Werbeagentur aus K&ouml;ln. Websites, Social Media und Apps
+             &ndash; Barrierefreiheit geh&ouml;rt zur Arbeit, nicht zum Zusatzpaket.</p>
         </div>
       </div>
     </div>
@@ -185,20 +185,37 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
         </div>
         <p>In vielen Agenturen entwirft die eine Person, baut die n&auml;chste, und mit der Tastatur bedient die Seite niemand. Bei uns ist das dieselbe Person &ndash; deshalb f&auml;llt zwischen den Schritten nichts durch.</p>
       </div>
-      <div class="personen personen--eine">
-        <article class="person">
-          <span class="person__kreis" aria-hidden="true">FK</span>
-          <p class="person__rolle">Gestaltung, Technik &amp; Prüfung</p>
-          <h2>Feyza Keles</h2>
-          <p>Master Medieninformatik. Entwickelt selbst – das Prüfwerkzeug hinter jedem Bericht ist von ihr gebaut.</p>
-          <ul>
-            <li>Websites: entworfen, gebaut und betreut &ndash; ohne Baukasten</li>
-            <li>Social Media, Texte und Bilder, mit Alternativtext und Untertiteln</li>
-            <li>Sichtbarkeit bei Suchmaschinen: Struktur statt Tricks</li>
-            <li>WCAG 2.2 AA von Hand: Tastatur, Screenreader, Fokus</li>
-            <li>Berichte, die Entwicklerinnen abarbeiten k&ouml;nnen</li>
-          </ul>
-        </article>
+      <!-- Bis zum 26.12.2026 stand hier eine einzelne Karte: ein
+           Rechteck mit Rahmen und Schatten, das allein in einer Spalte
+           hing und rechts daneben Leere liess. Jetzt zwei Spalten ohne
+           Kasten - links wer, rechts was. Die Zeilen trennt eine
+           Haarlinie je Zeile (border-top), kein Hintergrund: Auf einem
+           Abschnitt ohne eigene Flaeche waere ein Rastergitter aus
+           gap:1px nur ein grauer Block.
+
+           Die Punkte folgen den fuenf Leistungsseiten und sind aus
+           deren eigenen Beschreibungen gezogen, damit hier nichts
+           versprochen wird, was dort nicht steht. -->
+      <div class="steckbrief">
+        <div class="steckbrief__wer">
+          <span class="steckbrief__kuerzel" aria-hidden="true">FK</span>
+          <p class="steckbrief__rolle">Gestaltung, Technik &amp; Pr&uuml;fung</p>
+          <h3>Feyza Keles</h3>
+          <p class="steckbrief__satz">Master Medieninformatik. Entwickelt selbst &ndash; das
+             Pr&uuml;fwerkzeug hinter jedem Bericht ist von ihr gebaut.</p>
+        </div>
+        <ul class="steckbrief__kann">
+          <li><strong>Webdesign</strong><span>Entworfen, gebaut und betreut. Kein Baukasten,
+              kein gekauftes Theme.</span></li>
+          <li><strong>Barrierefreiheit</strong><span>45 Pr&uuml;fpunkte nach WCAG&nbsp;2.2&nbsp;AA,
+              von Hand getestet &ndash; Tastatur, Screenreader, Fokus.</span></li>
+          <li><strong>Social Media</strong><span>Beitr&auml;ge nach Redaktionsplan, mit
+              Alternativtext und Untertiteln.</span></li>
+          <li><strong>App-Entwicklung</strong><span>Erst pr&uuml;fen, ob eine Website reicht
+              &ndash; wenn nicht, f&uuml;r iPhone und Android.</span></li>
+          <li><strong>KI &amp; Automatisierung</strong><span>Pr&uuml;fungen, die bei jeder
+              &Auml;nderung mitlaufen. Freigegeben wird von Hand.</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -238,12 +255,12 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
     <div class="bahn">
       <div class="kopfzeile">
         <span class="augenbraue">Anfangen</span>
-        <h2 id="t-ueber-los">Erst mal sehen, wo Sie stehen</h2>
-        <p>Der Kurzcheck kostet nichts und dauert Sekunden. Gibt es noch gar keine Website, schreiben Sie uns einfach &ndash; das erste Gespr&auml;ch kostet auch nichts.</p>
+        <h2 id="t-ueber-los">Erz&auml;hlen Sie uns, was Sie vorhaben</h2>
+        <p>Das erste Gespr&auml;ch kostet nichts. Gibt es schon eine Website, sehen Sie mit dem Kurzcheck in Sekunden, wo sie steht.</p>
       </div>
       <p class="knopfzeile">
-        <a class="knopf knopf--voll" href="../barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
-        <a class="knopf knopf--rand" href="../kontakt/">Kontakt aufnehmen</a>
+        <a class="knopf knopf--voll" href="../kontakt/">Projekt anfragen</a>
+        <a class="knopf knopf--rand" href="../barrierefreiheit/#kurzcheck">Kurzcheck starten</a>
       </p>
     </div>
   </section>

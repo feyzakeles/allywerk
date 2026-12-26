@@ -1156,7 +1156,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    weil jeder seine eigene Zeitleiste hat. */
 @keyframes karte-auf{ from{opacity:0;translate:0 20px} }
 
-.leistung,.paket,.halbe,.person,.schritt{
+.leistung,.paket,.halbe,.schritt{
   animation:karte-auf linear both;
   animation-timeline:view();
   animation-range:cover 6% cover 26%;
@@ -1280,31 +1280,59 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .knopfzeile{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.4rem}
 .preishinweis{color:var(--ink-soft);font-size:.98rem;margin:0;max-width:60ch}
 
-/* ------------------------------------------------------------------ Personen */
-.personen{display:grid;gap:1.25rem}
-@media (min-width:44rem){.personen{grid-template-columns:1fr 1fr}}
-/* Eine einzelne Karte soll nicht halb leer in der linken Spalte hängen. */
-.personen--eine{grid-template-columns:1fr;max-width:40rem}
-@media (min-width:44rem){.personen--eine{grid-template-columns:1fr}}
-.person{
-  background:var(--karte);border:1px solid var(--rahmen);border-radius:var(--radius);
-  padding:clamp(1.5rem,3vw,2.2rem);display:flex;flex-direction:column;gap:.75rem;
-  box-shadow:var(--schatten);
+/* ------------------------------------------------------------ Steckbrief
+   Nur auf /ueber/. Bis zum 26.12.2026 stand dort eine .person-Karte -
+   ein Rechteck mit Rahmen, Schatten und Flaeche. Eine einzelne Karte
+   in einem einspaltigen Raster sieht aber nicht nach Entwurf aus,
+   sondern nach uebrig gebliebenem Kasten: Rechts daneben blieb die
+   halbe Bahn leer. Die Regeln dazu sind mit entfernt worden, nicht
+   bloss ungenutzt stehengeblieben - .person kam auf keiner anderen
+   Seite vor.
+
+   Jetzt zwei Spalten ohne Kasten: links wer, rechts was. Erst ab
+   52rem nebeneinander; darunter stehen sie untereinander, und der
+   Steckbrief liest sich wie ein Absatz mit Liste.
+
+   Die Trennung uebernimmt je eine Haarlinie an der Zeile
+   (border-top), nicht ein Raster mit gap:1px und Hintergrund. Der
+   Abschnitt hat hier keine eigene Flaeche; ein Gitter aus
+   Zwischenraeumen braeuchte eine, und ohne sie waere jede Luecke ein
+   grauer Block statt einer Linie. */
+.steckbrief{display:grid;gap:clamp(1.6rem,4vw,2.4rem)}
+@media (min-width:52rem){
+  /* 16rem und nicht weniger: Die Rolle steht in Versalien mit 0,12em
+     Sperrung, "GESTALTUNG, TECHNIK & PRUEFUNG" braucht so rund 15rem.
+     Bei 14rem brach sie um und der Satz darunter lief auf vier sehr
+     schmale Zeilen. */
+  .steckbrief{grid-template-columns:minmax(0,16rem) minmax(0,1fr);
+    gap:clamp(2rem,4.5vw,3.5rem)}
 }
-.person__kreis{
+.steckbrief__wer{display:grid;justify-items:start;gap:.5rem;align-content:start}
+.steckbrief__kuerzel{
   width:3.6rem;height:3.6rem;border-radius:50%;background:var(--verlauf);color:#fff;
   display:grid;place-items:center;font-size:1.3rem;font-weight:700;letter-spacing:.02em;
+  margin-bottom:.3rem;
 }
-.person__rolle{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--teal)}
-/* Auf der Startseite ist die Karte eine h3 unter der Bereichs-h2, auf
-   /ueber/ eine h2 unter der h1. Beide müssen gleich aussehen. */
-.person h2,.person h3{font-size:1.35rem}
-.person p{color:var(--ink-soft);font-size:.98rem}
-.person ul{margin:.35rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
-.person li{display:flex;gap:.6rem;font-size:.94rem;color:var(--ink-soft)}
-.person li::before{content:"";flex:none;width:.45rem;height:.45rem;margin-top:.6rem;
-  border-radius:50%;background:var(--violett-hell)}
+.steckbrief__rolle{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--teal);margin:0}
+.steckbrief__wer h3{font-size:1.35rem;margin:0;letter-spacing:-.015em}
+.steckbrief__satz{color:var(--ink-soft);font-size:.98rem;line-height:1.6;margin:0}
+
+.steckbrief__kann{list-style:none;margin:0;padding:0;display:grid}
+.steckbrief__kann li{display:grid;gap:.2rem;padding:.95rem 0;
+  border-top:1px solid var(--rahmen)}
+/* Die letzte Zeile bekommt unten ihre eigene Linie: Sonst hoerte die
+   Liste mitten im Nichts auf, waehrend sie oben sauber anfaengt. */
+.steckbrief__kann li:last-child{border-bottom:1px solid var(--rahmen)}
+/* Ab 38rem das Wort links, die Erklaerung rechts. Darunter waere die
+   linke Spalte so schmal, dass "KI & Automatisierung" selbst
+   umbraeche - dann stehen beide lieber untereinander. */
+@media (min-width:38rem){
+  .steckbrief__kann li{grid-template-columns:minmax(0,11rem) minmax(0,1fr);
+    gap:1.4rem;align-items:baseline}
+}
+.steckbrief__kann strong{font-size:1rem;letter-spacing:-.008em}
+.steckbrief__kann span{color:var(--ink-soft);font-size:.96rem;line-height:1.55}
 
 /* ------------------------------------------------------------------ Leistungen */
 .leistungen{display:grid;gap:1.6rem}

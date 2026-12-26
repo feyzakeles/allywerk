@@ -919,6 +919,53 @@ Die bisherige `h1` ist zur `h2` geworden (eine Seite hat eine `h1`),
 und ihre Augenbraue heißt jetzt „Wer dahintersteht" statt „Über uns" –
 sonst stünde dasselbe Wort zweimal untereinander.
 
+## Der Steckbrief auf /ueber/
+
+Bis zum 26.12.2026 stand unter „Wer dahintersteht" eine einzelne
+`.person`-Karte: ein Rechteck mit Rahmen, Schatten und eigener Fläche.
+Eine Karte allein in einem einspaltigen Raster sieht aber nicht nach
+Entwurf aus, sondern nach übrig gebliebenem Kasten – rechts daneben
+blieb die halbe Bahn leer. Feyza wollte das Rechteck weg.
+
+Jetzt **zwei Spalten ohne Kasten**: links wer, rechts was. Erst ab
+`52rem` nebeneinander; darunter stehen sie untereinander und lesen sich
+als Absatz mit Liste.
+
+**Die linke Spalte ist 16rem breit, nicht 14.** Die Rolle steht in
+Versalien mit `0.12em` Sperrung – „GESTALTUNG, TECHNIK & PRÜFUNG"
+braucht so rund 15rem. Bei 14rem brach sie um, und der Satz darunter
+lief auf vier sehr schmale Zeilen. Nachgemessen bei 1000 × 625: Rolle
+eine Zeile, Satz drei.
+
+**Die Zeilen trennt je eine Haarlinie an der Zeile** (`border-top`),
+kein Raster aus `gap:1px` mit Hintergrund. Der Abschnitt hat hier keine
+eigene Fläche; ein Gitter aus Zwischenräumen bräuchte eine, und ohne sie
+wäre jede Lücke ein grauer Block statt einer Linie. Die letzte Zeile
+bekommt unten ihre eigene Linie, sonst hörte die Liste mitten im Nichts
+auf, während sie oben sauber anfängt.
+
+Ab `38rem` steht das Wort links und die Erklärung rechts. Darunter wäre
+die linke Spalte so schmal, dass „KI & Automatisierung" selbst umbräche
+– dann stehen beide lieber untereinander.
+
+**Die Regeln für `.person` sind gelöscht, nicht ungenutzt
+stehengeblieben.** Die Klasse kam auf keiner anderen Seite vor; sie ist
+auch aus der Liste der Karten gefallen, die beim Scrollen auftauchen
+(`.leistung,.paket,.halbe,.schritt`). `.halbe` bleibt – die
+Leistungsseiten bauen damit ihre Prozess-Halte.
+
+**Die fünf Punkte folgen den fünf Leistungsseiten** und sind aus deren
+eigenen Beschreibungen gezogen, damit auf `/ueber/` nichts versprochen
+wird, was dort nicht steht.
+
+Gemessen bei 1000 × 625 und 390 × 844, beide Themen: Wort 14,00:1 hell
+und 15,79:1 dunkel, Erklärung 6,31:1 und 8,30:1, die Rolle 4,93:1 und
+10,04:1, der Satz 6,31:1 und 8,30:1. Die Haarlinie liegt bei 1,26:1 und
+1,42:1 – derselbe `--rahmen`, der überall sonst die Karten umrandet.
+Kein Querbalken. Die Überschriftenfolge ist dabei gerade geworden:
+„Feyza Keles" war eine `h2` neben der Abschnitts-`h2` und ist jetzt eine
+`h3` darunter.
+
 ## Die Brotkrume
 
 `<nav class="brotkrumen" aria-label="Brotkrumen">` mit drei Stufen:
