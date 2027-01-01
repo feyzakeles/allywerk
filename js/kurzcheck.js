@@ -424,8 +424,13 @@
     var pages = doc.getNumberOfPages();
     for (var page = 1; page <= pages; page++) {
       doc.setPage(page);
-      write('Detail-Check   /   149 € netto für bis zu 6 Seiten   /   allywerk.de/kontakt/', 40, 787, 11, true, green);
-      doc.link(40, 774, 410, 18, { url: url });
+      if (page === pages) {
+        write('Detail-Check oder Umsetzung? Senden Sie diese PDF als Anhang an info@allywerk.de.', 40, 787, 11, true, green);
+        doc.link(40, 774, 450, 18, {url:'mailto:info@allywerk.de'});
+      } else {
+        write('Detail-Check   /   149 € netto für bis zu 6 Seiten   /   allywerk.de/kontakt/', 40, 787, 11, true, green);
+        doc.link(40, 774, 410, 18, { url: url });
+      }
       write('Allywerk    /    Feyza Keles    /    Köln', 40, 812, 11, true, green);
       write('info@allywerk.de', 345, 812, 11, true, green);
       doc.link(345, 800, 105, 16, {url:'mailto:info@allywerk.de'});
