@@ -230,53 +230,41 @@
   }
 
   /* jsPDF wird erst beim Klick geladen – 420 KB will niemand umsonst holen. */
-  var anfrage = document.getElementById('pdf-anfrage');
-  var versand = document.getElementById('pdf-versand');
   var teilen = document.getElementById('pdf-teilen');
   var anhang = null;
-  var entwurf = null;
   function zuruecksetzen() {
-    anhang = entwurf = null;
-    if (!anfrage) return;
-    anfrage.hidden = versand.hidden = true;
-    anfrage.querySelectorAll('input').forEach(function (radio) { radio.checked = false; });
-    document.getElementById('pdf-meldung').textContent = '';
-    document.getElementById('pdf-mail').href = 'mailto:info@allywerk.de';
+    anhang = null;
+    if (teilen) {
+      teilen.hidden = true;
+      document.getElementById('pdf-meldung').textContent = '';
+    }
   }
+  document.querySelectorAll('.pdf-hinweis a[data-paket]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var domain = String(letztes.geprueft).split(/[?#]/)[0].slice(0,300);
+      var paket = link.dataset.paket;
+      link.href = 'mailto:info@allywerk.de?subject=' + encodeURIComponent(paket + ' anfragen – ' + domain) +
+        '&body=' + encodeURIComponent('Hallo Frau Keles,\r\n\r\nich interessiere mich für die Leistung „' + paket +
+        '“ für ' + domain + '. Im Anhang finden Sie meinen Kurzcheck.\r\n\r\nViele Grüße');
+    });
+  });
   function zeigeVersand(datei) {
-    if (!anfrage) return;
     zuruecksetzen();
-    document.getElementById('pdf-dateiname').textContent = datei.name;
     try {
       if (navigator.share && navigator.canShare && window.File) {
         var pdf = new File([datei.blob], datei.name, {type:'application/pdf'});
         if (navigator.canShare({files:[pdf]})) anhang = pdf;
       }
     } catch (e) { anhang = null; }
-    teilen.hidden = document.getElementById('pdf-teilhilfe').hidden = !anhang;
-    anfrage.hidden = false;
-    document.getElementById('pdf-anfrage-titel').focus();
+    teilen.hidden = !anhang;
   }
-  if (anfrage) {
-    anfrage.addEventListener('change', function (e) {
-      if (e.target.name !== 'pdf-leistung' || !letztes) return;
-      var paket = e.target.value;
-      var domain = String(letztes.geprueft).split(/[?#]/)[0].replace(/[\r\n]/g, '').slice(0,300);
-      entwurf = {
-        title: paket + ' anfragen – ' + domain,
-        text: 'Hallo Frau Keles,\r\n\r\nich interessiere mich für die Leistung „' + paket +
-          '“ für ' + domain + '. Im Anhang finden Sie meinen Kurzcheck. Bitte melden Sie sich bei mir.\r\n\r\nViele Grüße'
-      };
-      document.getElementById('pdf-mail').href = 'mailto:info@allywerk.de?subject=' +
-        encodeURIComponent(entwurf.title) + '&body=' + encodeURIComponent(entwurf.text);
-      versand.hidden = false;
-    });
+  if (teilen) {
     teilen.addEventListener('click', async function () {
-      if (!anhang || !entwurf) return;
+      if (!anhang) return;
       var meldung = document.getElementById('pdf-meldung');
       meldung.textContent = '';
       try {
-        await navigator.share({files:[anhang],title:entwurf.title,text:entwurf.text});
+        await navigator.share({files:[anhang],title:'Kurzcheck',text:'Kurzcheck für Allywerk – info@allywerk.de'});
       } catch (e) {
         if (e.name !== 'AbortError') meldung.textContent = 'Bitte hängen Sie die gespeicherte PDF selbst an die E-Mail an.';
       }
@@ -290,7 +278,7 @@
     ladeJsPdf().then(function () {
       if (daten !== letztes) return;
       var datei = bauePdf(daten);
-      if (anfrage) zeigeVersand(datei);
+      if (teilen) zeigeVersand(datei);
     }).catch(function () {
       melde('Das PDF ließ sich nicht erzeugen. Bitte versuchen Sie es erneut.', 'fehler');
     }).finally(function () { pdfknopf.disabled = false; });
