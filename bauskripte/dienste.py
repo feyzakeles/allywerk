@@ -371,7 +371,7 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
              "Und wie wird das behoben?" oberhalb des Bildrands. -->
         <p class="hinunter">
           <a href="#weiter">
-            <span>Weiter zum Detail-Check</span>
+            <span>Ihre nächsten Schritte</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
           </a>
         </p>
