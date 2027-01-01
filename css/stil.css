@@ -3963,23 +3963,36 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .aw-praxis{scroll-margin-top:6rem}
 .aw-praxis h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.09;letter-spacing:-.03em;text-wrap:balance;margin:.55rem 0 1.25rem}
 .aw-praxis>p{max-width:70ch}
-.aw-proben,.aw-vergleich,.aw-betreuung{display:grid;gap:clamp(1rem,2vw,1.65rem)}
-.aw-proben,.aw-vergleich{margin-top:2rem}
-.aw-proben article{min-width:0;padding:clamp(1.25rem,2.6vw,2.2rem);display:flex;flex-direction:column;align-items:flex-start;border-radius:1.5rem;background:var(--lila);border:1px solid var(--rahmen)}
-.aw-proben article:last-child{background:var(--mint)}
-.aw-proben h3{margin:0 0 1.15rem;font:600 .92rem/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase}
-.aw-ansage{font-size:clamp(1.35rem,2.25vw,1.95rem);font-weight:700;line-height:1.25;letter-spacing:-.018em}
-.aw-proben article p{margin:1rem 0 1.7rem;color:var(--ink-soft)}
-.aw-proben button{margin-top:auto}
+.aw-vergleich,.aw-betreuung{display:grid;gap:clamp(1rem,2vw,1.65rem)}
+.aw-vergleich{margin-top:2rem}
 .aw-vergleich{gap:1rem 2rem}
 .aw-vergleich h3,.aw-vergleich p,.aw-betreuung h3{margin:0}
 .aw-vergleich h3,.aw-betreuung h3{font-size:clamp(1.22rem,2vw,1.56rem);line-height:1.25}
 .aw-betreuung{align-items:center;justify-items:start}
 .aw-betreuung p{margin:.75rem 0 0;max-width:66ch}
 @media(min-width:48rem){
-  .aw-proben{grid-template-columns:repeat(2,minmax(0,1fr))}
   .aw-vergleich{grid-template-columns:1fr 1.55fr;row-gap:1.75rem}
   .aw-betreuung{grid-template-columns:1fr auto}
 }
-@media(max-width:35rem){.aw-einstieg button,.aw-proben button{width:100%;justify-content:center}}
-@media print{.aw-einstieg,.aw-proben button{display:none}}
+@media(max-width:35rem){.aw-einstieg button{width:100%;justify-content:center}}
+@media print{.aw-einstieg{display:none}}
+
+/* Beispielanfrage mit wechselnden Fehlermeldungen */
+.aw-formdemo{display:grid;margin-top:2rem;border:1px solid var(--rahmen);border-radius:1.55rem;background:var(--karte);overflow:hidden}
+.aw-formdemo>div{padding:clamp(1.2rem,3vw,2.4rem);min-width:0}
+.aw-formdemo h3{margin:0 0 1.4rem;font-size:1.28rem;line-height:1.3}
+.aw-beispiel dl{margin:0 0 1rem}
+.aw-beispiel dt,.aw-beispiel small{font-size:.95rem;color:var(--ink-soft)}
+.aw-beispiel dd{margin:.12rem 0 1rem;padding-bottom:.7rem;border-bottom:1px solid var(--rahmen);font-weight:700}
+.aw-beispiel #aw-mail{font-family:var(--mono);hyphens:none;overflow-wrap:anywhere}
+.aw-beispiel mark{color:var(--ink);background:var(--mint);outline:2px solid var(--teal);border-radius:.2em}
+.aw-feedback{background:var(--lila);display:flex;flex-direction:column}
+.aw-formdemo[data-schritt="1"] .aw-feedback,.aw-formdemo[data-schritt="2"] .aw-feedback{background:var(--mint)}
+#aw-meldung strong{display:block;font:600 .92rem/1.5 var(--mono);margin:.6rem 0}
+#aw-meldung p{font-size:clamp(1.25rem,2vw,1.65rem);font-weight:700;line-height:1.35;margin:0 0 1.5rem}
+.aw-aktionen{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:auto}
+.aw-aktionen button{line-height:1.3;text-align:center;justify-content:center;white-space:normal;max-width:100%}
+#aw-tonstatus:empty{display:none}
+@media(min-width:52rem){.aw-formdemo{grid-template-columns:1fr 1.15fr}}
+@media(max-width:35rem){.aw-aktionen button{width:100%}}
+@media print{.aw-aktionen,#aw-tonstatus{display:none}#aw-meldung #aw-ungenau[hidden],#aw-meldung #aw-konkret[hidden]{display:block!important}}

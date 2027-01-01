@@ -191,7 +191,7 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
           <p class="paar__vor">Acht Kernpunkte an Ihrer Startseite. Der schnellste Weg herauszufinden, ob sich eine Pr&uuml;fung lohnt.</p>
           <p>Gepr&uuml;ft werden Titel und Beschreibung, die Sprache der Seite, Alternativtexte, &Uuml;berschriften, Formularfelder sowie Impressum und Datenschutzerkl&auml;rung. Sie bekommen eine Auswertung in Zahlen, die Fehler im Klartext und ein PDF zum Mitnehmen.</p>
           <p>Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.</p>
-          <a class="aw-hoerlink" href="#hoerprobe">Hörbeispiel ansehen <span aria-hidden="true">↓</span></a>
+          <a class="aw-hoerlink" href="#hoerprobe">Formularfehler selbst ausprobieren <span aria-hidden="true">↓</span></a>
         </div>
 
         <div class="paar__tat">
@@ -389,30 +389,41 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
         <a class="knopf knopf--rand" href="../kontakt/">Betreuung anfragen</a>
       </aside>
       <section class="aw-praxis" id="hoerprobe" aria-labelledby="praxis-titel">
-        <span class="augenbraue">Vorher und nachher</span>
-        <h2 id="praxis-titel">Welcher Termin ist gemeint?</h2>
-        <p>Sie möchten am Dienstag um 10 Uhr einen Termin buchen. Stellen Sie sich vor, Sie hören nur die Schaltflächen, während Sie mit der Tabulatortaste durch die Buchung gehen.</p>
-        <div class="aw-proben">
-          <article>
-            <h3>Vorher</h3>
-            <div class="aw-ansage">„Buchen, Schaltfläche. Buchen, Schaltfläche.“</div>
-            <p>Beide Schaltflächen haben einen Namen. Beim Anhören bleibt offen, welche Uhrzeit Sie auswählen.</p>
-            <button type="button" class="knopf knopf--rand" data-probe="Vorher" hidden>Vorher anhören</button>
-          </article>
-          <article>
-            <h3>Nachher</h3>
-            <div class="aw-ansage">„Dienstag, 10 Uhr buchen, Schaltfläche. Dienstag, 11 Uhr buchen, Schaltfläche.“</div>
-            <p>Jetzt hören Sie bei jedem Termin die Uhrzeit. Die erste Schaltfläche führt zu Ihrem Wunschtermin.</p>
-            <button type="button" class="knopf knopf--voll" data-probe="Nachher" hidden>Nachher anhören</button>
-          </article>
+        <span class="augenbraue">Barrierefreiheit im Kontaktformular</span>
+        <h2 id="praxis-titel">Was ist an meiner Eingabe falsch?</h2>
+        <p>Sie möchten eine Anfrage abschicken. Das Formular meldet einen Fehler. Welcher Hinweis hilft Ihnen, die Nachricht doch noch zu versenden?</p>
+        <div class="aw-formdemo">
+          <div class="aw-beispiel">
+            <h3>Ihre Beispielanfrage</h3>
+            <dl>
+              <dt>Name</dt><dd>Alex Winter</dd>
+              <dt>E-Mail-Adresse</dt><dd id="aw-mail">alex<wbr>beispiel.de</dd>
+              <dt>Nachricht</dt><dd>Ich hätte gern ein Angebot für meine Website.</dd>
+            </dl>
+            <small>Fiktive Angaben. Es wird nichts verschickt.</small>
+          </div>
+          <div class="aw-feedback">
+            <h3>Die Rückmeldung des Formulars</h3>
+            <div id="aw-meldung" aria-live="polite" aria-atomic="true">
+              <div id="aw-ungenau"><strong>Vorher · Allgemeiner Hinweis</strong>
+                <p>Bitte überprüfen Sie Ihre Eingaben.</p></div>
+              <div id="aw-konkret"><strong>Nachher · Konkreter Hinweis</strong>
+                <p>In Ihrer E-Mail-Adresse fehlt das @-Zeichen. Fügen Sie es zwischen „alex“ und „beispiel.de“ ein.</p></div>
+              <div id="aw-erledigt" hidden><strong>Beispiel korrigiert</strong>
+                <p>Jetzt steht das @-Zeichen an der richtigen Stelle. Die Adresse lautet alex@beispiel.de.</p></div>
+            </div>
+            <div class="aw-aktionen">
+              <button type="button" class="knopf knopf--voll" id="aw-weiter" hidden>Verbesserten Hinweis zeigen</button>
+              <button type="button" class="knopf knopf--rand" id="aw-lesen" hidden>Hinweis anhören</button>
+            </div>
+            <p class="aw-hinweis" id="aw-tonstatus" role="status"></p>
+          </div>
         </div>
-        <p class="aw-hinweis">Vereinfachtes Hörbeispiel mit der Sprachausgabe Ihres Browsers. Die tatsächliche Ansage hängt vom Screenreader und seinen Einstellungen ab.</p>
-        <p role="status" id="aw-tonstatus"></p>
         <div class="aw-vergleich">
-          <h3>Was erkennt der Kurzcheck?</h3>
-          <p>Er sucht im Quelltext zum Beispiel nach fehlenden Beschriftungen von Formularfeldern. Ob eine vorhandene Beschriftung im richtigen Moment weiterhilft, bleibt offen.</p>
-          <h3>Was prüfe ich persönlich?</h3>
-          <p>Im Detail-Check gehe ich den Buchungsweg mit Tastatur und Screenreader durch. Ich prüfe, ob Sie den Termin auswählen, Eingabefehler erkennen und die Buchung abschließen können.</p>
+          <h3>Warum ist das eine Barriere?</h3>
+          <p>Bei der ersten Meldung müssen Sie jedes Feld noch einmal durchsuchen. Wer sich das Formular vorlesen lässt, hört unter Umständen alle Eingaben erneut. Die zweite Meldung nennt das Feld, den Fehler und die Korrektur.</p>
+          <h3>Was prüft Allywerk?</h3>
+          <p>Der Kurzcheck sucht nach fehlenden Feldbeschriftungen. Im Detail-Check gebe ich absichtlich fehlerhafte Daten ein und prüfe mit Tastatur und Screenreader, ob ich den Hinweis finde, das Feld erreiche und den Fehler beheben kann.</p>
         </div>
       </section>
     </div>

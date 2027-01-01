@@ -393,48 +393,65 @@
   }
 })();
 
-/* Hörbeispiel im Kurzcheck. */
+/* Beispiel mit fiktiven Daten, unabhängig vom Prüfdienst. */
 (function () {
-  var beispiel = document.getElementById('hoerprobe');
-  if (!beispiel) return;
-  var stimme = window.speechSynthesis;
+  var demo = document.querySelector('#hoerprobe .aw-formdemo');
+  if (!demo) return;
+  var weiter = document.getElementById('aw-weiter');
+  var lesen = document.getElementById('aw-lesen');
+  var mail = document.getElementById('aw-mail');
   var status = document.getElementById('aw-tonstatus');
-  if (!stimme || !window.SpeechSynthesisUtterance) {
-    status.textContent = 'Die Sprachausgabe ist hier nicht verfügbar. Beide Ansagen stehen oben als Text.';
-    return;
-  }
-  var aktiv = null;
+  var meldungen = ['aw-ungenau','aw-konkret','aw-erledigt'].map(function (id) {
+    return document.getElementById(id);
+  });
+  var aktionen = ['Verbesserten Hinweis zeigen', 'Fehlendes @ einsetzen', 'Beispiel wiederholen'];
+  var stimme = window.speechSynthesis;
+  var aktiv = null, schritt = 0;
   function ende() {
-    if (!aktiv) return;
-    aktiv.knopf.textContent = aktiv.knopf.dataset.probe + ' anhören';
     aktiv = null;
+    lesen.textContent = 'Hinweis anhören';
   }
   function stop() {
     if (!aktiv) return;
     ende();
     stimme.cancel();
   }
-  beispiel.querySelectorAll('[data-probe]').forEach(function (knopf) {
-    knopf.hidden = false;
-    knopf.addEventListener('click', function () {
-      var gleich = aktiv && aktiv.knopf === knopf;
-      stop();
-      status.textContent = '';
-      if (gleich) return;
-      var text = knopf.closest('article').querySelector('.aw-ansage').textContent;
-      var ansage = new SpeechSynthesisUtterance(text.replace(/[„“]/g, ''));
-      ansage.lang = 'de-DE';
-      ansage.rate = 0.94;
-      aktiv = {knopf:knopf, ansage:ansage};
-      knopf.textContent = knopf.dataset.probe + ' stoppen';
-      ansage.onend = function () { if (aktiv && aktiv.ansage === ansage) ende(); };
-      ansage.onerror = function () {
-        if (!aktiv || aktiv.ansage !== ansage) return;
-        ende();
-        status.textContent = 'Die Wiedergabe ist fehlgeschlagen. Beide Ansagen stehen oben als Text.';
-      };
-      try { stimme.speak(ansage); } catch (e) { ansage.onerror(); }
-    });
+  function zeige(n) {
+    stop();
+    schritt = n;
+    demo.dataset.schritt = String(n);
+    meldungen.forEach(function (el, i) { el.hidden = i !== n; });
+    mail.textContent = 'alex';
+    if (n === 2) {
+      var zeichen = document.createElement('mark');
+      zeichen.textContent = '@';
+      mail.appendChild(zeichen);
+    }
+    mail.appendChild(document.createTextNode('beispiel.de'));
+    weiter.textContent = aktionen[n];
+  }
+  weiter.addEventListener('click', function () { zeige((schritt + 1) % 3); });
+  zeige(0);
+  weiter.hidden = false;
+  if (!stimme || !window.SpeechSynthesisUtterance) return;
+  var info = 'Die Hörprobe nutzt die Sprachausgabe Ihres Browsers.';
+  status.textContent = info;
+  lesen.hidden = false;
+  lesen.addEventListener('click', function () {
+    if (aktiv) { stop(); return; }
+    var text = meldungen[schritt].querySelector('p').textContent;
+    var ansage = new window.SpeechSynthesisUtterance(text.replace(/@-Zeichen/g, 'At-Zeichen').replace('@', ' ät '));
+    ansage.lang = 'de-DE';
+    aktiv = ansage;
+    status.textContent = info;
+    lesen.textContent = 'Wiedergabe stoppen';
+    ansage.onend = function () { if (aktiv === ansage) ende(); };
+    ansage.onerror = function () {
+      if (aktiv !== ansage) return;
+      ende();
+      status.textContent = 'Die Wiedergabe ist fehlgeschlagen. Der Hinweis steht oben als Text.';
+    };
+    try { stimme.speak(ansage); } catch (e) { ansage.onerror(); }
   });
   window.addEventListener('pagehide', stop);
 })();
