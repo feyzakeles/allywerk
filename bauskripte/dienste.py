@@ -306,17 +306,18 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
           <p class="paar__vor">Acht Kernpunkte an Ihrer Startseite. Der schnellste Weg herauszufinden, ob sich eine Pr&uuml;fung lohnt.</p>
           <p>Gepr&uuml;ft werden Titel und Beschreibung, die Sprache der Seite, Alternativtexte, &Uuml;berschriften, Formularfelder sowie Impressum und Datenschutzerkl&auml;rung. Sie bekommen eine Auswertung in Zahlen, die Fehler im Klartext und ein PDF zum Mitnehmen.</p>
           <p>Ein Werkzeug findet, was sich messen l&auml;sst &ndash; nicht, ob die Seite sich bedienen l&auml;sst. Der Kurzcheck ersetzt keine Pr&uuml;fung. Er sagt Ihnen, ob sich eine lohnt.</p>
+          <a class="aw-hoerlink" href="#hoerprobe">Hörbeispiel ansehen <span aria-hidden="true">↓</span></a>
         </div>
 
         <div class="paar__tat">
-          <form class="pruefform" id="pruefform" novalidate>
-            <div class="pruefform__zeile">
-              <label class="pruefform__label" for="adresse">Adresse Ihrer Website</label>
-              <input class="pruefform__feld" id="adresse" name="adresse" type="url" inputmode="url"
+          <form class="pruefform aw-einstieg" id="pruefform" novalidate>
+            <label for="adresse">Adresse Ihrer Website</label>
+            <div>
+              <input id="adresse" name="adresse" type="url" inputmode="url"
                      placeholder="beispiel.de" autocomplete="url" aria-describedby="adresse-hinweis">
-              <p class="pruefform__hinweis" id="adresse-hinweis">Gepr&uuml;ft wird nur die Startseite. Ohne <code>https://</code> geht auch.</p>
+              <button class="knopf knopf--voll" id="losknopf" type="submit">Kostenlos pr&uuml;fen</button>
             </div>
-            <button class="knopf knopf--voll" id="losknopf" type="submit">Kostenlos pr&uuml;fen</button>
+            <p id="adresse-hinweis">Nur die Startseite · PDF ohne E-Mail-Adresse</p>
           </form>
 
           <p class="pruefstand" id="pruefstand" role="status" aria-live="polite"></p>
@@ -425,28 +426,6 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
           <p>Er sucht im Quelltext zum Beispiel nach fehlenden Beschriftungen von Formularfeldern. Ob eine vorhandene Beschriftung im richtigen Moment weiterhilft, bleibt offen.</p>
           <h3>Was prüfe ich persönlich?</h3>
           <p>Im Detail-Check gehe ich den Buchungsweg mit Tastatur und Screenreader durch. Ich prüfe, ob Sie den Termin auswählen, Eingabefehler erkennen und die Buchung abschließen können.</p>
-        </div>
-      </section>
-
-      <section class="aw-wege" aria-labelledby="aw-wege-titel">
-        <span class="augenbraue">Leistungen im Überblick</span>
-        <h2 id="aw-wege-titel">Wie möchten Sie weitermachen?</h2>
-        <div class="aw-karten">
-          <article>
-            <small>01 / Überblick</small><h3>Kurzcheck</h3>
-            <p>Sie sehen, was an Ihrer Startseite auffällt. Den Bericht können Sie direkt als PDF speichern.</p>
-            <strong>Kostenlos</strong><a href="#kurzcheck">Startseite prüfen <span aria-hidden="true">↑</span></a>
-          </article>
-          <article>
-            <small>02 / Selbst beheben</small><h3>Detail-Check</h3>
-            <p>Sie oder Ihr Team erhalten für jeden Befund einen Lösungsweg und einen Plan für die Reihenfolge der Änderungen.</p>
-            <strong>149 € · bis zu 6 Seiten</strong><a href="#barrierefreiheit">Prüfumfang ansehen <span aria-hidden="true">↓</span></a>
-          </article>
-          <article>
-            <small>03 / Beheben lassen</small><h3>Umsetzung</h3>
-            <p>Ich ändere Ihre bestehende Website direkt im Code oder in WordPress. Danach dokumentiere ich, was behoben ist und was offen bleibt.</p>
-            <strong>Festpreis nach Angebot</strong><a href="#umsetzung">Zur Umsetzung <span aria-hidden="true">↓</span></a>
-          </article>
         </div>
       </section>'''
 
@@ -577,89 +556,7 @@ WEBDESIGN[_i] = WEBDESIGN[_i][:3] + (
     [('<a href="../%s/">%s</a>' % (o, _zeile[o][0]), _zeile[o][1]) for o in WEGE],
     WEBDESIGN[_i][4])
 
-WD_BAUSTEINE_BFSG = '''      <!-- Drei Fragen, die den Entscheidungsweg aus dem
-           Kundengespraech abbilden.
-
-           Mit JavaScript stehen sie in einem Dialog: Der Knopf oeffnet
-           ihn, showModal() haelt den Fokus darin und Escape schliesst
-           ihn. Ohne JavaScript stehen sie hier auf der Seite, dazu die
-           drei moeglichen Ergebnisse als Liste - lesbar und bedienbar,
-           nur ohne Rechnen. Der Dialog ist im Grundzustand von sich aus
-           zu; er verbirgt also nichts, was sonst zu sehen waere. -->
-      <div class="bfsgcheck">
-        <p><a class="knopf knopf--voll" href="../bfsg-relevanzcheck/">BFSG-Relevanzcheck starten</a></p>
-        <p class="bfsgstart" id="bfsgstart" hidden>
-          <button class="knopf knopf--rand" type="button" id="bfsgoeffnen">
-            Im Kurzcheck beantworten</button>
-        </p>
-
-        <form class="bfsgfragen" id="bfsgform">
-          <fieldset class="bfsgfrage" id="bfsgf1">
-            <legend><span class="bfsgfrage__nr" aria-hidden="true">1</span>
-              K&ouml;nnen Privatkunden bei Ihnen online kaufen, buchen oder
-              verbindlich reservieren?</legend>
-            <div class="bfsgwahl">
-              <label><input type="radio" name="bfsg1" value="ja"> Ja</label>
-              <label><input type="radio" name="bfsg1" value="nein"> Nein</label>
-            </div>
-            <p class="bfsgfrage__folge">Nein hei&szlig;t: meist nicht betroffen &ndash;
-               eine reine Infoseite oder ein Angebot nur f&uuml;r Gesch&auml;ftskunden.</p>
-          </fieldset>
-
-          <fieldset class="bfsgfrage" id="bfsgf2">
-            <legend><span class="bfsgfrage__nr" aria-hidden="true">2</span>
-              Hat Ihr Betrieb zehn oder mehr Besch&auml;ftigte?</legend>
-            <div class="bfsgwahl">
-              <label><input type="radio" name="bfsg2" value="ja"> Ja</label>
-              <label><input type="radio" name="bfsg2" value="nein"> Nein</label>
-            </div>
-            <p class="bfsgfrage__folge">Ja hei&szlig;t: kein Kleinstunternehmen,
-               die Ausnahme greift nicht.</p>
-          </fieldset>
-
-          <fieldset class="bfsgfrage" id="bfsgf3">
-            <legend><span class="bfsgfrage__nr" aria-hidden="true">3</span>
-              Liegt Ihr Jahresumsatz oder Ihre Bilanzsumme bei h&ouml;chstens
-              2&nbsp;Mio.&nbsp;&euro;?</legend>
-            <div class="bfsgwahl">
-              <label><input type="radio" name="bfsg3" value="ja"> Ja</label>
-              <label><input type="radio" name="bfsg3" value="nein"> Nein</label>
-            </div>
-            <p class="bfsgfrage__folge">Ja hei&szlig;t zusammen mit Frage&nbsp;2:
-               Kleinstunternehmen mit Dienstleistung, in der Regel ausgenommen.</p>
-          </fieldset>
-        </form>
-
-        <div class="bfsgergebnis" id="bfsgergebnis" role="status" aria-live="polite"></div>
-
-        <ul class="bfsgfaelle">
-          <li><strong>Meist nicht betroffen</strong> Kein Vertragsabschluss online.
-              Barrierefreiheit lohnt sich trotzdem: mehr Besucher, und
-              Suchmaschinen lesen dieselbe Struktur wie ein Screenreader.</li>
-          <li><strong>In der Regel ausgenommen</strong> Kleinstunternehmen, das eine
-              Dienstleistung erbringt &ndash; unter zehn Besch&auml;ftigte und
-              h&ouml;chstens 2&nbsp;Mio.&nbsp;&euro;.</li>
-          <li><strong>Wahrscheinlich betroffen</strong> Dann gilt EN&nbsp;301&nbsp;549
-              mit WCAG&nbsp;2.1 Stufe&nbsp;AA, und auf die Seite geh&ouml;rt eine
-              Erkl&auml;rung zur Barrierefreiheit.</li>
-        </ul>
-
-      </div>
-
-      <dialog class="bfsgdialog" id="bfsgdialog" aria-labelledby="bfsgdialog-titel">
-        <div class="bfsgdialog__innen">
-          <div class="bfsgdialog__kopf">
-            <h3 id="bfsgdialog-titel">Betrifft das Gesetz Ihre Seite?</h3>
-            <button class="bfsgdialog__x" type="button" id="bfsgzu">
-              <span class="nur-sr">Schlie&szlig;en</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>
-          </div>
-          <div id="bfsgschlitz"></div>
-          <p class="bfsgdialog__recht">Orientierung auf Grundlage Ihrer Angaben,
-             keine Rechtsberatung.</p>
-        </div>
-      </dialog>'''
+WD_BAUSTEINE_BFSG = '''      <p class="bfsgstart"><a class="knopf knopf--voll" href="../bfsg-relevanzcheck/">BFSG-Relevanzcheck starten</a></p>'''
 
 WD_BAUSTEINE['bfsg'] = WD_BAUSTEINE_BFSG
 WD_BAUSTEINE['kurzcheck'] = WD_BAUSTEINE_KURZCHECK

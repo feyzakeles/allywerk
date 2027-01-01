@@ -393,36 +393,10 @@
   }
 })();
 
-/* Einstieg über dasselbe Prüfverfahren, optionales Hörbeispiel. */
+/* Hörbeispiel im Kurzcheck. */
 (function () {
   var beispiel = document.getElementById('hoerprobe');
   if (!beispiel) return;
-  var zeile = document.querySelector('.dienstkopf .knopfzeile');
-  var ziel = document.getElementById('pruefform');
-  var adresse = document.getElementById('adresse');
-  var los = document.getElementById('losknopf');
-  if (zeile && ziel && adresse && los && ziel.requestSubmit) {
-    var start = document.createElement('form');
-    start.className = 'aw-einstieg';
-    start.innerHTML = '<label for="aw-domain">Adresse Ihrer Website</label>' +
-      '<div><input id="aw-domain" type="text" inputmode="url" autocomplete="url" placeholder="beispiel.de" required aria-describedby="aw-startinfo">' +
-      '<button class="knopf knopf--voll" type="submit">Kostenlos prüfen</button></div>' +
-      '<p id="aw-startinfo">Nur die Startseite · PDF ohne E-Mail-Adresse</p>';
-    zeile.before(start);
-    var link = zeile.querySelector('a[href="#kurzcheck"]');
-    if (link) {
-      link.href = '#hoerprobe';
-      link.textContent = 'Hörbeispiel ansehen';
-    }
-    start.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!los.disabled) adresse.value = start.querySelector('input').value.trim();
-      adresse.focus();
-      adresse.scrollIntoView({block:'center'});
-      if (!los.disabled) ziel.requestSubmit();
-    });
-  }
-
   var stimme = window.speechSynthesis;
   var status = document.getElementById('aw-tonstatus');
   if (!stimme || !window.SpeechSynthesisUtterance) {

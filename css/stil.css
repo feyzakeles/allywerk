@@ -3950,40 +3950,36 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 }
 
 /* Barrierefreiheit: Direkteinstieg, Hörvergleich und Leistungswege */
-.aw-einstieg{max-width:43rem;margin-block:1.75rem 0}
+#kurzcheck .pruefform.aw-einstieg{display:block;max-width:43rem;margin:0;padding:0;background:transparent;box-shadow:none;border:0}
+#kurzcheck .aw-hoerlink{display:inline-flex;gap:.45rem;align-items:center;min-height:44px;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+#bfsg .bfsgstart{margin:0}
 .aw-einstieg label{display:block;font-weight:700;margin-bottom:.5rem}
 .aw-einstieg>div{display:flex;flex-wrap:wrap;gap:.65rem}
 .aw-einstieg input{flex:1 1 17rem;min-width:0;width:100%;padding:.85rem 1.15rem;border:1px solid var(--ink-soft);border-radius:1rem;background:var(--karte);color:var(--ink);font:inherit}
 .aw-einstieg input::placeholder{color:var(--ink-soft);opacity:1}
 .aw-einstieg input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .aw-einstieg p,.aw-praxis .aw-hinweis{color:var(--ink-soft);font-size:.94rem;line-height:1.55;margin:.8rem 0 0}
-.dienstkopf .aw-einstieg+.knopfzeile{margin-top:1.25rem}
-.aw-einstieg+.knopfzeile .knopf{border:0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:.25em;padding:.6rem 0;min-height:44px;margin-right:.65rem}
-.aw-praxis,.aw-wege,.aw-betreuung{margin-top:clamp(3rem,7vw,6.5rem);border-top:1px solid var(--rahmen);padding-top:clamp(2rem,4vw,4rem);overflow-wrap:anywhere;hyphens:auto}
+.aw-praxis,.aw-betreuung{margin-top:clamp(3rem,7vw,6.5rem);border-top:1px solid var(--rahmen);padding-top:clamp(2rem,4vw,4rem);overflow-wrap:anywhere;hyphens:auto}
 .aw-praxis{scroll-margin-top:6rem}
-.aw-praxis h2,.aw-wege h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.09;letter-spacing:-.03em;text-wrap:balance;margin:.55rem 0 1.25rem}
+.aw-praxis h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.09;letter-spacing:-.03em;text-wrap:balance;margin:.55rem 0 1.25rem}
 .aw-praxis>p{max-width:70ch}
-.aw-proben,.aw-karten,.aw-vergleich,.aw-betreuung{display:grid;gap:clamp(1rem,2vw,1.65rem)}
-.aw-proben,.aw-karten,.aw-vergleich{margin-top:2rem}
-.aw-proben article,.aw-karten article{min-width:0;padding:clamp(1.25rem,2.6vw,2.2rem);display:flex;flex-direction:column;align-items:flex-start;border-radius:1.5rem;background:var(--lila);border:1px solid var(--rahmen)}
-.aw-proben article:last-child,.aw-karten article:nth-child(2){background:var(--mint)}
-.aw-proben h3,.aw-karten small{margin:0 0 1.15rem;font:600 .92rem/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.aw-proben,.aw-vergleich,.aw-betreuung{display:grid;gap:clamp(1rem,2vw,1.65rem)}
+.aw-proben,.aw-vergleich{margin-top:2rem}
+.aw-proben article{min-width:0;padding:clamp(1.25rem,2.6vw,2.2rem);display:flex;flex-direction:column;align-items:flex-start;border-radius:1.5rem;background:var(--lila);border:1px solid var(--rahmen)}
+.aw-proben article:last-child{background:var(--mint)}
+.aw-proben h3{margin:0 0 1.15rem;font:600 .92rem/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase}
 .aw-ansage{font-size:clamp(1.35rem,2.25vw,1.95rem);font-weight:700;line-height:1.25;letter-spacing:-.018em}
-.aw-proben article p,.aw-karten article p{margin:1rem 0 1.7rem;color:var(--ink-soft)}
-.aw-proben button,.aw-karten strong{margin-top:auto}
+.aw-proben article p{margin:1rem 0 1.7rem;color:var(--ink-soft)}
+.aw-proben button{margin-top:auto}
 .aw-vergleich{gap:1rem 2rem}
-.aw-vergleich h3,.aw-vergleich p,.aw-betreuung h3,.aw-karten h3{margin:0}
-.aw-vergleich h3,.aw-karten h3,.aw-betreuung h3{font-size:clamp(1.22rem,2vw,1.56rem);line-height:1.25}
-.aw-karten article{background:var(--karte)}
-.aw-karten a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:var(--teal);text-underline-offset:.2em;font-weight:700}
+.aw-vergleich h3,.aw-vergleich p,.aw-betreuung h3{margin:0}
+.aw-vergleich h3,.aw-betreuung h3{font-size:clamp(1.22rem,2vw,1.56rem);line-height:1.25}
 .aw-betreuung{align-items:center;justify-items:start}
 .aw-betreuung p{margin:.75rem 0 0;max-width:66ch}
-#weiter:not([hidden])~.aw-wege{display:none}
 @media(min-width:48rem){
   .aw-proben{grid-template-columns:repeat(2,minmax(0,1fr))}
   .aw-vergleich{grid-template-columns:1fr 1.55fr;row-gap:1.75rem}
   .aw-betreuung{grid-template-columns:1fr auto}
 }
-@media(min-width:62rem){.aw-karten{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:35rem){.aw-einstieg button,.aw-proben button{width:100%;justify-content:center}}
 @media print{.aw-einstieg,.aw-proben button{display:none}}
