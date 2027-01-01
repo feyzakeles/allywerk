@@ -33,7 +33,7 @@ export default {
     const herkunft = anfrage.headers.get('Origin') || '';
     const kopf = {
       'Access-Control-Allow-Origin': ERLAUBT.includes(herkunft) ? herkunft : ERLAUBT[0],
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
@@ -42,12 +42,17 @@ export default {
       new Response(JSON.stringify(daten), { status, headers: kopf });
 
     if (anfrage.method === 'OPTIONS') return new Response(null, { headers: kopf });
+    if (anfrage.method === 'GET' && new URL(anfrage.url).pathname === '/pdf-status') {
+      return raus({pdf: Boolean(umgebung.RESEND_KEY && umgebung.AN)});
+    }
+    if (Number(anfrage.headers.get('Content-Length')) > 2800000) return raus({fehler:'Datei zu groß.'}, 413);
     if (anfrage.method !== 'POST') return raus({ fehler: 'Nur POST.' }, 405);
 
     let d;
     try { d = await anfrage.json(); }
     catch { return raus({ fehler: 'Die Anfrage war nicht lesbar.' }, 400); }
 
+    if (!d || typeof d !== 'object') return raus({fehler:'Ungültige Anfrage.'},400);
     const feld = (w) => String(w ?? '').slice(0, MAX).trim();
     const epost = feld(d.epost);
     const nachricht = feld(d.nachricht);
@@ -58,7 +63,18 @@ export default {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(epost)) {
       return raus({ fehler: 'Bitte eine gültige E-Mail-Adresse angeben.' }, 400);
     }
-    if (nachricht.length < 2) {
+    const paket = /^Barrierefreiheit – (Detail-Check|Umsetzung)$/.test(d.thema);
+    if (d.pdf !== undefined) {
+      if (!paket || !ERLAUBT.includes(herkunft) || typeof d.pdf !== 'string' || d.pdf.length > 2666668) {
+        return raus({fehler:'Bitte eine Kurzcheck-PDF bis 2 MB auswählen.'},400);
+      }
+      let raw;
+      try { raw = atob(d.pdf); } catch { raw = ''; }
+      if (raw.length > 2000000 || !raw.startsWith('%PDF-') || !raw.slice(-1024).includes('%%EOF')) {
+        return raus({fehler:'Ungültige PDF-Datei.'},400);
+      }
+    }
+    if (!d.pdf && nachricht.length < 2) {
       return raus({ fehler: 'Bitte schreiben Sie kurz, worum es geht.' }, 400);
     }
 
@@ -87,15 +103,16 @@ export default {
         reply_to: epost,          // Antworten gehen direkt an den Absender
         subject: `Anfrage über allywerk.de${feld(d.thema) ? ' – ' + feld(d.thema) : ''}`,
         text,
+        ...(d.pdf ? {attachments:[{filename:'Kurzcheck.pdf', content:d.pdf}]} : {}),
       }),
     });
 
     if (!antwort.ok) {
       // Den Grund nicht nach außen geben – er gehört in die Worker-Logs,
       // nicht auf die Seite eines Besuchers.
-      console.log('Resend', antwort.status, await antwort.text());
+      console.log('Resend', antwort.status);
       return raus({ fehler: 'Der Versand hat nicht geklappt. Bitte schreiben Sie an info@allywerk.de.' }, 502);
     }
-    return raus({ ok: true });
+    return raus({ ok: true, anhang: Boolean(d.pdf) });
   },
 };

@@ -4002,3 +4002,10 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .weiter__aktionen .knopf{max-width:100%;white-space:normal}
 .weiter__weg .weiter__anhang{margin:.75rem 0 0;line-height:1.5}
 #pdf-teilen[hidden],#pdf-meldung:empty{display:none}
+
+#bericht-feld[hidden],#freiwillig[hidden],#nachricht-pflicht[hidden]{display:none}
+#bericht-feld{overflow-wrap:anywhere;min-width:0}
+#bericht{max-width:100%;font:inherit;color:inherit}
+#bericht::file-selector-button{padding:.65em 1em;border:1px solid currentColor;border-radius:2em;background:var(--karte);color:var(--teal);cursor:pointer}
+#bericht-status{display:block;font-weight:700}
+#anfrage{scroll-margin-top:7rem}

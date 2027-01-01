@@ -202,7 +202,7 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
                uns" daneben. -->
           <div class="anfrage__kopf">
             <h2 class="anfrage__titel">Lieber schreiben?</h2>
-            <p class="anfrage__vor">Sechs Felder und ein Haken, mehr brauchen wir nicht.</p>
+            <p class="anfrage__vor">Wählen Sie Ihr Anliegen. Die mit * markierten Felder sind erforderlich.</p>
           </div>
 
           <!-- Die Sammelmeldung steht vor den Feldern und bekommt den
@@ -255,8 +255,15 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
             </select>
           </p>
 
+          <div class="feld" id="bericht-feld" hidden>
+            <label class="feld__wort" for="bericht">Kurzcheck-PDF *</label>
+            <p id="bericht-hilfe">Eine PDF bis 2 MB. Sie können die Datei vor dem Absenden ersetzen.</p>
+            <input id="bericht" type="file" accept=".pdf,application/pdf" aria-describedby="bericht-hilfe bericht-status bericht-fehler">
+            <span id="bericht-status" role="status"></span>
+            <span class="feld__fehler" id="bericht-fehler"></span>
+          </div>
           <p class="feld">
-            <label class="feld__wort" for="nachricht">Ihre Nachricht<span class="feld__stern" aria-hidden="true">*</span></label>
+            <label class="feld__wort" for="nachricht">Ihre Nachricht<span id="nachricht-pflicht" class="feld__stern" aria-hidden="true">*</span><span id="freiwillig" hidden> (optional)</span></label>
             <textarea class="feld__eingabe feld__flaeche" id="nachricht" name="nachricht" rows="6"
                       placeholder="Beschreiben Sie kurz Ihr Vorhaben oder Ihre Frage."
                       aria-describedby="nachricht-fehler" required></textarea>

@@ -55,7 +55,7 @@
       melde('Der Prüfdienst ist noch nicht verbunden. Schreiben Sie mir an info@allywerk.de, ich prüfe Ihre Seite von Hand.', 'fehler');
       return;
     }
-    zuruecksetzen(); letztes = null;
+    zuruecksetzen(); letzterBericht = null; letztes = null;
     ergebnis.hidden = true; weiter.hidden = true;
     los.disabled = true;
     melde('Ihre Seite wird geladen und geprüft – einen Moment.');
@@ -239,14 +239,31 @@
       document.getElementById('pdf-meldung').textContent = '';
     }
   }
+  var letzterBericht = null;
   document.querySelectorAll('.weiter__aktionen a[data-paket]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      if (!letztes) return;
-      var domain = String(letztes.geprueft).split(/[?#]/)[0].slice(0,300);
-      var paket = link.dataset.paket;
-      link.href = 'mailto:info@allywerk.de?subject=' + encodeURIComponent(paket + ' anfragen – ' + domain) +
-        '&body=' + encodeURIComponent('Hallo Frau Keles,\r\n\r\nich interessiere mich für die Leistung „' + paket +
-        '“ für ' + domain + '. Im Anhang finden Sie meinen Kurzcheck.\r\n\r\nViele Grüße');
+    link.addEventListener('click', async function (event) {
+      if (!letztes || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var daten = letztes;
+      var ziel = new URL(link.href);
+      try {
+        if (!letzterBericht) await ladeJsPdf();
+        if (daten !== letztes) return;
+        var datei = letzterBericht || bauePdf(daten, false);
+        var pdf = await new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = function () { resolve(reader.result.split(',')[1]); };
+          reader.readAsDataURL(datei.blob);
+        });
+        if (daten !== letztes) return;
+        var id = crypto.randomUUID();
+        sessionStorage.setItem('allywerk-bericht', JSON.stringify({
+          id: id, name: datei.name, pdf: pdf, zeit: Date.now()
+        }));
+        ziel.searchParams.set('bericht', id);
+      } catch (e) { /* Ohne Browserspeicher bleibt der manuelle Upload. */ }
+      if (daten === letztes) location.assign(ziel.href);
     });
   });
   function zeigeVersand(datei) {
@@ -278,7 +295,7 @@
     pdfknopf.disabled = true;
     ladeJsPdf().then(function () {
       if (daten !== letztes) return;
-      var datei = bauePdf(daten);
+      var datei = letzterBericht = bauePdf(daten);
       if (teilen) zeigeVersand(datei);
     }).catch(function () {
       melde('Das PDF ließ sich nicht erzeugen. Bitte versuchen Sie es erneut.', 'fehler');
@@ -294,7 +311,7 @@
     });
   }
 
-  function bauePdf(d) {
+  function bauePdf(d, herunterladen) {
     var doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
     var ink = '#241934', green = '#0e705b', muted = '#463957';
     var url = 'https://allywerk.de/kontakt/?thema=detail-check#anfrage';
@@ -427,6 +444,7 @@
     }
     var name = 'Kurzcheck-' + d.geprueft.replace(/^https?:\/\//, '').replace(/[^a-z0-9.-]/gi, '-').replace(/-+$/, '');
     var datei = {name:name + '.pdf', blob:doc.output('blob')};
+    if (herunterladen === false) return datei;
     var link = document.createElement('a');
     var lokal = URL.createObjectURL(datei.blob);
     link.href = lokal;
