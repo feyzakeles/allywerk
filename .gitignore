@@ -6,3 +6,7 @@
 .claude/
 skills-lock.json
 __pycache__/
+
+# Interne Preisliste. Gehoert niemandem ausser dir und darf nicht
+# auf den Server, aus dem die Seite ausgeliefert wird.
+/intern/
