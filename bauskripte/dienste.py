@@ -587,9 +587,10 @@ WD_BAUSTEINE_BFSG = '''      <!-- Drei Fragen, die den Entscheidungsweg aus dem
            nur ohne Rechnen. Der Dialog ist im Grundzustand von sich aus
            zu; er verbirgt also nichts, was sonst zu sehen waere. -->
       <div class="bfsgcheck">
+        <p><a class="knopf knopf--voll" href="../bfsg-relevanzcheck/">BFSG-Relevanzcheck starten</a></p>
         <p class="bfsgstart" id="bfsgstart" hidden>
-          <button class="knopf knopf--voll" type="button" id="bfsgoeffnen">
-            Drei Fragen beantworten</button>
+          <button class="knopf knopf--rand" type="button" id="bfsgoeffnen">
+            Im Kurzcheck beantworten</button>
         </p>
 
         <form class="bfsgfragen" id="bfsgform">
