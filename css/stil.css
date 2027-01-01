@@ -3998,6 +3998,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 @media print{.aw-aktionen,#aw-tonstatus{display:none}#aw-meldung #aw-ungenau[hidden],#aw-meldung #aw-konkret[hidden]{display:block!important}}
 
 .ergebnis__knoepfe{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem}
-.ergebnis__knoepfe .pdf-hinweis{flex:1 1 19rem;max-width:48ch;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
-.pdf-hinweis a{text-decoration:underline;text-underline-offset:.18em;font-weight:700;color:var(--teal)}
+.weiter__aktionen{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;max-width:100%}
+.weiter__aktionen .knopf{max-width:100%;white-space:normal}
+.weiter__weg .weiter__anhang{margin:.75rem 0 0;line-height:1.5}
 #pdf-teilen[hidden],#pdf-meldung:empty{display:none}

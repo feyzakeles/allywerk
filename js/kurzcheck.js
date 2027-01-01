@@ -239,8 +239,9 @@
       document.getElementById('pdf-meldung').textContent = '';
     }
   }
-  document.querySelectorAll('.pdf-hinweis a[data-paket]').forEach(function (link) {
+  document.querySelectorAll('.weiter__aktionen a[data-paket]').forEach(function (link) {
     link.addEventListener('click', function () {
+      if (!letztes) return;
       var domain = String(letztes.geprueft).split(/[?#]/)[0].slice(0,300);
       var paket = link.dataset.paket;
       link.href = 'mailto:info@allywerk.de?subject=' + encodeURIComponent(paket + ' anfragen – ' + domain) +

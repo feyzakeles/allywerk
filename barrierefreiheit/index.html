@@ -244,7 +244,6 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
 
         <div class="ergebnis__knoepfe">
           <button class="knopf knopf--rand" id="pdfknopf" type="button">PDF herunterladen</button>
-          <span class="pdf-hinweis">Für <a href="mailto:info@allywerk.de?subject=Detail-Check" data-paket="Detail-Check">Detail-Check</a> oder <a href="mailto:info@allywerk.de?subject=Umsetzung" data-paket="Umsetzung">Umsetzung</a> senden Sie die PDF als Anhang an <strong>info@allywerk.de</strong>.</span>
           <button class="knopf knopf--rand" type="button" id="pdf-teilen" hidden>PDF teilen</button>
           <span id="pdf-meldung" role="status"></span>
         </div>
@@ -278,14 +277,22 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
             <h4>Detail-Check</h4>
             <p>Rund 100 Einzelpr&uuml;fungen auf sechs Seiten, automatisch und von Hand, mit einem L&ouml;sungsweg zu jedem Befund, einem Ma&szlig;nahmenplan nach Wirkung und Aufwand, einem halbst&uuml;ndigen Gespr&auml;ch und einer Nachkontrolle nach vier Wochen.</p>
             <p class="weiter__preis"><strong>149&nbsp;&euro;</strong> <span>einmalig, bis 6 Seiten</span></p>
-            <a class="knopf knopf--rand" href="#barrierefreiheit">Was dazugeh&ouml;rt</a>
+            <div class="weiter__aktionen">
+              <a class="knopf knopf--rand" href="#barrierefreiheit">Was dazugeh&ouml;rt</a>
+              <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Detail-Check" data-paket="Detail-Check" aria-label="PDF senden – Detail-Check" aria-describedby="anhang-barrierefreiheit">PDF senden <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="weiter__anhang" id="anhang-barrierefreiheit">Bitte hängen Sie die heruntergeladene PDF selbst an die E-Mail an.</p>
           </article>
           <article class="weiter__weg">
             <p class="weiter__augen">Oder gleich beheben</p>
             <h4>Umsetzung</h4>
             <p>Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach. Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht.</p>
             <p class="weiter__preis"><strong>Nach Aufwand</strong> <span>fester Preis im Angebot</span></p>
-            <a class="knopf knopf--rand" href="#umsetzung">Was dazugeh&ouml;rt</a>
+            <div class="weiter__aktionen">
+              <a class="knopf knopf--rand" href="#umsetzung">Was dazugeh&ouml;rt</a>
+              <a class="knopf knopf--voll" href="mailto:info@allywerk.de?subject=Umsetzung" data-paket="Umsetzung" aria-label="PDF senden – Umsetzung" aria-describedby="anhang-umsetzung">PDF senden <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="weiter__anhang" id="anhang-umsetzung">Bitte hängen Sie die heruntergeladene PDF selbst an die E-Mail an.</p>
           </article>
         </div>
       </section>
