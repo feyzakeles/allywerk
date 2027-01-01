@@ -600,9 +600,6 @@ WD_BAUSTEINE_BFSG = '''      <!-- Drei Fragen, die den Entscheidungsweg aus dem
               Erkl&auml;rung zur Barrierefreiheit.</li>
         </ul>
 
-        <p class="bfsgcheck__recht"><strong>Das ist eine Orientierung, keine Rechtsberatung.</strong>
-           Die Einordnung im Einzelfall geh&ouml;rt in fachkundige H&auml;nde, etwa
-           bei einer Rechtsberatung oder Ihrer IHK.</p>
       </div>
 
       <dialog class="bfsgdialog" id="bfsgdialog" aria-labelledby="bfsgdialog-titel">
