@@ -274,6 +274,80 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
         </div>
       </section>
 
+      <!-- Die zweite Frage, die jeder hat, der hier landet: Muss ich das
+           ueberhaupt? Sie steht nach dem Kurzcheck und nicht davor - der
+           Kurzcheck ist der niedrige Einstieg, drei Fragen davor waeren
+           eine Huerde.
+
+           Ohne JavaScript stehen alle drei Fragen und alle drei
+           Ergebnisse als lesbare Liste da. Erst js/bfsg.js setzt
+           `js-bfsg` auf das Wurzelelement, blendet die Folgefragen aus
+           und schaltet sie nach Antwort frei. Das ist dieselbe Regel wie
+           beim Menue: Der Grundzustand ist der lesbare Zustand. -->
+      <section class="bfsgcheck" id="bfsg" aria-labelledby="bfsg-titel">
+        <h3 id="bfsg-titel">Betrifft das Gesetz Ihre Seite?</h3>
+        <p class="bfsgcheck__vor">Das Barrierefreiheitsst&auml;rkungsgesetz gilt seit dem
+           28.&nbsp;Juni&nbsp;2025. Entscheidend ist nicht Ihre Branche, sondern ob
+           Verbraucher bei Ihnen online einen Vertrag schlie&szlig;en k&ouml;nnen.
+           Drei Fragen geben Ihnen eine erste Richtung.</p>
+
+        <form class="bfsgfragen" id="bfsgform">
+          <fieldset class="bfsgfrage" id="bfsgf1">
+            <legend><span class="bfsgfrage__nr" aria-hidden="true">1</span>
+              K&ouml;nnen Privatkunden bei Ihnen online kaufen, buchen oder
+              verbindlich reservieren?</legend>
+            <div class="bfsgwahl">
+              <label><input type="radio" name="bfsg1" value="ja"> Ja</label>
+              <label><input type="radio" name="bfsg1" value="nein"> Nein</label>
+            </div>
+            <p class="bfsgfrage__folge">Nein hei&szlig;t: meist nicht betroffen &ndash;
+               eine reine Infoseite oder ein Angebot nur f&uuml;r Gesch&auml;ftskunden.</p>
+          </fieldset>
+
+          <fieldset class="bfsgfrage" id="bfsgf2">
+            <legend><span class="bfsgfrage__nr" aria-hidden="true">2</span>
+              Hat Ihr Betrieb zehn oder mehr Besch&auml;ftigte?</legend>
+            <div class="bfsgwahl">
+              <label><input type="radio" name="bfsg2" value="ja"> Ja</label>
+              <label><input type="radio" name="bfsg2" value="nein"> Nein</label>
+            </div>
+            <p class="bfsgfrage__folge">Ja hei&szlig;t: kein Kleinstunternehmen,
+               die Ausnahme greift nicht.</p>
+          </fieldset>
+
+          <fieldset class="bfsgfrage" id="bfsgf3">
+            <legend><span class="bfsgfrage__nr" aria-hidden="true">3</span>
+              Liegt Ihr Jahresumsatz oder Ihre Bilanzsumme bei h&ouml;chstens
+              2&nbsp;Mio.&nbsp;&euro;?</legend>
+            <div class="bfsgwahl">
+              <label><input type="radio" name="bfsg3" value="ja"> Ja</label>
+              <label><input type="radio" name="bfsg3" value="nein"> Nein</label>
+            </div>
+            <p class="bfsgfrage__folge">Ja hei&szlig;t zusammen mit Frage&nbsp;2:
+               Kleinstunternehmen mit Dienstleistung, in der Regel ausgenommen.</p>
+          </fieldset>
+        </form>
+
+        <div class="bfsgergebnis" id="bfsgergebnis" role="status" aria-live="polite"></div>
+
+        <ul class="bfsgfaelle">
+          <li><strong>Meist nicht betroffen</strong> Kein Vertragsabschluss online.
+              Barrierefreiheit lohnt sich trotzdem: mehr Besucher, und
+              Suchmaschinen lesen dieselbe Struktur wie ein Screenreader.</li>
+          <li><strong>In der Regel ausgenommen</strong> Kleinstunternehmen, das eine
+              Dienstleistung erbringt &ndash; unter zehn Besch&auml;ftigte und
+              h&ouml;chstens 2&nbsp;Mio.&nbsp;&euro;.</li>
+          <li><strong>Wahrscheinlich betroffen</strong> Dann gilt als Ma&szlig;stab die
+              Norm EN&nbsp;301&nbsp;549, die auf WCAG&nbsp;2.1 Stufe&nbsp;AA verweist,
+              und es braucht eine Erkl&auml;rung zur Barrierefreiheit auf der Seite.</li>
+        </ul>
+
+        <p class="bfsgcheck__recht"><strong>Das ist eine Orientierung, keine Rechtsberatung.</strong>
+           Die Ausnahme f&uuml;r Kleinstunternehmen gilt nur f&uuml;r Dienstleistungen
+           &ndash; wer bestimmte Produkte in Verkehr bringt, ist nicht ausgenommen.
+           Die Einordnung im Einzelfall geh&ouml;rt in fachkundige H&auml;nde, etwa
+           bei einer Rechtsberatung oder Ihrer IHK.</p>
+      </section>
     </div>
   </section>
 
@@ -526,6 +600,7 @@ addEventListener('load',function(){if(!d.classList.contains('js-menue'))d.classL
 <script src="../js/weg.js" defer></script>
 <script src="../js/statistik.js" defer></script>
 <script src="../js/kurzcheck.js" defer></script>
+<script src="../js/bfsg.js" defer></script>
 <script src="../js/fragen.js" defer></script>
 </body>
 </html>

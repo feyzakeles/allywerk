@@ -287,6 +287,35 @@
       y += zeilen.length * 4.4 + 5;
     });
 
+    /* Hat jemand die drei BFSG-Fragen beantwortet, kommt das Ergebnis
+       mit ins PDF. window.allywerkBfsg setzt js/bfsg.js; ist dort
+       nichts beantwortet, steht null drin und der Abschnitt entfaellt,
+       statt eine leere Ueberschrift zu drucken. */
+    var bf = window.allywerkBfsg;
+    if (bf) {
+      if (y > 230) { doc.addPage(); y = R; }
+      y += 4;
+      doc.setDrawColor(228, 223, 237); doc.line(R, y, R + B, y); y += 9;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(46, 36, 64);
+      doc.text('Betrifft das Gesetz Ihre Seite?', R, y); y += 7;
+      var bfarbe = bf.note === 'gruen' ? [14, 124, 102]
+                 : bf.note === 'gelb' ? [138, 75, 0] : [176, 42, 42];
+      doc.setFontSize(10); doc.setTextColor(bfarbe[0], bfarbe[1], bfarbe[2]);
+      doc.text(abspecken(bf.titel), R, y); y += 6;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(99, 88, 121);
+      var bz = doc.splitTextToSize(abspecken(bf.text), B);
+      doc.text(bz, R, y); y += bz.length * 4.4 + 4;
+      bf.antworten.forEach(function (q) {
+        doc.text(abspecken('- ' + q.frage + '  ' + (q.antwort === 'ja' ? 'Ja' : 'Nein')), R, y);
+        y += 4.4;
+      });
+      y += 2;
+      doc.setFontSize(8.5);
+      doc.text(doc.splitTextToSize(abspecken(
+        'Orientierung auf Grundlage Ihrer eigenen Angaben, keine Rechtsberatung.'), B), R, y);
+      y += 6;
+    }
+
     if (y > 215) { doc.addPage(); y = R; }
     y += 6;
     doc.setDrawColor(228, 223, 237); doc.line(R, y, R + B, y); y += 10;

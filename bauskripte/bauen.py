@@ -1087,7 +1087,7 @@ lange_seite('webdesign', 'Webdesign', 'Web &amp; App', WEBDESIGN_EINLEITUNG,
 # als einzige js/kurzcheck.js.
 lange_seite('barrierefreiheit', 'Barrierefreiheit', 'Pr&uuml;fen und beheben',
             BARRIERE_EINLEITUNG, BARRIERE, 'Barrierefreiheit – Allywerk, Köln',
-            knopf='Pr&uuml;fung anfragen', skripte=('kurzcheck.js',),
+            knopf='Pr&uuml;fung anfragen', skripte=('kurzcheck.js', 'bfsg.js'),
             mit_prozess=False)
 # Kein "Was dazugehoert" auf dieser Seite (Wunsch vom 24.12.2026). Der
 # Abschnitt stand als Raster zwischen Kopf und Kurzcheck; sein Inhalt
