@@ -247,131 +247,130 @@
   }
 
   function bauePdf(d) {
-    var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
-    var R = 18, B = 210 - 2 * R, y = R;
-    var datum = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
-
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(90, 80, 110);
-    doc.text('ALLYWERK', R, y); y += 5;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
-    doc.text('Feyza Keles · Köln · Digitale Barrierefreiheit', R, y); y += 12;
-
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.setTextColor(46, 36, 64);
-    doc.text('Kurzcheck', R, y); y += 8;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(99, 88, 121);
-    doc.text(abspecken(d.geprueft), R, y); y += 5;
-    doc.text(datum, R, y); y += 10;
-
-    var farbe = d.note === 'gruen' ? [14, 124, 102] : d.note === 'gelb' ? [138, 75, 0] : [176, 42, 42];
-    doc.setFillColor(farbe[0], farbe[1], farbe[2]);
-    doc.roundedRect(R, y - 5, B, 12, 2, 2, 'F');
-    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-    var gesamt = 0;
-    d.punkte.forEach(function (p) { gesamt += GEWICHT[p.ampel] || 0; });
-    var prozent = d.punkte.length ? Math.round(gesamt / d.punkte.length * 100) : 0;
-    doc.text(prozent + ' % erfüllt:  ' + d.rote + ' rot, ' + d.gelbe + ' gelb, ' +
-             (d.punkte.length - d.rote - d.gelbe) + ' grün', R + 4, y + 2.5);
-    y += 16;
-
-    d.punkte.forEach(function (p) {
-      if (y > 250) { doc.addPage(); y = R; }
-      var f = p.ampel === 'gruen' ? [14, 124, 102] : p.ampel === 'gelb' ? [138, 75, 0] : [176, 42, 42];
-      doc.setTextColor(f[0], f[1], f[2]); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
-      doc.text(ZEICHEN[p.ampel] === '✓' ? 'OK' : ZEICHEN[p.ampel] === '!' ? '!' : 'X', R, y);
-      doc.setTextColor(46, 36, 64);
-      doc.text(abspecken(p.titel), R + 8, y);
-      y += 5;
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(99, 88, 121);
-      var zeilen = doc.splitTextToSize(abspecken((p.wcag ? 'WCAG ' + p.wcag + ' - ' : '') + p.info), B - 8);
-      doc.text(zeilen, R + 8, y);
-      y += zeilen.length * 4.4 + 5;
-    });
-
-    /* Hat jemand die drei BFSG-Fragen beantwortet, kommt das Ergebnis
-       mit ins PDF. window.allywerkBfsg setzt js/bfsg.js; ist dort
-       nichts beantwortet, steht null drin und der Abschnitt entfaellt,
-       statt eine leere Ueberschrift zu drucken. */
-    var bf = window.allywerkBfsg;
-    if (bf) {
-      if (y > 230) { doc.addPage(); y = R; }
-      y += 4;
-      doc.setDrawColor(228, 223, 237); doc.line(R, y, R + B, y); y += 9;
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(46, 36, 64);
-      doc.text('Betrifft das Gesetz Ihre Seite?', R, y); y += 7;
-      var bfarbe = bf.note === 'gruen' ? [14, 124, 102]
-                 : bf.note === 'gelb' ? [138, 75, 0] : [176, 42, 42];
-      doc.setFontSize(10); doc.setTextColor(bfarbe[0], bfarbe[1], bfarbe[2]);
-      doc.text(abspecken(bf.titel), R, y); y += 6;
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(99, 88, 121);
-      var bz = doc.splitTextToSize(abspecken(bf.text), B);
-      doc.text(bz, R, y); y += bz.length * 4.4 + 4;
-      bf.antworten.forEach(function (q) {
-        doc.text(abspecken('- ' + q.frage + '  ' + (q.antwort === 'ja' ? 'Ja' : 'Nein')), R, y);
-        y += 4.4;
-      });
-      y += 2;
-      doc.setFontSize(8.5);
-      doc.text(doc.splitTextToSize(abspecken(
-        'Orientierung auf Grundlage Ihrer eigenen Angaben, keine Rechtsberatung.'), B), R, y);
-      y += 6;
+    var doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    var ink = '#241934', green = '#0e705b', muted = '#463957';
+    var url = 'https://allywerk.de/kontakt/';
+    var host = String(d.geprueft).replace(/^https?:\/\//i, '').split(/[/?#]/)[0];
+    var datum = new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+    var y = 0;
+    function write(str, x, top, size, bold, color, right) {
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      doc.setFontSize(size); doc.setTextColor(color || ink);
+      doc.text(abspecken(str), x, top, { align: right ? 'right' : 'left' });
     }
-
-    // Nur neutrale Platzhalter rastern. Kein Lösungsinhalt in der PDF-Textebene.
-    var offen = d.punkte.some(function (p) {
-      return p.ampel === 'rot' || p.ampel === 'gelb';
-    });
-    if (y + (offen ? 73 : 40) > 278) { doc.addPage(); y = R; }
-    y += 6;
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(46, 36, 64);
-    doc.text(offen ? 'Lösungsvorschläge' : 'Was der Kurzcheck offenlässt', R, y);
-    y += 5;
-    if (offen) {
-      doc.setFillColor(245, 242, 251);
-      doc.roundedRect(R, y, B, 32, 3, 3, 'F');
-      var bild = document.createElement('canvas');
-      bild.width = 1328; bild.height = 224;
-      var ctx = bild.getContext('2d');
-      if (ctx) {
-        ctx.fillStyle = '#f5f2fb';
-        ctx.fillRect(0, 0, bild.width, bild.height);
-        ctx.font = '28px Helvetica, Arial, sans-serif';
-        // Der Text liegt außerhalb des Bildes. Nur sein weicher Schatten ist sichtbar.
-        ctx.shadowOffsetX = 1800;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = 'rgba(57,42,86,.75)';
-        [
-          'Im Detail-Check erfahren Sie, welche Stellen auf Ihrer Website betroffen sind.',
-          'Zu jedem Befund erhalten Sie eine Erklärung und einen konkreten Lösungsvorschlag.',
-          'Die einzelnen Schritte beziehen sich auf die Inhalte und Funktionen Ihrer Website.',
-          'Der Maßnahmenplan zeigt, welche Änderungen zuerst sinnvoll sind.',
-          'Nach der Umsetzung prüfen wir die betroffenen Stellen erneut.'
-        ].forEach(function (zeile, i) { ctx.fillText(zeile, -1780, 34 + i * 41); });
-        var vorschau = bild.toDataURL('image/jpeg', 0.88);
-        if (vorschau.indexOf('data:image/jpeg') === 0) {
-          doc.addImage(vorschau, 'JPEG', R + 4, y + 2, B - 8, 28);
-        }
+    function wrap(str, size, width, bold) {
+      doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size);
+      return doc.splitTextToSize(abspecken(str), width);
+    }
+    function header(first) {
+      write('Allywerk', 40, 57, 21, true);
+      write('KURZCHECK   /   STARTSEITE', 555, 56, 10, true, green, true);
+      y = 94;
+      if (first) {
+        var size = 36;
+        while (size > 16 && wrap(host, size, 515, true).length > 1) size -= 2;
+        y = 86 + size;
+        wrap(host, size, 515, true).forEach(function (l) {
+          write(l, 40, y, size, true); y += size + 3;
+        });
+        y -= size - 22;
+        write('Geprüfte Startseite   /   ' + datum, 40, y, 11, false, muted);
+        y += 25;
       }
-      doc.setFillColor(255, 255, 255);
-      doc.roundedRect(R + B / 2 - 35, y + 10, 70, 12, 6, 6, 'F');
-      doc.setTextColor(12, 103, 85); doc.setFontSize(10);
-      doc.text('Lösungen im Detail-Check', R + B / 2, y + 17.3, { align: 'center' });
-      doc.link(R + B / 2 - 35, y + 10, 70, 12, { url: 'https://allywerk.de/kontakt/' });
-      y += 38;
-    } else { y += 2; }
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(82, 71, 103);
-    var t = 'Der Kurzcheck erfasst nur den Quelltext Ihrer Startseite. Im Detail-Check prüfe ich bis zu sechs Seiten auch von Hand, etwa mit Tastatur und Screenreader. Sie erhalten konkrete Lösungsvorschläge, einen Maßnahmenplan, ein 30-minütiges Gespräch und eine Nachkontrolle nach vier Wochen.';
-    var beschreibung = doc.splitTextToSize(t, B);
-    doc.text(beschreibung, R, y);
-    y += beschreibung.length * 4.4 + 4;
-    doc.setFont('helvetica', 'bold'); doc.setTextColor(12, 103, 85);
-    doc.text('Detail-Check anfragen  ·  149 € netto  ·  info@allywerk.de', R, y);
-    doc.link(R, y - 4, doc.getTextWidth('Detail-Check anfragen  ·  149 € netto  ·  info@allywerk.de'), 6,
-             { url: 'https://allywerk.de/kontakt/' });
-
-    doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); doc.setTextColor(140, 132, 158);
-    doc.text('Kurzcheck von Allywerk. Ersetzt keine vollständige Prüfung nach BFSG und ist keine Rechtsberatung.',
-             R, 287);
-
+    }
+    function space(h) {
+      if (y + h > 773) { doc.addPage(); header(false); }
+    }
+    function paragraph(str, size) {
+      wrap(str, size, 515).forEach(function (line) {
+        space(2); write(line, 40, y, size, false, muted); y += 13;
+      });
+    }
+    var order = { rot: 0, gelb: 1, gruen: 2 };
+    var labels = ['Fehler', 'Prüfen', 'Unauffällig'];
+    var points = d.punkte.slice().sort(function (a,b) { return order[a.ampel] - order[b.ampel]; });
+    function count(key) { return points.filter(function (p) { return p.ampel === key; }).length; }
+    var red = count('rot'), yellow = count('gelb');
+    header(true);
+    doc.setFillColor('#f2eef9'); doc.roundedRect(40, y, 515, 85, 12, 12, 'F');
+    write(count('gruen') + ' von ' + points.length + ' Bereichen unauffällig', 56, y + 36, 20, true, green);
+    write(red + (red === 1 ? ' Bereich' : ' Bereiche') + ' mit Fehlern   /   ' +
+          yellow + (yellow === 1 ? ' Bereich' : ' Bereiche') + ' mit offenen Fragen', 56, y + 63, 11);
+    y += 112;
+    points.forEach(function (p) {
+      var index = order[p.ampel];
+      var titles = wrap(p.titel, 13, 397, true);
+      var lines = wrap((p.wcag ? 'WCAG ' + p.wcag + ' - ' : '') + p.info, 10, 515);
+      space(17 * titles.length + 13 * lines.length);
+      write(labels[index] || 'Prüfen', 453, y, 11, true, index === 2 ? green : '#953f22');
+      titles.forEach(function (l) { space(17); write(l, 40, y, 13, true); y += 17; });
+      lines.forEach(function (l) { space(13); write(l, 40, y, 10, false, muted); y += 13; });
+      y += 13;
+    });
+    var bf = window.allywerkBfsg;
+    if (red || yellow) {
+      space(bf ? 156 : 126);
+      doc.setFillColor('#f6f3fb'); doc.roundedRect(40, y, 515, 82, 10, 10, 'F');
+      // Unscharfe typografische Platzhalter ohne eingebettete Lösungstexte.
+      var w = 500, h = 74, pixels = new Uint8ClampedArray(w * h * 4);
+      var mask = new Float32Array(w * h);
+      var seed = 19;
+      function random() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      [455, 474, 467].forEach(function (end, row) {
+        var x = 9;
+        while (x < end) {
+          var letters = 2 + Math.floor(random() * 11);
+          while (letters-- && x < end) {
+            var top = 14 + row * 20 - Math.floor(random() * 3);
+            var width = 2 + Math.floor(random() * 4);
+            for (var i = 0; i < width; i++) {
+              for (var j = top; j < 20 + row * 20; j++) mask[j*w+x+i] = random();
+            }
+            x += width + 1;
+          }
+          x += 4;
+        }
+      });
+      // Separabler Weichzeichner mit zwei Durchläufen je Richtung.
+      [1, w, 1, w].forEach(function (step) {
+        var out = new Float32Array(mask.length);
+        for (var k = 2*step; k < mask.length-2*step; k++) {
+          out[k] = (mask[k-2*step]+mask[k-step]+mask[k]+mask[k+step]+mask[k+2*step])/5;
+        }
+        mask = out;
+      });
+      mask.forEach(function (a, i) {
+        pixels[4*i] = 246-155*a; pixels[4*i+1] = 243-162*a;
+        pixels[4*i+2] = 251-135*a; pixels[4*i+3] = 255;
+      });
+      doc.addImage({ data: pixels, width: w, height: h }, 'RGBA', 47.5, y+4, w, h);
+      doc.setFillColor('#ffffff'); doc.roundedRect(204, y+26, 187, 30, 15, 15, 'F');
+      write('Lösung im Detail-Check', 228, y+45, 12, true, green);
+      doc.link(204, y+26, 187, 30, { url: url });
+      y += 102;
+    }
+    space(bf ? 45 : 30);
+    write('BFSG-Selbsteinschätzung', 40, y, 14, true); y += 18;
+    if (bf) {
+      paragraph(bf.titel, 11); paragraph(bf.text, 10);
+      bf.antworten.forEach(function (q) {
+        paragraph(q.frage + '  ' + (q.antwort === 'ja' ? 'Ja' : 'Nein'), 10);
+      });
+      paragraph('Erste Orientierung anhand Ihrer Angaben, keine Rechtsberatung.', 10);
+    } else {
+      paragraph('Keine Antworten angegeben. Eine rechtliche Einordnung bleibt offen.', 11);
+    }
+    y += 5;
+    paragraph('Der Kurzcheck belegt keine WCAG-Konformität. Die Bedienbarkeit bleibt offen.', 10);
+    var pages = doc.getNumberOfPages();
+    for (var page = 1; page <= pages; page++) {
+      doc.setPage(page);
+      write('Detail-Check   /   149 € netto für bis zu 6 Seiten   /   allywerk.de/kontakt/', 40, 787, 11, true, green);
+      doc.link(40, 774, 410, 18, { url: url });
+      write('Allywerk    /    Feyza Keles    /    Köln', 40, 812, 11, true, green);
+      write('allywerk.de', 356, 812, 11, true, green);
+      if (pages > 1) write(page + ' / ' + pages, 555, 812, 10, false, muted, true);
+    }
     var name = 'Kurzcheck-' + d.geprueft.replace(/^https?:\/\//, '').replace(/[^a-z0-9.-]/gi, '-').replace(/-+$/, '');
     doc.save(name + '.pdf');
   }
