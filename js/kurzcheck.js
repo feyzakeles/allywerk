@@ -249,7 +249,7 @@
   function bauePdf(d) {
     var doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
     var ink = '#241934', green = '#0e705b', muted = '#463957';
-    var url = 'https://allywerk.de/kontakt/';
+    var url = 'https://allywerk.de/kontakt/?thema=detail-check#anfrage';
     var host = String(d.geprueft).replace(/^https?:\/\//i, '').split(/[/?#]/)[0];
     var datum = new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
     var y = 0;

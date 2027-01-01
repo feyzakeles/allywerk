@@ -21,6 +21,15 @@
   var form = document.getElementById('anfrage');
   if (!form) return;
 
+  var thema = form.elements.namedItem('thema');
+  if (thema && !thema.value && new URLSearchParams(window.location.search).get('thema') === 'detail-check') {
+    var detail = Array.from(thema.options).find(function (option) {
+      return option.textContent.trim().endsWith('Detail-Check');
+    });
+    if (detail) detail.selected = true;
+  }
+
+
   var knopf = document.getElementById('sendeknopf');
   var stand = document.getElementById('anfrage-stand');
   var sammel = document.getElementById('anfrage-sammel');
