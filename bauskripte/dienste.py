@@ -224,13 +224,7 @@ BILDER = {'webdesign': ('neu-bauen', 'Neu bauen')}
 # von /webdesign/. Jetzt trägt sie drei Abschnitte: die Prüfung selbst,
 # den Kurzcheck als kleinen Einstieg und die Umsetzung als das, was
 # danach kommt. Dieselbe Reihenfolge, in der ein Auftrag entsteht.
-BARRIERE_EINLEITUNG = (
-  'Barrierefreiheit ist keine Zeile Code, die man zukauft. Sie entsteht aus Pr&uuml;fen, '
-  'Beheben und Nachpr&uuml;fen &ndash; in dieser Reihenfolge. Der <strong>Kurzcheck</strong> '
-  'nennt Ihnen in Sekunden die Fehler, die sich messen lassen, und kostet nichts. Der '
-  '<strong>Detail-Check</strong> sieht genauer hin &ndash; 45 Pr&uuml;fpunkte an bis zu sechs '
-  'Seiten, gemessen und von Hand &ndash; und sagt zu jedem Befund, wie er sich beheben '
-  'l&auml;sst. Die <strong>Umsetzung</strong> &uuml;bernehmen wir, wenn Sie m&ouml;chten.')
+BARRIERE_EINLEITUNG = 'Können Ihre Kunden einen Termin buchen, ohne die Maus zu benutzen? Der kostenlose <strong>Kurzcheck</strong> zeigt erste Auffälligkeiten. Im <strong>Detail-Check</strong> prüfe ich die Bedienung persönlich. Auf Wunsch übernehme ich die <strong>Umsetzung</strong>.'
 
 BARRIERE = [
  # Steht vor dem Kurzcheck: Wer hier landet, will zuerst wissen, ob
@@ -403,6 +397,55 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
             <p>Sie m&uuml;ssen es nicht selbst machen. Wir beheben die Befunde direkt in Ihrem System &ndash; WordPress eingeschlossen &ndash; und pr&uuml;fen am Ende nach. Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht.</p>
             <p class="weiter__preis"><strong>Nach Aufwand</strong> <span>fester Preis im Angebot</span></p>
             <a class="knopf knopf--rand" href="#umsetzung">Was dazugeh&ouml;rt</a>
+          </article>
+        </div>
+      </section>
+      <section class="aw-praxis" id="hoerprobe" aria-labelledby="praxis-titel">
+        <span class="augenbraue">Vorher und nachher</span>
+        <h2 id="praxis-titel">Welcher Termin ist gemeint?</h2>
+        <p>Sie möchten am Dienstag um 10 Uhr einen Termin buchen. Stellen Sie sich vor, Sie hören nur die Schaltflächen, während Sie mit der Tabulatortaste durch die Buchung gehen.</p>
+        <div class="aw-proben">
+          <article>
+            <h3>Vorher</h3>
+            <div class="aw-ansage">„Buchen, Schaltfläche. Buchen, Schaltfläche.“</div>
+            <p>Beide Schaltflächen haben einen Namen. Beim Anhören bleibt offen, welche Uhrzeit Sie auswählen.</p>
+            <button type="button" class="knopf knopf--rand" data-probe="Vorher" hidden>Vorher anhören</button>
+          </article>
+          <article>
+            <h3>Nachher</h3>
+            <div class="aw-ansage">„Dienstag, 10 Uhr buchen, Schaltfläche. Dienstag, 11 Uhr buchen, Schaltfläche.“</div>
+            <p>Jetzt hören Sie bei jedem Termin die Uhrzeit. Die erste Schaltfläche führt zu Ihrem Wunschtermin.</p>
+            <button type="button" class="knopf knopf--voll" data-probe="Nachher" hidden>Nachher anhören</button>
+          </article>
+        </div>
+        <p class="aw-hinweis">Vereinfachtes Hörbeispiel mit der Sprachausgabe Ihres Browsers. Die tatsächliche Ansage hängt vom Screenreader und seinen Einstellungen ab.</p>
+        <p role="status" id="aw-tonstatus"></p>
+        <div class="aw-vergleich">
+          <h3>Was erkennt der Kurzcheck?</h3>
+          <p>Er sucht im Quelltext zum Beispiel nach fehlenden Beschriftungen von Formularfeldern. Ob eine vorhandene Beschriftung im richtigen Moment weiterhilft, bleibt offen.</p>
+          <h3>Was prüfe ich persönlich?</h3>
+          <p>Im Detail-Check gehe ich den Buchungsweg mit Tastatur und Screenreader durch. Ich prüfe, ob Sie den Termin auswählen, Eingabefehler erkennen und die Buchung abschließen können.</p>
+        </div>
+      </section>
+
+      <section class="aw-wege" aria-labelledby="aw-wege-titel">
+        <span class="augenbraue">Leistungen im Überblick</span>
+        <h2 id="aw-wege-titel">Wie möchten Sie weitermachen?</h2>
+        <div class="aw-karten">
+          <article>
+            <small>01 / Überblick</small><h3>Kurzcheck</h3>
+            <p>Sie sehen, was an Ihrer Startseite auffällt. Den Bericht können Sie direkt als PDF speichern.</p>
+            <strong>Kostenlos</strong><a href="#kurzcheck">Startseite prüfen <span aria-hidden="true">↑</span></a>
+          </article>
+          <article>
+            <small>02 / Selbst beheben</small><h3>Detail-Check</h3>
+            <p>Sie oder Ihr Team erhalten für jeden Befund einen Lösungsweg und einen Plan für die Reihenfolge der Änderungen.</p>
+            <strong>149 € · bis zu 6 Seiten</strong><a href="#barrierefreiheit">Prüfumfang ansehen <span aria-hidden="true">↓</span></a>
+          </article>
+          <article>
+            <small>03 / Beheben lassen</small><h3>Umsetzung</h3>
+            <p>Ich ändere Ihre bestehende Website direkt im Code oder in WordPress. Danach dokumentiere ich, was behoben ist und was offen bleibt.</p>
+            <strong>Festpreis nach Angebot</strong><a href="#umsetzung">Zur Umsetzung <span aria-hidden="true">↓</span></a>
           </article>
         </div>
       </section>'''
@@ -636,7 +679,12 @@ WD_BAUSTEINE['umsetzung'] = '''      <div class="wortpaar">
           <p>Am Ende steht schwarz auf wei&szlig;, was jetzt erf&uuml;llt ist und was nicht. Die Nachpr&uuml;fung geh&ouml;rt dazu, sie kostet nicht extra.</p>
           <p>Steckt das Problem im Fundament &ndash; ein Baukasten, der zug&auml;ngliche Seiten gar nicht ausgeben kann &ndash;, sagen wir das. Dann bauen wir lieber neu, statt teuer um etwas herumzuarbeiten, das nicht tragen kann.</p>
         </div>
-      </div>'''
+      </div>
+      <aside class="aw-betreuung" aria-labelledby="aw-betreuung-titel">
+        <div><h3 id="aw-betreuung-titel">Was passiert nach dem nächsten Update?</h3>
+        <p>Neue Formulare oder ein geändertes Menü können die Bedienung erschweren. Wenn Sie regelmäßige Nachprüfungen wünschen, besprechen wir, welche Seiten und Abläufe dafür wichtig sind.</p></div>
+        <a class="knopf knopf--rand" href="../kontakt/">Betreuung anfragen</a>
+      </aside>'''
 
 
 # ------------------------------------------------------------ Prozess
