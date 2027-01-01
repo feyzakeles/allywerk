@@ -358,8 +358,27 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
         </div>
 
         <div class="ergebnis__knoepfe">
-          <button class="knopf knopf--rand" id="pdfknopf" type="button">Als PDF speichern</button>
+          <button class="knopf knopf--rand" id="pdfknopf" type="button">PDF herunterladen</button>
         </div>
+
+        <section class="pdf-anfrage" id="pdf-anfrage" hidden aria-labelledby="pdf-anfrage-titel">
+          <h4 id="pdf-anfrage-titel" tabindex="-1">Möchten Sie Ihre PDF an Allywerk schicken?</h4>
+          <p>Der Download ist kostenlos. Wenn Sie Unterstützung wünschen, wählen Sie eine Leistung für Ihre unverbindliche Anfrage.</p>
+          <fieldset>
+            <legend>Wobei kann ich Ihnen helfen?</legend>
+            <label><input type="radio" name="pdf-leistung" value="Detail-Check"><span><strong>Detail-Check</strong> Ich möchte wissen, wie ich die Fehler beheben kann.</span></label>
+            <label><input type="radio" name="pdf-leistung" value="Umsetzung"><span><strong>Umsetzung</strong> Allywerk soll die Fehler für mich beheben.</span></label>
+          </fieldset>
+          <div id="pdf-versand" hidden>
+            <p>Schicken Sie <strong id="pdf-dateiname"></strong> an <strong>info@allywerk.de</strong>. Die E-Mail öffnet sich als Entwurf. Bitte hängen Sie die heruntergeladene PDF selbst an und senden Sie die Nachricht ab.</p>
+            <div class="knopfzeile">
+              <a class="knopf knopf--voll" id="pdf-mail" href="mailto:info@allywerk.de">E-Mail vorbereiten</a>
+              <button class="knopf knopf--rand" type="button" id="pdf-teilen" hidden>PDF teilen</button>
+            </div>
+            <p id="pdf-teilhilfe" hidden>Mit „PDF teilen“ übergeben Sie die Datei direkt an Ihre Mail-App. Tragen Sie dort info@allywerk.de als Empfänger ein.</p>
+            <p id="pdf-meldung" role="status"></p>
+          </div>
+        </section>
 
         <!-- Steht im Ergebnisblock und ist damit erst nach einer
              gelaufenen Pr&uuml;fung da. Der Pfeil wippt, um den Blick nach

@@ -55,6 +55,7 @@
       melde('Der Prüfdienst ist noch nicht verbunden. Schreiben Sie mir an info@allywerk.de, ich prüfe Ihre Seite von Hand.', 'fehler');
       return;
     }
+    zuruecksetzen(); letztes = null;
     ergebnis.hidden = true; weiter.hidden = true;
     los.disabled = true;
     melde('Ihre Seite wird geladen und geprüft – einen Moment.');
@@ -229,13 +230,71 @@
   }
 
   /* jsPDF wird erst beim Klick geladen – 420 KB will niemand umsonst holen. */
+  var anfrage = document.getElementById('pdf-anfrage');
+  var versand = document.getElementById('pdf-versand');
+  var teilen = document.getElementById('pdf-teilen');
+  var anhang = null;
+  var entwurf = null;
+  function zuruecksetzen() {
+    anhang = entwurf = null;
+    if (!anfrage) return;
+    anfrage.hidden = versand.hidden = true;
+    anfrage.querySelectorAll('input').forEach(function (radio) { radio.checked = false; });
+    document.getElementById('pdf-meldung').textContent = '';
+    document.getElementById('pdf-mail').href = 'mailto:info@allywerk.de';
+  }
+  function zeigeVersand(datei) {
+    if (!anfrage) return;
+    zuruecksetzen();
+    document.getElementById('pdf-dateiname').textContent = datei.name;
+    try {
+      if (navigator.share && navigator.canShare && window.File) {
+        var pdf = new File([datei.blob], datei.name, {type:'application/pdf'});
+        if (navigator.canShare({files:[pdf]})) anhang = pdf;
+      }
+    } catch (e) { anhang = null; }
+    teilen.hidden = document.getElementById('pdf-teilhilfe').hidden = !anhang;
+    anfrage.hidden = false;
+    document.getElementById('pdf-anfrage-titel').focus();
+  }
+  if (anfrage) {
+    anfrage.addEventListener('change', function (e) {
+      if (e.target.name !== 'pdf-leistung' || !letztes) return;
+      var paket = e.target.value;
+      var domain = String(letztes.geprueft).split(/[?#]/)[0].replace(/[\r\n]/g, '').slice(0,300);
+      entwurf = {
+        title: paket + ' anfragen – ' + domain,
+        text: 'Hallo Frau Keles,\r\n\r\nich interessiere mich für die Leistung „' + paket +
+          '“ für ' + domain + '. Im Anhang finden Sie meinen Kurzcheck. Bitte melden Sie sich bei mir.\r\n\r\nViele Grüße'
+      };
+      document.getElementById('pdf-mail').href = 'mailto:info@allywerk.de?subject=' +
+        encodeURIComponent(entwurf.title) + '&body=' + encodeURIComponent(entwurf.text);
+      versand.hidden = false;
+    });
+    teilen.addEventListener('click', async function () {
+      if (!anhang || !entwurf) return;
+      var meldung = document.getElementById('pdf-meldung');
+      meldung.textContent = '';
+      try {
+        await navigator.share({files:[anhang],title:entwurf.title,text:entwurf.text});
+      } catch (e) {
+        if (e.name !== 'AbortError') meldung.textContent = 'Bitte hängen Sie die gespeicherte PDF selbst an die E-Mail an.';
+      }
+    });
+  }
+
   pdfknopf.addEventListener('click', function () {
     if (!letztes) return;
+    var daten = letztes;
     pdfknopf.disabled = true;
-    ladeJsPdf().then(function () { bauePdf(letztes); pdfknopf.disabled = false; })
-      .catch(function () { melde('Das PDF ließ sich nicht erzeugen.', 'fehler'); pdfknopf.disabled = false; });
+    ladeJsPdf().then(function () {
+      if (daten !== letztes) return;
+      var datei = bauePdf(daten);
+      if (anfrage) zeigeVersand(datei);
+    }).catch(function () {
+      melde('Das PDF ließ sich nicht erzeugen. Bitte versuchen Sie es erneut.', 'fehler');
+    }).finally(function () { pdfknopf.disabled = false; });
   });
-
   function ladeJsPdf() {
     if (window.jspdf) return Promise.resolve();
     return new Promise(function (fertig, schief) {
@@ -368,11 +427,21 @@
       write('Detail-Check   /   149 € netto für bis zu 6 Seiten   /   allywerk.de/kontakt/', 40, 787, 11, true, green);
       doc.link(40, 774, 410, 18, { url: url });
       write('Allywerk    /    Feyza Keles    /    Köln', 40, 812, 11, true, green);
-      write('allywerk.de', 356, 812, 11, true, green);
+      write('info@allywerk.de', 345, 812, 11, true, green);
+      doc.link(345, 800, 105, 16, {url:'mailto:info@allywerk.de'});
       if (pages > 1) write(page + ' / ' + pages, 555, 812, 10, false, muted, true);
     }
     var name = 'Kurzcheck-' + d.geprueft.replace(/^https?:\/\//, '').replace(/[^a-z0-9.-]/gi, '-').replace(/-+$/, '');
-    doc.save(name + '.pdf');
+    var datei = {name:name + '.pdf', blob:doc.output('blob')};
+    var link = document.createElement('a');
+    var lokal = URL.createObjectURL(datei.blob);
+    link.href = lokal;
+    link.download = datei.name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(lokal); }, 60000);
+    return datei;
   }
 
   /* jsPDFs Standardschriften rechnen nach WinAnsi um – Umlaute, ß, §, €,
