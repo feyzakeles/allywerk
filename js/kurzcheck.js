@@ -316,22 +316,57 @@
       y += 6;
     }
 
-    if (y > 215) { doc.addPage(); y = R; }
+    // Nur neutrale Platzhalter rastern. Kein Lösungsinhalt in der PDF-Textebene.
+    var offen = d.punkte.some(function (p) {
+      return p.ampel === 'rot' || p.ampel === 'gelb';
+    });
+    if (y + (offen ? 73 : 40) > 278) { doc.addPage(); y = R; }
     y += 6;
-    doc.setDrawColor(228, 223, 237); doc.line(R, y, R + B, y); y += 10;
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(46, 36, 64);
-    doc.text('Und wie behebe ich das?', R, y); y += 7;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(99, 88, 121);
-    var t = 'Dieser Kurzcheck liest den Quelltext Ihrer Startseite. Ob sich die Seite mit der ' +
-            'Tastatur bedienen lässt, ob ein Screenreader sie versteht und ob die Kontraste ' +
-            'reichen, kann nur ein Mensch beurteilen, der die Seite wirklich benutzt. ' +
-            'Das ist der Detail-Check: rund 100 Einzelprüfungen auf sechs Seiten, automatisch ' +
-            'und von Hand, mit Lösungsweg zu jedem Befund, Maßnahmenplan, 30 Minuten Gespräch ' +
-            'und Nachkontrolle nach vier Wochen. 149 € einmalig.';
-    doc.text(doc.splitTextToSize(t, B), R, y);
-    y += doc.splitTextToSize(t, B).length * 4.4 + 8;
-    doc.setFont('helvetica', 'bold'); doc.setTextColor(14, 124, 102);
-    doc.text('info@allywerk.de  ·  allywerk.de', R, y);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(46, 36, 64);
+    doc.text(offen ? 'Lösungsvorschläge' : 'Was der Kurzcheck offenlässt', R, y);
+    y += 5;
+    if (offen) {
+      doc.setFillColor(245, 242, 251);
+      doc.roundedRect(R, y, B, 32, 3, 3, 'F');
+      var bild = document.createElement('canvas');
+      bild.width = 1328; bild.height = 224;
+      var ctx = bild.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = '#f5f2fb';
+        ctx.fillRect(0, 0, bild.width, bild.height);
+        ctx.font = '28px Helvetica, Arial, sans-serif';
+        // Der Text liegt außerhalb des Bildes. Nur sein weicher Schatten ist sichtbar.
+        ctx.shadowOffsetX = 1800;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = 'rgba(57,42,86,.75)';
+        [
+          'Im Detail-Check erfahren Sie, welche Stellen auf Ihrer Website betroffen sind.',
+          'Zu jedem Befund erhalten Sie eine Erklärung und einen konkreten Lösungsvorschlag.',
+          'Die einzelnen Schritte beziehen sich auf die Inhalte und Funktionen Ihrer Website.',
+          'Der Maßnahmenplan zeigt, welche Änderungen zuerst sinnvoll sind.',
+          'Nach der Umsetzung prüfen wir die betroffenen Stellen erneut.'
+        ].forEach(function (zeile, i) { ctx.fillText(zeile, -1780, 34 + i * 41); });
+        var vorschau = bild.toDataURL('image/jpeg', 0.88);
+        if (vorschau.indexOf('data:image/jpeg') === 0) {
+          doc.addImage(vorschau, 'JPEG', R + 4, y + 2, B - 8, 28);
+        }
+      }
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(R + B / 2 - 35, y + 10, 70, 12, 6, 6, 'F');
+      doc.setTextColor(12, 103, 85); doc.setFontSize(10);
+      doc.text('Lösungen im Detail-Check', R + B / 2, y + 17.3, { align: 'center' });
+      doc.link(R + B / 2 - 35, y + 10, 70, 12, { url: 'https://allywerk.de/kontakt/' });
+      y += 38;
+    } else { y += 2; }
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(82, 71, 103);
+    var t = 'Der Kurzcheck erfasst nur den Quelltext Ihrer Startseite. Im Detail-Check prüfe ich bis zu sechs Seiten auch von Hand, etwa mit Tastatur und Screenreader. Sie erhalten konkrete Lösungsvorschläge, einen Maßnahmenplan, ein 30-minütiges Gespräch und eine Nachkontrolle nach vier Wochen.';
+    var beschreibung = doc.splitTextToSize(t, B);
+    doc.text(beschreibung, R, y);
+    y += beschreibung.length * 4.4 + 4;
+    doc.setFont('helvetica', 'bold'); doc.setTextColor(12, 103, 85);
+    doc.text('Detail-Check anfragen  ·  149 € netto  ·  info@allywerk.de', R, y);
+    doc.link(R, y - 4, doc.getTextWidth('Detail-Check anfragen  ·  149 € netto  ·  info@allywerk.de'), 6,
+             { url: 'https://allywerk.de/kontakt/' });
 
     doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); doc.setTextColor(140, 132, 158);
     doc.text('Kurzcheck von Allywerk. Ersetzt keine vollständige Prüfung nach BFSG und ist keine Rechtsberatung.',
