@@ -2171,11 +2171,42 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
    Wurzelelement - gesetzt vom Skript selbst, nachdem es seine Felder
    gefunden hat - blendet die Folgefragen aus und die Fallliste weg.
    Das ist dieselbe Regel wie beim Menue. */
-.bfsgcheck{background:var(--karte);border:1px solid var(--rahmen);
-  border-radius:var(--radius);padding:clamp(1.3rem,3.5vw,2rem);
-  max-width:72ch;margin-top:2.2rem}
-.bfsgcheck h3{font-size:clamp(1.2rem,2.4vw,1.5rem);margin:0 0 .7rem}
-.bfsgcheck__vor{color:var(--ink-soft);margin:0 0 1.4rem;line-height:1.6}
+/* Der Block steht jetzt in einem eigenen Abschnitt vor dem Kurzcheck
+   und braucht deshalb keinen Kasten mehr um sich - der Abschnitt ist
+   der Rahmen. */
+.bfsgcheck{max-width:72ch;margin-top:1.8rem}
+.bfsgstart{margin:0 0 1.6rem}
+
+/* Der Dialog. ::backdrop dunkelt die Seite dahinter ab; mehr braucht
+   es nicht, den Rest macht showModal(). max-height mit dvh und nicht
+   vh: Auf dem Telefon rechnet vh die Adressleiste weg, und der Kasten
+   waere hoeher als das, was man sieht. */
+/* color gehoert hier ausdruecklich hin. Browser setzen fuer <dialog>
+   von sich aus `color: CanvasText`, und das unterbricht die
+   Vererbung: Die Textfarbe der Seite kommt im Dialog nicht an. Im
+   hellen Thema faellt das nicht auf, weil CanvasText dort ebenfalls
+   schwarz ist - im dunklen stand die Ueberschrift schwarz auf
+   dunklem Violett, nachgemessen 1,27:1. Dasselbe gilt fuer
+   background, deshalb steht auch das hier. */
+.bfsgdialog{border:0;padding:0;background:transparent;color:var(--ink);
+  max-width:min(40rem,92vw);width:100%;max-height:85dvh}
+.bfsgdialog::backdrop{background:rgba(14,8,24,.62)}
+.bfsgdialog__innen{background:var(--karte);border:1px solid var(--rahmen);
+  border-radius:var(--radius);padding:clamp(1.2rem,3.5vw,2rem);
+  box-shadow:0 24px 60px rgba(14,8,24,.28);max-height:85dvh;overflow:auto}
+.bfsgdialog__kopf{display:flex;gap:1rem;align-items:start;
+  justify-content:space-between;margin-bottom:1.3rem}
+.bfsgdialog__kopf h3{font-size:clamp(1.15rem,2.4vw,1.4rem);margin:0;
+  letter-spacing:-.015em}
+/* 44 Bildpunkte, damit der Daumen ihn trifft - 2.5.8 verlangt 24. */
+.bfsgdialog__x{flex:none;width:2.75rem;height:2.75rem;display:grid;place-items:center;
+  background:none;border:1px solid var(--rahmen-stark);border-radius:50%;
+  color:var(--ink);cursor:pointer}
+.bfsgdialog__x:hover{background:var(--lila)}
+.bfsgdialog__x svg{width:1.05rem;height:1.05rem;stroke:currentColor;fill:none;
+  stroke-width:2;stroke-linecap:round}
+.bfsgdialog__recht{margin:1.4rem 0 0;color:var(--ink-soft);font-size:.85rem;
+  line-height:1.55}
 
 .bfsgfragen{display:grid;gap:1.3rem;margin:0}
 /* Kein Rahmen, keine Polsterung: fieldset bringt beides mit, und hier
@@ -2204,6 +2235,8 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .js-bfsg .bfsgfrage__folge{display:none}
 
 .bfsgergebnis{margin:0}
+/* Im Dialog steht es unter den Fragen, auf der Seite allein. */
+#bfsgschlitz .bfsgergebnis--da{margin-top:1.4rem}
 .bfsgergebnis--da{margin-top:1.6rem;padding:1.1rem 1.3rem;border-radius:var(--radius);
   border-left:4px solid var(--teal);background:var(--lila)}
 .bfsgergebnis--gruen{border-left-color:var(--teal);background:var(--mint)}

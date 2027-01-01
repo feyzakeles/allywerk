@@ -14,20 +14,40 @@
                 ausgenommen
         nein -> wahrscheinlich betroffen
 
-   Ohne dieses Skript stehen alle drei Fragen und alle drei Ergebnisse
-   als lesbare Liste auf der Seite. Erst hier wird `js-bfsg` gesetzt -
-   und nur unter dieser Klasse verschwindet im Stylesheet etwas. Ein
-   Text, der unsichtbar haengenbleibt, waere der schlimmste denkbare
-   Fehler; deshalb setzt das Skript die Klasse als Erstes und nur,
-   wenn es die Felder auch wirklich gefunden hat. */
+   Ohne dieses Skript stehen die Fragen auf der Seite, darunter die
+   drei moeglichen Ergebnisse als Liste: lesbar und bedienbar, nur
+   ohne Rechnen. Erst hier wandert das Formular in den Dialog und die
+   Klasse `js-bfsg` blendet aus, was dann doppelt waere. Der Dialog
+   ist von sich aus zu und verbirgt nichts, was sonst zu sehen waere.
+
+   <dialog> und nicht ein selbst gebauter Kasten: showModal() haelt
+   den Fokus drinnen, Escape schliesst, der Rest der Seite wird inert,
+   und beim Schliessen geht der Fokus von allein auf den Knopf zurueck.
+   Das alles selbst zu schreiben hiesse, es schlechter zu schreiben.
+   Kann der Browser kein showModal, bleibt alles, wie es ohne Skript
+   waere - nachgesehen wird, nicht angenommen. */
 (function () {
   var form = document.getElementById('bfsgform');
   var raus = document.getElementById('bfsgergebnis');
+  var dlg = document.getElementById('bfsgdialog');
+  var schlitz = document.getElementById('bfsgschlitz');
+  var start = document.getElementById('bfsgstart');
+  var auf = document.getElementById('bfsgoeffnen');
+  var zu = document.getElementById('bfsgzu');
   var f2 = document.getElementById('bfsgf2');
   var f3 = document.getElementById('bfsgf3');
-  if (!form || !raus || !f2 || !f3) return;
+  if (!form || !raus || !dlg || !schlitz || !start || !auf || !zu || !f2 || !f3) return;
+  if (typeof dlg.showModal !== 'function') return;
+
+  /* Wohin das Ergebnis zurueckgehoert, wenn der Dialog zugeht. Ein
+     Merkzettel an der Stelle, damit es dort wieder einsortiert wird
+     und nicht am Ende landet. */
+  var platz = document.createComment('ergebnis');
+  raus.parentNode.insertBefore(platz, raus);
 
   document.documentElement.classList.add('js-bfsg');
+  schlitz.appendChild(form);
+  start.hidden = false;
 
   /* Diese Texte liest der Besucher. Umlaute gehoeren hier hin - in den
      Kommentaren darueber nicht, die folgen der Schreibweise des
@@ -58,9 +78,9 @@
   function zeigen() {
     var a = wert('bfsg1'), b = wert('bfsg2'), c = wert('bfsg3');
 
-    /* Die Folgefragen stehen erst da, wenn sie an der Reihe sind. hidden
-       und nicht display:none im Stylesheet: So sind sie auch aus dem
-       Tabulatorlauf und dem Screenreader heraus. */
+    /* Die Folgefragen stehen erst da, wenn sie an der Reihe sind.
+       hidden und nicht display:none im Stylesheet: So sind sie auch
+       aus dem Tabulatorlauf und dem Screenreader heraus. */
     f2.hidden = (a !== 'ja');
     f3.hidden = !(a === 'ja' && b === 'nein');
 
@@ -80,7 +100,7 @@
        kurzcheck.js den Abschnitt weg, statt eine leere Ueberschrift
        zu drucken. */
     window.allywerkBfsg = null;
-    if (!schluessel) return;
+    if (!schluessel) { auf.textContent = 'Drei Fragen beantworten'; return; }
 
     var t = TEXTE[schluessel];
     raus.classList.add('bfsgergebnis--' + t[0], 'bfsgergebnis--da');
@@ -96,6 +116,17 @@
     p.textContent = t[2];
     raus.appendChild(h);
     raus.appendChild(p);
+    auf.textContent = 'Antworten ändern';
+
+    /* Im Dialog steht das Ergebnis unter drei Fragen und liegt dann
+       unterhalb der Kante - nachgemessen bei 1000x625: von y=494 bis
+       636 bei 625 Bildpunkten Fensterhoehe. Also hinscrollen, aber
+       nur innerhalb des Dialogs: Liegt das Ergebnis auf der Seite,
+       wuerde derselbe Aufruf die ganze Seite verspringen lassen.
+       'nearest' bewegt so wenig wie noetig. */
+    if (dlg.open && schlitz.contains(raus)) {
+      raus.scrollIntoView({ block: 'nearest' });
+    }
 
     window.allywerkBfsg = {
       note: t[0],
@@ -108,6 +139,24 @@
       ].filter(function (q) { return q.antwort; })
     };
   }
+
+  /* Das Ergebnis wandert mit: im Dialog steht es unter den Fragen,
+     nach dem Schliessen wieder auf der Seite. Ein Knoten, zwei Plaetze
+     - zwei Kopien wuerden irgendwann auseinanderlaufen. */
+  auf.addEventListener('click', function () {
+    schlitz.appendChild(raus);
+    dlg.showModal();
+  });
+  zu.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('close', function () {
+    platz.parentNode.insertBefore(raus, platz);
+  });
+  /* Klick auf den Grund neben dem Kasten schliesst auch. Der Dialog
+     selbst fuellt die ganze Flaeche, deshalb wird geprueft, ob der
+     Klick ausserhalb des inneren Kastens lag. */
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) dlg.close();
+  });
 
   form.addEventListener('change', zeigen);
   zeigen();

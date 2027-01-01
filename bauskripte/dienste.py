@@ -233,6 +233,17 @@ BARRIERE_EINLEITUNG = (
   'l&auml;sst. Die <strong>Umsetzung</strong> &uuml;bernehmen wir, wenn Sie m&ouml;chten.')
 
 BARRIERE = [
+ # Steht vor dem Kurzcheck: Wer hier landet, will zuerst wissen, ob
+ # ihn das Gesetz ueberhaupt betrifft. Die Pruefung der eigenen Seite
+ # ist die zweite Frage, nicht die erste.
+ ('bfsg', 'Betrifft das Gesetz Ihre Seite?',
+  'Das Barrierefreiheitsst&auml;rkungsgesetz gilt seit dem 28.&nbsp;Juni&nbsp;2025. Ob es f&uuml;r Sie gilt, h&auml;ngt nicht an Ihrer Branche, sondern daran, ob Verbraucher bei Ihnen online einen Vertrag schlie&szlig;en k&ouml;nnen &ndash; und wie gro&szlig; Ihr Betrieb ist.',
+  [('Worauf es ankommt', 'Ein Shop, eine Buchung, eine verbindliche Terminreservierung. Eine reine Infoseite mit Kontaktformular f&auml;llt in der Regel nicht darunter.'),
+   ('Die Ausnahme', 'Kleinstunternehmen, die eine Dienstleistung erbringen: unter zehn Besch&auml;ftigte und h&ouml;chstens 2&nbsp;Mio.&nbsp;&euro; Jahresumsatz oder Bilanzsumme. F&uuml;r bestimmte Produkte gilt sie nicht.'),
+   ('Was dann verlangt wird', 'Ma&szlig;stab ist die Norm EN&nbsp;301&nbsp;549, die auf WCAG&nbsp;2.1 Stufe&nbsp;AA verweist: Alternativtexte, Tastaturbedienung, Kontraste, Beschriftungen, Screenreader-Eignung. Dazu eine Erkl&auml;rung zur Barrierefreiheit auf der Seite.'),
+   ('Was sonst droht', 'Verbraucher und Verb&auml;nde k&ouml;nnen sich bei der Marktaufsicht der L&auml;nder beschweren. M&ouml;glich sind die Aufforderung zur Behebung, die Untersagung des Angebots und ein Bu&szlig;geld bis 100.000&nbsp;&euro;. Dazu k&ouml;nnen Abmahnungen kommen.')],
+  None),
+
  ('kurzcheck', 'Kurzcheck',
   'Acht Kernpunkte an Ihrer Startseite, in 1,7 Sekunden, kostenlos und ohne Anmeldung. Der schnellste Weg herauszufinden, ob sich mehr lohnt.',
   [('Was gepr&uuml;ft wird', 'Titel und Beschreibung, Sprache der Seite, Alternativtexte, &Uuml;berschriften, Kontraste, Darstellung auf dem Handy, Impressum und Datenschutzerkl&auml;rung.'),
@@ -394,81 +405,6 @@ WD_BAUSTEINE_KURZCHECK = '''      <!-- Links das Feld, rechts der Text. Im Marku
             <a class="knopf knopf--rand" href="#umsetzung">Was dazugeh&ouml;rt</a>
           </article>
         </div>
-      </section>
-
-      <!-- Die zweite Frage, die jeder hat, der hier landet: Muss ich das
-           ueberhaupt? Sie steht nach dem Kurzcheck und nicht davor - der
-           Kurzcheck ist der niedrige Einstieg, drei Fragen davor waeren
-           eine Huerde.
-
-           Ohne JavaScript stehen alle drei Fragen und alle drei
-           Ergebnisse als lesbare Liste da. Erst js/bfsg.js setzt
-           `js-bfsg` auf das Wurzelelement, blendet die Folgefragen aus
-           und schaltet sie nach Antwort frei. Das ist dieselbe Regel wie
-           beim Menue: Der Grundzustand ist der lesbare Zustand. -->
-      <section class="bfsgcheck" id="bfsg" aria-labelledby="bfsg-titel">
-        <h3 id="bfsg-titel">Betrifft das Gesetz Ihre Seite?</h3>
-        <p class="bfsgcheck__vor">Das Barrierefreiheitsst&auml;rkungsgesetz gilt seit dem
-           28.&nbsp;Juni&nbsp;2025. Entscheidend ist nicht Ihre Branche, sondern ob
-           Verbraucher bei Ihnen online einen Vertrag schlie&szlig;en k&ouml;nnen.
-           Drei Fragen geben Ihnen eine erste Richtung.</p>
-
-        <form class="bfsgfragen" id="bfsgform">
-          <fieldset class="bfsgfrage" id="bfsgf1">
-            <legend><span class="bfsgfrage__nr" aria-hidden="true">1</span>
-              K&ouml;nnen Privatkunden bei Ihnen online kaufen, buchen oder
-              verbindlich reservieren?</legend>
-            <div class="bfsgwahl">
-              <label><input type="radio" name="bfsg1" value="ja"> Ja</label>
-              <label><input type="radio" name="bfsg1" value="nein"> Nein</label>
-            </div>
-            <p class="bfsgfrage__folge">Nein hei&szlig;t: meist nicht betroffen &ndash;
-               eine reine Infoseite oder ein Angebot nur f&uuml;r Gesch&auml;ftskunden.</p>
-          </fieldset>
-
-          <fieldset class="bfsgfrage" id="bfsgf2">
-            <legend><span class="bfsgfrage__nr" aria-hidden="true">2</span>
-              Hat Ihr Betrieb zehn oder mehr Besch&auml;ftigte?</legend>
-            <div class="bfsgwahl">
-              <label><input type="radio" name="bfsg2" value="ja"> Ja</label>
-              <label><input type="radio" name="bfsg2" value="nein"> Nein</label>
-            </div>
-            <p class="bfsgfrage__folge">Ja hei&szlig;t: kein Kleinstunternehmen,
-               die Ausnahme greift nicht.</p>
-          </fieldset>
-
-          <fieldset class="bfsgfrage" id="bfsgf3">
-            <legend><span class="bfsgfrage__nr" aria-hidden="true">3</span>
-              Liegt Ihr Jahresumsatz oder Ihre Bilanzsumme bei h&ouml;chstens
-              2&nbsp;Mio.&nbsp;&euro;?</legend>
-            <div class="bfsgwahl">
-              <label><input type="radio" name="bfsg3" value="ja"> Ja</label>
-              <label><input type="radio" name="bfsg3" value="nein"> Nein</label>
-            </div>
-            <p class="bfsgfrage__folge">Ja hei&szlig;t zusammen mit Frage&nbsp;2:
-               Kleinstunternehmen mit Dienstleistung, in der Regel ausgenommen.</p>
-          </fieldset>
-        </form>
-
-        <div class="bfsgergebnis" id="bfsgergebnis" role="status" aria-live="polite"></div>
-
-        <ul class="bfsgfaelle">
-          <li><strong>Meist nicht betroffen</strong> Kein Vertragsabschluss online.
-              Barrierefreiheit lohnt sich trotzdem: mehr Besucher, und
-              Suchmaschinen lesen dieselbe Struktur wie ein Screenreader.</li>
-          <li><strong>In der Regel ausgenommen</strong> Kleinstunternehmen, das eine
-              Dienstleistung erbringt &ndash; unter zehn Besch&auml;ftigte und
-              h&ouml;chstens 2&nbsp;Mio.&nbsp;&euro;.</li>
-          <li><strong>Wahrscheinlich betroffen</strong> Dann gilt als Ma&szlig;stab die
-              Norm EN&nbsp;301&nbsp;549, die auf WCAG&nbsp;2.1 Stufe&nbsp;AA verweist,
-              und es braucht eine Erkl&auml;rung zur Barrierefreiheit auf der Seite.</li>
-        </ul>
-
-        <p class="bfsgcheck__recht"><strong>Das ist eine Orientierung, keine Rechtsberatung.</strong>
-           Die Ausnahme f&uuml;r Kleinstunternehmen gilt nur f&uuml;r Dienstleistungen
-           &ndash; wer bestimmte Produkte in Verkehr bringt, ist nicht ausgenommen.
-           Die Einordnung im Einzelfall geh&ouml;rt in fachkundige H&auml;nde, etwa
-           bei einer Rechtsberatung oder Ihrer IHK.</p>
       </section>'''
 
 # Karten der Übersicht /leistungen/, die zu keiner eigenen Seite gehören:
@@ -598,6 +534,93 @@ WEBDESIGN[_i] = WEBDESIGN[_i][:3] + (
     [('<a href="../%s/">%s</a>' % (o, _zeile[o][0]), _zeile[o][1]) for o in WEGE],
     WEBDESIGN[_i][4])
 
+WD_BAUSTEINE_BFSG = '''      <!-- Drei Fragen, die den Entscheidungsweg aus dem
+           Kundengespraech abbilden.
+
+           Mit JavaScript stehen sie in einem Dialog: Der Knopf oeffnet
+           ihn, showModal() haelt den Fokus darin und Escape schliesst
+           ihn. Ohne JavaScript stehen sie hier auf der Seite, dazu die
+           drei moeglichen Ergebnisse als Liste - lesbar und bedienbar,
+           nur ohne Rechnen. Der Dialog ist im Grundzustand von sich aus
+           zu; er verbirgt also nichts, was sonst zu sehen waere. -->
+      <div class="bfsgcheck">
+        <p class="bfsgstart" id="bfsgstart" hidden>
+          <button class="knopf knopf--voll" type="button" id="bfsgoeffnen">
+            Drei Fragen beantworten</button>
+        </p>
+
+        <form class="bfsgfragen" id="bfsgform">
+          <fieldset class="bfsgfrage" id="bfsgf1">
+            <legend><span class="bfsgfrage__nr" aria-hidden="true">1</span>
+              K&ouml;nnen Privatkunden bei Ihnen online kaufen, buchen oder
+              verbindlich reservieren?</legend>
+            <div class="bfsgwahl">
+              <label><input type="radio" name="bfsg1" value="ja"> Ja</label>
+              <label><input type="radio" name="bfsg1" value="nein"> Nein</label>
+            </div>
+            <p class="bfsgfrage__folge">Nein hei&szlig;t: meist nicht betroffen &ndash;
+               eine reine Infoseite oder ein Angebot nur f&uuml;r Gesch&auml;ftskunden.</p>
+          </fieldset>
+
+          <fieldset class="bfsgfrage" id="bfsgf2">
+            <legend><span class="bfsgfrage__nr" aria-hidden="true">2</span>
+              Hat Ihr Betrieb zehn oder mehr Besch&auml;ftigte?</legend>
+            <div class="bfsgwahl">
+              <label><input type="radio" name="bfsg2" value="ja"> Ja</label>
+              <label><input type="radio" name="bfsg2" value="nein"> Nein</label>
+            </div>
+            <p class="bfsgfrage__folge">Ja hei&szlig;t: kein Kleinstunternehmen,
+               die Ausnahme greift nicht.</p>
+          </fieldset>
+
+          <fieldset class="bfsgfrage" id="bfsgf3">
+            <legend><span class="bfsgfrage__nr" aria-hidden="true">3</span>
+              Liegt Ihr Jahresumsatz oder Ihre Bilanzsumme bei h&ouml;chstens
+              2&nbsp;Mio.&nbsp;&euro;?</legend>
+            <div class="bfsgwahl">
+              <label><input type="radio" name="bfsg3" value="ja"> Ja</label>
+              <label><input type="radio" name="bfsg3" value="nein"> Nein</label>
+            </div>
+            <p class="bfsgfrage__folge">Ja hei&szlig;t zusammen mit Frage&nbsp;2:
+               Kleinstunternehmen mit Dienstleistung, in der Regel ausgenommen.</p>
+          </fieldset>
+        </form>
+
+        <div class="bfsgergebnis" id="bfsgergebnis" role="status" aria-live="polite"></div>
+
+        <ul class="bfsgfaelle">
+          <li><strong>Meist nicht betroffen</strong> Kein Vertragsabschluss online.
+              Barrierefreiheit lohnt sich trotzdem: mehr Besucher, und
+              Suchmaschinen lesen dieselbe Struktur wie ein Screenreader.</li>
+          <li><strong>In der Regel ausgenommen</strong> Kleinstunternehmen, das eine
+              Dienstleistung erbringt &ndash; unter zehn Besch&auml;ftigte und
+              h&ouml;chstens 2&nbsp;Mio.&nbsp;&euro;.</li>
+          <li><strong>Wahrscheinlich betroffen</strong> Dann gilt EN&nbsp;301&nbsp;549
+              mit WCAG&nbsp;2.1 Stufe&nbsp;AA, und auf die Seite geh&ouml;rt eine
+              Erkl&auml;rung zur Barrierefreiheit.</li>
+        </ul>
+
+        <p class="bfsgcheck__recht"><strong>Das ist eine Orientierung, keine Rechtsberatung.</strong>
+           Die Einordnung im Einzelfall geh&ouml;rt in fachkundige H&auml;nde, etwa
+           bei einer Rechtsberatung oder Ihrer IHK.</p>
+      </div>
+
+      <dialog class="bfsgdialog" id="bfsgdialog" aria-labelledby="bfsgdialog-titel">
+        <div class="bfsgdialog__innen">
+          <div class="bfsgdialog__kopf">
+            <h3 id="bfsgdialog-titel">Betrifft das Gesetz Ihre Seite?</h3>
+            <button class="bfsgdialog__x" type="button" id="bfsgzu">
+              <span class="nur-sr">Schlie&szlig;en</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div id="bfsgschlitz"></div>
+          <p class="bfsgdialog__recht">Orientierung auf Grundlage Ihrer Angaben,
+             keine Rechtsberatung.</p>
+        </div>
+      </dialog>'''
+
+WD_BAUSTEINE['bfsg'] = WD_BAUSTEINE_BFSG
 WD_BAUSTEINE['kurzcheck'] = WD_BAUSTEINE_KURZCHECK
 
 
