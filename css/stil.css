@@ -788,9 +788,13 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hero__weiter:hover{color:#fff;translate:-50% 4px}
 .hero__weiter:focus-visible{outline-color:#6ee0c0}
-/* Auf flachen Fenstern ist unten kein Platz dafuer - dann steht der
-   Hinweis im Weg statt im Dienst. */
-@media (max-height:34rem){.hero__weiter{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  :root:not(.ruhe) .hero__weiter svg{animation:pfeil-wippt 1.8s ease-in-out infinite}
+}
+/* Auch im Querformat bleibt Platz zwischen den Aktionen und Weiter. */
+@media (max-height:34rem){
+  body:has(.hero) .hero__tafel{padding-bottom:7rem}
+}
 /* Einspaltig und mittig. Am 14.12.2026 war der Kopfbereich schon
    einmal so (Luminai-Vorlage), vom 16. bis zum 18.12. zweispaltig mit
    Karten daneben. Die Karten sind weg, der Satz steht wieder in der
@@ -4104,7 +4108,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 .kachel--check .check-mobil{display:none}
 /* Leistungsübersicht auf einspaltigen Bildschirmen */
 @media screen and (max-width:47.99rem){
-  #expertise{background:var(--grund);padding-block:3.25rem;scroll-margin-top:0}
+  #expertise{background:var(--grund);padding-block:6.25rem 3.25rem}
   #expertise .kopfzeile{margin-bottom:1.75rem}
   #expertise h2{font-size:clamp(2rem,8.6vw,3rem);line-height:1.06;max-width:15ch}
   #expertise .kachelwand{gap:0;grid-auto-rows:auto}
