@@ -4101,6 +4101,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   .pille__menue>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 
+.kachel--check .check-mobil{display:none}
 /* Leistungsübersicht auf einspaltigen Bildschirmen */
 @media screen and (max-width:47.99rem){
   #expertise{background:var(--grund);padding-block:3.25rem;scroll-margin-top:0}
@@ -4121,10 +4122,7 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   #expertise .kachel__zeile{color:var(--ink-soft);font-size:1rem;line-height:1.45;max-width:44ch}
   #expertise .kachel__pfeil{top:1.25rem;right:0;width:2rem;height:2rem;border:none;background:var(--mint);color:var(--teal)}
   #expertise .kachel__ruf:is(:hover,:focus-visible) .kachel__pfeil{background:var(--teal);color:var(--teal-ink)}
-  #expertise .kachel--check .kachel__ruf{
-    background:var(--mint);border:none;border-radius:1.25rem;padding:1.25rem;margin-top:.65rem
-  }
-  #expertise .kachel--check .kachel__inhalt{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
-  #expertise .kachel--check .kachel__zahl{padding:0 2rem 0 0}
-  #expertise .kachel--check .kachel__pfeil{right:1.1rem;top:1.1rem;background:var(--teal);color:var(--teal-ink)}
+  #expertise .check-zusatz{display:none}
+  #expertise .check-mobil{display:inline}
+  #expertise .kachel--check .kachel__pfeil{background:var(--teal);color:var(--teal-ink)}
 }
