@@ -4130,3 +4130,5 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
   #expertise .check-mobil{display:inline}
   #expertise .kachel--check .kachel__pfeil{background:var(--teal);color:var(--teal-ink)}
 }
+
+@media screen and (max-width:47.99rem){#ablauf .zaehler{display:none}}
