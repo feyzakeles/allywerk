@@ -4009,3 +4009,73 @@ body:has(.hero) .kopf--fest .pille{background:#3a2e4d;border-color:#3a2e4d}
 #bericht::file-selector-button{padding:.65em 1em;border:1px solid currentColor;border-radius:2em;background:var(--karte);color:var(--teal);cursor:pointer}
 #bericht-status{display:block;font-weight:700}
 #anfrage{scroll-margin-top:7rem}
+
+/* Mobile Ansicht – gemeinsame Kopfzeile, Einstieg und Formulare */
+@media screen and (max-width:42rem){
+  :root{--rand:clamp(1rem,5vw,1.65rem);--luft:clamp(2.75rem,11vw,4rem)}
+  .bahn,.kopf__bahn{padding-inline:var(--rand)}
+  .kopf__bahn{grid-template-columns:minmax(0,1fr) auto;gap:.45rem;padding-block:.55rem}
+  .kopf__marke{min-height:44px;max-width:100%}
+  .kopf .logo{width:clamp(6.6rem,30vw,8rem);max-width:100%}
+  .js-menue body:not(:has(.hero)) .pille,.js-menue .kopf .pille{
+    position:static;translate:none;justify-self:end
+  }
+  .pille__stand{display:none}
+  .pille__trenner{display:block}
+  .pille__menue,.pille__thema{min-height:44px;padding-inline:.8rem}
+  .pille__thema{min-width:44px;justify-content:center}
+  .kopf,body:has(.hero) .kopf--fest{
+    background:var(--grund);
+    box-shadow:0 1px var(--rahmen)
+  }
+  body:has(.hero) .kopf:not(.kopf--fest){background:linear-gradient(#120d1fe6,#120d1f99);box-shadow:none}
+  .js-menue .menue__bahn{padding:5.25rem var(--rand) calc(1.5rem + env(safe-area-inset-bottom))}
+  .menue__nav a{min-height:3.75rem;padding:.7rem .45rem}
+  .menue__firma,.menue__recht{gap:.4rem 1rem;flex-wrap:wrap}
+  .menue__firma li + li::before{display:none}
+  .menue__firma a,.menue__recht a{min-height:44px;display:inline-flex;align-items:center}
+  .hero__mitte{padding-inline:var(--rand);gap:1.35rem;grid-template-columns:minmax(0,1fr)}
+  .hero__augen{font-size:.72rem;letter-spacing:.055em;line-height:1.6;text-wrap:balance;padding:.45rem .8rem}
+  .hero h1{font-size:clamp(2.6rem,12.6vw,4.2rem);line-height:1.03;letter-spacing:-.045em}
+  .hero__zeile--soft > span{color:#7aebce}
+  .hero__unter{font-size:1.1rem;line-height:1.5;text-wrap:balance;max-width:32ch}
+  .hero__knoepfe,.dienstkopf .knopfzeile{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;width:100%;max-width:24rem}
+  .hero__knoepfe .knopf,.knopfzeile .knopf,.anfrage button[type=submit],.aw-einstieg .knopf{
+    min-height:3.25rem;justify-content:center;text-align:center;padding:.8rem 1rem;white-space:normal
+  }
+  .hero__knoepfe .knopf--voll{background:#65e1be;color:#142e2a;border-color:transparent}
+  .dienstkopf{min-height:0;padding-block:2rem 3rem;background:radial-gradient(ellipse at 98% 0%,var(--lila),transparent 72%)}
+  .dienstkopf .brotkrumen{margin-bottom:2.25rem;flex-wrap:wrap;row-gap:.3rem}
+  .dienstkopf .augenbraue{display:flex;align-items:center;gap:.65rem}
+  .dienstkopf .augenbraue::before{content:"";width:2rem;height:2px;background:currentColor}
+  .dienstkopf__titel{font-size:clamp(2rem,10.8vw,4rem);line-height:1.05;margin-top:.7rem;text-wrap:balance}
+  .dienstkopf__lead{margin-top:1.1rem;line-height:1.55}
+  .dienstkopf .knopfzeile{margin:1.65rem 0 0}
+  .abschnitt h2,.kontaktpaar h1{text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
+  .paar,.kontaktpaar,.anfrage{grid-template-columns:minmax(0,1fr)}
+  .paar>*,.kontaktpaar>*,.feld{min-width:0}
+  #kurzcheck .pruefform.aw-einstieg,.anfrage,.wege{
+    background:var(--karte);border:1px solid var(--rahmen);border-radius:1.35rem;
+    padding:clamp(1rem,4.5vw,1.5rem);box-shadow:0 .6rem 2rem rgba(42,23,70,.065)
+  }
+  #kurzcheck .aw-einstieg>div{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+  .aw-einstieg input,.anfrage :is(input,textarea,select){max-width:100%;font-size:1rem}
+  #kurzcheck .aw-hoerlink{overflow-wrap:anywhere;max-width:calc(100% - 2rem)}
+  .schwebe{right:.55rem;bottom:calc(.75rem + env(safe-area-inset-bottom))}
+  html:not(.js-menue) body .kopf{position:relative}
+  html:not(.js-menue) body:has(.hero) .kopf{background:#120d1f}
+  body .relevanz{padding-top:2rem}
+  .statistik__kasten{max-height:80svh;overflow:auto}
+  .statistik__knoepfe .knopf{flex:1 1 6rem;padding-inline:.5rem;min-height:44px}
+  .kontaktpaar{margin-top:0;gap:1.25rem}
+  .wege__vor{margin-bottom:1.5rem}
+  .wege{gap:.85rem}
+  .weg{align-items:center;gap:.8rem}
+  .weg+.weg{border-top:1px solid var(--rahmen);padding-top:.85rem}
+  #anfrage,.aw-praxis{scroll-margin-top:1rem}
+}
+@media screen and (max-width:35rem){
+  .knopfzeile .knopf,.anfrage button[type=submit]{width:100%}
+  .hero__augen{border:0;background:transparent;padding:0;max-width:28ch}
+  .hero__tafel .hero__weiter{bottom:1.5rem}
+}
