@@ -25,7 +25,7 @@
    der Versand nicht verbunden ist, und nennt die E-Mail-Adresse.           */
 
 const ERLAUBT = ['https://allywerk.de', 'https://www.allywerk.de'];
-const VON = 'Anfrage <formular@allywerk.de>';   // muss zur verifizierten Domain passen
+const VON = 'Anfrage <info@allywerk.de>';   // muss zur verifizierten Domain passen
 const MAX = 5000;                                // Zeichen je Feld, danach wird gekürzt
 
 export default {
@@ -57,13 +57,12 @@ export default {
     const epost = feld(d.epost);
     const nachricht = feld(d.nachricht);
 
-    /* Dieselben zwei Pflichtfelder wie im Formular. Der Browser kann
-       geprüft haben, muss aber nicht – wer die Felder umgeht, umgeht auch
-       das Skript. */
+    // Bei beiden Kurzcheck-Leistungen ersetzt die PDF die Pflichtnachricht.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(epost)) {
       return raus({ fehler: 'Bitte eine gültige E-Mail-Adresse angeben.' }, 400);
     }
     const paket = /^Barrierefreiheit – (Detail-Check|Umsetzung)$/.test(d.thema);
+    if (paket && !d.pdf) return raus({fehler:'Bitte hängen Sie Ihre Kurzcheck-PDF an.'}, 400);
     if (d.pdf !== undefined) {
       if (!paket || !ERLAUBT.includes(herkunft) || typeof d.pdf !== 'string' || d.pdf.length > 2666668) {
         return raus({fehler:'Bitte eine Kurzcheck-PDF bis 2 MB auswählen.'},400);
@@ -105,12 +104,12 @@ export default {
         text,
         ...(d.pdf ? {attachments:[{filename:'Kurzcheck.pdf', content:d.pdf}]} : {}),
       }),
-    });
+    }).catch(() => null);
 
-    if (!antwort.ok) {
+    if (!antwort || !antwort.ok) {
       // Den Grund nicht nach außen geben – er gehört in die Worker-Logs,
       // nicht auf die Seite eines Besuchers.
-      console.log('Resend', antwort.status);
+      console.log('Resend', antwort?.status ?? 'nicht erreichbar');
       return raus({ fehler: 'Der Versand hat nicht geklappt. Bitte schreiben Sie an info@allywerk.de.' }, 502);
     }
     return raus({ ok: true, anhang: Boolean(d.pdf) });
