@@ -168,6 +168,23 @@
   var wort     = document.getElementById('thema-wort');
   if (!knopf || !wort) return;
 
+  // Die Tab-Reihenfolge folgt der mobilen Anordnung Thema – Logo – Menü.
+  var pille = knopf.parentNode;
+  var bahn = pille.parentNode;
+  var platz = knopf.nextSibling;
+  if (window.matchMedia) {
+    var mobil = matchMedia('(max-width:42rem)');
+    function anordnen() {
+      var fokus = document.activeElement === knopf;
+      if (mobil.matches) bahn.insertBefore(knopf, bahn.firstChild);
+      else pille.insertBefore(knopf, platz);
+      if (fokus) knopf.focus({preventScroll:true});
+    }
+    anordnen();
+    if (mobil.addEventListener) mobil.addEventListener('change', anordnen);
+    else mobil.addListener(anordnen);
+  }
+
   knopf.hidden = false;
   if (trenner) trenner.hidden = false;
 
